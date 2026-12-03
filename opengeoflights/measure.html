@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Distance tool · OpenGeoFlights</title><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"><span class="globe">◎</span> OpenGeoFlights</div><a href="./">Flight planner</a></header>
+<main><aside><h1>Measure distance</h1><p id="instruction">Select a start point on the map, or enter its coordinates.</p>
+<div class="stops"><button class="stop" id="a"><b>A</b><span>Start point<small></small></span></button><button class="stop" id="b"><b>B</b><span>End point<small></small></span></button></div>
+<form id="coords"><label for="position">Coordinates for point <span id="letter">A</span></label><div class="entry"><input id="position" placeholder="Latitude, longitude" autocomplete="off" required><button>Set</button></div></form>
+<div class="result"><div>Great-circle distance</div><output id="distance" aria-live="polite">—</output><span id="unit"> km</span></div>
+<button id="clear" disabled>Clear measurement</button><footer>Spherical model · Radius 6,371 km</footer></aside>
+<section aria-label="Interactive OpenGeofiction map"><div id="map"></div><div id="notice" role="status" hidden>Map tiles could not load. Coordinate entry is available.</div></section></main>
+<script src="vendor/leaflet.min.js"></script><script src="geo.js"></script><script src="app.js"></script></body></html>
