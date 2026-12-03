@@ -33,14 +33,30 @@ function selectFlight(f){
  selected=f;setMode('detail');const s=f.s,d=planeDetails(s),g=geometry(s);f.geo=g;
  get('card').innerHTML='<div class="row"><h1>'+E(s.ident)+'</h1><span class="status" id="phase"></span></div><strong>'+E(s.carrier)+'</strong><small>'+E(s.call)+' · '+E(equipment[s.type][0])+'</small><hr><div class="pair">'+endpoint(f,0)+endpoint(f,1)+'</div><progress id="progress" max="1"></progress><div id="liveMetrics"></div><h2>Aircraft</h2><strong>'+E(fleet[s.type].name)+'</strong><div class="fleet-art"><svg viewBox="0 0 320 76" role="img" aria-label="Illustrated aircraft profile"><path d="M20 49 L52 47 L32 17 L45 17 L80 43 L205 42 L235 40 Q252 40 270 48 Q292 55 267 58 L184 61 L140 72 L121 72 L146 60 L65 57 L23 53Z" fill="currentColor"/><path d="M74 48H239" stroke="#b9dcd9" stroke-width="2" stroke-dasharray="4 4"/></svg></div>'+metrics([['Registration',d.registration],['Type code',d.type],['Simulated hex',d.hex],['Engines',d.engine],['Age',d.age],['First flight',d.first],['Registered',d.registered],['Delivered',d.delivered],['Rollout',d.rollout]])+'<details><summary>Flight path</summary><p>'+E(g.r.steps.map(i=>i.name).join(' › '))+'</p></details><p class="muted">Simulated timetable, handling and aircraft records. All times UTC.</p>';
  routeLine.clearLayers();
- const r=g.r;let pts=[],last='';
- for(let i=0;i<r.line.length;i++){const h=heightAt(g.p,r.chain[i]),col=['#ebad19','#55a64c','#159f9e','#277dc1','#6654ac','#993aa5'][Math.min(5,Math.floor(h/2100))];
- if(col!==last&&pts.length>1){L.polyline(pts,{weight:3,color:last,interactive:false}).addTo(routeLine);pts=[pts.at(-1)];}pts.push(r.line[i]);last=col;}
- if(pts.length>1)L.polyline(pts,{weight:3,color:last,interactive:false}).addTo(routeLine);
- map.fitBounds(L.latLngBounds(r.line),{padding:[26,26],maxZoom:12});updateDetail(Date.now());document.querySelector('aside').scrollTop=0;
+ f.trail={next:1,tip:null,band:null,color:null,shift:null};
+ const here=anchorPoint(fullState(f,Date.now()).p);
+ if(!map.getBounds().contains(here))map.panTo(here,{animate:false});
+ updateDetail(Date.now());document.querySelector('aside').scrollTop=0;
+}
+function extendTrail(f,state){
+ const {r,p}=f.geo,t=f.trail;
+ const shift=360*Math.round((map.getCenter().lng-r.line[Math.max(0,t.next-1)][1])/360);
+ if(t.shift!==shift){routeLine.clearLayers();Object.assign(t,{next:1,tip:null,band:null,color:null,shift});}
+ const point=q=>[q[0],q[1]+shift];
+ const color=d=>['#ebad19','#55a64c','#159f9e','#277dc1','#6654ac','#993aa5'][Math.min(5,Math.floor(heightAt(p,d)/2100))];
+ const style=c=>({weight:3,color:c,interactive:false});
+ while(t.next<r.line.length&&r.chain[t.next]<=state.d){
+   const i=t.next++,c=color(r.chain[i]);
+   if(c!==t.color){t.color=c;t.band=L.polyline([point(r.line[i-1])],style(c)).addTo(routeLine);}
+   t.band.addLatLng(point(r.line[i]));
+ }
+ const prev=r.line[t.next-1],end=[state.p[0],prev[1]+wrap(state.p[1]-prev[1])];
+ if(!t.tip)t.tip=L.polyline([],style(color(state.d))).addTo(routeLine);
+ t.tip.setStyle(style(color(state.d))).setLatLngs(state.d>0?[point(prev),point(end)]:[]);
 }
 function updateDetail(now){
  if(!selected)return;const f=selected,s=fullState(f,now),st=status(f,now),r=f.geo.r;
+ extendTrail(f,s);
  get('phase').textContent=st==='En route'?s.phase:st;
  get('progress').value=s.d/r.distance;
  get('liveMetrics').innerHTML=metrics([['Ground speed',Math.round(s.speed)+' km/h'],['Altitude',Math.round(s.alt).toLocaleString()+' m / '+Math.round(s.alt/.3048).toLocaleString()+' ft'],['Heading',Math.round(s.heading)%360+'°'],['Travelled',Math.round(s.d).toLocaleString()+' km'],['Remaining',Math.round(r.distance-s.d).toLocaleString()+' km'],['Elapsed',duration(Math.min(f.s.seconds,Math.max(0,(now-f.start)/1000)))],['Time to arrival',duration(Math.max(0,(arrival(f)-now)/1000))]]);
