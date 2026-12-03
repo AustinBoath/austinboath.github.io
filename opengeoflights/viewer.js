@@ -18,7 +18,17 @@ function collect(from,to){
  const rows=[];for(const s of schedule)for(const start of occurrences(s,from,to))rows.push({s,start,id:s.key+'@'+start});
  return rows;
 }
+const airportPins=L.layerGroup().addTo(map);
+function showAirport(i){
+ get('follow').checked=false;
+ const point=anchorPoint(airports[i].p);
+ airportPins.clearLayers();
+ map.stop().setView(point,Math.max(map.getZoom(),13),{animate:false});
+ L.circleMarker(point,{radius:7,color:'#fff',weight:2,fillColor:'#12645d',fillOpacity:1}).addTo(airportPins)
+  .bindTooltip(E(airportName(i)),{permanent:true,direction:'top',offset:[0,-7]}).openTooltip();
+}
 function setMode(m){
+ airportPins.clearLayers();
  mode=m;get('legend').hidden=m!=='detail';for(const id of ['traffic','detail','board'])get(id).hidden=id!==m;
  get('trafficTab').setAttribute('aria-pressed',m!=='board');get('boardTab').setAttribute('aria-pressed',m==='board');
  if(m!=='detail'){get('follow').checked=false;selected=null;routeLine.clearLayers();}
@@ -27,8 +37,12 @@ function setMode(m){
 function metrics(rows){return '<dl class="metrics">'+rows.map(([k,v])=>'<div><dt>'+E(k)+'</dt><dd>'+E(v)+'</dd></div>').join('')+'</dl>';}
 function endpoint(f,idx){
  const i=f.s.ends[idx],h=handling(f.s,idx);
- return '<div><small>'+['Departure','Arrival'][idx]+'</small><b>'+E(codeAt(i)||'—')+'</b><p>'+E(airports[i].n)+'</p><small>'+E(airportPlaces[i]?.[1]||airports[i].city)+'</small><p>'+times(idx?arrival(f):f.start)+' UTC</p><small>Terminal '+h.terminal+' · Gate '+h.gate+(idx?' · Belt '+h.belt:'')+'</small></div>';
+ return '<div><small>'+['Departure','Arrival'][idx]+'</small><button type="button" class="airport-link" data-airport="'+i+'" aria-label="Show '+E(airports[i].n)+' on map"><b>'+E(codeAt(i)||'—')+'</b><span>'+E(airports[i].n)+'</span></button><small>'+E(airportPlaces[i]?.[1]||airports[i].city)+'</small><p>'+times(idx?arrival(f):f.start)+' UTC</p><small>Terminal '+h.terminal+' · Gate '+h.gate+(idx?' · Belt '+h.belt:'')+'</small></div>';
 }
+get('card').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-airport]');
+ if(button)showAirport(Number(button.dataset.airport));
+});
 function selectFlight(f){
  selected=f;setMode('detail');const s=f.s,d=planeDetails(s),g=geometry(s,f.start);f.geo=g;
  get('card').innerHTML='<div class="row"><h1>'+E(s.ident)+'</h1><span class="status" id="phase"></span></div><strong>'+E(s.carrier)+'</strong><small>'+E(s.call)+' · '+E(equipment[s.type][0])+'</small><hr><div class="pair">'+endpoint(f,0)+endpoint(f,1)+'</div><div class="progress-label"><span>Flight progress</span><strong id="progressPct">0%</strong></div><div id="progress" role="progressbar" aria-label="Distance flown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><div id="liveMetrics"></div><h2>Aircraft</h2><strong>'+E(fleet[s.type].name)+'</strong><div class="fleet-art"><svg viewBox="0 0 320 76" role="img" aria-label="Illustrated aircraft profile"><path d="M20 49 L52 47 L32 17 L45 17 L80 43 L205 42 L235 40 Q252 40 270 48 Q292 55 267 58 L184 61 L140 72 L121 72 L146 60 L65 57 L23 53Z" fill="currentColor"/><path d="M74 48H239" stroke="#b9dcd9" stroke-width="2" stroke-dasharray="4 4"/></svg></div>'+metrics([['Registration',d.registration],['Type code',d.type],['Simulated hex',d.hex],['Engines',d.engine],['Age',d.age],['First flight',d.first],['Registered',d.registered],['Delivered',d.delivered],['Rollout',d.rollout]])+'<details><summary>Flight path</summary><p>'+E(g.r.steps.map(i=>i.name).join(' › '))+'</p></details><p class="muted">Simulated timetable, handling and aircraft records. All times UTC.</p>';

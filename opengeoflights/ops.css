@@ -5,3 +5,6 @@
 .mapwrap{position:relative;min-width:0;height:100%}#map{height:100%}.airway-control,#legend{position:absolute;z-index:600;right:12px;background:#fffffff0;padding:6px 10px;border-radius:5px}.airway-control{top:12px}#legend{bottom:22px;font-size:13px}#legend div{height:4px;background:linear-gradient(90deg,#ebad19,#55a64c,#159f9e,#277dc1,#6654ac,#993aa5)}@media(max-width:720px){.mapwrap{height:43dvh}}
 
 .progress-label{display:flex;justify-content:space-between;margin:14px 0 5px;font-size:14px}.progress-label strong{font-variant-numeric:tabular-nums}#progress{height:8px;border-radius:4px;background:#d3e0dc;overflow:hidden}#progressFill{display:block;height:100%;width:0;background:#117957;transition:width .3s linear}
+
+.pair .airport-link{display:block;padding:0;margin:3px 0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;white-space:normal}
+.airport-link span{display:block;font-size:14px;text-decoration:underline;text-underline-offset:2px}
