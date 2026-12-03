@@ -11,7 +11,7 @@ const anchorPoint=p=>[p[0],p[1]+360*Math.round((map.getCenter().lng-p[1])/360)];
 const arrival=f=>f.start+f.s.seconds*1000;
 function status(f,now){return now<f.start?'Scheduled':now>=arrival(f)?'Landed':'En route';}
 function fullState(f,now){
- const {p,r}=f.geo||(f.geo=geometry(f.s)),elapsed=Math.max(0,(now-f.start)/1000);
+ const {p,r}=f.geo||(f.geo=geometry(f.s,f.start)),elapsed=Math.max(0,(now-f.start)/1000);
  return flightState(p,r,Math.min(p.seconds,elapsed*p.seconds/f.s.seconds));
 }
 function collect(from,to){
@@ -30,7 +30,7 @@ function endpoint(f,idx){
  return '<div><small>'+['Departure','Arrival'][idx]+'</small><b>'+E(codeAt(i)||'—')+'</b><p>'+E(airports[i].n)+'</p><small>'+E(airportPlaces[i]?.[1]||airports[i].city)+'</small><p>'+times(idx?arrival(f):f.start)+' UTC</p><small>Terminal '+h.terminal+' · Gate '+h.gate+(idx?' · Belt '+h.belt:'')+'</small></div>';
 }
 function selectFlight(f){
- selected=f;setMode('detail');const s=f.s,d=planeDetails(s),g=geometry(s);f.geo=g;
+ selected=f;setMode('detail');const s=f.s,d=planeDetails(s),g=geometry(s,f.start);f.geo=g;
  get('card').innerHTML='<div class="row"><h1>'+E(s.ident)+'</h1><span class="status" id="phase"></span></div><strong>'+E(s.carrier)+'</strong><small>'+E(s.call)+' · '+E(equipment[s.type][0])+'</small><hr><div class="pair">'+endpoint(f,0)+endpoint(f,1)+'</div><progress id="progress" max="1"></progress><div id="liveMetrics"></div><h2>Aircraft</h2><strong>'+E(fleet[s.type].name)+'</strong><div class="fleet-art"><svg viewBox="0 0 320 76" role="img" aria-label="Illustrated aircraft profile"><path d="M20 49 L52 47 L32 17 L45 17 L80 43 L205 42 L235 40 Q252 40 270 48 Q292 55 267 58 L184 61 L140 72 L121 72 L146 60 L65 57 L23 53Z" fill="currentColor"/><path d="M74 48H239" stroke="#b9dcd9" stroke-width="2" stroke-dasharray="4 4"/></svg></div>'+metrics([['Registration',d.registration],['Type code',d.type],['Simulated hex',d.hex],['Engines',d.engine],['Age',d.age],['First flight',d.first],['Registered',d.registered],['Delivered',d.delivered],['Rollout',d.rollout]])+'<details><summary>Flight path</summary><p>'+E(g.r.steps.map(i=>i.name).join(' › '))+'</p></details><p class="muted">Simulated timetable, handling and aircraft records. All times UTC.</p>';
  routeLine.clearLayers();
  f.trail={next:1,tip:null,band:null,color:null,shift:null};

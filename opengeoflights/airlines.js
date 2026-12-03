@@ -7,7 +7,7 @@ function serviceRoute(service){
   return routeCache.get(key);
 }
 function destinations(hub,type){
-  const base=airports[hub],limits={a320:[900,2200,4200,5500],atr:[220,480,740,1050],c172:[90,170,300,480]}[type];
+  const base=airports[hub],limits=({wide:[2800,5400,7600,10000],heavy:[2600,5200,7500,10000],jet:[900,2200,4200,5500],regional:[400,950,1600,2200],prop:[220,480,740,1050],utility:[100,200,350,600],light:[90,170,300,480]})[fleet[type].family];
   const pool=rankedHubs.filter(x=>x.i!==hub).map(x=>({...x,d:km(base.p,x.a.p),angle:bearing(base.p,x.a.p)}));
   const chosen=[];
   for(const target of limits){

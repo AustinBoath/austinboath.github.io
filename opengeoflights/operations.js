@@ -6,13 +6,13 @@ const codeAt=i=>airportPlaces[i]?.[0]||airports[i].c||airports[i].i||'';
 const airportName=i=>[codeAt(i),airports[i].n].filter(Boolean).join(' · ');
 const clock=t=>new Date(t).toISOString().slice(11,16);
 const duration=s=>Math.floor(s/3600)+'h '+String(Math.floor(s/60)%60).padStart(2,'0')+'m';
-const equipment={a320:['A20N','CFM LEAP-1A'],atr:['AT76','Pratt & Whitney PW127'],b789:['B789','GE GEnx-1B'],c172:['C172','Lycoming IO-360']};
+const equipment=Object.fromEntries(Object.entries(fleet).map(([k,p])=>[k,[p.icao,p.engine]]));
 const defaultCarriers=publishedPairs.map(([code,name,pairs],ci)=>{
  const id='wiki-'+code,services=[],freq=new Map();
  pairs.forEach(([a,b],j)=>{
   const [type,out,back]=rotationTimes[ci][j],number=100+2*j,tail='OG-'+code+String(j+1).padStart(3,'0');
   const start=anchor+hash(id+a+'-'+b)%1440*60000;
-  const turn=type==='b789'?95:type==='atr'?40:60;
+  const turn=['wide','heavy'].includes(fleet[type].family)?95:['prop','utility','light'].includes(fleet[type].family)?40:60;
   const period=DAY*Math.ceil((out+back+120*turn)/86400);
   for(const [k,ends,seconds,first] of [[0,[a,b],out,start],[1,[b,a],back,start+(Math.ceil(out/60)+turn)*60000]]){
    services.push({key:id+'-'+number+'-'+k,number:number+k,ends,seconds,first,period,type,tail,runways:['','']});
@@ -37,9 +37,9 @@ function carriers(){
  return [...list.values()];
 }
 const cache=new Map();
-function geometry(s){
- const key=JSON.stringify([s.ends,s.type,s.runways]);if(cache.has(key))return cache.get(key);
- const r=flight(...s.ends.map(i=>airports[i]),...(s.runways||['',''])),p=performanceProfile(r,fleet[s.type]);
+function geometry(s,start=""){
+ const key=JSON.stringify([s.ends,s.type,s.runways,s.key,start]);if(cache.has(key))return cache.get(key);
+ const r=flight(...s.ends.map(i=>airports[i]),...(s.runways||['',''])),p=performanceProfile(r,fleet[s.type],s.key+"|"+start);
  if(cache.size>500)cache.delete(cache.keys().next().value);
  const result={r,p};cache.set(key,result);return result;
 }

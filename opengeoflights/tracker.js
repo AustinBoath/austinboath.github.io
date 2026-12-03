@@ -8,7 +8,7 @@ function addFlight(record,route){
   if(!a||!b||a===b||!plane||!Number.isFinite(record.start))return;
   route=route||flight(a,b,...record.runways);
   if(!route.distance)return;
-  const perf=performanceProfile(route,plane);
+  const perf=performanceProfile(route,plane,record.id+"|"+record.start);
   const marker=L.marker(position(route.line[0]),{title:record.id,alt:record.id,zIndexOffset:1500,icon:L.divIcon({className:'air-icon',html:'<span aria-hidden="true">✈</span>',iconSize:[34,34],iconAnchor:[17,17]})}).addTo(map);
   const f={record,route,perf,marker,a,b,plane};
   flights.set(record.id,f);

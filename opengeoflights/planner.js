@@ -1,3 +1,5 @@
+elAircraftOptions();
+function elAircraftOptions(){const select=document.getElementById('aircraft');select.replaceChildren(...Object.entries(fleet).map(([key,p])=>new Option(p.name,key)));select.value='a320';}
 const el=id=>document.getElementById(id);
 const map=L.map('map',{zoomControl:false,preferCanvas:true,minZoom:2,maxZoom:19}).setView([-32,137],5);
 L.control.zoom({position:'topright'}).addTo(map);
@@ -66,7 +68,7 @@ function network(){
 }
 const altitudeStops=[[245,184,31],[95,185,62],[26,174,177],[33,117,201],[72,70,194],[154,57,181]];
 function altitudeColor(metres){
-  const level=Math.round(metres/11000*100)/20;
+  const level=Math.round(Math.min(11000,metres)/11000*100)/20;
   const i=Math.min(4,Math.floor(level)),t=level-i;
   return 'rgb('+altitudeStops[i].map((v,c)=>Math.round(v+(altitudeStops[i+1][c]-v)*t)).join(',')+')';
 }
