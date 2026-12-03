@@ -76,7 +76,7 @@ get('card').addEventListener('click',event=>{
 });
 function selectFlight(f){
  selected=f;setMode('detail');const s=f.s,d=planeDetails(s),g=geometry(s,f.start);f.geo=g;
- get('card').innerHTML='<div class="row"><h1>'+E(s.ident)+'</h1><span class="status" id="phase"></span></div><strong>'+E(s.carrier)+'</strong><small>'+E(s.call)+' · '+E(equipment[s.type][0])+'</small><div class="outside-reading"><span>Outside temperature</span><strong id="outsideReading"></strong></div><div class="pair">'+endpoint(f,0)+endpoint(f,1)+'</div><div class="progress-label"><span>Flight progress</span><strong id="progressPct">0%</strong></div><div id="progress" role="progressbar" aria-label="Distance flown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><div id="liveMetrics"></div><h2>Aircraft</h2><strong>'+E(fleet[s.type].name)+'</strong><div class="fleet-art"><svg viewBox="0 0 320 76" role="img" aria-label="Illustrated aircraft profile"><path d="M20 49 L52 47 L32 17 L45 17 L80 43 L205 42 L235 40 Q252 40 270 48 Q292 55 267 58 L184 61 L140 72 L121 72 L146 60 L65 57 L23 53Z" fill="currentColor"/><path d="M74 48H239" stroke="#b9dcd9" stroke-width="2" stroke-dasharray="4 4"/></svg></div>'+metrics([['Registration',d.registration],['Type code',d.type],['Simulated hex',d.hex],['Engines',d.engine],['Age',d.age],['First flight',d.first],['Registered',d.registered],['Delivered',d.delivered],['Rollout',d.rollout]])+'<details><summary>Flight path</summary><p>'+E(g.r.steps.map(i=>i.name).join(' › '))+'</p></details><p class="muted">Simulated timetable, handling and aircraft records. </p>';
+ get('card').innerHTML='<div class="row"><h1>'+E(s.ident)+'</h1><span class="status" id="phase"></span></div><strong>'+E(s.carrier)+'</strong><small>'+E(s.call)+' · '+E(equipment[s.type][0])+'</small><div class="pair">'+endpoint(f,0)+endpoint(f,1)+'</div><div class="progress-label"><span>Flight progress</span><strong id="progressPct">0%</strong></div><div id="progress" role="progressbar" aria-label="Distance flown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><div id="liveMetrics"></div><h2>Aircraft</h2><strong>'+E(fleet[s.type].name)+'</strong><div class="fleet-art"><svg viewBox="0 0 320 76" role="img" aria-label="Illustrated aircraft profile"><path d="M20 49 L52 47 L32 17 L45 17 L80 43 L205 42 L235 40 Q252 40 270 48 Q292 55 267 58 L184 61 L140 72 L121 72 L146 60 L65 57 L23 53Z" fill="currentColor"/><path d="M74 48H239" stroke="#b9dcd9" stroke-width="2" stroke-dasharray="4 4"/></svg></div>'+metrics([['Registration',d.registration],['Type code',d.type],['Simulated hex',d.hex],['Engines',d.engine],['Age',d.age],['First flight',d.first],['Registered',d.registered],['Delivered',d.delivered],['Rollout',d.rollout]])+'<details><summary>Flight path</summary><p>'+E(g.r.steps.map(i=>i.name).join(' › '))+'</p></details><p class="muted">Simulated timetable, handling and aircraft records. </p>';
  routeLine.clearLayers();
  f.trail={next:1,tip:null,band:null,remaining:null,color:null,shift:null};
  const here=anchorPoint(fullState(f,Date.now()).p);
@@ -96,8 +96,11 @@ function extendTrail(f,state){
    t.band.addLatLng(point(r.line[i]));
  }
  const prev=r.line[t.next-1],end=[state.p[0],prev[1]+wrap(state.p[1]-prev[1])];
- if(!t.tip)t.tip=L.polyline([],style(color(state.d))).addTo(routeLine);
- t.tip.setStyle(style(color(state.d))).setLatLngs(state.d>0?[point(prev),point(end)]:[]);
+ if(state.d>0){
+  const segment=[point(prev),point(end)];
+  if(t.tip)t.tip.setLatLngs(segment).setStyle({color:color(state.d)});
+  else t.tip=L.polyline(segment,style(color(state.d))).addTo(routeLine);
+ }
  if(!t.remaining)t.remaining=L.polyline([],{color:'#161616',weight:2,dashArray:'1 6',lineCap:'round',interactive:false}).addTo(routeLine);
  const ahead=state.d<r.distance?[point(end),...r.line.slice(t.next).map(point)]:[];
  t.remaining.setLatLngs(ahead);
@@ -105,6 +108,7 @@ function extendTrail(f,state){
 }
 function updateDetail(now){
  if(!selected)return;const f=selected,s=fullState(f,now),st=status(f,now),r=f.geo.r;
+ get('outsideReading').textContent=outsideTemperature(s.p,now,s.alt)+' °C';
  const percent=st==='Landed'?100:st==='Scheduled'||!r.distance?0:Math.max(0,Math.min(100,100*s.d/r.distance));
  get('progressFill').style.width=percent+'%';
  const label=percent===100?'100%':Math.min(99.9,Math.floor(percent*10)/10)+'%';
@@ -112,7 +116,6 @@ function updateDetail(now){
  get('progress').setAttribute('aria-valuenow',String(percent));
  extendTrail(f,s);
  get('phase').textContent=st==='En route'?s.phase:st;
- get('outsideReading').textContent=outsideTemperature(s.p,now,s.alt)+' °C';
  get('liveMetrics').innerHTML=metrics([['Ground speed',Math.round(s.speed)+' km/h'],['Altitude',Math.round(s.alt).toLocaleString()+' m / '+Math.round(s.alt/.3048).toLocaleString()+' ft'],['Heading',Math.round(s.heading)%360+'°'],['Travelled',Math.round(s.d).toLocaleString()+' km'],['Remaining',Math.round(r.distance-s.d).toLocaleString()+' km'],['Elapsed',duration(Math.min(f.s.seconds,Math.max(0,(now-f.start)/1000)))],['Time to arrival',duration(Math.max(0,(arrival(f)-now)/1000))]]);
  if(get('follow').checked&&!map.getBounds().pad(-.2).contains(anchorPoint(s.p)))map.panTo(anchorPoint(s.p));
 }
