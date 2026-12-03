@@ -22,18 +22,19 @@ const airportPins=new Map();
 const servedAirports=new Set(schedule.flatMap(s=>s.ends));
 function refreshAirportPins(){
  const zoom=map.getZoom(),bounds=map.getBounds().pad(.1);
+ const detail=Math.min(1,Math.max(0,(zoom-3)/6));
+ const style={color:'#536576',weight:1,opacity:.36+.58*detail,fillColor:'#728698',fillOpacity:.28+.62*detail};
  airports.forEach((airport,i)=>{
   const point=anchorPoint(airport.p),pin=airportPins.get(i);
   if(!bounds.contains(point)||(zoom<6&&!servedAirports.has(i)&&!(mode==='board'&&i===boardId))){
    if(pin){pin.remove();airportPins.delete(i);}
    return;
   }
-  if(pin){pin.setLatLng(point);return;}
-  const marker=L.circleMarker(point,{radius:zoom<6?4:6,color:'#fff',weight:1.5,fillColor:'#12645d',fillOpacity:1,bubblingMouseEvents:false})
+  if(pin){pin.setLatLng(point).setStyle(style).setRadius(4+2*detail);return;}
+  const marker=L.circleMarker(point,{...style,radius:4+2*detail,bubblingMouseEvents:false})
    .bindTooltip(E(airportName(i))).on('click',()=>openAirport(i)).addTo(map);
   airportPins.set(i,marker);
  });
- for(const pin of airportPins.values())pin.setRadius(zoom<6?4:6);
 }
 map.on('moveend',refreshAirportPins);
 function openAirport(i){
@@ -48,15 +49,15 @@ function showAirport(i){
  refreshAirportPins();
  airportPins.get(i)?.openTooltip();
 }
-function airportClimate(lat,now){
- const date=new Date(now),year=date.getUTCFullYear();
- const fraction=(now-Date.UTC(year,0,1))/(Date.UTC(year+1,0,1)-Date.UTC(year,0,1));
- const latitude=Math.abs(lat),angle=latitude*Math.PI/180;
- const month=date.getUTCMonth(),quarter=Math.floor(((month+1)%12)/3);
- const season=latitude<23.44?'Tropical latitudes':['Winter','Spring','Summer','Autumn'][(quarter+(lat<0?2:0))%4];
- const mean=27-52*(1-Math.cos(angle));
- const swing=16*Math.sin(angle)*Math.cos(2*Math.PI*(fraction-.55))*Math.sign(lat);
- return season+' · Estimated mean '+Math.round(mean+swing)+' °C';
+function renderAirportWeather(point,now){
+ const w=weatherAt(point,now);
+ get('airportWeather').textContent=Math.round(w.temperature)+' °C · '+w.condition;
+ get('weatherDetails').textContent='Wind '+w.direction+' '+w.wind+' km/h · Gusts '+w.gust+' km/h · '+w.pressure+' hPa';
+ const hour=3600000,nextHour=now-now%hour+hour;
+ get('hourlyWeather').innerHTML=Array.from({length:24},(_,i)=>{
+  const t=nextHour+i*hour,forecast=weatherAt(point,t);
+  return '<tr><td>'+clock(t)+'</td><td>'+Math.round(forecast.temperature)+'°<small>'+forecast.condition+'</small></td><td>'+forecast.direction+' '+forecast.wind+'<small>Gust '+forecast.gust+'</small></td><td>'+forecast.rain.toFixed(1)+'</td></tr>';
+ }).join('');
 }
 function setMode(m){
  mode=m;get('legend').hidden=m!=='detail';for(const id of ['traffic','detail','board'])get(id).hidden=id!==m;
@@ -111,7 +112,7 @@ function updateDetail(now){
  get('progress').setAttribute('aria-valuenow',String(percent));
  extendTrail(f,s);
  get('phase').textContent=st==='En route'?s.phase:st;
- get('liveMetrics').innerHTML=metrics([['Ground speed',Math.round(s.speed)+' km/h'],['Altitude',Math.round(s.alt).toLocaleString()+' m / '+Math.round(s.alt/.3048).toLocaleString()+' ft'],['Heading',Math.round(s.heading)%360+'°'],['Travelled',Math.round(s.d).toLocaleString()+' km'],['Remaining',Math.round(r.distance-s.d).toLocaleString()+' km'],['Elapsed',duration(Math.min(f.s.seconds,Math.max(0,(now-f.start)/1000)))],['Time to arrival',duration(Math.max(0,(arrival(f)-now)/1000))]]);
+ get('liveMetrics').innerHTML=metrics([['Ground speed',Math.round(s.speed)+' km/h'],['Altitude',Math.round(s.alt).toLocaleString()+' m / '+Math.round(s.alt/.3048).toLocaleString()+' ft'],['Outside air',outsideTemperature(s.p,now,s.alt)+' °C'],['Heading',Math.round(s.heading)%360+'°'],['Travelled',Math.round(s.d).toLocaleString()+' km'],['Remaining',Math.round(r.distance-s.d).toLocaleString()+' km'],['Elapsed',duration(Math.min(f.s.seconds,Math.max(0,(now-f.start)/1000)))],['Time to arrival',duration(Math.max(0,(arrival(f)-now)/1000))]]);
  if(get('follow').checked&&!map.getBounds().pad(-.2).contains(anchorPoint(s.p)))map.panTo(anchorPoint(s.p));
 }
 function syncMarkers(now){
@@ -150,7 +151,7 @@ function refreshLists(){
   const airport=airports[boardId],place=airportPlaces[boardId]?.[1]||airport.city;
   get('boardTitle').textContent=airport.n;
   get('airportInfo').textContent=[codeAt(boardId),airport.i,place,airport.p.map(n=>n.toFixed(3)+'°').join(', '),airport.r.length+' mapped runway'+(airport.r.length===1?'':'s')].filter(Boolean).join(' · ');
-  get('airportClimate').textContent=airportClimate(airport.p[0],now);
+  renderAirportWeather(airport.p,now);
   const dir=boardType==='arrival'?1:0,time=f=>dir?arrival(f):f.start;
   const rows=collect(now-2*3600000,now+DAY).filter(f=>f.s.ends[dir]===boardId&&time(f)>=now-2*3600000&&time(f)<=now+DAY).sort((a,b)=>time(a)-time(b));
   get('boardClock').textContent=times(now)+' UTC · Previous 2 h and next 24 h';
