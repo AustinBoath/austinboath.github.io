@@ -2,6 +2,34 @@ const aptMap=new Map(airports.map((a,i)=>[airportName(i),i]));
 for(const label of aptMap.keys())get('airports').append(new Option(label));
 for(const [k,a] of Object.entries(fleet))get('type').add(new Option(a.name,k));
 let current,editing=null,pendingHubs=[];
+let serviceDayShift=0;
+function syncTimes(id,i,base,shift,fromLocal=false){
+ const utc=get(id),local=get(id+'Local'),hint=get(id+'Zone');
+ get(id+'UtcDay').textContent=new Date(base+shift*DAY).toISOString().slice(0,10);
+ local.disabled=!airports[i];
+ if(local.disabled){local.value='';hint.textContent='Choose an origin airport';return shift;}
+ const source=fromLocal?local:utc,target=fromLocal?utc:local;
+ if(!source.value){target.value='';hint.textContent=zoneLabel(i);return shift;}
+ const [hour,minute]=source.value.split(':').map(Number);
+ const offset=offsetAt(i),minutes=hour*60+minute;
+ if(fromLocal){
+  const utcMinutes=Number(local.dataset.day||0)*1440+minutes-offset;
+  shift=Math.floor(utcMinutes/1440);utc.value=clock(utcMinutes*60000);
+ }
+ const stamp=fromLocal?base+Number(local.dataset.day||0)*DAY+minutes*60000:base+shift*DAY+(minutes+offset)*60000;
+ local.value=clock(stamp);local.dataset.day=Math.floor((stamp-base)/DAY);
+ hint.textContent=new Date(stamp).toISOString().slice(0,10)+' · '+zoneLabel(i);
+ get(id+'UtcDay').textContent=new Date(base+shift*DAY).toISOString().slice(0,10);
+ return shift;
+}
+function syncService(fromLocal=false){
+ const existing=current.services.find(s=>s.key===editing);
+ const base=Math.floor((existing?.first??Date.now())/DAY)*DAY;
+ serviceDayShift=syncTimes('time',resolve(get('origin').value),base,serviceDayShift,fromLocal);
+}
+get('time').oninput=()=>{serviceDayShift=0;syncService();};
+get('timeLocal').oninput=()=>syncService(true);
+get('origin').oninput=()=>syncService();
 function message(s){get('message').textContent=s;}
 function resolve(val){const canonical=Object.keys(airportPlaces).find(i=>airportPlaces[i][0]===val.trim().toUpperCase());return aptMap.get(val)??(canonical!==undefined?Number(canonical):airports.findIndex((a,i)=>codeAt(i)&&codeAt(i).toUpperCase()===val.trim().toUpperCase()));}
 function write(c){
@@ -16,8 +44,8 @@ function runways(id,pick){
  if(i>=0)for(const r of directions(airports[i]))sel.add(new Option('RWY '+r.label+' · '+r.km.toFixed(1)+' km',r.id));
 }
 function blankLeg(){
- editing=null;get('number').value=Math.max(99,...current.services.map(s=>Number(s.number)||0))+1;get('origin').value=pendingHubs.length?airportName(pendingHubs[0]):'';get('dest').value='';
- get('tail').value='OG-'+current.code+String(current.services.length+1).padStart(3,'0');get('time').value='08:00';get('period').value=1;get('pair').checked=true;get('submitLeg').textContent='Add service';runways('depR','origin');runways('arrR','dest');
+ editing=null;serviceDayShift=0;get('number').value=Math.max(99,...current.services.map(s=>Number(s.number)||0))+1;get('origin').value=pendingHubs.length?airportName(pendingHubs[0]):'';get('dest').value='';
+ get('tail').value='OG-'+current.code+String(current.services.length+1).padStart(3,'0');get('time').value='08:00';get('period').value=1;get('pair').checked=true;get('submitLeg').textContent='Add service';runways('depR','origin');runways('arrR','dest');syncService();
 }
 function list(){
  const box=get('services');box.replaceChildren();const reg=new Set(current.services.map(s=>s.tail)).size;
@@ -35,7 +63,7 @@ function list(){
  if(name==='Remove'){if(!confirm('Remove '+current.code+s.number+' from your local timetable?'))return;
  if(write({...current,services:current.services.filter(x=>x.key!==s.key)})){list();blankLeg();message('Service removed.');}return;}
  editing=s.key;get('number').value=s.number;get('origin').value=airportName(s.ends[0]);get('dest').value=airportName(s.ends[1]);get('tail').value=s.tail;get('type').value=s.type;get('time').value=clock(s.first);get('period').value=s.period/DAY;get('pair').checked=false;get('submitLeg').textContent='Save service';
- runways('depR','origin');runways('arrR','dest');get('depR').value=s.runways?.[0]||'';get('arrR').value=s.runways?.[1]||'';get('number').focus();
+ runways('depR','origin');runways('arrR','dest');get('depR').value=s.runways?.[0]||'';get('arrR').value=s.runways?.[1]||'';serviceDayShift=0;syncService();get('number').focus();
  };actions.append(b);}
  }box.append(table);
 }
@@ -54,7 +82,7 @@ get('identity').onsubmit=e=>{e.preventDefault();const name=get('name').value.tri
  if(carriers().some(c=>c.id!==current.id&&c.code===code))return message('Another airline uses that flight prefix.');
  if(write({...current,name,code,call,hubs:[...pendingHubs]})){menu(current.id);message('Airline saved on this device.');}};
 get('prefix').oninput=e=>e.target.value=e.target.value.toUpperCase();
-get('origin').onchange=()=>runways('depR','origin');get('dest').onchange=()=>runways('arrR','dest');get('clearLeg').onclick=blankLeg;
+get('origin').onchange=()=>{runways('depR','origin');syncService();};get('dest').onchange=()=>runways('arrR','dest');get('clearLeg').onclick=blankLeg;
 function gcd(a,b){return b?gcd(b,a%b):a;}
 function conflict(a,b){
  if(a.tail!==b.tail)return false;
@@ -87,6 +115,7 @@ function timingChanges(){
  return legs.map(s=>({...s,first:s.first+delta}));
 }
 function previewTiming(){
+ syncTimes('retime',timingLeg.ends[0],Math.floor(timingLeg.first/DAY)*DAY,dayShift);
  const changes=timingChanges(),preview=get('timingPreview');preview.replaceChildren();
  let issue=changes.length?'':'Enter a departure time.';
  for(const leg of changes){
@@ -97,7 +126,9 @@ function previewTiming(){
  }
  get('timingIssue').textContent=issue;get('saveTime').disabled=!!issue;return changes;
 }
-get('timingForm').oninput=e=>{if(e.target===get('retime'))dayShift=0;previewTiming();};
+get('timingForm').oninput=e=>{if(e.target===get('retime'))dayShift=0;
+ if(e.target===get('retimeLocal'))dayShift=syncTimes('retime',timingLeg.ends[0],Math.floor(timingLeg.first/DAY)*DAY,dayShift,true);
+ previewTiming();};
 for(const button of document.querySelectorAll('[data-shift]'))button.onclick=()=>{
  const [h,m]=(get('retime').value||clock(timingLeg.first)).split(':').map(Number);
  const minutes=h*60+m+Number(button.dataset.shift);dayShift+=Math.floor(minutes/1440);
@@ -109,7 +140,7 @@ get('timingForm').onsubmit=e=>{
  const services=current.services.map(s=>changes.find(x=>x.key===s.key)||s);
  if(!write({...current,services})){get('timingIssue').textContent='Browser storage is unavailable.';return;}
  get('timing').close();list();
- if(changes.some(s=>s.key===editing))get('time').value=clock(changes.find(s=>s.key===editing).first);
+ if(changes.some(s=>s.key===editing)){get('time').value=clock(changes.find(s=>s.key===editing).first);serviceDayShift=0;syncService();}
  message('Departure times saved on this device.');
 };
 get('leg').onsubmit=e=>{
@@ -119,7 +150,7 @@ get('leg').onsubmit=e=>{
  const other=current.services.filter(s=>s.key!==editing),existing=current.services.find(s=>s.key===editing);
  const firstDay=existing?Math.floor(existing.first/DAY)*DAY:Math.floor(Date.now()/DAY)*DAY;
  const [h,m]=get('time').value.split(':').map(Number);
- const first=firstDay+(h*60+m)*60000;
+ const first=firstDay+serviceDayShift*DAY+(h*60+m)*60000;
  const s={key:editing||crypto.randomUUID(),number,ends:[a,b],type,tail,period,first,runways:[get('depR').value,get('arrR').value]};
  s.seconds=Math.ceil(geometry(s).p.seconds);const additions=[s];
  if(get('pair').checked){const rev={...s,key:crypto.randomUUID(),number:number+1,first:first+(Math.ceil(s.seconds/60)+Number(get('turn').value))*60000,ends:[b,a],runways:['','']};rev.seconds=Math.ceil(geometry(rev).p.seconds);additions.push(rev);}
