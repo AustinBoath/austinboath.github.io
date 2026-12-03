@@ -1,0 +1,115 @@
+// Board filtering, arrival/departure switching, UTC clock and escaping adapted
+// from AeroBoard display.js (MIT, see vendor/AeroBoard-LICENSE.txt).
+function escapeHtml(str){return String(str??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+const E=escapeHtml,map=L.map('map',{preferCanvas:true,minZoom:2,maxZoom:19}).setView([12,10],2);
+L.tileLayer('https://tiles05.opengeofiction.net/ogf-carto/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://opengeofiction.net/copyright">OpenGeofiction contributors</a>'}).addTo(map);
+L.control.scale({imperial:false}).addTo(map);
+let schedule=timetable(),selected=null,mode='traffic',boardType='departure',boardId=publishedPairs[0][2][0][0];
+const marks=new Map(),routeLine=L.layerGroup().addTo(map);
+const times=t=>new Date(t).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
+const anchorPoint=p=>[p[0],p[1]+360*Math.round((map.getCenter().lng-p[1])/360)];
+const arrival=f=>f.start+f.s.seconds*1000;
+function status(f,now){return now<f.start?'Scheduled':now>=arrival(f)?'Landed':'En route';}
+function fullState(f,now){
+ const {p,r}=f.geo||(f.geo=geometry(f.s)),elapsed=Math.max(0,(now-f.start)/1000);
+ return flightState(p,r,Math.min(p.seconds,elapsed*p.seconds/f.s.seconds));
+}
+function collect(from,to){
+ const rows=[];for(const s of schedule)for(const start of occurrences(s,from,to))rows.push({s,start,id:s.key+'@'+start});
+ return rows;
+}
+function setMode(m){
+ mode=m;get('legend').hidden=m!=='detail';for(const id of ['traffic','detail','board'])get(id).hidden=id!==m;
+ get('trafficTab').setAttribute('aria-pressed',m!=='board');get('boardTab').setAttribute('aria-pressed',m==='board');
+ if(m!=='detail'){get('follow').checked=false;selected=null;routeLine.clearLayers();}
+ refreshLists();
+}
+function metrics(rows){return '<dl class="metrics">'+rows.map(([k,v])=>'<div><dt>'+E(k)+'</dt><dd>'+E(v)+'</dd></div>').join('')+'</dl>';}
+function endpoint(f,idx){
+ const i=f.s.ends[idx],h=handling(f.s,idx);
+ return '<div><small>'+['Departure','Arrival'][idx]+'</small><b>'+E(codeAt(i)||'—')+'</b><p>'+E(airports[i].n)+'</p><small>'+E(airportPlaces[i]?.[1]||airports[i].city)+'</small><p>'+times(idx?arrival(f):f.start)+' UTC</p><small>Terminal '+h.terminal+' · Gate '+h.gate+(idx?' · Belt '+h.belt:'')+'</small></div>';
+}
+function selectFlight(f){
+ selected=f;setMode('detail');const s=f.s,d=planeDetails(s),g=geometry(s);f.geo=g;
+ get('card').innerHTML='<div class="row"><h1>'+E(s.ident)+'</h1><span class="status" id="phase"></span></div><strong>'+E(s.carrier)+'</strong><small>'+E(s.call)+' · '+E(equipment[s.type][0])+'</small><hr><div class="pair">'+endpoint(f,0)+endpoint(f,1)+'</div><progress id="progress" max="1"></progress><div id="liveMetrics"></div><h2>Aircraft</h2><strong>'+E(fleet[s.type].name)+'</strong><div class="fleet-art"><svg viewBox="0 0 320 76" role="img" aria-label="Illustrated aircraft profile"><path d="M20 49 L52 47 L32 17 L45 17 L80 43 L205 42 L235 40 Q252 40 270 48 Q292 55 267 58 L184 61 L140 72 L121 72 L146 60 L65 57 L23 53Z" fill="currentColor"/><path d="M74 48H239" stroke="#b9dcd9" stroke-width="2" stroke-dasharray="4 4"/></svg></div>'+metrics([['Registration',d.registration],['Type code',d.type],['Simulated hex',d.hex],['Engines',d.engine],['Age',d.age],['First flight',d.first],['Registered',d.registered],['Delivered',d.delivered],['Rollout',d.rollout]])+'<details><summary>Flight path</summary><p>'+E(g.r.steps.map(i=>i.name).join(' › '))+'</p></details><p class="muted">Simulated timetable, handling and aircraft records. All times UTC.</p>';
+ routeLine.clearLayers();
+ const r=g.r;let pts=[],last='';
+ for(let i=0;i<r.line.length;i++){const h=heightAt(g.p,r.chain[i]),col=['#ebad19','#55a64c','#159f9e','#277dc1','#6654ac','#993aa5'][Math.min(5,Math.floor(h/2100))];
+ if(col!==last&&pts.length>1){L.polyline(pts,{weight:3,color:last,interactive:false}).addTo(routeLine);pts=[pts.at(-1)];}pts.push(r.line[i]);last=col;}
+ if(pts.length>1)L.polyline(pts,{weight:3,color:last,interactive:false}).addTo(routeLine);
+ map.fitBounds(L.latLngBounds(r.line),{padding:[26,26],maxZoom:12});updateDetail(Date.now());document.querySelector('aside').scrollTop=0;
+}
+function updateDetail(now){
+ if(!selected)return;const f=selected,s=fullState(f,now),st=status(f,now),r=f.geo.r;
+ get('phase').textContent=st==='En route'?s.phase:st;
+ get('progress').value=s.d/r.distance;
+ get('liveMetrics').innerHTML=metrics([['Ground speed',Math.round(s.speed)+' km/h'],['Altitude',Math.round(s.alt).toLocaleString()+' m / '+Math.round(s.alt/.3048).toLocaleString()+' ft'],['Heading',Math.round(s.heading)%360+'°'],['Travelled',Math.round(s.d).toLocaleString()+' km'],['Remaining',Math.round(r.distance-s.d).toLocaleString()+' km'],['Elapsed',duration(Math.min(f.s.seconds,Math.max(0,(now-f.start)/1000)))],['Time to arrival',duration(Math.max(0,(arrival(f)-now)/1000))]]);
+ if(get('follow').checked&&!map.getBounds().pad(-.2).contains(anchorPoint(s.p)))map.panTo(anchorPoint(s.p));
+}
+function syncMarkers(now){
+ const wanted=new Set();
+ for(const f of collect(now-600000,now+15*60000)){
+  if(now-arrival(f)>=600000)continue;
+  wanted.add(f.id);if(marks.has(f.id))continue;
+  const marker=L.marker(anchorPoint(airports[f.s.ends[0]].p),{title:f.s.ident,icon:L.divIcon({className:'plane',html:'<span>✈</span>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map);
+  marker.bindTooltip(E(f.s.ident));marker.on('click',()=>selectFlight(f));marks.set(f.id,{f,marker});
+ }
+ for(const [id,m] of marks)if(!wanted.has(id)){m.marker.remove();marks.delete(id);}
+}
+let previous=0;
+function animate(t){
+ if(t-previous>=40){
+  previous=t;const now=Date.now();
+  for(const [id,{f,marker}] of marks){
+   if(now-arrival(f)>=600000){marker.remove();marks.delete(id);continue;}
+   let p,h=0,moving=false;const st=status(f,now);
+   if(st==='En route'){const state=fullState(f,now);p=state.p;h=state.heading;moving=state.speed>.01;}
+   else{const i=st==='Landed'?1:0;
+   if(!f.parking||f.parking.i!==i){const a=airports[f.s.ends[i]],rw=choose(a,airports[f.s.ends[1-i]],!i,f.s.runways?.[i]);f.parking={i,p:rw?(i?rw.q:rw.p):a.p,h:rw?.h||0};}p=f.parking.p;h=f.parking.h;}
+   p=anchorPoint(p);marker.setLatLng(p);const icon=marker.getElement(),px=map.project(p);
+   icon.classList.toggle('idle',!moving);icon.classList.toggle('selected',id===selected?.id);icon.firstChild.style.transform='translate('+(px.x-Math.round(px.x))+'px,'+(px.y-Math.round(px.y))+'px) rotate('+(h-90)+'deg)';
+  }
+ }
+ requestAnimationFrame(animate);
+}
+function attach(container,rows){
+ container.querySelectorAll('button[data-row]').forEach(btn=>btn.onclick=()=>selectFlight(rows[+btn.dataset.row]));
+}
+let limit=45;
+function refreshLists(){
+ const now=Date.now();if(mode==='detail')return;
+ if(mode==='board'){
+  const dir=boardType==='arrival'?1:0,time=f=>dir?arrival(f):f.start;
+  const rows=collect(now-2*3600000,now+DAY).filter(f=>f.s.ends[dir]===boardId&&time(f)>=now-2*3600000&&time(f)<=now+DAY).sort((a,b)=>time(a)-time(b));
+  get('boardClock').textContent=times(now)+' UTC · Previous 2 h and next 24 h';
+  get('deps').setAttribute('aria-pressed',!dir);get('arrs').setAttribute('aria-pressed',!!dir);
+  get('boardRows').innerHTML=rows.length?'<table><thead><tr><th>UTC</th><th>Flight / '+(dir?'From':'To')+'</th><th>Status</th><th>'+(dir?'Belt':'Gate')+'</th></tr></thead><tbody>'+rows.map((f,i)=>'<tr><td>'+clock(time(f))+'</td><td><button data-row="'+i+'">'+E(f.s.ident)+'</button><small>'+E(airportName(f.s.ends[1-dir]))+'</small></td><td>'+status(f,now)+'</td><td>'+handling(f.s,dir)[dir?'belt':'gate']+'</td></tr>').join('')+'</tbody></table>':'<p>No flights in this window.</p>';
+  attach(get('boardRows'),rows);return;
+ }
+ const term=get('filter').value.trim().toLowerCase();
+ const rows=collect(now-600000,term?now+DAY:now).filter(f=>(term||now<arrival(f))&&[f.s.ident,f.s.carrier,f.s.tail,...f.s.ends.map(airportName)].join(' ').toLowerCase().includes(term)).sort((a,b)=>Math.abs(a.start-now)-Math.abs(b.start-now));
+ get('count').textContent=rows.length+(term?' matching flights':' flights in progress');
+ const shown=rows.slice(0,limit);get('flightList').innerHTML=shown.map((f,i)=>'<button class="tile" data-row="'+i+'"><strong>'+E(f.s.ident)+'</strong>'+E(f.s.carrier)+'<small>'+E(f.s.ends.map(i=>codeAt(i)||airports[i].n).join(' → '))+' · '+status(f,now)+'</small></button>').join('')+(rows.length>limit?'<button id="more">Show more flights</button>':'');
+ attach(get('flightList'),shown);if(get('more'))get('more').onclick=()=>{limit+=50;refreshLists();};
+}
+get('filter').oninput=()=>{limit=45;refreshLists();};get('trafficTab').onclick=get('back').onclick=()=>setMode('traffic');get('boardTab').onclick=()=>setMode('board');
+for(const [id,value] of [['deps','departure'],['arrs','arrival']])get(id).onclick=()=>{boardType=value;refreshLists();};
+const airportChoices=new Map(airports.map((a,i)=>[airportName(i),i]));for(const label of airportChoices.keys())get('apList').append(new Option(label));
+get('boardAirport').value=airportName(boardId);get('boardAirport').onfocus=e=>e.target.select();
+function boardChoice(value){
+ const val=value.trim(),idx=Object.keys(airportPlaces).find(i=>airportPlaces[i][0]===val.toUpperCase());
+ return airportChoices.get(val)??(idx===undefined?airports.findIndex((a,i)=>codeAt(i)&&codeAt(i).toUpperCase()===val.toUpperCase()):Number(idx));
+}
+get('boardAirport').oninput=e=>{const i=boardChoice(e.target.value);if(i>=0){boardId=i;refreshLists();}};
+get('boardAirport').onchange=e=>{const i=boardChoice(e.target.value);if(i>=0)boardId=i;e.target.value=airportName(boardId);refreshLists();};
+get('follow').onchange=()=>{if(get('follow').checked&&selected)map.setView(anchorPoint(fullState(selected,Date.now()).p),8);};
+map.on('dragstart',()=>get('follow').checked=false);
+window.addEventListener('storage',()=>location.reload());
+const airways=L.layerGroup();
+get('showAirways').onchange=e=>{
+ if(!e.target.checked){airways.remove();return;}
+ if(!airways.getLayers().length)for(const [a,b] of edges)L.polyline(greatCircle(nodes[a].p,nodes[b].p).points,{color:'#476775',opacity:.35,weight:1,interactive:false}).addTo(airways);
+ airways.addTo(map);
+};
+setMode('traffic');syncMarkers(Date.now());requestAnimationFrame(animate);
+setInterval(()=>{syncMarkers(Date.now());refreshLists();},15000);setInterval(()=>updateDetail(Date.now()),1000);

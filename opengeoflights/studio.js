@@ -1,0 +1,76 @@
+const aptMap=new Map(airports.map((a,i)=>[airportName(i),i]));
+for(const label of aptMap.keys())get('airports').append(new Option(label));
+for(const [k,a] of Object.entries(fleet))get('type').add(new Option(a.name,k));
+let current,editing=null,pendingHubs=[];
+function message(s){get('message').textContent=s;}
+function resolve(val){const canonical=Object.keys(airportPlaces).find(i=>airportPlaces[i][0]===val.trim().toUpperCase());return aptMap.get(val)??(canonical!==undefined?Number(canonical):airports.findIndex((a,i)=>codeAt(i)&&codeAt(i).toUpperCase()===val.trim().toUpperCase()));}
+function write(c){
+ try{localStorage.setItem(studioPrefix+c.id,JSON.stringify(c));current=c;return true;}catch{message('Browser storage is unavailable. Changes were not saved.');return false;}
+}
+function showHubs(){
+ const box=get('hubs');box.replaceChildren();
+ pendingHubs.forEach(i=>{const b=document.createElement('button');b.type='button';b.textContent=airportName(i)+' ×';b.onclick=()=>{pendingHubs=pendingHubs.filter(j=>j!==i);showHubs();};box.append(b);});
+}
+function runways(id,pick){
+ const sel=get(id),i=resolve(get(pick).value);sel.replaceChildren(new Option('Automatic',''));
+ if(i>=0)for(const r of directions(airports[i]))sel.add(new Option('RWY '+r.label+' · '+r.km.toFixed(1)+' km',r.id));
+}
+function blankLeg(){
+ editing=null;get('number').value=Math.max(99,...current.services.map(s=>Number(s.number)||0))+1;get('origin').value=pendingHubs.length?airportName(pendingHubs[0]):'';get('dest').value='';
+ get('tail').value='OG-'+current.code+String(current.services.length+1).padStart(3,'0');get('time').value='08:00';get('period').value=1;get('pair').checked=true;get('submitLeg').textContent='Add service';runways('depR','origin');runways('arrR','dest');
+}
+function list(){
+ const box=get('services');box.replaceChildren();const reg=new Set(current.services.map(s=>s.tail)).size;
+ get('stats').textContent=current.hubs.length+' hubs · '+reg+' aircraft · '+current.services.length+' scheduled legs';
+ if(!current.services.length){box.textContent='Your first route will appear here.';return;}
+ const table=document.createElement('table');table.innerHTML='<thead><tr><th>Flight</th><th>Route</th><th>UTC</th><th>Aircraft</th><th>Actions</th></tr></thead>';const body=table.createTBody();
+ for(const s of current.services){
+ const tr=body.insertRow();for(const text of [current.code+s.number,s.ends.map(i=>codeAt(i)||airports[i].n).join(' → '),clock(s.first),s.tail])tr.insertCell().textContent=text;
+ const actions=tr.insertCell();for(const name of ['Edit','Remove']){
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>{
+ if(name==='Remove'){if(!confirm('Remove '+current.code+s.number+' from your local timetable?'))return;
+ if(write({...current,services:current.services.filter(x=>x.key!==s.key)})){list();blankLeg();message('Service removed.');}return;}
+ editing=s.key;get('number').value=s.number;get('origin').value=airportName(s.ends[0]);get('dest').value=airportName(s.ends[1]);get('tail').value=s.tail;get('type').value=s.type;get('time').value=clock(s.first);get('period').value=s.period/DAY;get('pair').checked=false;get('submitLeg').textContent='Save service';
+ runways('depR','origin');runways('arrR','dest');get('depR').value=s.runways?.[0]||'';get('arrR').value=s.runways?.[1]||'';get('number').focus();
+ };actions.append(b);}
+ }box.append(table);
+}
+function select(c){
+ current=structuredClone(c);pendingHubs=[...current.hubs];get('name').value=c.name;get('prefix').value=c.code;get('callsign').value=c.call;showHubs();blankLeg();list();
+}
+function menu(id){
+ const all=carriers().sort((a,b)=>a.name.localeCompare(b.name));get('carrier').replaceChildren(...all.map(c=>new Option(c.name,c.id)));
+ const c=all.find(x=>x.id===id)||all[0];get('carrier').value=c.id;select(c);
+}
+get('carrier').onchange=e=>menu(e.target.value);
+get('new').onclick=()=>{get('carrier').selectedIndex=-1;select({id:crypto.randomUUID(),name:'',code:'',call:'',hubs:[],services:[]});get('name').focus();message('Enter your airline identity and save it before scheduling flights.');};
+get('addHub').onclick=()=>{const i=resolve(get('hub').value);if(i<0)return message('Select a mapped airport.');if(!pendingHubs.includes(i))pendingHubs.push(i);get('hub').value='';showHubs();};
+get('identity').onsubmit=e=>{e.preventDefault();const name=get('name').value.trim(),code=get('prefix').value.trim().toUpperCase(),call=get('callsign').value.trim().toUpperCase();
+ if(!name||!call)return message('Enter an airline name and radio callsign.');
+ if(carriers().some(c=>c.id!==current.id&&c.code===code))return message('Another airline uses that flight prefix.');
+ if(write({...current,name,code,call,hubs:[...pendingHubs]})){menu(current.id);message('Airline saved on this device.');}};
+get('prefix').oninput=e=>e.target.value=e.target.value.toUpperCase();
+get('origin').onchange=()=>runways('depR','origin');get('dest').onchange=()=>runways('arrR','dest');get('clearLeg').onclick=blankLeg;
+function gcd(a,b){return b?gcd(b,a%b):a;}
+function conflict(a,b){
+ if(a.tail!==b.tail)return false;
+ if(a.type!==b.type)return true;
+ const span=gcd(a.period,b.period),gap=((b.first-a.first)%span+span)%span;
+ return gap<(a.seconds||geometry(a).p.seconds)*1000+600000||span-gap<(b.seconds||geometry(b).p.seconds)*1000+600000;
+}
+get('leg').onsubmit=e=>{
+ e.preventDefault();if(!current.name)return message('Save the airline identity first.');
+ const a=resolve(get('origin').value),b=resolve(get('dest').value),type=get('type').value,tail=get('tail').value.trim().toUpperCase(),number=Number(get('number').value),period=Number(get('period').value)*DAY;
+ if(a<0||b<0||a===b||!tail)return message('Choose two different mapped airports and an aircraft registration.');
+ const other=current.services.filter(s=>s.key!==editing),existing=current.services.find(s=>s.key===editing);
+ const firstDay=existing?Math.floor(existing.first/DAY)*DAY:Math.floor(Date.now()/DAY)*DAY;
+ const [h,m]=get('time').value.split(':').map(Number);
+ const first=firstDay+(h*60+m)*60000;
+ const s={key:editing||crypto.randomUUID(),number,ends:[a,b],type,tail,period,first,runways:[get('depR').value,get('arrR').value]};
+ s.seconds=Math.ceil(geometry(s).p.seconds);const additions=[s];
+ if(get('pair').checked){const rev={...s,key:crypto.randomUUID(),number:number+1,first:first+(Math.ceil(s.seconds/60)+Number(get('turn').value))*60000,ends:[b,a],runways:['','']};rev.seconds=Math.ceil(geometry(rev).p.seconds);additions.push(rev);}
+ for(const leg of additions){if(leg.number>9999||other.some(x=>x.number===leg.number))return message('Choose unused flight numbers below 10000.');
+ if(leg.seconds*1000+600000>period||other.some(x=>conflict(x,leg)))return message('This registration has a conflicting rotation. Change the aircraft, departure or repeat interval.');other.push(leg);}
+ if(write({...current,services:other})){list();blankLeg();message('Timetable saved. The flight viewer uses this schedule.');}
+};
+menu();

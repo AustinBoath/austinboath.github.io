@@ -1,22 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenGeoFlights</title><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="flight.css?v=airlines-1"></head><body>
-<header><div class="brand"><span>✈</span> OpenGeoFlights</div><div class="links">OpenGeoFiction <a href="measure.html">Distance tool ↗</a></div></header>
-<main><aside><h1>Flight plan</h1><details id="airlines"><summary>Airlines &amp; timetables</summary>
-<label>Airline name<input id="carrierName" maxlength="48" placeholder="Boath Airlines"></label>
-<p id="baseInfo"></p><button type="button" id="makeCarrier">Generate airline timetable</button>
-<button type="button" id="worldDemo">Load worldwide demo</button>
-<p id="airlineMsg" role="status"></p><div id="carriers"></div></details><div id="fields"></div>
-<label class="aircraft-choice">Aircraft<select id="aircraft"><option value="a320">Airbus A320neo</option><option value="atr">ATR 72-600</option><option value="c172">Cessna 172 Skyhawk</option></select></label>
-<div class="stats" aria-live="polite"><div>Route distance<strong id="dist">—</strong></div><div>Est. flight time<strong id="time">—</strong></div></div>
-<label class="aircraft-choice schedule">Departure<select id="timing"><option value="now">Depart now</option><option value="later">Schedule departure</option></select></label>
-<label id="scheduleField" class="schedule" hidden>Departure in local time <input type="datetime-local" id="departureTime"></label>
-<div id="saveMessage" role="status"></div>
-<button id="startFlight" class="launch">Start flight</button>
-<div id="tracker" hidden><div class="trackerHead"><h2>Flight tracker</h2><button id="newPlan">Plan another</button></div>
-<label class="flightList">Tracked flights<select id="tracked"></select></label>
-<article id="info" hidden><div class="identity"><strong id="call"></strong><span id="phase"></span></div><div id="model"></div><p id="citypair"></p><progress id="progress" max="100" value="0"></progress>
-<dl><div><dt>Ground speed</dt><dd id="gs"></dd></div><div><dt>Altitude</dt><dd id="alt"></dd></div><div><dt>Heading</dt><dd id="hdg"></dd></div><div><dt>Remaining</dt><dd id="remaining"></dd></div><div><dt>Elapsed</dt><dd id="elapsed"></dd></div><div><dt>Departure · UTC</dt><dd id="departureUtc"></dd></div><div><dt>Arrival · UTC</dt><dd id="eta"></dd></div></dl>
-<label><input type="checkbox" id="follow" checked> Follow aircraft</label></article></div>
-<div class="rhead"><h2>Route</h2><button id="fit">Fit route</button></div><div id="route"></div>
-<details><summary>Flight model &amp; map data</summary><p>Aircraft use simulated performance profiles. Times include acceleration from rest, climb, cruise, descent and braking to a stop. Altitude is relative to runway level. Wind, terrain, fuel and taxi time are excluded. Short flights connect the terminal fixes directly.</p><p>Airports and nearby runway centrelines come from an OpenGeofiction Overpass snapshot on 3 December 2026. Runway numbers use mapped references where available, otherwise bearings. Airways and fixes are generated for this planner.</p><a href="https://opengeofiction.net/copyright">OpenGeofiction contributors</a></details></aside>
-<section><div id="map" aria-label="Flight route map"></div><label class="layer"><input type="checkbox" id="network"> Show airway network</label><div class="altkey"><strong>Estimated altitude</strong><div class="ramp"></div><div class="ticks"><span>0 m<br>0 ft</span><span>5,500 m<br>18,045 ft</span><span>11,000 m<br>36,089 ft</span></div></div><div id="warning" hidden>Live map tiles unavailable</div></section></main>
-<script src="vendor/leaflet.min.js"></script><script src="geo.js"></script><script src="airports.js"></script><script src="flight-engine.js?v=airlines-1"></script><script src="simulation.js?v=airlines-1"></script><script src="planner.js?v=airlines-1"></script><script src="tracker.js?v=airlines-1"></script><script src="airlines.js?v=airlines-1"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenGeoFlights · Live viewer</title><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="ops.css?v=2"></head><body>
+<header><a class="brand" href="./">✈ OpenGeoFlights</a><nav><a href="measure.html">Distance tool</a><a class="action" href="editor.html">Edit airlines</a></nav></header>
+<main class="viewer"><aside><div class="tabs"><button id="trafficTab">Flight viewer</button><button id="boardTab">Airport board</button></div>
+<div id="traffic"><h1>Worldwide flights</h1><input id="filter" type="search" aria-label="Search flights" placeholder="Flight, airline, airport or registration"><p id="count"></p><div id="flightList"></div></div>
+<div id="detail" hidden><button id="back">‹ All flights</button><article id="card"></article><label><input type="checkbox" id="follow"> Follow aircraft</label></div>
+<div id="board" hidden><h1>Airport board</h1><label>Airport<input id="boardAirport" list="apList" placeholder="Choose airport"></label><datalist id="apList"></datalist><div class="tabs"><button id="deps">Departures</button><button id="arrs">Arrivals</button></div><p id="boardClock"></p><div id="boardRows"></div></div></aside>
+<section class="mapwrap"><div id="map" aria-label="Flight map"></div><label class="airway-control"><input id="showAirways" type="checkbox"> Airways</label><div id="legend" hidden>Altitude<div></div><small>0 m / 0 ft — 11,000 m / 36,089 ft</small></div></section></main>
+<script src="vendor/leaflet.min.js"></script><script src="geo.js"></script><script src="airports.js"></script><script src="aviation-index.js"></script><script src="flight-engine.js?v=airlines-1"></script><script src="simulation.js?v=ops2"></script><script src="rotation-times.js"></script><script src="operations.js?v=2"></script><script src="viewer.js?v=2"></script></body></html>

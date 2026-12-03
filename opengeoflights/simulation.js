@@ -1,5 +1,6 @@
 // Representative still-air profiles for the fictional tracker (km/h, metres, km).
 const fleet={
+  b789:{name:'Boeing 787-9',cruise:900,lift:280,touch:255,height:11000,climb:180,descent:220,roll:2.3},
   a320:{name:'Airbus A320neo',cruise:830,lift:255,touch:240,height:11000,climb:150,descent:200,roll:1.7},
   atr:{name:'ATR 72-600',cruise:500,lift:190,touch:170,height:7000,climb:80,descent:110,roll:1.1},
   c172:{name:'Cessna 172 Skyhawk',cruise:210,lift:100,touch:90,height:2400,climb:28,descent:38,roll:.35}
