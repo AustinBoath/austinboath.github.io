@@ -23,9 +23,13 @@ function list(){
  const box=get('services');box.replaceChildren();const reg=new Set(current.services.map(s=>s.tail)).size;
  get('stats').textContent=current.hubs.length+' hubs · '+reg+' aircraft · '+current.services.length+' scheduled legs';
  if(!current.services.length){box.textContent='Your first route will appear here.';return;}
- const table=document.createElement('table');table.innerHTML='<thead><tr><th>Flight</th><th>Route</th><th>UTC</th><th>Aircraft</th><th>Actions</th></tr></thead>';const body=table.createTBody();
- for(const s of current.services){
- const tr=body.insertRow();for(const text of [current.code+s.number,s.ends.map(i=>codeAt(i)||airports[i].n).join(' → '),clock(s.first),s.tail])tr.insertCell().textContent=text;
+ const table=document.createElement('table');table.innerHTML='<thead><tr><th>Flight</th><th>Route</th><th>Departure → arrival (UTC)</th><th>Aircraft</th><th>Actions</th></tr></thead>';const body=table.createTBody();
+ for(const s of [...current.services].sort((a,b)=>a.first%DAY-b.first%DAY||a.number-b.number)){
+ const tr=body.insertRow();for(const text of [current.code+s.number,s.ends.map(i=>codeAt(i)||airports[i].n).join(' → '),s.tail])tr.insertCell().textContent=text;
+ const timeCell=tr.insertCell(2),timeButton=document.createElement('button');
+ timeButton.className='time-button';timeButton.textContent=clock(s.first)+' → '+relativeClock(s.first+flightSeconds(s)*1000,s.first);
+ timeButton.title='Edit departure time';timeButton.onclick=()=>openTiming(s);timeCell.append(timeButton);
+ const repeat=document.createElement('small');repeat.textContent=s.period===DAY?'Daily':'Every '+s.period/DAY+' days';timeCell.append(repeat);
  const actions=tr.insertCell();for(const name of ['Edit','Remove']){
  const b=document.createElement('button');b.textContent=name;b.onclick=()=>{
  if(name==='Remove'){if(!confirm('Remove '+current.code+s.number+' from your local timetable?'))return;
@@ -58,6 +62,56 @@ function conflict(a,b){
  const span=gcd(a.period,b.period),gap=((b.first-a.first)%span+span)%span;
  return gap<(a.seconds||geometry(a).p.seconds)*1000+600000||span-gap<(b.seconds||geometry(b).p.seconds)*1000+600000;
 }
+function flightSeconds(s){return s.seconds||Math.ceil(geometry(s).p.seconds);}
+function relativeClock(time,base){
+ const days=Math.floor(time/DAY)-Math.floor(base/DAY);
+ return clock(time)+(days?' ('+(days>0?'+':'')+days+'d)':'');
+}
+let timingLeg,returnLeg,dayShift;
+function openTiming(s){
+ timingLeg=s;dayShift=0;
+ const landing=s.first+flightSeconds(s)*1000;
+ const next=current.services.filter(x=>x.key!==s.key&&x.tail===s.tail&&x.first>=landing)
+  .sort((a,b)=>a.first-b.first)[0];
+ returnLeg=next&&next.ends[0]===s.ends[1]&&next.ends[1]===s.ends[0]&&
+  next.period===s.period&&next.type===s.type&&next.number===s.number+1&&next.first<s.first+s.period?next:null;
+ get('timingRoute').textContent=current.code+s.number+' · '+s.ends.map(airportName).join(' → ');
+ get('retime').value=clock(s.first);get('linkReturn').hidden=!returnLeg;get('moveReturn').checked=!!returnLeg;
+ previewTiming();get('timing').showModal();get('retime').focus();
+}
+function timingChanges(){
+ if(!get('retime').value)return [];
+ const [h,m]=get('retime').value.split(':').map(Number);
+ const delta=dayShift*DAY+(h*60+m)*60000-Math.floor(timingLeg.first%DAY/60000)*60000;
+ const legs=returnLeg&&get('moveReturn').checked?[timingLeg,returnLeg]:[timingLeg];
+ return legs.map(s=>({...s,first:s.first+delta}));
+}
+function previewTiming(){
+ const changes=timingChanges(),preview=get('timingPreview');preview.replaceChildren();
+ let issue=changes.length?'':'Enter a departure time.';
+ for(const leg of changes){
+  const line=document.createElement('p'),end=leg.first+flightSeconds(leg)*1000;
+  line.textContent=current.code+leg.number+' · '+relativeClock(leg.first,timingLeg.first)+' → '+relativeClock(end,timingLeg.first)+' UTC · '+duration(flightSeconds(leg));preview.append(line);
+  const clash=current.services.map(s=>changes.find(x=>x.key===s.key)||s).find(s=>s.key!==leg.key&&conflict(leg,s));
+  if(clash)issue=leg.tail+' needs more time between '+current.code+leg.number+' and '+current.code+clash.number+'.';
+ }
+ get('timingIssue').textContent=issue;get('saveTime').disabled=!!issue;return changes;
+}
+get('timingForm').oninput=e=>{if(e.target===get('retime'))dayShift=0;previewTiming();};
+for(const button of document.querySelectorAll('[data-shift]'))button.onclick=()=>{
+ const [h,m]=(get('retime').value||clock(timingLeg.first)).split(':').map(Number);
+ const minutes=h*60+m+Number(button.dataset.shift);dayShift+=Math.floor(minutes/1440);
+ get('retime').value=clock(((minutes+1440)%1440)*60000);previewTiming();
+};
+get('cancelTime').onclick=()=>get('timing').close();
+get('timingForm').onsubmit=e=>{
+ e.preventDefault();const changes=previewTiming();if(get('saveTime').disabled)return;
+ const services=current.services.map(s=>changes.find(x=>x.key===s.key)||s);
+ if(!write({...current,services})){get('timingIssue').textContent='Browser storage is unavailable.';return;}
+ get('timing').close();list();
+ if(changes.some(s=>s.key===editing))get('time').value=clock(changes.find(s=>s.key===editing).first);
+ message('Departure times saved on this device.');
+};
 get('leg').onsubmit=e=>{
  e.preventDefault();if(!current.name)return message('Save the airline identity first.');
  const a=resolve(get('origin').value),b=resolve(get('dest').value),type=get('type').value,tail=get('tail').value.trim().toUpperCase(),number=Number(get('number').value),period=Number(get('period').value)*DAY;

@@ -10,3 +10,9 @@
 .airport-link span{display:block;font-size:14px;text-decoration:underline;text-underline-offset:2px}
 
 .airport-weather{margin:12px 0;padding:10px 12px;border-left:3px solid #728698;background:#eff4f6}.airport-weather strong{display:block;font-size:20px}.airport-weather summary{cursor:pointer;margin-top:8px}.airport-weather table{margin-top:6px}
+
+#services{overflow-x:auto}.time-button{white-space:nowrap;font-variant-numeric:tabular-nums}.sheet #services small{display:block}
+#timing{width:min(26rem,94vw);border:1px solid #a4b9b8;border-radius:12px;color:#182f38;padding:1.4rem}
+#timing::backdrop{background:#142e3899}#timing h2{margin-top:0}#timing input[type=time]{font-size:1.4rem}
+.nudges{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0 1rem}#timingPreview{font-variant-numeric:tabular-nums}
+#timingIssue{color:#9a3c24}#linkReturn[hidden]{display:none}
