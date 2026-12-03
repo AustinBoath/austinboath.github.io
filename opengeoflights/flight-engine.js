@@ -12,25 +12,39 @@ function project(p,hd,dist){
   const b=Math.asin(Math.sin(a)*Math.cos(t)+Math.cos(a)*Math.sin(t)*Math.cos(h));
   return [b/rad,wrap(p[1]+Math.atan2(Math.sin(h)*Math.sin(t)*Math.cos(a),Math.cos(t)-Math.sin(a)*Math.sin(b))/rad)];
 }
-const nodes=[],edges=[],rows=43,cols=90;
-const nodeId=(r,c)=>r*cols+(c%cols+cols)%cols;
-const syllables=['BA','DE','FI','GO','KU','LA','ME','NO','PA','RE','SI','TO','VA','WE','YU','ZE'];
-for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-  const id=nodeId(r,c),hash=(id*2029+753)%4096;
-  const jitter=n=>Math.sin(id*n)*0.62;
-  nodes.push({p:[-84+4*r+jitter(47),wrap(-180+4*c+2*(r%2)+jitter(83))],name:syllables[hash>>8]+syllables[(hash>>4)&15]+syllables[hash&15],links:[]});
+// Junctions follow the distribution of mapped airports. Busy regions get closer
+// junctions; isolated islands keep a gateway to the nearest regional network.
+const nodes=[],edges=[];
+const hubRank=a=>Math.max(0,...a.r.map(r=>km(r[0],r[1])))+(a.c?1:0)+Math.min(3,a.r.length)*.55;
+const rankedHubs=airports.map((a,i)=>({a,i,rank:hubRank(a)})).filter(x=>x.a.r.length).sort((a,b)=>b.rank-a.rank);
+const syll=['BA','DE','FI','GO','KU','LA','ME','NO','PA','RE','SI','TO','VA','WE','YU','ZE'];
+for(const {a,i,rank} of rankedHubs){
+  if(nodes.some(n=>km(n.p,a.p)<(rank>4.5?235:480)))continue;
+  const h=nodes.length*2029%4096;
+  // Put the en-route junction outside the airport's runway manoeuvring area.
+  const runway=a.r.reduce((x,y)=>km(...x.slice(0,2))>km(...y.slice(0,2))?x:y);
+  nodes.push({p:project(a.p,bearing(runway[0],runway[1])+40,38),name:syll[h>>8]+syll[(h>>4)&15]+syll[h&15],airport:i,links:[]});
 }
-function connect(a,b,name){
-  const cost=km(nodes[a].p,nodes[b].p);
-  nodes[a].links.push({id:b,name,cost});nodes[b].links.push({id:a,name,cost});edges.push([a,b,name]);
+function connect(i,j){
+  if(i===j||nodes[i].links.some(e=>e.id===j))return;
+  const cost=km(nodes[i].p,nodes[j].p),name=(cost>2200?'O':'J')+(100+edges.length);
+  edges.push([i,j,name]);nodes[i].links.push({id:j,cost,name});nodes[j].links.push({id:i,cost,name});
 }
-for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-  const a=nodeId(r,c);
-  connect(a,nodeId(r,c+1),'J'+(100+r));
-  if(r+1<rows){
-    connect(a,nodeId(r+1,c+(r%2)),'V'+(200+(c-Math.floor(r/2)+90)%90));
-    connect(a,nodeId(r+1,c-1+(r%2)),'Q'+(300+(c+Math.ceil(r/2))%90));
-  }
+const pairs=[];
+for(let i=0;i<nodes.length;i++)for(let j=0;j<i;j++)pairs.push({i,j,d:km(nodes[i].p,nodes[j].p)});
+pairs.sort((a,b)=>a.d-b.d);
+const parent=nodes.map((_,i)=>i);
+function root(i){while(i!==parent[i]){parent[i]=parent[parent[i]];i=parent[i];}return i;}
+for(const {i,j} of pairs){
+  const a=root(i),b=root(j);if(a!==b){connect(i,j);parent[a]=b;}
+}
+function clearCourse(i,j){
+  const n=nodes[i],course=bearing(n.p,nodes[j].p);
+  return n.links.every(e=>Math.abs(wrap(course-bearing(n.p,nodes[e.id].p)))>32);
+}
+for(const {i,j,d} of pairs){
+  if(d>6500)break;
+  if(nodes[i].links.length<7&&nodes[j].links.length<7&&clearCourse(i,j)&&clearCourse(j,i))connect(i,j);
 }
 function nearest(p){return nodes.map((n,i)=>({i,d:km(p,n.p)})).sort((a,b)=>a.d-b.d).slice(0,3);}
 function airwayPath(p,q){
@@ -94,7 +108,7 @@ function flyByTrack(steps){
   }
   for(let i=1;i<steps.length;i++){
     const {p,via,kind}=steps[i],prev=steps[i-1].p,next=steps[i+1]?.p;
-    const trim=next&&kind!=='runway'?Math.min(kind==='terminal'?3:12,km(prev,p)*.2,km(p,next)*.2):0;
+    const trim=next&&kind!=='runway'?Math.min(kind==='terminal'?4:22,km(prev,p)*.2,km(p,next)*.2):0;
     const entry=trim?project(p,bearing(p,prev),trim):p;
     const start=line.at(-1),length=km(start,entry),count=Math.max(1,Math.ceil(length/8));
     for(let j=1;j<=count;j++)append(j===count?entry:along(start,entry,j/count),via);

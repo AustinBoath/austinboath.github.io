@@ -39,8 +39,14 @@ function flightState(profile,route,elapsed){
   const t=s?Math.max(0,elapsed-s.time):0;
   const speed=s?s.speed+(s.v-s.speed)*t/s.seconds:0;
   const d=s?Math.min(s.end,s.distance+(s.speed+speed)*t/7200):route.distance;
+  const p=trackPosition(route,d);
+  const window=Math.max(.01,speed/1800);
+  const heading=bearing(trackPosition(route,Math.max(0,d-window)),trackPosition(route,Math.min(route.distance,d+window)));
+  return {p,heading,d,speed,alt:heightAt(profile,d),phase:s?.phase||'Arrived'};
+}
+function trackPosition(route,d){
   let lo=0,hi=route.chain.length-1;
   while(hi-lo>1){const m=(lo+hi)>>1;if(route.chain[m]<=d)lo=m;else hi=m;}
   const a=route.line[lo],b=route.line[hi],frac=(d-route.chain[lo])/(route.chain[hi]-route.chain[lo]||1);
-  return {p:d>=route.distance?b:along(a,b,frac),heading:bearing(a,b),d,speed,alt:heightAt(profile,d),phase:s?.phase||'Arrived'};
+  return d>=route.distance?b:along(a,b,frac);
 }

@@ -56,10 +56,10 @@ function network(){
   chart.clearLayers();if(!el('network').checked)return;
   const b=map.getBounds().pad(.12),lines=[];
   for(const [i,j] of edges){
-    const p=nodes[i].p,q=nodes[j].p;if(Math.min(p[0],q[0])>b.getNorth()||Math.max(p[0],q[0])<b.getSouth())continue;
+    const p=nodes[i].p,q=nodes[j].p;
     const x=p[1]+wrap(q[1]-p[1]);
     for(let k=Math.ceil((b.getWest()-Math.max(p[1],x))/360); k<=Math.floor((b.getEast()-Math.min(p[1],x))/360);k++)
-      lines.push([[p[0],p[1]+k*360],[q[0],x+k*360]]);
+      lines.push(greatCircle(p,q).points.map(([lat,lon])=>[lat,lon+k*360]));
   }
   L.polyline(lines,{color:'#315e73',opacity:.45,weight:1,dashArray:'4 4',interactive:false}).addTo(chart).bringToBack();
   if(map.getZoom()>=6)for(const n of nodes){const p=position(n.p);if(b.contains(p))L.circleMarker(p,{radius:1.5,weight:1,color:'#456373'}).addTo(chart).bindTooltip(safe(n.name),{permanent:map.getZoom()>=7});}
@@ -96,7 +96,7 @@ function paint(){
 }
 function fit(){if(plan)map.fitBounds(L.latLngBounds(plan.line),{padding:[36,36],maxZoom:13,animate:false});}
 function refresh(autoFit){
-  const [a,b]=selected;plan=a===b?null:flight(a,b,...runway);
+  const [a,b]=selected;el('baseInfo').textContent='Hub: '+a.n+' · '+fleet[el('aircraft').value].name+'. Change the departure airport or aircraft below before generating.';plan=a===b?null:flight(a,b,...runway);
   selected.forEach((s,i)=>{
     const pick=el('rw'+i),rw=i?plan?.arr:plan?.dep;pick.replaceChildren(new Option(s.r.length?'Auto runway'+(rw&&!runway[i]?' · '+rw.label:''):'Airport centre · no runway',''));
     for(const r of directions(s))pick.add(new Option('RWY '+r.label+' · '+Math.round(r.km*1000).toLocaleString()+' m',r.id));
