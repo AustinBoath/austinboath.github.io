@@ -18,17 +18,47 @@ function collect(from,to){
  const rows=[];for(const s of schedule)for(const start of occurrences(s,from,to))rows.push({s,start,id:s.key+'@'+start});
  return rows;
 }
-const airportPins=L.layerGroup().addTo(map);
+const airportPins=new Map();
+const servedAirports=new Set(schedule.flatMap(s=>s.ends));
+function refreshAirportPins(){
+ const zoom=map.getZoom(),bounds=map.getBounds().pad(.1);
+ airports.forEach((airport,i)=>{
+  const point=anchorPoint(airport.p),pin=airportPins.get(i);
+  if(!bounds.contains(point)||(zoom<6&&!servedAirports.has(i)&&!(mode==='board'&&i===boardId))){
+   if(pin){pin.remove();airportPins.delete(i);}
+   return;
+  }
+  if(pin){pin.setLatLng(point);return;}
+  const marker=L.circleMarker(point,{radius:zoom<6?4:6,color:'#fff',weight:1.5,fillColor:'#12645d',fillOpacity:1,bubblingMouseEvents:false})
+   .bindTooltip(E(airportName(i))).on('click',()=>openAirport(i)).addTo(map);
+  airportPins.set(i,marker);
+ });
+ for(const pin of airportPins.values())pin.setRadius(zoom<6?4:6);
+}
+map.on('moveend',refreshAirportPins);
+function openAirport(i){
+ boardId=i;
+ get('boardAirport').value=airportName(i);
+ setMode('board');
+ document.querySelector('aside').scrollTop=0;
+}
 function showAirport(i){
- get('follow').checked=false;
- const point=anchorPoint(airports[i].p);
- airportPins.clearLayers();
- map.stop().setView(point,Math.max(map.getZoom(),13),{animate:false});
- L.circleMarker(point,{radius:7,color:'#fff',weight:2,fillColor:'#12645d',fillOpacity:1}).addTo(airportPins)
-  .bindTooltip(E(airportName(i)),{permanent:true,direction:'top',offset:[0,-7]}).openTooltip();
+ openAirport(i);
+ map.stop().setView(anchorPoint(airports[i].p),Math.max(map.getZoom(),13),{animate:false});
+ refreshAirportPins();
+ airportPins.get(i)?.openTooltip();
+}
+function airportClimate(lat,now){
+ const date=new Date(now),year=date.getUTCFullYear();
+ const fraction=(now-Date.UTC(year,0,1))/(Date.UTC(year+1,0,1)-Date.UTC(year,0,1));
+ const latitude=Math.abs(lat),angle=latitude*Math.PI/180;
+ const month=date.getUTCMonth(),quarter=Math.floor(((month+1)%12)/3);
+ const season=latitude<23.44?'Tropical latitudes':['Winter','Spring','Summer','Autumn'][(quarter+(lat<0?2:0))%4];
+ const mean=27-52*(1-Math.cos(angle));
+ const swing=16*Math.sin(angle)*Math.cos(2*Math.PI*(fraction-.55))*Math.sign(lat);
+ return season+' · Estimated mean '+Math.round(mean+swing)+' °C';
 }
 function setMode(m){
- airportPins.clearLayers();
  mode=m;get('legend').hidden=m!=='detail';for(const id of ['traffic','detail','board'])get(id).hidden=id!==m;
  get('trafficTab').setAttribute('aria-pressed',m!=='board');get('boardTab').setAttribute('aria-pressed',m==='board');
  if(m!=='detail'){get('follow').checked=false;selected=null;routeLine.clearLayers();}
@@ -117,6 +147,10 @@ let limit=45;
 function refreshLists(){
  const now=Date.now();if(mode==='detail')return;
  if(mode==='board'){
+  const airport=airports[boardId],place=airportPlaces[boardId]?.[1]||airport.city;
+  get('boardTitle').textContent=airport.n;
+  get('airportInfo').textContent=[codeAt(boardId),airport.i,place,airport.p.map(n=>n.toFixed(3)+'°').join(', '),airport.r.length+' mapped runway'+(airport.r.length===1?'':'s')].filter(Boolean).join(' · ');
+  get('airportClimate').textContent=airportClimate(airport.p[0],now);
   const dir=boardType==='arrival'?1:0,time=f=>dir?arrival(f):f.start;
   const rows=collect(now-2*3600000,now+DAY).filter(f=>f.s.ends[dir]===boardId&&time(f)>=now-2*3600000&&time(f)<=now+DAY).sort((a,b)=>time(a)-time(b));
   get('boardClock').textContent=times(now)+' UTC · Previous 2 h and next 24 h';
@@ -138,7 +172,7 @@ function boardChoice(value){
  const val=value.trim(),idx=Object.keys(airportPlaces).find(i=>airportPlaces[i][0]===val.toUpperCase());
  return airportChoices.get(val)??(idx===undefined?airports.findIndex((a,i)=>codeAt(i)&&codeAt(i).toUpperCase()===val.toUpperCase()):Number(idx));
 }
-get('boardAirport').oninput=e=>{const i=boardChoice(e.target.value);if(i>=0){boardId=i;refreshLists();}};
+get('boardAirport').oninput=e=>{const i=boardChoice(e.target.value);if(i>=0){showAirport(i);}};
 get('boardAirport').onchange=e=>{const i=boardChoice(e.target.value);if(i>=0)boardId=i;e.target.value=airportName(boardId);refreshLists();};
 get('follow').onchange=()=>{if(get('follow').checked&&selected)map.setView(anchorPoint(fullState(selected,Date.now()).p),8);};
 map.on('dragstart',()=>get('follow').checked=false);
@@ -149,5 +183,5 @@ get('showAirways').onchange=e=>{
  if(!airways.getLayers().length)for(const [a,b] of edges)L.polyline(greatCircle(nodes[a].p,nodes[b].p).points,{color:'#476775',opacity:.35,weight:1,interactive:false}).addTo(airways);
  airways.addTo(map);
 };
-setMode('traffic');syncMarkers(Date.now());requestAnimationFrame(animate);
+setMode('traffic');refreshAirportPins();syncMarkers(Date.now());requestAnimationFrame(animate);
 setInterval(()=>{syncMarkers(Date.now());refreshLists();},15000);setInterval(()=>updateDetail(Date.now()),1000);
