@@ -5,36 +5,29 @@ const E=escapeHtml,map=L.map('map',{preferCanvas:true,minZoom:2,maxZoom:19}).set
 L.tileLayer('https://tiles05.opengeofiction.net/ogf-carto/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://opengeofiction.net/copyright">OpenGeofiction contributors</a>'}).addTo(map);
 L.control.scale({imperial:false}).addTo(map);
 let schedule=timetable(),selected=null,mode='traffic',boardType='departure',boardId=publishedPairs[0][2][0][0];
-const marks=new Map(),routeLine=L.layerGroup().addTo(map);
+const marks=new Map(),routeLine=L.layerGroup().addTo(map),groundLine=L.layerGroup().addTo(map);
+const byAircraft=new Map();
+for(const service of schedule){
+ const key=aircraftKey(service);
+ if(!byAircraft.has(key))byAircraft.set(key,[]);
+ byAircraft.get(key).push(service);
+}
+const visibleUntil=f=>rotationFor(f)?.start??arrival(f)+600000;
 const times=t=>new Date(t).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
 const anchorPoint=p=>[p[0],p[1]+360*Math.round((map.getCenter().lng-p[1])/360)];
 const arrival=f=>f.start+f.s.seconds*1000;
 function status(f,now){return now<f.start?'Scheduled':now>=arrival(f)?'Landed':'En route';}
-// The airport catalogue has runway geometry. Taxiways and stands are simulated.
-function taxiRoute(runway,airport,gate,inbound){
- if(!runway)return null;
- const heading=bearing(runway.p,runway.q),mid=along(runway.p,runway.q,.5);
- const side=bearing(mid,airport.p)-heading;
- const across=heading+(Math.sin(side*Math.PI/180)<0?-90:90);
- const end=inbound?runway.q:runway.p;
- const apron=project(mid,across,.26);
- const stand=project(apron,heading,(gate-14)*.012);
- const path=[stand,apron,project(mid,across,.15),project(end,across,.15),end];
- if(inbound)path.reverse();
- const route=flyByTrack(path.map(p=>({p,kind:'runway'})));
- return {...route,seconds:Math.max(25,route.distance*3600/22)};
-}
 function groundState(route,elapsed,d,phase){
  const fraction=Math.max(0,Math.min(1,elapsed/route.seconds));
  const progress=fraction-Math.sin(2*Math.PI*fraction)/(2*Math.PI);
  const distance=route.distance*progress;
  const p=trackPosition(route,distance);
  const heading=bearing(trackPosition(route,Math.max(0,distance-.008)),trackPosition(route,Math.min(route.distance,distance+.008)));
- return {p,heading,d,phase,alt:0,speed:route.distance*3600/route.seconds*(1-Math.cos(2*Math.PI*fraction))};
+ return {p,heading,d,phase,taxiDistance:distance,alt:0,speed:route.distance*3600/route.seconds*(1-Math.cos(2*Math.PI*fraction))};
 }
 function fullState(f,now){
  const {p,r}=f.geo||(f.geo=geometry(f.s,f.start));
- const [out,back]=f.taxi||(f.taxi=[r.dep,r.arr].map((rw,i)=>taxiRoute(rw,airports[f.s.ends[i]],handling(f.s,i).gate,!!i)));
+ const [out,back]=f.taxi||(f.taxi=[r.dep,r.arr].map((rw,i)=>taxiRoute(rw,f.s.ends[i],hash(aircraftKey(f.s)+f.s.ends[i]),!!i)));
  const elapsed=(now-f.start)/1000;
  // Keep the published block times and the scheduled gate turnaround intact.
  const scale=Math.min(1,f.s.seconds*.35/((out?.seconds||0)+(back?.seconds||0)));
@@ -92,7 +85,7 @@ function renderAirportWeather(point,now){
 function setMode(m){
  mode=m;get('legend').hidden=m!=='detail';for(const id of ['traffic','detail','board'])get(id).hidden=id!==m;
  get('trafficTab').setAttribute('aria-pressed',m!=='board');get('boardTab').setAttribute('aria-pressed',m==='board');
- if(m!=='detail'){get('follow').checked=false;selected=null;routeLine.clearLayers();}
+ if(m!=='detail'){get('follow').checked=false;selected=null;routeLine.clearLayers();groundLine.clearLayers();}
  refreshLists();
 }
 function metrics(rows){return '<dl class="metrics">'+rows.map(([k,v])=>'<div><dt>'+E(k)+'</dt><dd>'+E(v)+'</dd></div>').join('')+'</dl>';}
@@ -106,8 +99,8 @@ get('card').addEventListener('click',event=>{
 });
 function selectFlight(f){
  selected=f;setMode('detail');const s=f.s,d=planeDetails(s),g=geometry(s,f.start);f.geo=g;
- get('card').innerHTML='<div class="row"><h1>'+E(s.ident)+'</h1><span class="status" id="phase"></span></div><strong>'+E(s.carrier)+'</strong><small>'+E(s.call)+' · '+E(equipment[s.type][0])+'</small><div class="pair">'+endpoint(f,0)+endpoint(f,1)+'</div><div class="progress-label"><span>Flight progress</span><strong id="progressPct">0%</strong></div><div id="progress" role="progressbar" aria-label="Distance flown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><div id="liveMetrics"></div><h2>Aircraft</h2><strong>'+E(fleet[s.type].name)+'</strong><div class="fleet-art"><svg viewBox="0 0 320 76" role="img" aria-label="Illustrated aircraft profile"><path d="M20 49 L52 47 L32 17 L45 17 L80 43 L205 42 L235 40 Q252 40 270 48 Q292 55 267 58 L184 61 L140 72 L121 72 L146 60 L65 57 L23 53Z" fill="currentColor"/><path d="M74 48H239" stroke="#b9dcd9" stroke-width="2" stroke-dasharray="4 4"/></svg></div>'+metrics([['Registration',d.registration],['Type code',d.type],['Simulated hex',d.hex],['Engines',d.engine],['Age',d.age],['First flight',d.first],['Registered',d.registered],['Delivered',d.delivered],['Rollout',d.rollout]])+'<details><summary>Flight path</summary><p>'+E(g.r.steps.map(i=>i.name).join(' › '))+'</p></details><p class="muted">Simulated timetable, handling and aircraft records. </p>';
- routeLine.clearLayers();
+ get('card').innerHTML='<div class="row"><h1>'+E(s.ident)+'</h1><span class="status" id="phase"></span></div><strong>'+E(s.carrier)+'</strong><small>'+E(s.call)+' · '+E(equipment[s.type][0])+'</small><div class="pair">'+endpoint(f,0)+endpoint(f,1)+'</div><div class="progress-label"><span>Flight progress</span><strong id="progressPct">0%</strong></div><div id="progress" role="progressbar" aria-label="Distance flown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><div id="liveMetrics"></div><section class="ground-ops" id="groundOps"></section><h2>Aircraft</h2><strong>'+E(fleet[s.type].name)+'</strong><div class="fleet-art"><svg viewBox="0 0 320 76" role="img" aria-label="Illustrated aircraft profile"><path d="M20 49 L52 47 L32 17 L45 17 L80 43 L205 42 L235 40 Q252 40 270 48 Q292 55 267 58 L184 61 L140 72 L121 72 L146 60 L65 57 L23 53Z" fill="currentColor"/><path d="M74 48H239" stroke="#b9dcd9" stroke-width="2" stroke-dasharray="4 4"/></svg></div>'+metrics([['Registration',d.registration],['Type code',d.type],['Simulated hex',d.hex],['Engines',d.engine],['Age',d.age],['First flight',d.first],['Registered',d.registered],['Delivered',d.delivered],['Rollout',d.rollout]])+'<details><summary>Flight path</summary><p>'+E(g.r.steps.map(i=>i.name).join(' › '))+'</p></details><p class="muted">Simulated timetable, handling and aircraft records. </p>';
+ routeLine.clearLayers();groundLine.clearLayers();
  f.trail={next:1,tip:null,band:null,remaining:null,color:null,shift:null};
  const here=anchorPoint(fullState(f,Date.now()).p);
  if(!map.getBounds().contains(here))map.panTo(here,{animate:false});
@@ -150,6 +143,31 @@ function extendTrail(f,state){
  const ahead=state.d<r.distance?[point(end),...r.line.slice(t.next).map(point)]:[];
  t.remaining.setLatLngs(ahead);
 }
+function paintGround(route,progress,layer){
+ if(!route||progress<=0){layer.setLatLngs([]);return;}
+ const points=route.line.filter((_,i)=>route.chain[i]<progress);
+ points.push(trackPosition(route,progress));
+ layer.setLatLngs(points.map(anchorPoint));
+}
+function updateGround(f,s,now){
+ const [out,back]=f.taxi,ops=turnaround(f,now);
+ if(!f.groundTrail)f.groundTrail=[];
+ if(!groundLine.getLayers().length)f.groundTrail=[0,1].map(()=>L.polyline([],{color:'#555e66',weight:4,interactive:false}).addTo(groundLine));
+ paintGround(out,now<f.start?0:s.phase==='Taxiing out'?s.taxiDistance:out?.distance,f.groundTrail[0]);
+ paintGround(back,now>=arrival(f)?back?.distance:s.phase==='Taxiing in'?s.taxiDistance:0,f.groundTrail[1]);
+ const load=ops||onboard(f.s);
+ const phase=ops?.phase||s.phase;
+ const path=/Taxiing|At gate/.test(s.phase)?(s.phase==='Taxiing in'||now>=arrival(f)?back:out):null;
+ const count=now>=arrival(f)&&!ops?0:load.people;
+ const freight=now>=arrival(f)&&!ops?0:load.freight;
+ const label=load.capacity?count+' / '+load.capacity+' passengers':'Cargo flight';
+ get('groundOps').innerHTML='<h2>'+E(ops?'Turnaround · '+phase:'On board')+'</h2>'+
+  (ops?'<progress aria-label="Turnaround progress" max="1" value="'+ops.ratio+'"></progress><small>Next flight '+E(ops.next.s.ident)+' · '+clock(ops.next.start)+' UTC</small>':'')+
+  '<p>'+label+' · '+freight.toLocaleString('en-AU')+' kg freight</p>'+
+  (load.capacity?'<progress aria-label="Passengers on board" max="'+load.capacity+'" value="'+count+'"></progress>':'')+
+  (path?'<small>'+(path.mapped?'Mapped taxiways':'Simulated taxiway')+'</small>':'');
+ return phase;
+}
 function updateDetail(now){
  if(!selected)return;const f=selected,s=fullState(f,now),st=status(f,now),r=f.geo.r;
  get('outsideReading').textContent=outsideTemperature(s.p,now,s.alt)+' °C';
@@ -161,14 +179,16 @@ function updateDetail(now){
  const trailPoint=s.phase==='Taxiing out'||st==='Scheduled'?r.line[0]:
   s.phase==='Taxiing in'||st==='Landed'?r.line.at(-1):s.p;
  extendTrail(f,{...s,p:trailPoint});
- get('phase').textContent=st==='En route'?s.phase:st;
+ get('phase').textContent=updateGround(f,s,now);
  get('liveMetrics').innerHTML=metrics([['Ground speed',Math.round(s.speed)+' km/h'],['Altitude',Math.round(s.alt).toLocaleString()+' m / '+Math.round(s.alt/.3048).toLocaleString()+' ft'],['Heading',Math.round(s.heading)%360+'°'],['Travelled',Math.round(s.d).toLocaleString()+' km'],['Remaining',Math.round(r.distance-s.d).toLocaleString()+' km'],['Elapsed',duration(Math.min(f.s.seconds,Math.max(0,(now-f.start)/1000)))],['Time to arrival',duration(Math.max(0,(arrival(f)-now)/1000))]]);
  if(get('follow').checked&&!map.getBounds().pad(-.2).contains(anchorPoint(s.p)))map.panTo(anchorPoint(s.p));
 }
 function syncMarkers(now){
  const wanted=new Set();
- for(const f of collect(now-600000,now+15*60000)){
-  if(now-arrival(f)>=600000)continue;
+ const candidates=collect(now-DAY,now+15*60000).filter(f=>now<visibleUntil(f));
+ const parked=new Set(candidates.filter(f=>now>=arrival(f)&&rotationFor(f)).map(f=>aircraftKey(f.s)+'|'+f.s.ends[1]));
+ for(const f of candidates){
+  if(f.start>now&&parked.has(aircraftKey(f.s)+'|'+f.s.ends[0]))continue;
   wanted.add(f.id);if(marks.has(f.id))continue;
   const marker=L.marker(anchorPoint(airports[f.s.ends[0]].p),{title:f.s.ident,icon:L.divIcon({className:'plane',html:'<span>✈</span>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map);
   marker.bindTooltip(E(f.s.ident));marker.on('click',()=>selectFlight(f));marks.set(f.id,{f,marker});
@@ -180,7 +200,7 @@ function animate(t){
  if(t-previous>=40){
   previous=t;const now=Date.now();
   for(const [id,{f,marker}] of marks){
-   if(now-arrival(f)>=600000){marker.remove();marks.delete(id);continue;}
+   if(now>=visibleUntil(f)){marker.remove();marks.delete(id);continue;}
    const state=fullState(f,now),p=anchorPoint(state.p),h=state.heading,moving=state.speed>.01;
    marker.setLatLng(p);const icon=marker.getElement(),px=map.project(p);
    icon.classList.toggle('idle',!moving);icon.classList.toggle('selected',id===selected?.id);icon.firstChild.style.transform='translate('+(px.x-Math.round(px.x))+'px,'+(px.y-Math.round(px.y))+'px) rotate('+(h-90)+'deg)';
