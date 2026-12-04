@@ -44,8 +44,8 @@ function geometry(s,start=""){
  if(cache.size>500)cache.delete(cache.keys().next().value);
  const result={r,p};cache.set(key,result);return result;
 }
-// Concordia departures are expressed in local standard time.
-const concordia=801;
+// Hub departures are expressed in local standard time.
+const concordia=801,newReydon=1678;
 const oceanicRoutes=[
  [1376,101,'a320',[500,700,1000,1200,1600,1800,2000,2200]],
  [1420,121,'atr',[520,725,900,1600,2000]],
@@ -54,24 +54,46 @@ const oceanicRoutes=[
  [1117,171,'a320',[900]],
  [2144,181,'a320',[630,930,1230,1630,2030]],
  [536,201,'a320',[730,1330,1930]],
- [1527,211,'a320',[1000]]
+ [1527,211,'a320',[1000]],
+ [newReydon,221,'a320',[1030]]
 ];
-function concordiaServices(code,[airport,number,type,departures],turn){
- const [out,back]=[[concordia,airport],[airport,concordia]].map(ends=>
-  Math.ceil(geometry({ends,type,key:code+'-concordia-'+airport}).p.seconds/60));
+function hubServices(code,hub,[airport,number,type,departures],turn){
+ const [out,back]=[[hub,airport],[airport,hub]].map(ends=>
+  Math.ceil(geometry({ends,type,key:code+'-'+hub+'-'+airport}).p.seconds/60));
  const cycle=Math.ceil((out+turn+back+60)/1440);
  return departures.flatMap((hhmm,i)=>Array.from({length:cycle},(_,day)=>{
   const n=number+2*i,tail='OG-'+code+n+String.fromCharCode(65+day);
-  const minutes=Math.floor(hhmm/100)*60+hhmm%100-airportOffsets[concordia];
+  const minutes=Math.floor(hhmm/100)*60+hhmm%100-airportOffsets[hub];
   const first=anchor+day*DAY+minutes*60000;
-  return [[n,[concordia,airport],out,first],[n+1,[airport,concordia],back,first+(out+turn)*60000]]
+  return [[n,[hub,airport],out,first],[n+1,[airport,hub],back,first+(out+turn)*60000]]
    .map(([number,ends,minutes,first])=>({number,ends,first,key:tail+'-'+number,type,tail,
     period:cycle*DAY,seconds:minutes*60,runways:['','']}));
  }).flat());
 }
 defaultCarriers.push({id:'oceanic-concordia',name:'Oceanic Airlines',code:'OC',call:'OCEANIC',
- hubs:[concordia],services:oceanicRoutes.flatMap(route=>concordiaServices('OC',route,60))});
-defaultCarriers.find(c=>c.code==='IZ').services.push(...concordiaServices('IZ',[2530,8101,'a359',[2200]],360));
+ hubs:[concordia],services:oceanicRoutes.flatMap(route=>hubServices('OC',concordia,route,60))});
+defaultCarriers.find(c=>c.code==='IZ').services.push(...hubServices('IZ',concordia,[2530,8101,'a359',[2200]],360));
+// Deodeca's international-airport registry, plus mapped international gateways
+// in the Aviation Index and Concordia.
+const newReydonRoutes=[
+ [801,301,'a320',[700,1230,1815]],   // Concordia
+ [1376,311,'a320',[715,1315,1900]],  // Kingstown
+ [2147,321,'a320',[645,1200,1730]],  // Stradworth
+ [1420,331,'a220',[810,1610]],       // Lamington
+ [2144,341,'a220',[830,1640]],       // Stonesipher
+ [1103,351,'a220',[850,1700]],       // Glenburn
+ [960,361,'a220',[910,1745]],        // Fayette–Dilworth
+ [830,371,'atr',[1010]],             // Culverden
+ [1054,381,'a220',[1040]],           // Frontenac–Inlet
+ [2372,391,'atr',[1110]],            // Winding River
+ [1555,401,'atr',[1130]],            // Massif
+ [1166,411,'atr',[1150]],            // Hanapila
+ [1454,421,'a220',[1410]],           // Liernase
+ [822,431,'a220',[1440]]             // Creswick
+];
+const deodecaAir=defaultCarriers.find(c=>c.code==='DA');
+deodecaAir.hubs.push(newReydon);
+deodecaAir.services.push(...newReydonRoutes.flatMap(route=>hubServices('DA',newReydon,route,60)));
 function timetable(){
  const rows=carriers().flatMap(c=>c.services.map(s=>({...s,carrier:c.name,call:c.call,ident:c.code+s.number})));
  for(const r of localJSON('ogf-flight-log-v1',[]))rows.push({...r,key:'single-'+r.id,ident:r.id,carrier:r.airline||'Private flight',call:r.id,first:r.start,period:0,tail:'OG-'+r.id,type:r.type});
