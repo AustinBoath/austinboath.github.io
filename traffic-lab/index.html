@@ -1,16 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OGF Traffic Lab</title><link rel="stylesheet" href="../opengeoflights/vendor/leaflet.css"><link rel="stylesheet" href="lab.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OGF Traffic Lab</title><link rel="stylesheet" href="../opengeoflights/vendor/leaflet.css"><link rel="stylesheet" href="lab.css?v=2"></head><body>
 <header><a href="../">austinboath.com</a><h1>OGF Traffic Lab</h1></header>
 <main><section class="map" id="map" aria-label="Road network and traffic simulation"></section><aside>
 <section><h2>Study area</h2><div class="actions"><button id="load">Load roads in view</button><button id="demo">Demo network</button></div>
 <form id="location"><label>OGF map link or latitude, longitude<input id="place" placeholder="−38.52, 136.56" required></label><button>Go</button></form><p id="network"></p></section>
-<section><h2>Trip demand</h2><p class="hint">Pick two points on the road network. Set the number of vehicles per hour travelling between them.</p>
-<div class="actions"><button id="origin">Pick origin</button><button id="destination">Pick destination</button></div>
-<form id="demand"><label>Vehicles per hour<input type="number" id="rate" min="1" max="7200" value="1500" required></label><button>Add trips</button></form><ul id="trips"></ul></section>
+<section><h2>Traffic</h2>
+<label>Traffic level <output id="levelLabel">100%</output><input type="range" id="level" min="25" max="300" step="25" value="100"></label>
+<p class="hint">Cars enter automatically from side streets, main roads and ramps. Signal timings and traffic demand are simulated.</p></section>
 <section><h2>Road changes</h2><div class="actions"><button id="widen">Add a lane</button><button id="link">Add connection</button><button id="reset">Clear changes</button></div><p class="hint">Changes apply to the comparison run only and stay on this page.</p><ul id="edits"></ul></section>
-<section><h2>Results</h2><button id="run" class="primary">Run 30-minute comparison</button><p id="status" role="status"></p><div id="results"></div><div id="replay" hidden>
+<section><h2>Results</h2><button id="run" class="primary">Restart traffic simulation</button><p id="status" role="status"></p><div id="results"></div><div id="replay" hidden>
 <div class="actions"><label>Show on map<select id="scenario"><option value="0">Original</option><option value="1">With changes</option></select></label><button id="play">Play</button></div>
 <label>Simulation time <output id="clock"></output><input type="range" id="time" min="0" max="179" value="0"></label>
-<small><span class="low">●</span> Low queue <span class="medium">●</span> Building <span class="high">●</span> Spillback</small>
+<small><span class="low">●</span> Light <span class="medium">●</span> Building queue <span class="high">●</span> Heavy / banking</small>
 </div></section>
 </aside></main>
-<script src="../opengeoflights/vendor/leaflet.min.js"></script><script src="model.js"></script><script src="lab.js"></script></body></html>
+<script src="../opengeoflights/vendor/leaflet.min.js"></script><script src="model.js?v=2"></script><script src="lab.js?v=2"></script></body></html>

@@ -2,19 +2,23 @@
 const $=id=>document.getElementById(id);
 const map=L.map('map',{preferCanvas:true,zoomControl:true}).setView([-38.47,136.6],14);
 const tiles=L.tileLayer('https://tiles05.opengeofiction.net/ogf-carto/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://opengeofiction.net/copyright">OpenGeofiction contributors</a>'});
-const streets=L.layerGroup().addTo(map),dots=L.layerGroup().addTo(map),pins=L.layerGroup().addTo(map);
-let network, demo=false, pick='',from=null,to=null,connector=null,trips=[],additions=[],widened=new Map(),runs=null,timer=null,requests=0;
-const layers=new Map(), incident=new Map();
+const streets=L.layerGroup().addTo(map),pins=L.layerGroup().addTo(map);
+let network,pick='',connector=null,additions=[],widened=new Map(),runs=null,playing=false,requests=0;
+let time=0,lastPaint=0,previous=0,frameKey='',carsBefore=[],carsAfter=new Map();
+const layers=new Map();
+const overlay=document.createElement('canvas');
+overlay.className='vehicles';overlay.setAttribute('aria-hidden','true');map.getContainer().append(overlay);
+const ctx=overlay.getContext('2d');
 function status(text){$('status').textContent=text;}
 function setPick(mode){
  pick=mode;connector=null;map.getContainer().style.cursor=mode?'crosshair':'';
- for(const id of ['origin','destination','link','widen'])$(id).setAttribute('aria-pressed',id===mode);
+ for(const id of ['link','widen'])$(id).setAttribute('aria-pressed',id===mode);
 }
 function stop(){
- clearInterval(timer);timer=null;$('play').textContent='Play';
+ playing=false;$('play').textContent='Play';
 }
 function invalidate(){
- stop();runs=null;$('replay').hidden=true;$('results').replaceChildren();dots.clearLayers();
+ stop();runs=null;$('replay').hidden=true;$('results').replaceChildren();ctx.clearRect(0,0,overlay.width,overlay.height);
  for(const {line,road} of layers.values())line.setStyle(style(road));
 }
 function style(road){
@@ -29,22 +33,17 @@ function list(id,entries,onRemove){
 }
 function refreshInputs(){
  pins.clearLayers();
- for(const [id,label,color] of [[from,'Origin','#146452'],[to,'Destination','#aa4e26'],[connector,'Connection start','#6851ac']]){
-  if(id!==null)L.circleMarker(network.nodes.get(id),{radius:7,color,fillOpacity:1,interactive:false}).bindTooltip(label,{permanent:true,direction:'top'}).addTo(pins);
- }
- const name=id=>incident.get(id)||'Junction '+id;
- list('trips',trips.map(t=>name(t.from)+' → '+name(t.to)+' · '+t.rate+' veh/h'),i=>{trips.splice(i,1);invalidate();refreshInputs();});
+ if(connector!==null)L.circleMarker(network.nodes.get(connector),{radius:7,color:'#6851ac',fillOpacity:1,interactive:false}).bindTooltip('Connection start',{permanent:true,direction:'top'}).addTo(pins);
  const keys=[...widened.keys()];
  list('edits',[...keys.map(id=>layers.get(id)?.road.name+' · +'+widened.get(id)+' lane(s) per direction'),...additions.filter((_,i)=>i%2===0).map(r=>r.name)],i=>{
   if(i<keys.length)widened.delete(keys[i]);else additions.splice((i-keys.length)*2,2);
   invalidate();renderRoads();refreshInputs();
  });
- $('run').disabled=!trips.length;
+
 }
 function renderRoads(){
- streets.clearLayers();layers.clear();incident.clear();
+ streets.clearLayers();layers.clear();
  for(const road of [...network.roads,...additions]){
-  incident.set(road.from,road.name);incident.set(road.to,road.name);
   if(layers.has(road.id))continue;
   const line=L.polyline(road.points,{...style(road),bubblingMouseEvents:true}).addTo(streets);
   line.on('mouseover',()=>{
@@ -63,20 +62,20 @@ function renderRoads(){
  }
 }
 function setNetwork(next,isDemo){
- network=next;demo=isDemo;from=to=null;trips=[];additions=[];widened.clear();
- if(demo)tiles.remove();else tiles.addTo(map);
+ network=next;network.activeSignals=junctionSignals(network);additions=[];widened.clear();
+ if(isDemo)tiles.remove();else tiles.addTo(map);
  setPick('');invalidate();renderRoads();refreshInputs();
- $('network').textContent=(demo?'Synthetic demo · ':'OGF roads · ')+layers.size+' road links · '+network.signals.size+' mapped signals';
+ $('network').textContent=(isDemo?'Synthetic demo · ':'OGF roads · ')+layers.size+' road links · '+network.activeSignals.size+' lights ('+network.signals.size+' mapped)';
 }
 function showDemo(){
  requests++;$('load').disabled=false;
- const coords=[[-38.473,136.552],[-38.49,136.55],[-38.48,136.573],[-38.48,136.581],[-38.48,136.622],[-38.466,136.592]];
+ const coords=[[-38.473,136.552],[-38.49,136.565],[-38.48,136.573],[-38.48,136.581],[-38.48,136.622],[-38.466,136.581],[-38.496,136.581]];
  const nodes=new Map(coords.map((p,i)=>[i,p]));
- const specs=[[0,2,'University Hill'],[1,2,'South Kingsley'],[2,3,'School junction'],[3,4,'Town centre road'],[0,5,'Ridge Road'],[5,4,'East bypass']];
- const roads=specs.flatMap(([from,to,name],i)=>[[from,to],[to,from]].map(([from,to])=>({id:'demo'+i,from,to,name,points:[nodes.get(from),nodes.get(to)],speed:i>=4?20:50,lanes:1})));
+ const specs=[[0,2,'University Hill'],[1,2,'South Kingsley'],[2,3,'School junction'],[3,4,'Town centre road'],[0,5,'Ridge Road'],[5,3,'North Cross Road'],[3,6,'South Cross Road'],[6,4,'Town centre ramp']];
+ const roads=specs.flatMap(([from,to,name],i)=>[[from,to],[to,from]].map(([from,to])=>({id:'demo'+i,from,to,name,points:[nodes.get(from),nodes.get(to)],speed:i===7?65:45,lanes:1,kind:i===7?'primary_link':i<4?'primary':'residential',rate:i<3&&from===specs[i][0]?580:i===7?150:90})));
  setNetwork({nodes,roads,signals:new Set([3])},true);
- from=0;to=4;trips=[{from,to,rate:1450}];widened.set('demo2',1);renderRoads();refreshInputs();
- map.fitBounds(coords,{padding:[22,22]});status('Demo ready. Run the comparison to see what an extra lane changes.');
+ widened.set('demo2',1);renderRoads();refreshInputs();
+ map.fitBounds(coords,{padding:[22,22]});run();
 }
 async function load(){
  if(map.getZoom()<14){status('Zoom to a neighbourhood first (zoom 14 or closer).');return;}
@@ -91,8 +90,8 @@ async function load(){
   const next=buildRoads(await res.json());
   if(generation!==requests)return;
   if(!next.roads.length){status('No drivable roads found in this view. Try a built-up area.');return;}
-  if(next.roads.length>5000){status('This area has too many links. Zoom in before loading.');return;}
-  setNetwork(next,false);status('Roads loaded. Pick an origin and a destination.');
+  if(next.roads.length>2500){status('This area has too many links. Zoom in before loading.');return;}
+  setNetwork(next,false);run();
  }catch(e){if(generation===requests)status('OGF roads could not load. Retry or use the demo network.');}
  finally{if(generation===requests)$('load').disabled=false;}
 }
@@ -114,13 +113,10 @@ map.on('click',e=>{
   const name='New connection '+(additions.length/2+1),key='new:'+a+':'+b;
   for(const [from,to] of [[a,b],[b,a]])additions.push({id:key,name,from,to,points:[network.nodes.get(from),network.nodes.get(to)],speed:40,lanes:1,added:true});
   setPick('');invalidate();renderRoads();status('Added a two-way, 40 km/h test connection.');
- }else{
-  if(pick==='origin')from=id;else to=id;
-  setPick('');status(from!==null&&to!==null?'Ready to add this trip demand.':'Pick the other end of the trip.');
  }
  refreshInputs();
 });
-for(const id of ['origin','destination','widen','link'])$(id).onclick=()=>{
+for(const id of ['widen','link'])$(id).onclick=()=>{
  setPick(pick===id?'':id);refreshInputs();status(pick==='widen'?'Click a road to widen it.':pick?'Select a point on the road network.':'');
 };
 $('load').onclick=load;$('demo').onclick=showDemo;
@@ -130,50 +126,76 @@ $('location').onsubmit=e=>{
  if(!match||Math.abs(Number(match[2]))>85||Math.abs(Number(match[3]))>180){status('Enter an OGF map link or latitude and longitude.');return;}
  tiles.addTo(map);map.setView([Number(match[2]),Number(match[3])],Math.max(14,Math.min(19,Number(match[1])||15)));status('Select Load roads in view to import this area.');
 };
-$('demand').onsubmit=e=>{
- e.preventDefault();
- if(from===null||to===null||from===to){status('Pick two different road junctions.');return;}
- if(trips.length>=12){status('Remove a trip demand before adding another (12 maximum).');return;}
- trips.push({from,to,rate:Number($('rate').value)});invalidate();refreshInputs();status('Trip demand added.');
-};
 $('reset').onclick=()=>{widened.clear();additions=[];invalidate();renderRoads();refreshInputs();};
-function drawFrame(){
+const colour=load=>load>=.65?'#c83236':load>=.27?'#e7ac22':'#219468';
+function resize(){
+ const size=map.getSize(),dpr=Math.min(2,devicePixelRatio||1);
+ overlay.width=size.x*dpr;overlay.height=size.y*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+map.on('resize',resize);resize();
+function paint(){
  if(!runs)return;
- const scenario=Number($('scenario').value),time=Number($('time').value);
- $('clock').textContent=String(Math.floor(time*SAMPLE/60)).padStart(2,'0')+':'+String(time*SAMPLE%60).padStart(2,'0');
- const frame=runs[scenario].frames[time];
- dots.clearLayers();
- for(const [id,{line,road}] of layers){
-  const state=frame[id],ratio=state?.ratio||0;
-  line.setStyle({...style(road),color:ratio>=.85?'#bd352d':ratio>.25?'#ba771a':state?'#15785b':style(road).color,opacity:road.added&&!scenario ? .23 : .86});
-  if(!state||map.getZoom()<14)continue;
-  const points=state.reverse?[...road.points].reverse():road.points;
-  const cumulative=[0];
-  for(let i=1;i<points.length;i++)cumulative.push(cumulative.at(-1)+distance(points[i-1],points[i]));
-  for(const fraction of state.particles){
-   const d=fraction*cumulative.at(-1),i=Math.max(1,cumulative.findIndex(x=>x>=d)),a=points[i-1],b=points[i],u=(d-cumulative[i-1])/(cumulative[i]-cumulative[i-1]||1);
-   L.circleMarker([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u],{radius:2.6,color:'#fff8dc',weight:1,fillColor:'#12363a',fillOpacity:1,interactive:false}).addTo(dots);
+ const side=Number($('scenario').value),frames=runs[side].frames,index=Math.min(frames.length-1,Math.floor(time/SAMPLE));
+ const key=side+':'+index;
+ if(key!==frameKey){
+  frameKey=key;
+  const frame=frames[index];carsBefore=frame.cars;carsAfter=new Map((frames[index+1]?.cars||frame.cars).map(car=>[car[0],car]));
+  for(const [id,{line,road}] of layers)line.setStyle({...style(road),color:colour(frame.roads[id]||0),opacity:road.added&&!side ? .2 : .88});
+ }
+ ctx.clearRect(0,0,overlay.width,overlay.height);
+ const ratio=(time-index*SAMPLE)/SAMPLE;
+ for(const car of carsBefore){
+  const next=carsAfter.get(car[0])||car;
+  const lat=car[1]+(next[1]-car[1])*ratio,lon=car[2]+(next[2]-car[2])*ratio;
+  const p=map.latLngToContainerPoint([lat,lon]);
+  if(p.x<0||p.y<0||p.x>overlay.clientWidth||p.y>overlay.clientHeight)continue;
+  const angle=Math.atan2(-car[3],car[4]*Math.cos(lat*Math.PI/180));
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(angle);ctx.translate(0,2);
+  ctx.fillStyle='#20353a';ctx.fillRect(-4,-2,8,4);
+  ctx.fillStyle=car[0]%3===0?'#f7faf0':car[0]%3===1?'#8bc7fd':'#f8ce9a';
+  ctx.fillRect(-3,-1.5,6,3);ctx.restore();
+ }
+ for(const id of network.activeSignals){
+  const p=map.latLngToContainerPoint(network.nodes.get(id));
+  for(let axis=0;axis<2;axis++){
+   ctx.beginPath();ctx.arc(p.x+(axis?6:-6),p.y-7,4,0,Math.PI*2);
+   ctx.fillStyle=greenAt(id,axis,time)?'#0cf18e':'#ff464b';ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle='#20353a';ctx.stroke();
   }
  }
+ $('clock').textContent=String(Math.floor(time/60)).padStart(2,'0')+':'+String(Math.floor(time%60)).padStart(2,'0');
 }
-$('scenario').onchange=$('time').oninput=drawFrame;
+function animate(timestamp){
+ if(timestamp-lastPaint>=31){
+  const dt=previous?Math.min(.15,(timestamp-previous)/1000):0;
+  if(playing&&runs){
+   time=Math.min(STUDY_SECONDS-SAMPLE,time+dt*6);$('time').value=Math.floor(time);
+   if(time>=STUDY_SECONDS-SAMPLE)stop();
+  }
+  paint();lastPaint=previous=timestamp;
+ }
+ requestAnimationFrame(animate);
+}
+$('scenario').onchange=()=>{frameKey='';paint();};
+$('time').oninput=()=>{time=Number($('time').value);paint();};
 $('play').onclick=()=>{
- if(timer){stop();return;}
- if(Number($('time').value)===Number($('time').max))$('time').value=0;
- $('play').textContent='Pause';timer=setInterval(()=>{
-  $('time').value=Number($('time').value)+1;drawFrame();
-  if(Number($('time').value)===Number($('time').max))stop();
- },180);
+ if(playing){stop();return;}
+ if(time>=STUDY_SECONDS-SAMPLE)time=0;
+ playing=true;$('play').textContent='Pause';
 };
-$('run').onclick=()=>{
- stop();const first=simulate(network.roads,network.signals,trips);
+$('level').oninput=()=>{$('levelLabel').textContent=$('level').value+'%';};
+$('level').onchange=()=>run();
+function run(){
+ stop();
+ const intensity=Number($('level').value)/100;
+ const first=simulate(network.roads,network.activeSignals,intensity);
  const changed=network.roads.map(r=>({...r,lanes:r.lanes+(widened.get(r.id)||0)}));
- runs=[first,simulate([...changed,...additions],network.signals,trips)];
- const rows=[['Trips completed',x=>x.completed],['Still in network or waiting',x=>x.unfinished],['No route',x=>x.unrouted],
-  ['Peak vehicles queued',x=>x.peak],['Blocked link-seconds',x=>x.blocked],['Mean delay (completed)',x=>x.delay===null?'—':Math.round(x.delay)+' s']];
+ runs=[first,widened.size||additions.length?simulate([...changed,...additions],network.activeSignals,intensity):first];
+ const rows=[['Completed trips','completed'],['Waiting or still driving','unfinished'],['Peak vehicles queued','peak'],['Blocked link-seconds','blocked']];
  const table=document.createElement('table');
- table.innerHTML='<thead><tr><th>Metric</th><th>Original</th><th>Changed</th></tr></thead><tbody>'+rows.map(([label,value])=>'<tr><th>'+label+'</th>'+runs.map(r=>'<td>'+value(r)+'</td>').join('')+'</tr>').join('')+'</tbody>';
- $('results').replaceChildren(table);$('replay').hidden=false;$('time').value=90;drawFrame();
- status('Both runs use the same demand. Turn restrictions and real signal timings are not modelled.');
-};
-showDemo();
+ table.innerHTML='<thead><tr><th>30-minute total</th><th>Original</th><th>Changed</th></tr></thead><tbody>'+rows.map(([label,value])=>'<tr><th>'+label+'</th>'+runs.map(r=>'<td>'+r[value]+'</td>').join('')+'</tr>').join('')+'</tbody>';
+ $('results').replaceChildren(table);$('replay').hidden=false;$('time').max=STUDY_SECONDS-SAMPLE;time=55;$('time').value=time;frameKey='';
+ playing=true;$('play').textContent='Pause';paint();
+ status('Traffic is running at 6× speed. Signal dots show north–south and east–west phases.');
+}
+$('run').onclick=run;
+showDemo();requestAnimationFrame(animate);
