@@ -43,6 +43,34 @@ function geometry(s,start=""){
  if(cache.size>500)cache.delete(cache.keys().next().value);
  const result={r,p};cache.set(key,result);return result;
 }
+// Concordia departures are expressed in local standard time.
+const concordia=801;
+const oceanicRoutes=[
+ [1376,101,'a320',[500,700,1000,1200,1600,1800,2000,2200]],
+ [1420,121,'atr',[520,725,900,1600,2000]],
+ [2147,141,'atr',[600,900,1230,1630,2000]],
+ [2332,161,'a320',[700,1300,1900]],
+ [1117,171,'a320',[900]],
+ [2144,181,'a320',[630,930,1230,1630,2030]],
+ [536,201,'a320',[730,1330,1930]],
+ [1527,211,'a320',[1000]]
+];
+function concordiaServices(code,[airport,number,type,departures],turn){
+ const [out,back]=[[concordia,airport],[airport,concordia]].map(ends=>
+  Math.ceil(geometry({ends,type,key:code+'-concordia-'+airport}).p.seconds/60));
+ const cycle=Math.ceil((out+turn+back+60)/1440);
+ return departures.flatMap((hhmm,i)=>Array.from({length:cycle},(_,day)=>{
+  const n=number+2*i,tail='OG-'+code+n+String.fromCharCode(65+day);
+  const minutes=Math.floor(hhmm/100)*60+hhmm%100-airportOffsets[concordia];
+  const first=anchor+day*DAY+minutes*60000;
+  return [[n,[concordia,airport],out,first],[n+1,[airport,concordia],back,first+(out+turn)*60000]]
+   .map(([number,ends,minutes,first])=>({number,ends,first,key:tail+'-'+number,type,tail,
+    period:cycle*DAY,seconds:minutes*60,runways:['','']}));
+ }).flat());
+}
+defaultCarriers.push({id:'oceanic-concordia',name:'Oceanic Airlines',code:'OC',call:'OCEANIC',
+ hubs:[concordia],services:oceanicRoutes.flatMap(route=>concordiaServices('OC',route,60))});
+defaultCarriers.find(c=>c.code==='IZ').services.push(...concordiaServices('IZ',[2530,8101,'a359',[2200]],360));
 function timetable(){
  const rows=carriers().flatMap(c=>c.services.map(s=>({...s,carrier:c.name,call:c.call,ident:c.code+s.number})));
  for(const r of localJSON('ogf-flight-log-v1',[]))rows.push({...r,key:'single-'+r.id,ident:r.id,carrier:r.airline||'Private flight',call:r.id,first:r.start,period:0,tail:'OG-'+r.id,type:r.type});

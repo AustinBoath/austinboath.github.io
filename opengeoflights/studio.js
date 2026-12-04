@@ -154,7 +154,7 @@ get('leg').onsubmit=e=>{
  const s={key:editing||crypto.randomUUID(),number,ends:[a,b],type,tail,period,first,runways:[get('depR').value,get('arrR').value]};
  s.seconds=Math.ceil(geometry(s).p.seconds);const additions=[s];
  if(get('pair').checked){const rev={...s,key:crypto.randomUUID(),number:number+1,first:first+(Math.ceil(s.seconds/60)+Number(get('turn').value))*60000,ends:[b,a],runways:['','']};rev.seconds=Math.ceil(geometry(rev).p.seconds);additions.push(rev);}
- for(const leg of additions){if(leg.number>9999||other.some(x=>x.number===leg.number))return message('Choose unused flight numbers below 10000.');
+ for(const leg of additions){if(leg.number>9999||(leg.key!==existing?.key||leg.number!==existing.number)&&other.some(x=>x.number===leg.number))return message('Choose unused flight numbers below 10000.');
  if(leg.seconds*1000+600000>period||other.some(x=>conflict(x,leg)))return message('This registration has a conflicting rotation. Change the aircraft, departure or repeat interval.');other.push(leg);}
  if(write({...current,services:other})){list();blankLeg();message('Timetable saved. The flight viewer uses this schedule.');}
 };
