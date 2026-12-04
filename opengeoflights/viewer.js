@@ -10,9 +10,39 @@ const times=t=>new Date(t).toLocaleString('en-AU',{day:'numeric',month:'short',h
 const anchorPoint=p=>[p[0],p[1]+360*Math.round((map.getCenter().lng-p[1])/360)];
 const arrival=f=>f.start+f.s.seconds*1000;
 function status(f,now){return now<f.start?'Scheduled':now>=arrival(f)?'Landed':'En route';}
+// The airport catalogue has runway geometry. Taxiways and stands are simulated.
+function taxiRoute(runway,airport,gate,inbound){
+ if(!runway)return null;
+ const heading=bearing(runway.p,runway.q),mid=along(runway.p,runway.q,.5);
+ const side=bearing(mid,airport.p)-heading;
+ const across=heading+(Math.sin(side*Math.PI/180)<0?-90:90);
+ const end=inbound?runway.q:runway.p;
+ const apron=project(mid,across,.26);
+ const stand=project(apron,heading,(gate-14)*.012);
+ const path=[stand,apron,project(mid,across,.15),project(end,across,.15),end];
+ if(inbound)path.reverse();
+ const route=flyByTrack(path.map(p=>({p,kind:'runway'})));
+ return {...route,seconds:Math.max(25,route.distance*3600/22)};
+}
+function groundState(route,elapsed,d,phase){
+ const fraction=Math.max(0,Math.min(1,elapsed/route.seconds));
+ const progress=fraction-Math.sin(2*Math.PI*fraction)/(2*Math.PI);
+ const distance=route.distance*progress;
+ const p=trackPosition(route,distance);
+ const heading=bearing(trackPosition(route,Math.max(0,distance-.008)),trackPosition(route,Math.min(route.distance,distance+.008)));
+ return {p,heading,d,phase,alt:0,speed:route.distance*3600/route.seconds*(1-Math.cos(2*Math.PI*fraction))};
+}
 function fullState(f,now){
- const {p,r}=f.geo||(f.geo=geometry(f.s,f.start)),elapsed=Math.max(0,(now-f.start)/1000);
- return flightState(p,r,Math.min(p.seconds,elapsed*p.seconds/f.s.seconds));
+ const {p,r}=f.geo||(f.geo=geometry(f.s,f.start));
+ const [out,back]=f.taxi||(f.taxi=[r.dep,r.arr].map((rw,i)=>taxiRoute(rw,airports[f.s.ends[i]],handling(f.s,i).gate,!!i)));
+ const elapsed=(now-f.start)/1000;
+ // Keep the published block times and the scheduled gate turnaround intact.
+ const scale=Math.min(1,f.s.seconds*.35/((out?.seconds||0)+(back?.seconds||0)));
+ const outTime=(out?.seconds||0)*scale,backTime=(back?.seconds||0)*scale;
+ if(out&&elapsed<=outTime)return groundState(out,elapsed/scale,0,elapsed<0?'At gate':'Taxiing out');
+ const landing=f.s.seconds-backTime;
+ if(back&&elapsed>=landing)return groundState(back,(elapsed-landing)/scale,r.distance,elapsed>=f.s.seconds?'At gate':'Taxiing in');
+ return flightState(p,r,Math.max(0,Math.min(p.seconds,(elapsed-outTime)*p.seconds/(landing-outTime))));
 }
 function collect(from,to){
  const rows=[];for(const s of schedule)for(const start of occurrences(s,from,to))rows.push({s,start,id:s.key+'@'+start});
@@ -114,7 +144,9 @@ function updateDetail(now){
  const label=percent===100?'100%':Math.min(99.9,Math.floor(percent*10)/10)+'%';
  get('progressPct').textContent=label;
  get('progress').setAttribute('aria-valuenow',String(percent));
- extendTrail(f,s);
+ const trailPoint=s.phase==='Taxiing out'||st==='Scheduled'?r.line[0]:
+  s.phase==='Taxiing in'||st==='Landed'?r.line.at(-1):s.p;
+ extendTrail(f,{...s,p:trailPoint});
  get('phase').textContent=st==='En route'?s.phase:st;
  get('liveMetrics').innerHTML=metrics([['Ground speed',Math.round(s.speed)+' km/h'],['Altitude',Math.round(s.alt).toLocaleString()+' m / '+Math.round(s.alt/.3048).toLocaleString()+' ft'],['Heading',Math.round(s.heading)%360+'°'],['Travelled',Math.round(s.d).toLocaleString()+' km'],['Remaining',Math.round(r.distance-s.d).toLocaleString()+' km'],['Elapsed',duration(Math.min(f.s.seconds,Math.max(0,(now-f.start)/1000)))],['Time to arrival',duration(Math.max(0,(arrival(f)-now)/1000))]]);
  if(get('follow').checked&&!map.getBounds().pad(-.2).contains(anchorPoint(s.p)))map.panTo(anchorPoint(s.p));
@@ -135,11 +167,8 @@ function animate(t){
   previous=t;const now=Date.now();
   for(const [id,{f,marker}] of marks){
    if(now-arrival(f)>=600000){marker.remove();marks.delete(id);continue;}
-   let p,h=0,moving=false;const st=status(f,now);
-   if(st==='En route'){const state=fullState(f,now);p=state.p;h=state.heading;moving=state.speed>.01;}
-   else{const i=st==='Landed'?1:0;
-   if(!f.parking||f.parking.i!==i){const a=airports[f.s.ends[i]],rw=choose(a,airports[f.s.ends[1-i]],!i,f.s.runways?.[i]);f.parking={i,p:rw?(i?rw.q:rw.p):a.p,h:rw?.h||0};}p=f.parking.p;h=f.parking.h;}
-   p=anchorPoint(p);marker.setLatLng(p);const icon=marker.getElement(),px=map.project(p);
+   const state=fullState(f,now),p=anchorPoint(state.p),h=state.heading,moving=state.speed>.01;
+   marker.setLatLng(p);const icon=marker.getElement(),px=map.project(p);
    icon.classList.toggle('idle',!moving);icon.classList.toggle('selected',id===selected?.id);icon.firstChild.style.transform='translate('+(px.x-Math.round(px.x))+'px,'+(px.y-Math.round(px.y))+'px) rotate('+(h-90)+'deg)';
   }
  }
