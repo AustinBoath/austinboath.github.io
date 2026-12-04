@@ -21,3 +21,17 @@
 @media(max-width:640px){header:has(#utcClock){height:auto;min-height:60px;flex-wrap:wrap;gap:4px 10px;padding-block:6px}header:has(#utcClock) nav{margin-left:auto}}
 
 #outsideReading{display:block;margin-top:10px;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+
+@media(max-width:720px){
+ .flight-viewer{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+ .flight-viewer header{flex:none;min-height:52px;height:auto;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px}
+ .flight-viewer .viewer{flex:1;min-height:0;height:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,46fr) minmax(0,54fr)}
+ .flight-viewer .mapwrap{grid-row:1;height:100%}
+ .flight-viewer aside{grid-row:2;min-height:0;padding:0 12px max(12px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+ .flight-viewer aside>.tabs{position:sticky;top:0;z-index:1;margin:0;padding:8px 0;background:#fafcfb}
+ .flight-viewer aside>.tabs button{flex:1}
+ .flight-viewer button,.studio button{min-height:44px}
+ .flight-viewer #legend{max-width:50%}
+ .flight-viewer #boardRows,.flight-viewer .airport-weather{overflow-x:auto}
+ .studio-grid .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
