@@ -17,7 +17,7 @@ function decodeGround(encoded){
 }
 const groundLayouts={};
 const taxiNetworks=new Map();
-function mappedTaxi(airport,standIndex,end){
+function mappedTaxi(airport,standIndex,end,passenger){
  if(!groundEncoded[airport])return null;
  const [ways,parking]=groundEncoded[airport];
  const layout=groundLayouts[airport]??={ways:decodeGround(ways),stands:decodeGround(parking)[0]||[]};
@@ -38,7 +38,8 @@ function mappedTaxi(airport,standIndex,end){
  }
  const nodes=taxiNetworks.get(airport);
  const nearest=p=>nodes.reduce((best,n)=>km(p,n.p)<km(p,best.p)?n:best);
- const stands=layout.stands.length?layout.stands:layout.ways.map(way=>way[Math.floor(way.length/2)]);
+ const domestic=project([-38.5188638,136.5637382],125,.045+(standIndex%5)*.012);
+ const stands=airport===801&&passenger?[domestic]:layout.stands.length?layout.stands:layout.ways.map(way=>way[Math.floor(way.length/2)]);
  const stand=stands[standIndex%stands.length],start=nearest(stand);
  const cost=new Map([[start,0]]),parent=new Map(),open=new Set([start]);
  let goal=start,best=km(start.p,end);
@@ -59,10 +60,10 @@ function mappedTaxi(airport,standIndex,end){
  for(let node=goal;node;node=parent.get(node))path.push(node.p);
  return [stand,...path.reverse(),end];
 }
-function taxiRoute(runway,airportIndex,standIndex,inbound){
+function taxiRoute(runway,airportIndex,standIndex,inbound,passenger){
  if(!runway)return null;
  const airport=airports[airportIndex],end=inbound?runway.q:runway.p;
- let path=mappedTaxi(airportIndex,standIndex,end);
+ let path=mappedTaxi(airportIndex,standIndex,end,passenger);
  const mapped=!!path;
  if(!path){
   // Simulated parallel taxiway, holding point and stand at unmapped fields.

@@ -27,7 +27,7 @@ function groundState(route,elapsed,d,phase){
 }
 function fullState(f,now){
  const {p,r}=f.geo||(f.geo=geometry(f.s,f.start));
- const [out,back]=f.taxi||(f.taxi=[r.dep,r.arr].map((rw,i)=>taxiRoute(rw,f.s.ends[i],hash(aircraftKey(f.s)+f.s.ends[i]),!!i)));
+ const [out,back]=f.taxi||(f.taxi=[r.dep,r.arr].map((rw,i)=>taxiRoute(rw,f.s.ends[i],hash(aircraftKey(f.s)+f.s.ends[i]),!!i,onboard(f.s).capacity>0)));
  const elapsed=(now-f.start)/1000;
  // Keep the published block times and the scheduled gate turnaround intact.
  const scale=Math.min(1,f.s.seconds*.35/((out?.seconds||0)+(back?.seconds||0)));
@@ -165,7 +165,7 @@ function updateGround(f,s,now){
   (ops?'<progress aria-label="Turnaround progress" max="1" value="'+ops.ratio+'"></progress><small>Next flight '+E(ops.next.s.ident)+' · '+clock(ops.next.start)+' UTC</small>':'')+
   '<p>'+label+' · '+freight.toLocaleString('en-AU')+' kg freight</p>'+
   (load.capacity?'<progress aria-label="Passengers on board" max="'+load.capacity+'" value="'+count+'"></progress>':'')+
-  (path?'<small>'+(path.mapped?'Mapped taxiways':'Simulated taxiway')+'</small>':'');
+  (path?'<small>'+(path.mapped?'Mapped taxiways':'Simulated taxiway')+(f.s.ends[s.phase==='Taxiing in'||now>=arrival(f)?1:0]===801&&load.capacity?' · Domestic Terminal':'')+'</small>':'');
  return phase;
 }
 function updateDetail(now){
