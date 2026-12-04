@@ -197,6 +197,7 @@ function refreshLists(){
  if(mode==='board'){
   const airport=airports[boardId],place=airportPlaces[boardId]?.[1]||airport.city;
   get('boardTitle').textContent=airport.n;
+  get('atcLaunch').href='atc.html?airport='+boardId;
   get('airportInfo').textContent=[codeAt(boardId),airport.i,place,airport.p.map(n=>n.toFixed(3)+'°').join(', '),airport.r.length+' mapped runway'+(airport.r.length===1?'':'s')].filter(Boolean).join(' · ');
   renderAirportWeather(airport.p,now);
   const dir=boardType==='arrival'?1:0,time=f=>dir?arrival(f):f.start;

@@ -35,3 +35,5 @@
  .flight-viewer #boardRows,.flight-viewer .airport-weather{overflow-x:auto}
  .studio-grid .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.atc-launch{display:inline-block;text-decoration:none;margin-bottom:4px}
