@@ -100,9 +100,9 @@ function fit(){if(plan)map.fitBounds(L.latLngBounds(plan.line),{padding:[36,36],
 function refresh(autoFit){
   const [a,b]=selected;el('baseInfo').textContent='Hub: '+a.n+' · '+fleet[el('aircraft').value].name+'. Change the departure airport or aircraft below before generating.';plan=a===b?null:flight(a,b,...runway);
   selected.forEach((s,i)=>{
-    const pick=el('rw'+i),rw=i?plan?.arr:plan?.dep;pick.replaceChildren(new Option(s.r.length?'Auto runway'+(rw&&!runway[i]?' · '+rw.label:''):'Airport centre · no runway',''));
-    for(const r of directions(s))pick.add(new Option('RWY '+r.label+' · '+Math.round(r.km*1000).toLocaleString()+' m',r.id));
-    pick.value=runway[i];pick.disabled=!s.r.length;
+    const pick=el('rw'+i),rw=i?plan?.arr:plan?.dep;
+    pick.replaceChildren(new Option(rw?'Wind assigned · RWY '+rw.label:'Airport centre · no runway',''));
+    pick.disabled=true;
   });
   el('dist').textContent=plan?Math.round(plan.distance).toLocaleString('en-AU')+' km':'—';
   el('fit').disabled=!plan;el('route').replaceChildren();

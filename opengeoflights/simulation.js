@@ -99,7 +99,10 @@ function flightState(profile,route,elapsed){
   const p=trackPosition(route,d);
   const window=Math.max(.01,speed/1800);
   const heading=bearing(trackPosition(route,Math.max(0,d-window)),trackPosition(route,Math.min(route.distance,d+window)));
-  return {p,heading,d,speed,alt:heightAt(profile,d)+altitudeCorrection(s,t,profile.seed),phase:s?.phase||'Arrived'};
+  const procedure=route.arrivalPhases;
+  const phase=procedure&&d>=procedure['Concordia hold']&&d<procedure['Final approach fix']?
+    (d>=procedure['Concordia circuit']?'Concordia circuit':'Concordia hold'):(s?.phase||'Arrived');
+  return {p,heading,d,speed,alt:heightAt(profile,d)+altitudeCorrection(s,t,profile.seed),phase};
 }
 function trackPosition(route,d){
   let lo=0,hi=route.chain.length-1;

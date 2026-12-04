@@ -39,7 +39,8 @@ function carriers(){
 const cache=new Map();
 function geometry(s,start=""){
  const key=JSON.stringify([s.ends,s.type,s.runways,s.key,start]);if(cache.has(key))return cache.get(key);
- const r=flight(...s.ends.map(i=>airports[i]),...(s.runways||['',''])),p=performanceProfile(r,fleet[s.type],s.key+"|"+start);
+ const depart=start||s.first||Date.now(),land=depart+(s.seconds||0)*1000;
+ const r=flight(...s.ends.map(i=>airports[i]),...(s.runways||['','']),depart,land),p=performanceProfile(r,fleet[s.type],s.key+"|"+start);
  if(cache.size>500)cache.delete(cache.keys().next().value);
  const result={r,p};cache.set(key,result);return result;
 }

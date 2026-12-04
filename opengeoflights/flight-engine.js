@@ -73,19 +73,59 @@ function directions(a){
     return {p,q,h,id:i+'-'+j,label,km:km(p,q)};
   }));
 }
-function choose(a,b,departure,id){
-  const hd=departure?bearing(a.p,b.p):((bearing(a.p,b.p)+180)%360),opts=directions(a);
-  return opts.find(o=>o.id===id)||opts.sort((x,y)=>Math.abs(wrap(x.h-hd))-Math.abs(wrap(y.h-hd))||y.km-x.km)[0];
+function choose(a,time=Date.now()){
+  const concordia=a.c==='DCO';
+  const directionsAtAirport=directions(a);
+  const allowed=concordia?directionsAtAirport.filter(r=>r.label==='02'||r.label==='20'):directionsAtAirport;
+  const sample=Math.floor(time/10800000)*10800000;
+  const wind=weatherAt(a.p,sample);
+  const angle=runway=>Math.abs(wrap(runway.h-wind.windFrom));
+  const longest=Math.max(0,...allowed.map(r=>r.km));
+  return allowed.filter(r=>r.km>=longest*.8).sort((x,y)=>angle(x)-angle(y)||y.km-x.km)[0];
 }
-function flight(a,b,depId,arrId){
-  const dep=choose(a,b,true,depId),arr=choose(b,a,false,arrId),gap=Math.min(18,km(a.p,b.p)*.18);
-  const out=dep?project(dep.q,bearing(dep.q,dep.p)+180,gap):a.p;
-  const incoming=arr?project(arr.p,bearing(arr.p,arr.q)+180,gap):b.p;
+function flight(a,b,depId,arrId,depart=Date.now(),land=depart){
+  const dep=choose(a,depart),arr=choose(b,land),gap=Math.min(18,km(a.p,b.p)*.18);
+  const out=dep?project(dep.q,dep.h,gap):a.p;
+  const incoming=arr?project(arr.p,arr.h+180,gap):b.p;
   const steps=[],push=(p,name,via,kind)=>steps.push({p,name,via,kind});
   if(dep){push(dep.p,'RWY '+dep.label,'','runway');push(dep.q,'Runway end','RWY','runway');push(out,'Departure fix','DEP','terminal');}
   else push(a.p,a.c||a.n,'','terminal');
-  if(km(out,incoming)>300)steps.push(...airwayPath(out,incoming));
-  if(arr){push(incoming,'Final approach fix','DCT','terminal');push(arr.p,'RWY '+arr.label,'APP','runway');push(arr.q,'Runway end','RWY','runway');}
+  const exit=dep?project(out,dep.h,Math.min(8,gap*.5)):out;
+  const entry=arr?project(incoming,arr.h+180,Math.min(10,gap*.55)):incoming;
+  const sharp=(x,y,z)=>Math.abs(wrap(bearing(y,z)-bearing(y,x)-180))>75;
+  const fixes=km(exit,entry)>300?airwayPath(exit,entry):[];
+  for(let i=fixes.length-1;i>=0;i--){
+    const prev=fixes[i-1]?.p||exit,here=fixes[i].p,next=fixes[i+1]?.p||entry;
+    if(sharp(prev,here,next)){fixes.splice(i,1);i=Math.min(i+2,fixes.length);}
+  }
+  const bridge=[exit,...fixes.map(f=>f.p),entry];
+  if(dep&&km(exit,bridge[1])>.05&&sharp(out,exit,bridge[1])){
+    const side=wrap(bearing(exit,bridge[1])-dep.h)<0?-1:1;
+    push(project(exit,dep.h+side*55,Math.min(12,gap)), 'Departure turn','DEP','terminal');
+  }
+  steps.push(...fixes);
+  const previous=steps.at(-1).p;
+  if(arr&&km(previous,entry)>.05&&sharp(previous,entry,incoming)){
+    const side=wrap(bearing(entry,previous)-arr.h-180)<0?-1:1;
+    push(project(entry,arr.h+180+side*55,Math.min(12,gap)), 'Arrival turn','DCT','terminal');
+  }
+  if(arr){push(entry,'Arrival entry','DCT','terminal');
+    if(b.c==='DCO'){
+      // Two right-hand tracks: a compact racetrack, then a wider runway circuit.
+      const hold=project(incoming,arr.h+180,Math.min(4,gap*.2));
+      push(hold,'Concordia holding fix','DCT','terminal');
+      function loop(fix,radius,length,name){
+        const end=project(fix,arr.h,length);
+        const far=project(end,arr.h+90,radius),near=project(fix,arr.h+90,radius);
+        push(end,name,'DCT','terminal');
+        for(let i=1;i<=12;i++)push(project(far,arr.h-90+i*15,radius),name,'DCT','runway');
+        push(project(near,arr.h+90,radius),name,'DCT','runway');
+        for(let i=1;i<=12;i++)push(project(near,arr.h+90+i*15,radius),name,'DCT','runway');
+      }
+      loop(hold,2.3,5,'Concordia hold');
+      loop(hold,4,Math.max(5,Math.min(gap-2,16)),'Concordia circuit');
+    }
+    push(incoming,'Final approach fix','DCT','terminal');push(arr.p,'RWY '+arr.label,'APP','runway');push(arr.q,'Runway end','RWY','runway');}
   else push(b.p,b.c||b.n,'DCT','terminal');
   const track=flyByTrack(steps);
   return {steps,...track,dep,arr};
@@ -98,6 +138,7 @@ function along(a,b,t){
 function flyByTrack(steps){
   const line=[steps[0].p],chain=[0];
   let terminal=0,ground=0;
+  const arrivalPhases={};
   function append(p,via){
     const last=line.at(-1),length=km(last,p);
     if(length<1e-9)return;
@@ -107,7 +148,8 @@ function flyByTrack(steps){
     if(via==='APP'||via==='DEP')terminal+=length;
   }
   for(let i=1;i<steps.length;i++){
-    const {p,via,kind}=steps[i],prev=steps[i-1].p,next=steps[i+1]?.p;
+    const {p,via,kind,name}=steps[i],prev=steps[i-1].p,next=steps[i+1]?.p;
+    if((name==='Concordia hold'||name==='Concordia circuit'||name==='Final approach fix')&&arrivalPhases[name]===undefined)arrivalPhases[name]=chain.at(-1);
     const trim=next&&kind!=='runway'?Math.min(kind==='terminal'?4:22,km(prev,p)*.2,km(p,next)*.2):0;
     const entry=trim?project(p,bearing(p,prev),trim):p;
     const start=line.at(-1),length=km(start,entry),count=Math.max(1,Math.ceil(length/8));
@@ -120,5 +162,5 @@ function flyByTrack(steps){
       }
     }
   }
-  return {line,chain,distance:chain.at(-1),ground,terminal};
+  return {line,chain,distance:chain.at(-1),ground,terminal,arrivalPhases};
 }

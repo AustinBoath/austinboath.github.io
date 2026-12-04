@@ -40,8 +40,8 @@ function showHubs(){
  pendingHubs.forEach(i=>{const b=document.createElement('button');b.type='button';b.textContent=airportName(i)+' ×';b.onclick=()=>{pendingHubs=pendingHubs.filter(j=>j!==i);showHubs();};box.append(b);});
 }
 function runways(id,pick){
- const sel=get(id),i=resolve(get(pick).value);sel.replaceChildren(new Option('Automatic',''));
- if(i>=0)for(const r of directions(airports[i]))sel.add(new Option('RWY '+r.label+' · '+r.km.toFixed(1)+' km',r.id));
+ const sel=get(id),i=resolve(get(pick).value);
+ sel.replaceChildren(new Option(airports[i]?.c==='DCO'?'Wind assigned · 02/20':'Wind assigned',''));sel.disabled=true;
 }
 function blankLeg(){
  editing=null;serviceDayShift=0;get('number').value=Math.max(99,...current.services.map(s=>Number(s.number)||0))+1;get('origin').value=pendingHubs.length?airportName(pendingHubs[0]):'';get('dest').value='';

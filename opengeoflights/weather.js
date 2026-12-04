@@ -13,7 +13,7 @@ function weatherAt([latitude,longitude],time){
  const wind=Math.round(Math.hypot(east,north));
  const direction=(Math.atan2(-east,-north)/radians+360)%360;
  const rain=Math.max(0,Math.round((front-.48)*120)/10);
- return {temperature,wind,direction:['N','NE','E','SE','S','SW','W','NW'][Math.round(direction/45)%8],
+ return {temperature,wind,windFrom:direction,direction:['N','NE','E','SE','S','SW','W','NW'][Math.round(direction/45)%8],
   gust:Math.round(wind*(1.12+.32*cloud)),rain,pressure:Math.round(1014-17*front),
   condition:rain>0?(temperature<1?'Snow':'Rain'):cloud>.62?'Cloudy':cloud>.33?'Partly cloudy':'Clear'};
 }
