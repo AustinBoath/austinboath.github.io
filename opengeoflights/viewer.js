@@ -113,28 +113,42 @@ function selectFlight(f){
  if(!map.getBounds().contains(here))map.panTo(here,{animate:false});
  updateDetail(Date.now());document.querySelector('aside').scrollTop=0;
 }
+const altitudePalette=[[235,173,25],[85,166,76],[21,159,158],[39,125,193],[102,84,172],[153,58,165]];
+function trailColor(height){
+ const position=Math.max(0,Math.min(100,Math.round(height/110)));
+ const index=Math.min(4,Math.floor(position/20)),mix=(position-index*20)/20;
+ return 'rgb('+altitudePalette[index].map((value,c)=>Math.round(value+(altitudePalette[index+1][c]-value)*mix)).join(',')+')';
+}
 function extendTrail(f,state){
  const {r,p}=f.geo,t=f.trail;
  const shift=360*Math.round((map.getCenter().lng-r.line[Math.max(0,t.next-1)][1])/360);
  if(t.shift!==shift){routeLine.clearLayers();Object.assign(t,{next:1,tip:null,band:null,remaining:null,color:null,shift});}
  const point=q=>[q[0],q[1]+shift];
- const color=d=>['#ebad19','#55a64c','#159f9e','#277dc1','#6654ac','#993aa5'][Math.min(5,Math.floor(heightAt(p,d)/2100))];
- const style=c=>({weight:3,color:c,interactive:false});
+ function paint(a,b,from,to,layer,stroke){
+   const slices=Math.max(1,Math.ceil(Math.abs(heightAt(p,to)-heightAt(p,from))/110));
+   for(let j=0;j<slices;j++){
+     const color=trailColor(heightAt(p,from+(to-from)*(j+.5)/slices));
+     const at=x=>point([a[0]+(b[0]-a[0])*x,a[1]+(b[1]-a[1])*x]);
+     if(stroke.color!==color){
+       stroke.color=color;
+       stroke.band=L.polyline([at(j/slices)],{weight:3,color,interactive:false}).addTo(layer);
+     }
+     stroke.band.addLatLng(at((j+1)/slices));
+   }
+ }
  while(t.next<r.line.length&&r.chain[t.next]<=state.d){
-   const i=t.next++,c=color(r.chain[i]);
-   if(c!==t.color){t.color=c;t.band=L.polyline([point(r.line[i-1])],style(c)).addTo(routeLine);}
-   t.band.addLatLng(point(r.line[i]));
+   const i=t.next++;
+   paint(r.line[i-1],r.line[i],r.chain[i-1],r.chain[i],routeLine,t);
  }
  const prev=r.line[t.next-1],end=[state.p[0],prev[1]+wrap(state.p[1]-prev[1])];
- if(state.d>0){
-  const segment=[point(prev),point(end)];
-  if(t.tip)t.tip.setLatLngs(segment).setStyle({color:color(state.d)});
-  else t.tip=L.polyline(segment,style(color(state.d))).addTo(routeLine);
+ if(t.tip)t.tip.clearLayers();
+ if(state.d>r.chain[t.next-1]){
+   if(!t.tip)t.tip=L.layerGroup().addTo(routeLine);
+   paint(prev,end,r.chain[t.next-1],state.d,t.tip,{});
  }
  if(!t.remaining)t.remaining=L.polyline([],{color:'#161616',weight:2,dashArray:'1 6',lineCap:'round',interactive:false}).addTo(routeLine);
  const ahead=state.d<r.distance?[point(end),...r.line.slice(t.next).map(point)]:[];
  t.remaining.setLatLngs(ahead);
-
 }
 function updateDetail(now){
  if(!selected)return;const f=selected,s=fullState(f,now),st=status(f,now),r=f.geo.r;
