@@ -94,6 +94,21 @@ const newReydonRoutes=[
 const deodecaAir=defaultCarriers.find(c=>c.code==='DA');
 deodecaAir.hubs.push(newReydon);
 deodecaAir.services.push(...newReydonRoutes.flatMap(route=>hubServices('DA',newReydon,route,60)));
+// Additional domestic connections from Stonesipher, in local standard time.
+const stonesipher=2144;
+const stonesipherRoutes=[
+ [1376,501,'a220',[700,1240,1810]],
+ [2147,511,'a220',[715,1310,1840]],
+ [1420,521,'a220',[820,1630]],
+ [1103,531,'atr',[900,1710]],
+ [1678,541,'a220',[1035]],
+ [960,551,'atr',[1110]],
+ [822,561,'atr',[1440]],
+ [2372,571,'atr',[1505]],
+ [1454,581,'a220',[1545]]
+];
+deodecaAir.hubs.push(stonesipher);
+deodecaAir.services.push(...stonesipherRoutes.flatMap(route=>hubServices('DA',stonesipher,route,60)));
 function timetable(){
  const rows=carriers().flatMap(c=>c.services.map(s=>({...s,carrier:c.name,call:c.call,ident:c.code+s.number})));
  for(const r of localJSON('ogf-flight-log-v1',[]))rows.push({...r,key:'single-'+r.id,ident:r.id,carrier:r.airline||'Private flight',call:r.id,first:r.start,period:0,tail:'OG-'+r.id,type:r.type});
