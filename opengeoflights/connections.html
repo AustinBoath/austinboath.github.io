@@ -251,8 +251,46 @@ function greatCircle(p1,p2,n=48){
   return pts;
 }
 
+  // ---------- distance between two [lat, lon] points ----------
+
+function km(p1, p2) {
+  const R = 6371;
+  const rad = Math.PI / 180;
+
+  const lat1 = p1[0] * rad;
+  const lon1 = p1[1] * rad;
+  const lat2 = p2[0] * rad;
+  const lon2 = p2[1] * rad;
+
+  const dLat = lat2 - lat1;
+  const dLon = lon2 - lon1;
+
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1) * Math.cos(lat2) *
+    Math.sin(dLon / 2) ** 2;
+
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
 
 // ---------- select airport ----------
+
+  function km(p1, p2) {
+  const R = 6371;
+  const rad = Math.PI / 180;
+
+  const lat1 = p1[0] * rad;
+  const lon1 = p1[1] * rad;
+  const lat2 = p2[0] * rad;
+  const lon2 = p2[1] * rad;
+
+  const a =
+    Math.sin((lat2 - lat1) / 2) ** 2 +
+    Math.cos(lat1) * Math.cos(lat2) *
+    Math.sin((lon2 - lon1) / 2) ** 2;
+
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
 
 function select(i){
 
