@@ -1,4 +1,6 @@
-// Representative still-air sandbox profiles. Speeds are km/h and distances are km.
+// Performance profiles with optional jet-stream wind correction (winds.js).
+// Speeds are km/h and distances are km.
+const USE_WIND = true;
 const families={
  light:[100,90,28,38,.35,4,10],utility:[125,115,40,55,.55,6,14],
  prop:[190,170,80,110,1.1,15,23],regional:[225,215,125,155,1.45,27,39],
@@ -55,7 +57,22 @@ function altitudeCorrection(stage,t,seed){
  const feet=(bits&4?1:-1)*(2+((bits>>>21)%5));
  return .3048*feet*Math.sin(Math.PI*x)**2;
 }
-function performanceProfile(route,plane,identity=""){
+const WIND_BUCKET = 6 * 3600000;
+function windRefTime(){return Math.floor(Date.now() / WIND_BUCKET) * WIND_BUCKET;}
+function stageWind(route,startDist,endDist,alt,phase,refTime){
+  if(phase === 'Takeoff roll' || phase === 'Landing roll' || phase === 'Final approach') return 0;
+  const factor = phase === 'Cruise' ? 1 : .4;
+  let sum = 0, n = 0;
+  for(const t of [.25, .5, .75]){
+    const d = startDist + (endDist - startDist) * t;
+    const p = trackPosition(route, d);
+    const hd = bearing(trackPosition(route, Math.max(0, d - 1)), trackPosition(route, d + 1));
+    const [u, v] = windAt(p, alt, refTime);
+    sum += factor * (u * Math.sin(hd * rad) + v * Math.cos(hd * rad)); n++;
+  }
+  return n ? sum / n : 0;
+}
+function performanceProfile(route,plane,identity="",windRef=windRefTime()){
   const total=route.distance;
   const up=Math.min(route.dep?.km||plane.roll,total*.25);
   const down=Math.min(route.arr?.km||plane.roll,total*.25);
@@ -74,8 +91,9 @@ function performanceProfile(route,plane,identity=""){
   function stage(end,v,h,phase){
     const length=end-distance;
     if(length<=1e-9)return;
-    const seconds=7200*length/(speed+v);
-    stages.push({distance,end,time,until:time+seconds,speed,v,height,h,phase,seconds});
+        const wind=USE_WIND?stageWind(route,distance,end,h,phase,windRef):0;
+    const seconds=7200*length/(speed+v+wind);
+    stages.push({distance,end,time,until:time+seconds,speed,v,height,h,phase,seconds,wind});
     distance=end;time+=seconds;speed=v;height=h;
   }
   stage(up,plane.lift,0,'Takeoff roll');
