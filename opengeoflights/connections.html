@@ -22,7 +22,7 @@ input#q{width:100%;padding:6px;margin-bottom:8px;box-sizing:border-box}
 <div id="wrap">
 <aside id="panel">
   <input id="q" type="search" placeholder="Search airport (name, IATA, ICAO)">
-  <div id="info"><p class="muted">Click an airport to see its direct connections.</p></div>
+  <button id="closeSel" hidden style="margin-bottom:6px">✕ Close selection</button> <div id="info"><p class="muted">Click an airport to see its direct connections.</p></div>
 </aside>
 <section style="position:relative;flex:1"><div id="map"></div>
 <div class="legend" id="legend"></div></section>
@@ -65,7 +65,7 @@ airports.forEach((a,i)=>{
   const color=deg?CAT[cat].color:'#bdc3c7';                  // grey = no scheduled routes
   const m=L.circleMarker(a.p,{radius:Math.min(size,12),color:'#222',weight:.5,fillColor:color,fillOpacity:.85});
   m.bindTooltip(`${codeOf(i)} · ${a.n}`, {direction:'top'});
-  m.on('click',()=>select(i));
+  m.on('click',e=>{L.DomEvent.stop(e);select(i);});
   m.addTo(map);markers.push({m,i,cat});
 });
 
@@ -97,7 +97,7 @@ function greatCircle(p1,p2,n=48){
 }
 let selected=-1;
 function select(i){
-  if(selected===i){clear();return;}
+  if(selected===i)closeBtn.hidden=false;{clear();return;}
   selected=i;
   arcs.clearLayers();
   const deg=[...(direct.get(i)||[])].sort((x,y)=>km(airports[i].p,airports[x].p)-km(airports[i].p,airports[y].p));
@@ -119,8 +119,12 @@ function select(i){
 function clear(){
   selected=-1;arcs.clearLayers();
   document.getElementById('info').innerHTML='<p class="muted">Click an airport to see its direct connections.</p>';
+  closeBtn.hidden=true;
 }
-map.on('click',e=>{if(selected>=0&&!e.originalEvent.target.closest('.leaflet-interactive'))clear();});
+  const closeBtn=document.getElementById('closeSel');
+closeBtn.onclick=clear;
+// dentro select(), dopo aver scritto il pannello:
+
 
 // ---------- search ----------
 document.getElementById('q').addEventListener('input',e=>{
