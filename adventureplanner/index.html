@@ -40,10 +40,33 @@
       .trip label:first-child, .details { grid-column: 1 / -1; }
       .item header { grid-column: 1 / -1; }
     }
+    .toolbar { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    #file-message { margin: .5rem 0 0; }
+    #file-message:empty, #print-sheet { display: none; }
+    @page { size: A4; margin: 17mm; }
     @media print {
-      body, .item { background: white; }
-      nav, .actions, .add, #storage, #instructions { display: none; }
-      .item { grid-template-columns: 1fr 2fr 1fr; break-inside: avoid; }
+      body { background: white; color: #1c2931; font-size: 10.5pt; }
+      main { display: none; }
+      #print-sheet { display: block; }
+      .print-header { border-top: 3pt solid #263e4d; padding-top: 7mm; }
+      .print-kicker { color: #3d565f; font-size: 9pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+      .print-title { font-family: Georgia, serif; font-size: 30pt; font-weight: 400; margin: 1mm 0 2mm; overflow-wrap: anywhere; }
+      .print-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 6mm 0; padding: 3mm 0; border-block: 1pt solid #b6c0c4; }
+      .print-summary dd { margin: 1mm 0 0; font-size: 14pt; font-weight: 700; }
+      #print-readiness { color: #3d565f; font-weight: 650; }
+      table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 6mm; }
+      thead { display: table-header-group; }
+      tr, .print-header { break-inside: avoid; }
+      th, td { text-align: left; vertical-align: top; padding: 2.5mm 2mm; border-bottom: .6pt solid #b6c0c4; overflow-wrap: anywhere; }
+      thead th { border-bottom: 1.2pt solid #263e4d; }
+      th:first-child { width: 23%; }
+      th:nth-child(3) { width: 22%; }
+      th:nth-child(4) { width: 17%; }
+      th:nth-child(3), td:nth-child(3) { text-align: right; }
+      .print-notes { display: block; margin-top: 1mm; color: #46545b; white-space: pre-wrap; }
+      .print-planned { color: #654b00; }
+      .print-unplanned { color: #812323; }
+      .print-paid { color: #185b30; }
     }
   </style>
 </head>
@@ -80,8 +103,33 @@
       <button type="submit">Add item</button>
     </form>
   </section>
+  <div class="toolbar" aria-label="Trip file actions">
+    <button id="import" type="button">Import</button>
+    <button id="export" type="button">Export</button>
+    <button id="print" type="button">Print</button>
+    <input id="trip-file" type="file" accept=".json,application/json" hidden>
+  </div>
+  <p id="file-message" role="status"></p>
   <small id="storage" role="status">Saved in this browser.</small>
 </main>
+
+<section id="print-sheet" aria-label="Printable trip plan">
+  <header class="print-header">
+    <p class="print-kicker">Adventure Planner</p>
+    <h1 id="print-title" class="print-title"></h1>
+    <p id="print-dates"></p>
+    <dl class="print-summary">
+      <div><dt>Entered total (AUD)</dt><dd id="print-total"></dd></div>
+      <div><dt>Paid (AUD)</dt><dd id="print-paid"></dd></div>
+      <div><dt>Left to pay (AUD)</dt><dd id="print-remaining"></dd></div>
+    </dl>
+    <p id="print-readiness"></p>
+  </header>
+  <table>
+    <thead><tr><th scope="col">Booking</th><th scope="col">Choice and booking notes</th><th scope="col">Price (AUD)</th><th scope="col">Status</th></tr></thead>
+    <tbody id="print-items"></tbody>
+  </table>
+</section>
 
 <template id="item-template">
   <article class="item">
@@ -106,6 +154,8 @@
   const currency = new Intl.NumberFormat('en-AU', {
     style: 'currency', currency: 'AUD', currencyDisplay: 'narrowSymbol'
   });
+
+  const statusLabels = { unplanned: 'Unplanned', planned: 'Planned', paid: 'Paid' };
 
   function newItem(category, required = false) {
     return { category, required, choice: '', notes: '', price: '', paid: false };
@@ -166,9 +216,7 @@
     function updateRow() {
       const state = status(item);
       row.dataset.state = state;
-      row.querySelector('.status').textContent = {
-        unplanned: 'Unplanned', planned: 'Planned', paid: 'Paid'
-      }[state];
+      row.querySelector('.status').textContent = statusLabels[state];
       payment.textContent = state === 'paid' ? 'Undo paid' : 'Mark paid';
       payment.setAttribute('aria-label', `${payment.textContent}, ${item.category}`);
       payment.disabled = state === 'unplanned' || priceInvalid;
@@ -232,17 +280,22 @@
     return row;
   }
 
-  for (const field of ['name', 'departure', 'return']) {
-    const input = byId(field);
-    input.value = trip[field] || '';
-    input.addEventListener('input', () => {
-      trip[field] = input.value;
+  const tripFields = ['name', 'departure', 'return'];
+  for (const field of tripFields) {
+    byId(field).addEventListener('input', event => {
+      trip[field] = event.target.value;
       save();
     });
   }
 
-  trip.items.forEach(addRow);
-  updateSummary();
+  function renderTrip() {
+    for (const field of tripFields) byId(field).value = trip[field] || '';
+    byId('items').replaceChildren();
+    trip.items.forEach(addRow);
+    updateSummary();
+  }
+
+  renderTrip();
   byId('add').addEventListener('submit', event => {
     event.preventDefault();
     const item = newItem(byId('category').value);
@@ -250,6 +303,124 @@
     addRow(item).querySelector('[data-field="choice"]').focus();
     updateSummary();
     save();
+  });
+
+  function isText(value, maxLength) {
+    return typeof value === 'string' && value.length <= maxLength;
+  }
+
+  function validDate(value = '') {
+    if (value === '') return true;
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const input = document.createElement('input');
+    input.type = 'date';
+    input.value = value;
+    return input.value === value;
+  }
+
+  function readTrip(fileContents) {
+    const backup = JSON.parse(fileContents);
+    const data = backup?.trip;
+    if (backup?.version !== 1 || !data || !isText(data.name ?? '', 100) ||
+        !validDate(data.departure) || !validDate(data.return) ||
+        !Array.isArray(data.items) || data.items.length < 2 ||
+        data.items[0]?.category !== 'Flights' || data.items[1]?.category !== 'Accommodation') {
+      throw new Error('Invalid trip backup');
+    }
+
+    const items = data.items.map((item, index) => {
+      if (!item || !isText(item.category, 80) || !item.category.trim() ||
+          !isText(item.choice, 160) || !isText(item.notes, 300) ||
+          typeof item.paid !== 'boolean' || typeof item.price !== 'string' ||
+          (item.price !== '' && !/^\d{1,9}(?:\.\d{1,2})?$/.test(item.price))) {
+        throw new Error('Invalid booking');
+      }
+      const { category, choice, notes, price, paid } = item;
+      return { category, choice, notes, price, paid, required: index < 2 };
+    });
+
+    return { name: data.name ?? '', departure: data.departure ?? '', return: data.return ?? '', items };
+  }
+
+  byId('import').addEventListener('click', () => byId('trip-file').click());
+  byId('trip-file').addEventListener('change', async event => {
+    const input = event.target;
+    const file = input.files[0];
+    input.value = '';
+    if (!file) return;
+    byId('file-message').textContent = '';
+    let imported;
+    try {
+      imported = readTrip(await file.text());
+    } catch {
+      byId('file-message').textContent = 'Choose a valid Adventure Planner JSON export. Your current trip is safe.';
+      return;
+    }
+    const hasTrip = tripFields.some(field => trip[field]) ||
+      trip.items.some(item => !item.required || item.choice || item.notes || item.price !== '');
+    if (hasTrip && !window.confirm('Replace your current trip with this import?')) return;
+    trip = imported;
+    renderTrip();
+    save();
+    byId('file-message').textContent = 'Trip imported.';
+  });
+
+  byId('export').addEventListener('click', () => {
+    const items = trip.items.map(item => ({
+      ...item,
+      price: item.price === '' ? '' : (cents(item.price) / 100).toFixed(2)
+    }));
+    const backup = JSON.stringify({ version: 1, trip: { ...trip, items } }, null, 2);
+    const url = URL.createObjectURL(new Blob([backup], { type: 'application/json' }));
+    const download = document.createElement('a');
+    const name = (trip.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    download.href = url;
+    download.download = name ? `${name}-adventure-planner.json` : 'adventure-planner.json';
+    document.body.append(download);
+    download.click();
+    download.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  const printDate = new Intl.DateTimeFormat('en-AU', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+  });
+
+  function preparePrint() {
+    byId('print-title').textContent = trip.name?.trim() || 'Trip plan';
+    const dates = [];
+    if (trip.departure) dates.push(`Departs ${printDate.format(new Date(trip.departure))}`);
+    if (trip.return) dates.push(`Returns ${printDate.format(new Date(trip.return))}`);
+    byId('print-dates').textContent = dates.join(' · ');
+    for (const field of ['total', 'paid', 'remaining', 'readiness']) {
+      byId(`print-${field}`).textContent = byId(field).textContent;
+    }
+
+    const rows = trip.items.map(item => {
+      const row = document.createElement('tr');
+      const state = status(item);
+      row.insertCell().textContent = item.category;
+      const details = row.insertCell();
+      details.textContent = item.choice || '—';
+      if (item.notes) {
+        const notes = document.createElement('span');
+        notes.className = 'print-notes';
+        notes.textContent = item.notes;
+        details.append(notes);
+      }
+      row.insertCell().textContent = item.price === '' ? '—' : currency.format(cents(item.price) / 100);
+      const statusCell = row.insertCell();
+      statusCell.textContent = statusLabels[state];
+      statusCell.className = `print-${state}`;
+      return row;
+    });
+    byId('print-items').replaceChildren(...rows);
+  }
+
+  window.addEventListener('beforeprint', preparePrint);
+  byId('print').addEventListener('click', () => {
+    preparePrint();
+    window.print();
   });
 </script>
 </body>
