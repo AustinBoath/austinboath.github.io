@@ -15,7 +15,8 @@
     p { margin: .35rem 0; }
     .muted, small { color: #525953; }
     .trip, .totals, .item, .add { display: grid; gap: .85rem; }
-    .trip { grid-template-columns: 2fr 1fr 1fr; margin: 1.5rem 0 1rem; }
+    .trip { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.5rem 0 1rem; }
+    .trip label:first-child { grid-column: 1 / -1; }
     label { display: grid; gap: .3rem; font-size: .9rem; font-weight: 600; min-width: 0; }
     input, select, button { min-height: 2.65rem; border: 1px solid #878e88; border-radius: .3rem; font: inherit; color: inherit; background: white; padding: .45rem .6rem; }
     input, select { width: 100%; min-width: 0; font-size: 1rem; font-weight: 400; }
@@ -32,12 +33,18 @@
     .item[data-state="paid"] { --stripe: #278548; --tint: #e0f3e5; --ink: #185b30; }
     .status { display: inline-block; margin-top: .3rem; background: var(--tint); color: var(--ink); padding: .12rem .45rem; border-radius: .25rem; font-size: .85rem; font-weight: 650; }
     .details { display: grid; gap: .55rem; }
+    .stay-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+    .stay-dates[hidden], #hotel-check:empty { display: none; }
+    #hotel-check { color: #812323; padding: .65rem .85rem; border-inline-start: .25rem solid currentColor; background: #fbe7e7; margin-top: .65rem; }
+    #hotel-check ul { padding-left: 1.2rem; margin: .3rem 0 0; }
     .actions { display: grid; gap: .35rem; padding-top: 1.6rem; }
     .remove { min-height: 2rem; border-color: transparent; text-decoration: underline; font-size: .85rem; }
-    .add { grid-template-columns: minmax(0, 17rem) auto; justify-content: start; align-items: end; margin: 1rem 0; }
+    .add { grid-template-columns: minmax(0, 17rem) auto auto; justify-content: start; align-items: end; margin: 1rem 0; }
     @media (max-width: 720px) {
       .trip, .item { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .trip label:first-child, .details { grid-column: 1 / -1; }
+      .add { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .add label { grid-column: 1 / -1; }
       .item header { grid-column: 1 / -1; }
     }
     .toolbar { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
@@ -78,8 +85,10 @@
 
   <section class="trip" aria-label="Trip details">
     <label>Trip name <input id="name" maxlength="100" placeholder="e.g. Dubai in January"></label>
-    <label>Departure <input id="departure" type="date"></label>
-    <label>Return <input id="return" type="date"></label>
+    <label>Outbound flight departs <input id="departure" type="date"></label>
+    <label>Arrive at destination (local date) <input id="arrival" type="date"></label>
+    <label>Leave destination (local date) <input id="leave" type="date"></label>
+    <label>Return home <input id="return" type="date"></label>
   </section>
 
   <dl class="totals" aria-label="Trip costs in AUD">
@@ -91,16 +100,18 @@
 
   <section aria-labelledby="bookings">
     <h2 id="bookings">Bookings</h2>
+    <div id="hotel-check" role="status"></div>
     <div id="items"></div>
     <form class="add" id="add">
       <label>Add-on
         <select id="category">
           <option>Car hire</option><option>Travel insurance</option><option>Airport transfer</option>
-          <option>Activity</option><option>Extra flight</option><option>Extra accommodation</option>
+          <option>Activity</option><option>Extra flight</option>
           <option>Other</option>
         </select>
       </label>
       <button type="submit">Add item</button>
+      <button type="button" id="add-hotel">Add hotel</button>
     </form>
   </section>
   <div class="toolbar" aria-label="Trip file actions">
@@ -124,6 +135,7 @@
       <div><dt>Left to pay (AUD)</dt><dd id="print-remaining"></dd></div>
     </dl>
     <p id="print-readiness"></p>
+    <div id="print-hotel-check"></div>
   </header>
   <table>
     <thead><tr><th scope="col">Booking</th><th scope="col">Choice and booking notes</th><th scope="col">Price (AUD)</th><th scope="col">Status</th></tr></thead>
@@ -136,6 +148,10 @@
     <header><h2></h2><span class="status"></span></header>
     <div class="details">
       <label>Choice <input data-field="choice" maxlength="160"></label>
+      <div class="stay-dates" hidden>
+        <label>Check-in <input data-field="checkIn" type="date"></label>
+        <label>Checkout <input data-field="checkOut" type="date"></label>
+      </div>
       <label>Booking ref or notes <input data-field="notes" maxlength="300"></label>
     </div>
     <label>Price (AUD) <input data-field="price" type="number" min="0" max="999999999.99" step="0.01" inputmode="decimal" placeholder="0.00"></label>
@@ -159,6 +175,10 @@
 
   function newItem(category, required = false) {
     return { category, required, choice: '', notes: '', price: '', paid: false };
+  }
+
+  function isHotel(item) {
+    return item.category === 'Accommodation' || item.category === 'Extra accommodation';
   }
 
   let trip = { items: [newItem('Flights', true), newItem('Accommodation', true)] };
@@ -187,6 +207,64 @@
     return item.paid ? 'paid' : 'planned';
   }
 
+  function hotelIssues() {
+    const issues = [];
+    const stays = [];
+    let incomplete = false;
+    for (const item of trip.items.filter(isHotel)) {
+      if (!item.checkIn || !item.checkOut) {
+        incomplete = true;
+        issues.push(`Enter check-in and checkout for ${item.choice.trim() || item.category.toLowerCase()}.`);
+      } else if (item.checkOut <= item.checkIn) {
+        incomplete = true;
+        issues.push(`${item.choice.trim() || item.category} needs a checkout date after check-in.`);
+      } else {
+        stays.push(item);
+      }
+    }
+    if (!trip.arrival) {
+      issues.unshift('Enter the date you land at your destination, using the local date on your flight booking.');
+    }
+    if (!stays.length || incomplete) return issues;
+
+    stays.sort((a, b) => a.checkIn.localeCompare(b.checkIn));
+    const first = stays[0];
+    if (trip.arrival && first.checkIn !== trip.arrival) {
+      const timing = first.checkIn < trip.arrival ? 'before' : 'after';
+      issues.push(`Your first hotel checks in on ${formatDate(first.checkIn)}, ${timing} you arrive on ${formatDate(trip.arrival)}.`);
+    }
+
+    let coveredUntil = first.checkOut;
+    for (const stay of stays.slice(1)) {
+      if (stay.checkIn > coveredUntil) {
+        issues.push(`No hotel from ${formatDate(coveredUntil)} to ${formatDate(stay.checkIn)}.`);
+      } else if (stay.checkIn < coveredUntil) {
+        const overlapEnd = stay.checkOut < coveredUntil ? stay.checkOut : coveredUntil;
+        issues.push(`Hotel bookings overlap from ${formatDate(stay.checkIn)} to ${formatDate(overlapEnd)}.`);
+      }
+      if (stay.checkOut > coveredUntil) coveredUntil = stay.checkOut;
+    }
+    if (trip.leave && coveredUntil !== trip.leave) {
+      const timing = coveredUntil < trip.leave ? 'before' : 'after';
+      issues.push(`Your last hotel checks out on ${formatDate(coveredUntil)}, ${timing} you leave on ${formatDate(trip.leave)}.`);
+    }
+    return issues;
+  }
+
+  function renderHotelIssues(target, issues) {
+    target.replaceChildren();
+    if (!issues.length) return;
+    const heading = document.createElement('strong');
+    heading.textContent = 'Check your hotel dates';
+    const list = document.createElement('ul');
+    for (const issue of issues) {
+      const line = document.createElement('li');
+      line.textContent = issue;
+      list.append(line);
+    }
+    target.append(heading, list);
+  }
+
   function updateSummary() {
     let total = 0;
     let paid = 0;
@@ -202,8 +280,10 @@
     byId('total').textContent = currency.format(total / 100);
     byId('paid').textContent = currency.format(paid / 100);
     byId('remaining').textContent = currency.format((total - paid) / 100);
-    byId('readiness').textContent = paidCount === trip.items.length
-      ? 'All items paid. You’re ready to go.'
+    const issues = hotelIssues();
+    renderHotelIssues(byId('hotel-check'), issues);
+    byId('readiness').textContent = paidCount === trip.items.length && !issues.length
+      ? 'All items paid. Hotel dates line up.'
       : `${paidCount} of ${trip.items.length} items paid`;
   }
 
@@ -222,10 +302,16 @@
       payment.disabled = state === 'unplanned' || priceInvalid;
     }
 
+    const stayDates = row.querySelector('.stay-dates');
+    if (isHotel(item)) {
+      stayDates.hidden = false;
+    } else {
+      stayDates.remove();
+    }
     let priceInvalid = false;
     for (const input of row.querySelectorAll('[data-field]')) {
       const field = input.dataset.field;
-      input.value = item[field];
+      input.value = item[field] || '';
       input.setAttribute('aria-label', `${item.category} — ${input.parentElement.firstChild.textContent.trim()}`);
       if (field === 'choice') {
         input.placeholder = { Flights: 'Airline, route or flight number', Accommodation: 'Hotel or apartment' }[item.category] || 'Provider or activity';
@@ -247,7 +333,8 @@
             return;
           }
         }
-        if ((field === 'choice' && input.value.trim() !== item.choice.trim()) ||
+        if ((['checkIn', 'checkOut'].includes(field) && input.value !== (item[field] || '')) ||
+            (field === 'choice' && input.value.trim() !== item.choice.trim()) ||
             (field === 'price' && (input.value === '' || cents(input.value) !== cents(item.price)))) {
           item.paid = false;
         }
@@ -280,10 +367,11 @@
     return row;
   }
 
-  const tripFields = ['name', 'departure', 'return'];
+  const tripFields = ['name', 'departure', 'arrival', 'leave', 'return'];
   for (const field of tripFields) {
     byId(field).addEventListener('input', event => {
       trip[field] = event.target.value;
+      updateSummary();
       save();
     });
   }
@@ -295,15 +383,19 @@
     updateSummary();
   }
 
-  renderTrip();
-  byId('add').addEventListener('submit', event => {
-    event.preventDefault();
-    const item = newItem(byId('category').value);
+  function addBooking(category) {
+    const item = newItem(category);
     trip.items.push(item);
     addRow(item).querySelector('[data-field="choice"]').focus();
     updateSummary();
     save();
+  }
+
+  byId('add').addEventListener('submit', event => {
+    event.preventDefault();
+    addBooking(byId('category').value);
   });
+  byId('add-hotel').addEventListener('click', () => addBooking('Extra accommodation'));
 
   function isText(value, maxLength) {
     return typeof value === 'string' && value.length <= maxLength;
@@ -322,7 +414,7 @@
     const backup = JSON.parse(fileContents);
     const data = backup?.trip;
     if (backup?.version !== 1 || !data || !isText(data.name ?? '', 100) ||
-        !validDate(data.departure) || !validDate(data.return) ||
+        !validDate(data.departure) || !validDate(data.arrival) || !validDate(data.leave) || !validDate(data.return) ||
         !Array.isArray(data.items) || data.items.length < 2 ||
         data.items[0]?.category !== 'Flights' || data.items[1]?.category !== 'Accommodation') {
       throw new Error('Invalid trip backup');
@@ -331,15 +423,16 @@
     const items = data.items.map((item, index) => {
       if (!item || !isText(item.category, 80) || !item.category.trim() ||
           !isText(item.choice, 160) || !isText(item.notes, 300) ||
+          !validDate(item.checkIn) || !validDate(item.checkOut) ||
           typeof item.paid !== 'boolean' || typeof item.price !== 'string' ||
           (item.price !== '' && !/^\d{1,9}(?:\.\d{1,2})?$/.test(item.price))) {
         throw new Error('Invalid booking');
       }
-      const { category, choice, notes, price, paid } = item;
-      return { category, choice, notes, price, paid, required: index < 2 };
+      const { category, choice, notes, price, paid, checkIn = '', checkOut = '' } = item;
+      return { category, choice, notes, price, paid, checkIn, checkOut, required: index < 2 };
     });
 
-    return { name: data.name ?? '', departure: data.departure ?? '', return: data.return ?? '', items };
+    return { name: data.name ?? '', departure: data.departure ?? '', arrival: data.arrival ?? '', leave: data.leave ?? '', return: data.return ?? '', items };
   }
 
   byId('import').addEventListener('click', () => byId('trip-file').click());
@@ -357,7 +450,7 @@
       return;
     }
     const hasTrip = tripFields.some(field => trip[field]) ||
-      trip.items.some(item => !item.required || item.choice || item.notes || item.price !== '');
+      trip.items.some(item => !item.required || item.choice || item.notes || item.checkIn || item.checkOut || item.price !== '');
     if (hasTrip && !window.confirm('Replace your current trip with this import?')) return;
     trip = imported;
     renderTrip();
@@ -386,22 +479,38 @@
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
   });
 
+  function formatDate(value) {
+    return printDate.format(new Date(value));
+  }
+
   function preparePrint() {
     byId('print-title').textContent = trip.name?.trim() || 'Trip plan';
     const dates = [];
-    if (trip.departure) dates.push(`Departs ${printDate.format(new Date(trip.departure))}`);
-    if (trip.return) dates.push(`Returns ${printDate.format(new Date(trip.return))}`);
+    if (trip.departure) dates.push(`Departs ${formatDate(trip.departure)}`);
+    if (trip.arrival) dates.push(`Arrives ${formatDate(trip.arrival)} (local)`);
+    if (trip.leave) dates.push(`Leaves destination ${formatDate(trip.leave)} (local)`);
+    if (trip.return) dates.push(`Returns ${formatDate(trip.return)}`);
     byId('print-dates').textContent = dates.join(' · ');
     for (const field of ['total', 'paid', 'remaining', 'readiness']) {
       byId(`print-${field}`).textContent = byId(field).textContent;
     }
 
+    renderHotelIssues(byId('print-hotel-check'), hotelIssues());
     const rows = trip.items.map(item => {
       const row = document.createElement('tr');
       const state = status(item);
       row.insertCell().textContent = item.category;
       const details = row.insertCell();
       details.textContent = item.choice || '—';
+      if (isHotel(item) && (item.checkIn || item.checkOut)) {
+        const dates = document.createElement('span');
+        dates.className = 'print-notes';
+        dates.textContent = [
+          item.checkIn && `Check-in ${formatDate(item.checkIn)}`,
+          item.checkOut && `Checkout ${formatDate(item.checkOut)}`
+        ].filter(Boolean).join(' · ');
+        details.append(dates);
+      }
       if (item.notes) {
         const notes = document.createElement('span');
         notes.className = 'print-notes';
@@ -417,6 +526,7 @@
     byId('print-items').replaceChildren(...rows);
   }
 
+  renderTrip();
   window.addEventListener('beforeprint', preparePrint);
   byId('print').addEventListener('click', () => {
     preparePrint();
