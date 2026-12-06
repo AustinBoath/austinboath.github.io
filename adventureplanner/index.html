@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan flights, accommodation and extras, then tick them off as you pay.">
+  <title>Adventure Planner</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f6f4; color: #202321; font: 1rem/1.45 system-ui, sans-serif; }
+    main { width: min(68rem, calc(100% - 2rem)); margin: 2rem auto 3rem; }
+    a { color: inherit; text-underline-offset: .2em; }
+    h1 { margin: 1rem 0 .2rem; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
+    h2 { margin: 0; font-size: 1.2rem; }
+    p { margin: .35rem 0; }
+    .muted, small { color: #525953; }
+    .trip, .totals, .item, .add { display: grid; gap: .85rem; }
+    .trip { grid-template-columns: 2fr 1fr 1fr; margin: 1.5rem 0 1rem; }
+    label { display: grid; gap: .3rem; font-size: .9rem; font-weight: 600; min-width: 0; }
+    input, select, button { min-height: 2.65rem; border: 1px solid #878e88; border-radius: .3rem; font: inherit; color: inherit; background: white; padding: .45rem .6rem; }
+    input, select { width: 100%; min-width: 0; font-size: 1rem; font-weight: 400; }
+    button { cursor: pointer; }
+    button:hover:not(:disabled) { background: #ecefec; }
+    button:disabled { cursor: default; opacity: .55; }
+    :focus-visible { outline: 2px solid #2458a1; outline-offset: 2px; }
+    .totals { grid-template-columns: repeat(3, 1fr); border-block: 1px solid #cbd0cb; margin: 0; padding: .9rem 0; }
+    .totals dd { margin: .15rem 0 0; font-weight: 750; font-variant-numeric: tabular-nums; }
+    #readiness { margin: .75rem 0 1.5rem; font-weight: 650; }
+    .item { grid-template-columns: minmax(8rem, .9fr) minmax(10rem, 2.2fr) minmax(7rem, .8fr) minmax(8rem, auto); align-items: start; background: white; border: 1px solid #cbd0cb; border-inline-start: .35rem solid var(--stripe); padding: .85rem; margin-top: .65rem; border-radius: .35rem; }
+    .item[data-state="unplanned"] { --stripe: #bd3333; --tint: #fbe7e7; --ink: #812323; }
+    .item[data-state="planned"] { --stripe: #c69300; --tint: #fff1c2; --ink: #654b00; }
+    .item[data-state="paid"] { --stripe: #278548; --tint: #e0f3e5; --ink: #185b30; }
+    .status { display: inline-block; margin-top: .3rem; background: var(--tint); color: var(--ink); padding: .12rem .45rem; border-radius: .25rem; font-size: .85rem; font-weight: 650; }
+    .details { display: grid; gap: .55rem; }
+    .actions { display: grid; gap: .35rem; padding-top: 1.6rem; }
+    .remove { min-height: 2rem; border-color: transparent; text-decoration: underline; font-size: .85rem; }
+    .add { grid-template-columns: minmax(0, 17rem) auto; justify-content: start; align-items: end; margin: 1rem 0; }
+    @media (max-width: 720px) {
+      .trip, .item { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trip label:first-child, .details { grid-column: 1 / -1; }
+      .item header { grid-column: 1 / -1; }
+    }
+    @media print {
+      body, .item { background: white; }
+      nav, .actions, .add, #storage, #instructions { display: none; }
+      .item { grid-template-columns: 1fr 2fr 1fr; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <nav><a href="/">Austin Boath</a></nav>
+  <h1>Adventure Planner</h1>
+  <p id="instructions" class="muted">Enter your choices and prices in AUD. Mark each item paid when it’s sorted.</p>
+
+  <section class="trip" aria-label="Trip details">
+    <label>Trip name <input id="name" maxlength="100" placeholder="e.g. Dubai in January"></label>
+    <label>Departure <input id="departure" type="date"></label>
+    <label>Return <input id="return" type="date"></label>
+  </section>
+
+  <dl class="totals" aria-label="Trip costs in AUD">
+    <div><dt>Entered total</dt><dd id="total"></dd></div>
+    <div><dt>Paid</dt><dd id="paid"></dd></div>
+    <div><dt>Left to pay</dt><dd id="remaining"></dd></div>
+  </dl>
+  <p id="readiness" role="status"></p>
+
+  <section aria-labelledby="bookings">
+    <h2 id="bookings">Bookings</h2>
+    <div id="items"></div>
+    <form class="add" id="add">
+      <label>Add-on
+        <select id="category">
+          <option>Car hire</option><option>Travel insurance</option><option>Airport transfer</option>
+          <option>Activity</option><option>Extra flight</option><option>Extra accommodation</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <button type="submit">Add item</button>
+    </form>
+  </section>
+  <small id="storage" role="status">Saved in this browser.</small>
+</main>
+
+<template id="item-template">
+  <article class="item">
+    <header><h2></h2><span class="status"></span></header>
+    <div class="details">
+      <label>Choice <input data-field="choice" maxlength="160"></label>
+      <label>Booking ref or notes <input data-field="notes" maxlength="300"></label>
+    </div>
+    <label>Price (AUD) <input data-field="price" type="number" min="0" max="999999999.99" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+    <div class="actions">
+      <button class="payment" type="button"></button>
+      <button class="remove" type="button">Remove</button>
+    </div>
+  </article>
+</template>
+
+<script>
+  'use strict';
+
+  const storageKey = 'austinboath.adventureplanner.v1';
+  const byId = id => document.getElementById(id);
+  const currency = new Intl.NumberFormat('en-AU', {
+    style: 'currency', currency: 'AUD', currencyDisplay: 'narrowSymbol'
+  });
+
+  function newItem(category, required = false) {
+    return { category, required, choice: '', notes: '', price: '', paid: false };
+  }
+
+  let trip = { items: [newItem('Flights', true), newItem('Accommodation', true)] };
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(saved?.items) && saved.items.length >= 2) trip = saved;
+  } catch {
+    byId('storage').textContent = 'Saved details could not be loaded.';
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(trip));
+      byId('storage').textContent = 'Saved in this browser.';
+    } catch {
+      byId('storage').textContent = 'Browser storage is unavailable. Changes will be lost when you leave.';
+    }
+  }
+
+  function cents(price) {
+    return Math.round(Number(price) * 100);
+  }
+
+  function status(item) {
+    if (!item.choice.trim() || item.price === '') return 'unplanned';
+    return item.paid ? 'paid' : 'planned';
+  }
+
+  function updateSummary() {
+    let total = 0;
+    let paid = 0;
+    let paidCount = 0;
+    for (const item of trip.items) {
+      const amount = cents(item.price);
+      total += amount;
+      if (status(item) === 'paid') {
+        paid += amount;
+        paidCount++;
+      }
+    }
+    byId('total').textContent = currency.format(total / 100);
+    byId('paid').textContent = currency.format(paid / 100);
+    byId('remaining').textContent = currency.format((total - paid) / 100);
+    byId('readiness').textContent = paidCount === trip.items.length
+      ? 'All items paid. You’re ready to go.'
+      : `${paidCount} of ${trip.items.length} items paid`;
+  }
+
+  function addRow(item) {
+    const row = byId('item-template').content.firstElementChild.cloneNode(true);
+    row.querySelector('h2').textContent = item.category;
+    const payment = row.querySelector('.payment');
+    const remove = row.querySelector('.remove');
+
+    function updateRow() {
+      const state = status(item);
+      row.dataset.state = state;
+      row.querySelector('.status').textContent = {
+        unplanned: 'Unplanned', planned: 'Planned', paid: 'Paid'
+      }[state];
+      payment.textContent = state === 'paid' ? 'Undo paid' : 'Mark paid';
+      payment.setAttribute('aria-label', `${payment.textContent}, ${item.category}`);
+      payment.disabled = state === 'unplanned' || priceInvalid;
+    }
+
+    let priceInvalid = false;
+    for (const input of row.querySelectorAll('[data-field]')) {
+      const field = input.dataset.field;
+      input.value = item[field];
+      input.setAttribute('aria-label', `${item.category} — ${input.parentElement.firstChild.textContent.trim()}`);
+      if (field === 'choice') {
+        input.placeholder = { Flights: 'Airline, route or flight number', Accommodation: 'Hotel or apartment' }[item.category] || 'Provider or activity';
+      }
+      if (field === 'price') {
+        input.addEventListener('blur', () => {
+          if (!priceInvalid) return;
+          input.value = item.price;
+          priceInvalid = false;
+          updateRow();
+        });
+      }
+      input.addEventListener('input', () => {
+        if (field === 'price') {
+          priceInvalid = !input.validity.valid;
+          if (priceInvalid) {
+            input.reportValidity();
+            updateRow();
+            return;
+          }
+        }
+        if ((field === 'choice' && input.value.trim() !== item.choice.trim()) ||
+            (field === 'price' && (input.value === '' || cents(input.value) !== cents(item.price)))) {
+          item.paid = false;
+        }
+        item[field] = input.value;
+        updateRow();
+        updateSummary();
+        save();
+      });
+    }
+
+    payment.addEventListener('click', () => {
+      item.paid = !item.paid;
+      updateRow();
+      updateSummary();
+      save();
+    });
+
+    remove.hidden = item.required;
+    remove.setAttribute('aria-label', `Remove ${item.category}`);
+    remove.addEventListener('click', () => {
+      trip.items.splice(trip.items.indexOf(item), 1);
+      row.remove();
+      updateSummary();
+      save();
+      byId('category').focus();
+    });
+
+    updateRow();
+    byId('items').append(row);
+    return row;
+  }
+
+  for (const field of ['name', 'departure', 'return']) {
+    const input = byId(field);
+    input.value = trip[field] || '';
+    input.addEventListener('input', () => {
+      trip[field] = input.value;
+      save();
+    });
+  }
+
+  trip.items.forEach(addRow);
+  updateSummary();
+  byId('add').addEventListener('submit', event => {
+    event.preventDefault();
+    const item = newItem(byId('category').value);
+    trip.items.push(item);
+    addRow(item).querySelector('[data-field="choice"]').focus();
+    updateSummary();
+    save();
+  });
+</script>
+</body>
+</html>
