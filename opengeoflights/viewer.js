@@ -26,7 +26,7 @@ function groundState(route,elapsed,d,phase){
  return {p,heading,d,phase,taxiDistance:distance,alt:0,speed:route.distance*3600/route.seconds*(1-Math.cos(2*Math.PI*fraction))};
 }
 function fullState(f,now){
- const {p,r}=f.geo||(f.geo=geometry(f.s,f.start));
+ const {p,r}=f.geo||(f.geo=f.s.training?trainingGeometry(f):geometry(f.s,f.start));
  const [out,back]=f.taxi||(f.taxi=[r.dep,r.arr].map((rw,i)=>taxiRoute(rw,f.s.ends[i],hash(aircraftKey(f.s)+f.s.ends[i]),!!i,onboard(f.s).capacity>0)));
  const elapsed=(now-f.start)/1000;
  // Keep the published block times and the scheduled gate turnaround intact.
@@ -43,6 +43,7 @@ function collect(from,to){
 }
 const airportPins=new Map();
 const servedAirports=new Set(schedule.flatMap(s=>s.ends));
+if(tuttlefield>=0)servedAirports.add(tuttlefield);
 function refreshAirportPins(){
  const zoom=map.getZoom(),bounds=map.getBounds().pad(.1);
  const detail=Math.min(1,Math.max(0,(zoom-3)/6));
@@ -98,8 +99,8 @@ get('card').addEventListener('click',event=>{
  if(button)showAirport(Number(button.dataset.airport));
 });
 function selectFlight(f){
- selected=f;setMode('detail');const s=f.s,d=planeDetails(s),g=geometry(s,f.start);f.geo=g;
- get('card').innerHTML='<div class="row"><h1>'+E(s.ident)+'</h1><span class="status" id="phase"></span></div><strong>'+E(s.carrier)+'</strong><small>'+E(s.call)+' · '+E(equipment[s.type][0])+'</small><div class="pair">'+endpoint(f,0)+endpoint(f,1)+'</div><div class="progress-label"><span>Flight progress</span><strong id="progressPct">0%</strong></div><div id="progress" role="progressbar" aria-label="Distance flown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><div id="liveMetrics"></div><section class="ground-ops" id="groundOps"></section><h2>Aircraft</h2><strong>'+E(fleet[s.type].name)+'</strong><div class="fleet-art"><svg viewBox="0 0 320 76" role="img" aria-label="Illustrated aircraft profile"><path d="M20 49 L52 47 L32 17 L45 17 L80 43 L205 42 L235 40 Q252 40 270 48 Q292 55 267 58 L184 61 L140 72 L121 72 L146 60 L65 57 L23 53Z" fill="currentColor"/><path d="M74 48H239" stroke="#b9dcd9" stroke-width="2" stroke-dasharray="4 4"/></svg></div>'+metrics([['Registration',d.registration],['Type code',d.type],['Simulated hex',d.hex],['Engines',d.engine],['Age',d.age],['First flight',d.first],['Registered',d.registered],['Delivered',d.delivered],['Rollout',d.rollout]])+'<details><summary>Flight path</summary><p>'+E(g.r.steps.map(i=>i.name).join(' › '))+'</p></details><p class="muted">Simulated timetable, handling and aircraft records. </p>';
+ selected=f;setMode('detail');const s=f.s,d=planeDetails(s),g=s.training?trainingGeometry(f):geometry(s,f.start);f.geo=g;
+ get('card').innerHTML='<div class="row"><h1>'+E(s.ident)+'</h1><span class="status" id="phase"></span></div><strong>'+E(s.carrier)+'</strong><small>'+E(s.call)+' · '+E(equipment[s.type][0])+(s.training?' · Unscheduled circuit':'')+'</small><div class="pair">'+endpoint(f,0)+endpoint(f,1)+'</div><div class="progress-label"><span>Flight progress</span><strong id="progressPct">0%</strong></div><div id="progress" role="progressbar" aria-label="Distance flown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><div id="liveMetrics"></div><section class="ground-ops" id="groundOps"></section><h2>Aircraft</h2><strong>'+E(fleet[s.type].name)+'</strong><div class="fleet-art"><svg viewBox="0 0 320 76" role="img" aria-label="Illustrated aircraft profile"><path d="M20 49 L52 47 L32 17 L45 17 L80 43 L205 42 L235 40 Q252 40 270 48 Q292 55 267 58 L184 61 L140 72 L121 72 L146 60 L65 57 L23 53Z" fill="currentColor"/><path d="M74 48H239" stroke="#b9dcd9" stroke-width="2" stroke-dasharray="4 4"/></svg></div>'+metrics([['Registration',d.registration],['Type code',d.type],['Simulated hex',d.hex],['Engines',d.engine],['Age',d.age],['First flight',d.first],['Registered',d.registered],['Delivered',d.delivered],['Rollout',d.rollout]])+'<details><summary>Flight path</summary><p>'+E(g.r.steps.map(i=>i.name).join(' › '))+'</p></details><p class="muted">Simulated timetable, handling and aircraft records. </p>';
  routeLine.clearLayers();groundLine.clearLayers();
  f.trail={next:1,tip:null,band:null,remaining:null,color:null,shift:null};
  const here=anchorPoint(fullState(f,Date.now()).p);
@@ -185,12 +186,12 @@ function updateDetail(now){
 }
 function syncMarkers(now){
  const wanted=new Set();
- const candidates=collect(now-DAY,now+15*60000).filter(f=>now<visibleUntil(f));
+ const candidates=[...collect(now-DAY,now+15*60000).filter(f=>now<visibleUntil(f)),...trainingFlights(now)];
  const parked=new Set(candidates.filter(f=>now>=arrival(f)&&rotationFor(f)).map(f=>aircraftKey(f.s)+'|'+f.s.ends[1]));
  for(const f of candidates){
   if(f.start>now&&parked.has(aircraftKey(f.s)+'|'+f.s.ends[0]))continue;
   wanted.add(f.id);if(marks.has(f.id))continue;
-  const marker=L.marker(anchorPoint(airports[f.s.ends[0]].p),{title:f.s.ident,icon:L.divIcon({className:'plane',html:'<span>✈</span>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map);
+  const marker=L.marker(anchorPoint(airports[f.s.ends[0]].p),{title:f.s.ident,icon:L.divIcon({className:f.s.type==='c172'?'plane light-plane':'plane',html:f.s.type==='c172'?'<span><i></i></span>':'<span>✈</span>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map);
   marker.bindTooltip(E(f.s.ident));marker.on('click',()=>selectFlight(f));marks.set(f.id,{f,marker});
  }
  for(const [id,m] of marks)if(!wanted.has(id)){m.marker.remove();marks.delete(id);}
@@ -228,7 +229,7 @@ function refreshLists(){
   attach(get('boardRows'),rows);return;
  }
  const term=get('filter').value.trim().toLowerCase();
- const rows=collect(now-600000,term?now+DAY:now).filter(f=>(term||now<arrival(f))&&[f.s.ident,f.s.carrier,f.s.tail,...f.s.ends.map(airportName)].join(' ').toLowerCase().includes(term)).sort((a,b)=>Math.abs(a.start-now)-Math.abs(b.start-now));
+ const rows=[...collect(now-600000,term?now+DAY:now),...trainingFlights(now)].filter(f=>(term||now<arrival(f))&&[f.s.ident,f.s.carrier,f.s.tail,...f.s.ends.map(airportName)].join(' ').toLowerCase().includes(term)).sort((a,b)=>Math.abs(a.start-now)-Math.abs(b.start-now));
  get('count').textContent=rows.length+(term?' matching flights':' flights in progress');
  const shown=rows.slice(0,limit);get('flightList').innerHTML=shown.map((f,i)=>'<button class="tile" data-row="'+i+'"><strong>'+E(f.s.ident)+'</strong>'+E(f.s.carrier)+'<small>'+E(f.s.ends.map(i=>codeAt(i)||airports[i].n).join(' → '))+' · '+status(f,now)+'</small></button>').join('')+(rows.length>limit?'<button id="more">Show more flights</button>':'');
  attach(get('flightList'),shown);if(get('more'))get('more').onclick=()=>{limit+=50;refreshLists();};
