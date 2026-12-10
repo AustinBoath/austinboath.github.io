@@ -107,7 +107,7 @@ function ticketCard(ticket,bookable){
   const [from,to]=f.s.ends;
   if(i)body.append(element('p','Layover in '+airportName(from)+' · '+duration((f.start-arrive(legs[i-1]))/1000),'ticket-layover'));
   const leg=element('div','','ticket-leg');
-  leg.append(element('strong',f.s.ident+' · '+f.s.carrier),
+  leg.append(element('strong',f.s.ident+' · '+f.s.carrier+' · Flight time '+duration(f.s.seconds)),
     element('p',airportName(from)+' · '+localTime(from,f.start)),
     element('p',airportName(to)+' · '+localTime(to,arrive(f))));
   body.append(leg);
