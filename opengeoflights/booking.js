@@ -113,20 +113,21 @@ function ticketCard(ticket,bookable){
   body.append(leg);
  });
  if(bookable){
-  const button=element('button','Buy fictional ticket','primary');button.type='button';
-  button.onclick=()=>purchase(ticket,button);body.append(button);
- }else card.append(element('p','Booking '+ticket.reference,'ticket-note'));
+  const label=search?.round?(outbound?'Select return':'Select outbound'):'Buy fictional ticket';
+  const button=element('button',label,'primary');button.type='button';
+  button.onclick=()=>search?.round?selectDirection(ticket):purchase(ticket,button);body.append(button);
+ }else if(ticket.reference)card.append(element('p','Booking '+ticket.reference,'ticket-note'));
  return card;
 }
 const walletKey='ogf-tickets-v1';
 function renderWallet(){
  const tickets=localJSON(walletKey,[]);
  get('ticketWallet').hidden=!tickets.length;
- get('savedTickets').replaceChildren(...tickets.map(ticket=>ticketCard(ticket,false)));
+ get('savedTickets').replaceChildren(...tickets.map(ticket=>ticket.returnTrip?roundReceipt(ticket):ticketCard(ticket,false)));
 }
 function purchase(ticket,button){
  if(ticket.legs[0].start<=Date.now()){get('ticketStatus').textContent='This flight has already departed. Search again for a later itinerary.';return;}
- const tickets=localJSON(walletKey,[]),key=ticket.legs.map(f=>f.id).join('|');
+ const tickets=localJSON(walletKey,[]),key=[...ticket.legs,...(ticket.returnTrip?.legs||[])].map(f=>f.id).join('|');
  if(tickets.some(t=>t.key===key)){button.textContent='Already booked';button.disabled=true;return;}
  const reference=hash(key).toString(36).toUpperCase();
  try{localStorage.setItem(walletKey,JSON.stringify([...tickets,{...ticket,key,reference}]));}
@@ -134,30 +135,109 @@ function purchase(ticket,button){
  button.textContent='Booked · '+reference;button.disabled=true;renderWallet();
  get('ticketStatus').textContent='Fictional ticket saved in this browser. No payment was taken.';
 }
-let displayedTickets=[];
+let displayedTickets=[],search=null,outbound=null,calendarStart=0;
+const isoDay=time=>new Date(time).toISOString().slice(0,10);
+const valueDay=id=>Date.parse(get(id).value+'T00:00:00Z');
+const dateFormat=new Intl.DateTimeFormat('en',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
+get('returnDate').value=isoDay(valueDay('travelDate')+7*DAY);
 function renderResults(){
  const sort=get('ticketSort').value,options=[...displayedTickets];
  if(sort==='cheapest')options.sort((a,b)=>a.fare-b.fare||a.minutes-b.minutes);
  if(sort==='earliest')options.sort((a,b)=>a.legs[0].start-b.legs[0].start||a.minutes-b.minutes);
  get('resultsBar').hidden=!options.length;
- get('resultsTitle').textContent='Departing flights'+(options.length?' ('+options.length+')':'');
+ get('resultsTitle').textContent=(outbound?'Returning flights':'Departing flights')+(options.length?' ('+options.length+')':'');
  get('itineraries').replaceChildren(...options.slice(0,12).map(ticket=>ticketCard(ticket,true)));
 }
+function minimumDate(){
+ const now=search.now,earliest=outbound?Math.max(now,arrive(outbound.legs.at(-1))+minLayover):now;
+ const airports=outbound?search.destinations:search.origins;
+ return Math.min(...airports.map(i=>Date.parse(localDate(i,earliest)+'T00:00:00Z')));
+}
+function quotes(day){
+ const direction=outbound?'return':'outbound';
+ const key=direction+':'+day;
+ if(search.cache.has(key))return search.cache.get(key);
+ const results=searchTickets(ticketSchedule,
+  outbound?search.destinations:search.origins,outbound?search.origins:search.destinations,day,
+  outbound?Math.max(search.now,arrive(outbound.legs.at(-1))+minLayover):search.now);
+ search.cache.set(key,results);
+ return results;
+}
+function renderCalendar(){
+ const selected=valueDay(outbound?'returnDate':'travelDate'),min=minimumDate();
+ get('fareCalendar').hidden=false;
+ get('calendarTitle').textContent=outbound?'Return fare calendar':'Departure fare calendar';
+ get('priorWeek').disabled=calendarStart<=min;
+ const days=Array.from({length:7},(_,i)=>{
+  const date=calendarStart+i*DAY,available=date>=min?quotes(date):[];
+  const best=available.reduce((fare,option)=>Math.min(fare,option.fare),Infinity);
+  const button=element('button','','fare-day');
+  button.type='button';button.disabled=!available.length;button.setAttribute('aria-pressed',date===selected);
+  button.append(element('strong',dateFormat.format(date)),element('small',available.length?'From '+fareText(best):'No flights'));
+  button.onclick=()=>{
+   get(outbound?'returnDate':'travelDate').value=isoDay(date);
+   if(!outbound&&valueDay('returnDate')<date)get('returnDate').value=isoDay(date+DAY);
+   showDirection();
+  };
+  return button;
+ });
+ get('fareDays').replaceChildren(...days);
+}
+function showDirection(){
+ const date=valueDay(outbound?'returnDate':'travelDate');
+ displayedTickets=quotes(date);renderResults();renderCalendar();
+ get('ticketStatus').textContent=displayedTickets.length?
+  (outbound?'Choose your return flight.':search.round?'Choose your outbound flight.':'Choose a flight to book.'):'No flights on this date. Try another day in the fare calendar.';
+}
+function roundReceipt(ticket){
+ const container=element('div','','round-receipt');
+ container.append(element('h3','Round trip · '+fareText(ticket.fare)+' total'));
+ for(const [label,part] of [['Outbound',ticket],['Return',ticket.returnTrip]]){
+  container.append(element('strong',label),ticketCard({...part,fare:part.directionFare??part.fare,reference:ticket.reference},false));
+ }
+ return container;
+}
+function selectDirection(ticket){
+ if(!outbound){
+  outbound=ticket;
+  const selection=get('tripSelection'),change=element('button','Change outbound');
+  change.type='button';change.onclick=()=>{outbound=null;selection.hidden=true;selection.replaceChildren();calendarStart=valueDay('travelDate');showDirection();};
+  const first=ticket.legs[0],last=ticket.legs.at(-1);
+  selection.replaceChildren(element('strong','Outbound selected · '+airportName(first.s.ends[0])+' → '+airportName(last.s.ends[1])+' · '+fareText(ticket.fare)),change);
+  selection.hidden=false;
+  for(const key of search.cache.keys())if(key.startsWith('return:'))search.cache.delete(key);
+  calendarStart=Math.max(valueDay('returnDate'),minimumDate());
+  get('returnDate').value=isoDay(calendarStart);
+  showDirection();
+  return;
+ }
+ displayedTickets=[];renderResults();
+ get('fareCalendar').hidden=true;
+ const combined={...outbound,directionFare:outbound.fare,returnTrip:ticket,fare:outbound.fare+ticket.fare};
+ const review=roundReceipt(combined),buy=element('button','Buy fictional round trip','primary'),change=element('button','Change return');
+ buy.type=change.type='button';buy.onclick=()=>purchase(combined,buy);change.onclick=showDirection;
+ review.append(buy,change);get('itineraries').replaceChildren(review);get('ticketStatus').textContent='Review your outbound and return before booking.';
+}
 get('ticketSort').onchange=renderResults;
+get('priorWeek').onclick=()=>{calendarStart=Math.max(minimumDate(),calendarStart-7*DAY);renderCalendar();};
+get('nextWeek').onclick=()=>{calendarStart+=7*DAY;renderCalendar();};
 get('swap').onclick=()=>{
  const from=get('from'),to=get('to');
  [from.value,to.value]=[to.value,from.value];
 };
+get('tripType').onchange=()=>{
+ const one=get('tripType').value==='one';
+ get('returnField').hidden=one;get('returnDate').required=!one;
+};
 get('ticketSearch').onsubmit=e=>{
  e.preventDefault();
- const origins=resolvePlace(get('from').value),destinations=resolvePlace(get('to').value);
- const date=Date.parse(get('travelDate').value+'T00:00:00Z'),now=Date.now();
+ const origins=resolvePlace(get('from').value),destinations=resolvePlace(get('to').value).filter(i=>!origins.includes(i));
+ const date=valueDay('travelDate'),now=Date.now(),round=get('tripType').value==='round';
+ get('fareCalendar').hidden=true;get('tripSelection').hidden=true;outbound=null;
  displayedTickets=[];renderResults();
- if(!origins.length||!destinations.length){get('ticketStatus').textContent='Choose a listed city or airport with scheduled flights.';return;}
- const validDestinations=destinations.filter(i=>!origins.includes(i));
- if(!validDestinations.length){get('ticketStatus').textContent='Choose two different locations.';return;}
- const results=searchTickets(ticketSchedule,origins,validDestinations,date,now);
- get('ticketStatus').textContent=results.length?(results[0].legs.length===1?'Showing nonstop flights.':'No nonstop departures on this date. Showing connections with up to two stops.'):'No available itinerary on this date. Try a different date or airport.';
- displayedTickets=results;renderResults();
+ if(!origins.length||!destinations.length){get('ticketStatus').textContent='Choose two different listed cities or airports.';return;}
+ if(round&&valueDay('returnDate')<date){get('ticketStatus').textContent='The return date must be on or after departure.';return;}
+ search={origins,destinations,now,round,cache:new Map()};
+ calendarStart=Math.max(date,minimumDate());showDirection();
 };
 renderWallet();
