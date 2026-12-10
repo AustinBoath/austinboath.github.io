@@ -109,6 +109,12 @@ const stonesipherRoutes=[
 ];
 deodecaAir.hubs.push(stonesipher);
 deodecaAir.services.push(...stonesipherRoutes.flatMap(route=>hubServices('DA',stonesipher,route,60)));
+const khaiwoon=1366;
+const airKhaiwoon=defaultCarriers.find(c=>c.code==='KH');
+airKhaiwoon.services.push(
+ ...hubServices('KH',khaiwoon,[concordia,7101,'a359',[2130]],120),
+ ...hubServices('KH',khaiwoon,[1376,7103,'a359',[1930]],120)
+);
 function timetable(){
  const rows=carriers().flatMap(c=>c.services.map(s=>({...s,carrier:c.name,call:c.call,ident:c.code+s.number})));
  for(const r of localJSON('ogf-flight-log-v1',[]))rows.push({...r,key:'single-'+r.id,ident:r.id,carrier:r.airline||'Private flight',call:r.id,first:r.start,period:0,tail:'OG-'+r.id,type:r.type});
