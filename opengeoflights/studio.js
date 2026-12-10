@@ -159,3 +159,42 @@ get('leg').onsubmit=e=>{
  if(write({...current,services:other})){list();blankLeg();message('Timetable saved. The flight viewer uses this schedule.');}
 };
 menu();
+
+function sharedSchedule(){
+ const saved=carriers().find(c=>c.id===current.id);
+ if(!saved?.services.length){message('Save an airline with flights before exporting.');return null;}
+ const rows=saved.services.map(s=>[
+  saved.code+s.number,codeAt(s.ends[0])||airports[s.ends[0]].n,codeAt(s.ends[1])||airports[s.ends[1]].n,
+  new Date(s.first).toISOString().slice(0,16).replace('T',' ')+' UTC',
+  s.period===DAY?'Daily':'Every '+s.period/DAY+' days',fleet[s.type].name,s.tail
+ ]);
+ return {name:saved.name,rows};
+}
+const exportHeader=['Flight','Origin','Destination','First departure','Frequency','Aircraft','Registration'];
+function wikiCell(text){
+ return String(text).replace(/[&<>\[\]{}|\n\r]/g,c=>'&#'+c.charCodeAt(0)+';');
+}
+function generateExport(wiki){
+ const schedule=sharedSchedule();
+ if(!schedule)return;
+ const text=wiki?
+  ['== '+wikiCell(schedule.name)+' timetable ==','{| class="wikitable"','! '+exportHeader.join(' !! '),
+   ...schedule.rows.flatMap(row=>['|-','| '+row.map(wikiCell).join(' || ')]),'|}'].join('\n'):
+  ['To: austinboath_ (OGF Discord)','Could you add this '+schedule.name+' timetable to OpenGeoFlights?',
+   exportHeader.join(' | '),...schedule.rows.map(row=>row.join(' | '))].join('\n');
+ get('routeExport').value=text;get('exportPanel').hidden=false;
+ message(wiki?'Wikitext ready. Paste it into the agreed airline timetable page.':
+  'Discord request ready. Copy it into Discord, or download it as a text attachment.');
+}
+get('exportWiki').onclick=()=>generateExport(true);
+get('exportDiscord').onclick=()=>generateExport(false);
+get('copyExport').onclick=async()=>{
+ const field=get('routeExport');
+ try{await navigator.clipboard.writeText(field.value);message('Export copied.');}
+ catch{field.focus();field.select();message('Export selected. Use your browser’s copy command.');}
+};
+get('downloadExport').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([get('routeExport').value],{type:'text/plain;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download='opengeoflights-timetable.txt';link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};

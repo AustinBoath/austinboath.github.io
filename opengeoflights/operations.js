@@ -32,7 +32,10 @@ function carriers(){
   }
  }
  for(const key of Object.keys(localStorage).filter(k=>k.startsWith(studioPrefix))){
-  const c=localJSON(key,null);if(c?.id&&Array.isArray(c.services))list.set(c.id,c);
+  const c=localJSON(key,null);if(!c?.id||!Array.isArray(c.services))continue;
+  const baseline=list.get(c.id);
+  const live=(baseline?.services||[]).filter(s=>s.officialRoute&&!c.services.some(x=>x.ends[0]===s.ends[0]&&x.ends[1]===s.ends[1]));
+  list.set(c.id,{...c,services:[...c.services,...live]});
  }
  return [...list.values()];
 }
@@ -63,7 +66,7 @@ function hubServices(code,hub,[airport,number,type,departures],turn){
  const cycle=Math.ceil((out+turn+back+60)/1440);
  return departures.flatMap((hhmm,i)=>Array.from({length:cycle},(_,day)=>{
   const n=number+2*i,tail='OG-'+code+n+String.fromCharCode(65+day);
-  const minutes=Math.floor(hhmm/100)*60+hhmm%100-airportOffsets[hub];
+  const minutes=Math.floor(hhmm/100)*60+hhmm%100-(airportOffsets[hub]??Math.floor(airports[hub].p[1]/15)*60);
   const first=anchor+day*DAY+minutes*60000;
   return [[n,[hub,airport],out,first],[n+1,[airport,hub],back,first+(out+turn)*60000]]
    .map(([number,ends,minutes,first])=>({number,ends,first,key:tail+'-'+number,type,tail,
