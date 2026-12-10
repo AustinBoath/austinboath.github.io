@@ -123,7 +123,11 @@ const walletKey='ogf-tickets-v1';
 function renderWallet(){
  const tickets=localJSON(walletKey,[]);
  get('ticketWallet').hidden=!tickets.length;
- get('savedTickets').replaceChildren(...tickets.map(ticket=>ticket.returnTrip?roundReceipt(ticket):ticketCard(ticket,false)));
+ get('savedTickets').replaceChildren(...tickets.map(ticket=>{
+  const card=ticket.returnTrip?roundReceipt(ticket):ticketCard(ticket,false);
+  const hotel=element('button','Find hotels at destination');hotel.type='button';hotel.onclick=()=>offerHotels(ticket);
+  card.append(hotel);return card;
+ }));
 }
 function purchase(ticket,button){
  if(ticket.legs[0].start<=Date.now()){get('ticketStatus').textContent='This flight has already departed. Search again for a later itinerary.';return;}
@@ -134,6 +138,7 @@ function purchase(ticket,button){
  catch{get('ticketStatus').textContent='This browser could not save the fictional ticket.';return;}
  button.textContent='Booked · '+reference;button.disabled=true;renderWallet();
  get('ticketStatus').textContent='Fictional ticket saved in this browser. No payment was taken.';
+ offerHotels({...ticket,reference});
 }
 let displayedTickets=[],search=null,outbound=null,calendarStart=0;
 const isoDay=time=>new Date(time).toISOString().slice(0,10);

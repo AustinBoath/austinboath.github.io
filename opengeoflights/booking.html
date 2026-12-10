@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buy flights · OpenGeoFlights</title><link rel="stylesheet" href="ops.css?v=booking28"><link rel="stylesheet" href="booking.css?v=calendar33"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buy flights · OpenGeoFlights</title><link rel="stylesheet" href="ops.css?v=booking28"><link rel="stylesheet" href="booking.css?v=hotels34"></head>
 <body><header><a class="brand" href="./">✈ OpenGeoFlights <small class="brand-version">1.0</small></a><time id="utcClock"></time><nav><a href="./">Live viewer</a></nav></header>
 <main class="booking">
 <div class="booking-intro"><h1>Find flights</h1></div>
@@ -21,7 +21,13 @@
 <section id="tripSelection" class="trip-selection" hidden></section>
 <div class="results-bar" id="resultsBar" hidden><h2 id="resultsTitle">Departing flights</h2><label>Sort by <select id="ticketSort"><option value="fastest">Shortest journey</option><option value="cheapest">Lowest fare</option><option value="earliest">Earliest departure</option></select></label></div>
 <p id="ticketStatus" role="status"></p><section id="itineraries" aria-label="Available itineraries"></section>
+<section id="hotelPanel" class="sheet hotel-panel" hidden aria-labelledby="hotelTitle">
+<h2 id="hotelTitle">Book a hotel</h2><p id="hotelContext"></p>
+<div class="hotel-dates"><label>Check-in<input id="hotelCheckIn" type="date"></label><label>Check-out<input id="hotelCheckOut" type="date"></label></div>
+<p id="hotelStatus" role="status"></p><div id="hotelResults"></div>
+</section>
+<section id="hotelWallet" hidden><h2>Your hotel stays</h2><div id="savedHotels"></div></section>
 <section id="ticketWallet" hidden><h2>Your tickets</h2><div id="savedTickets"></div></section>
 </main>
-<script src="geo.js"></script><script src="airports.js"></script><script src="airport-codes.js"></script><script src="aviation-index.js"></script><script src="weather.js?v=flow30"></script><script src="flight-engine.js?v=wind25"></script><script src="winds.js?v=flow30"></script><script src="simulation.js?v=wind17"></script><script src="rotation-times.js?v=fleet3"></script><script src="airport-offsets.js"></script><script src="operations.js?v=kh24"></script><script src="airport-time.js"></script><script src="ground.js?v=delays27"></script><script src="disruptions.js?v=flow30"></script><script src="booking.js?v=calendar33"></script>
-</body></html>
+<script src="geo.js"></script><script src="airports.js"></script><script src="airport-codes.js"></script><script src="aviation-index.js"></script><script src="weather.js?v=flow30"></script><script src="flight-engine.js?v=wind25"></script><script src="winds.js?v=flow30"></script><script src="simulation.js?v=wind17"></script><script src="rotation-times.js?v=fleet3"></script><script src="airport-offsets.js"></script><script src="operations.js?v=kh24"></script><script src="airport-time.js"></script><script src="ground.js?v=delays27"></script><script src="disruptions.js?v=flow30"></script><script src="booking.js?v=hotels34"></script>
+<script src="hotels.js?v=1"></script></body></html>
