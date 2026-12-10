@@ -16,7 +16,7 @@ const visibleUntil=f=>rotationFor(f)?.start??arrival(f)+600000;
 const times=t=>new Date(t).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
 const anchorPoint=p=>[p[0],p[1]+360*Math.round((map.getCenter().lng-p[1])/360)];
 const arrival=f=>f.start+f.s.seconds*1000;
-function status(f,now){return now<f.start?'Scheduled':now>=arrival(f)?'Landed':'En route';}
+function status(f,now){return now<f.start?(f.start>(f.plannedStart??f.start)?'Delayed':'Scheduled'):now>=arrival(f)?'Landed':'En route';}
 function groundState(route,elapsed,d,phase){
  const fraction=Math.max(0,Math.min(1,elapsed/route.seconds));
  const progress=fraction-Math.sin(2*Math.PI*fraction)/(2*Math.PI);
@@ -38,7 +38,7 @@ function fullState(f,now){
  return flightState(p,r,Math.max(0,Math.min(p.seconds,(elapsed-outTime)*p.seconds/(landing-outTime))));
 }
 function collect(from,to){
- const rows=[];for(const s of schedule)for(const start of occurrences(s,from,to))rows.push({s,start,id:s.key+'@'+start});
+ const rows=[];for(const s of schedule)for(const start of occurrences(s,from-4*3600000,to+20*60000))rows.push(operationalFlight(s,start));
  return rows;
 }
 const airportPins=new Map();
@@ -75,12 +75,13 @@ function showAirport(i){
 }
 function renderAirportWeather(point,now){
  const w=weatherAt(point,now);
- get('airportWeather').textContent=Math.round(w.temperature)+' °C · '+w.condition;
+ const severe=severeWeather(point,now);
+ get('airportWeather').textContent=Math.round(w.temperature)+' °C · '+(severe||w.condition)+(severe?' · Simulated alert':'');
  get('weatherDetails').textContent='Wind '+w.direction+' '+w.wind+' km/h · Gusts '+w.gust+' km/h · '+w.pressure+' hPa';
  const hour=3600000,nextHour=now-now%hour+hour;
  get('hourlyWeather').innerHTML=Array.from({length:24},(_,i)=>{
   const t=nextHour+i*hour,forecast=weatherAt(point,t);
-  return '<tr><td>'+clock(t)+'</td><td>'+Math.round(forecast.temperature)+'°<small>'+forecast.condition+'</small></td><td>'+forecast.direction+' '+forecast.wind+'<small>Gust '+forecast.gust+'</small></td><td>'+forecast.rain.toFixed(1)+'</td></tr>';
+  return '<tr><td>'+clock(t)+'</td><td>'+Math.round(forecast.temperature)+'°<small>'+(severeWeather(point,t)||forecast.condition)+'</small></td><td>'+forecast.direction+' '+forecast.wind+'<small>Gust '+forecast.gust+'</small></td><td>'+forecast.rain.toFixed(1)+'</td></tr>';
  }).join('');
 }
 function setMode(m){
@@ -91,8 +92,8 @@ function setMode(m){
 }
 function metrics(rows){return '<dl class="metrics">'+rows.map(([k,v])=>'<div><dt>'+E(k)+'</dt><dd>'+E(v)+'</dd></div>').join('')+'</dl>';}
 function endpoint(f,idx){
- const i=f.s.ends[idx],h=handling(f.s,idx);
- return '<div><small>'+['Departure','Arrival'][idx]+'</small><button type="button" class="airport-link" data-airport="'+i+'" aria-label="Show '+E(airports[i].n)+' on map"><b>'+E(codeAt(i)||'—')+'</b><span>'+E(airports[i].n)+'</span></button><small>'+E(airportPlaces[i]?.[1]||airports[i].city)+'</small><p>'+times(idx?arrival(f):f.start)+' UTC</p><small>'+times(airportTime(i,idx?arrival(f):f.start))+' local · '+zoneLabel(i)+'</small><small>Terminal '+h.terminal+' · Gate '+h.gate+(idx?' · Belt '+h.belt:'')+'</small></div>';
+ const i=f.s.ends[idx],h=handling(f.s,idx),timing=timingLabel(f,idx),plan=idx?f.plannedEnd:f.plannedStart;
+ return '<div><small>'+['Departure','Arrival'][idx]+'</small><button type="button" class="airport-link" data-airport="'+i+'" aria-label="Show '+E(airports[i].n)+' on map"><b>'+E(codeAt(i)||'—')+'</b><span>'+E(airports[i].n)+'</span></button><small>'+E(airportPlaces[i]?.[1]||airports[i].city)+'</small><p>'+times(idx?arrival(f):f.start)+' UTC</p><small>'+times(airportTime(i,idx?arrival(f):f.start))+' local · '+zoneLabel(i)+'</small>'+(timing?'<small><strong>'+timing+'</strong> · Scheduled '+clock(airportTime(i,plan))+' local</small>':'')+'<small>Terminal '+h.terminal+' · Gate '+h.gate+(idx?' · Belt '+h.belt:'')+'</small></div>';
 }
 get('card').addEventListener('click',event=>{
  const button=event.target.closest('button[data-airport]');
@@ -100,7 +101,7 @@ get('card').addEventListener('click',event=>{
 });
 function selectFlight(f){
  selected=f;setMode('detail');const s=f.s,d=planeDetails(s),g=s.training?trainingGeometry(f):geometry(s,f.start);f.geo=g;
- get('card').innerHTML='<div class="row"><h1>'+E(s.ident)+'</h1><span class="status" id="phase"></span></div>'+(s.training?'':'<strong>'+E(s.carrier)+'</strong>')+'<small>'+E(s.call?s.call+' · ':'')+E(equipment[s.type][0])+(s.training?(s.night?' · Unscheduled night IFR training':' · Unscheduled circuit'):'')+'</small><div class="pair">'+endpoint(f,0)+endpoint(f,1)+'</div><div class="progress-label"><span>Flight progress</span><strong id="progressPct">0%</strong></div><div id="progress" role="progressbar" aria-label="Distance flown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><div id="liveMetrics"></div><section class="ground-ops" id="groundOps"></section><h2>Aircraft</h2><strong>'+E(fleet[s.type].name)+'</strong><div class="fleet-art"><svg viewBox="0 0 320 76" role="img" aria-label="Illustrated aircraft profile"><path d="M20 49 L52 47 L32 17 L45 17 L80 43 L205 42 L235 40 Q252 40 270 48 Q292 55 267 58 L184 61 L140 72 L121 72 L146 60 L65 57 L23 53Z" fill="currentColor"/><path d="M74 48H239" stroke="#b9dcd9" stroke-width="2" stroke-dasharray="4 4"/></svg></div>'+metrics([['Registration',d.registration],['Type code',d.type],['Simulated hex',d.hex],['Engines',d.engine],['Age',d.age],['First flight',d.first],['Registered',d.registered],['Delivered',d.delivered],['Rollout',d.rollout]])+'<details><summary>Flight path</summary><p>'+E(g.r.steps.map(i=>i.name).join(' › '))+'</p></details><p class="muted">Simulated timetable, handling and aircraft records. </p>';
+ get('card').innerHTML='<div class="row"><h1>'+E(s.ident)+'</h1><span class="status" id="phase"></span></div>'+(s.training?'':'<strong>'+E(s.carrier)+'</strong>')+'<small>'+E(s.call?s.call+' · ':'')+E(equipment[s.type][0])+(s.training?(s.night?' · Unscheduled night IFR training':' · Unscheduled circuit'):'')+'</small><div class="pair">'+endpoint(f,0)+endpoint(f,1)+'</div>'+(s.training||!f.reason?'':'<p class="muted">'+E(f.reason)+'</p>')+'<div class="progress-label"><span>Flight progress</span><strong id="progressPct">0%</strong></div><div id="progress" role="progressbar" aria-label="Distance flown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><div id="liveMetrics"></div><section class="ground-ops" id="groundOps"></section><h2>Aircraft</h2><strong>'+E(fleet[s.type].name)+'</strong><div class="fleet-art"><svg viewBox="0 0 320 76" role="img" aria-label="Illustrated aircraft profile"><path d="M20 49 L52 47 L32 17 L45 17 L80 43 L205 42 L235 40 Q252 40 270 48 Q292 55 267 58 L184 61 L140 72 L121 72 L146 60 L65 57 L23 53Z" fill="currentColor"/><path d="M74 48H239" stroke="#b9dcd9" stroke-width="2" stroke-dasharray="4 4"/></svg></div>'+metrics([['Registration',d.registration],['Type code',d.type],['Simulated hex',d.hex],['Engines',d.engine],['Age',d.age],['First flight',d.first],['Registered',d.registered],['Delivered',d.delivered],['Rollout',d.rollout]])+'<details><summary>Flight path</summary><p>'+E(g.r.steps.map(i=>i.name).join(' › '))+'</p></details><p class="muted">Simulated timetable, handling and aircraft records. </p>';
  routeLine.clearLayers();groundLine.clearLayers();
  f.trail={next:1,tip:null,band:null,remaining:null,color:null,shift:null};
  const here=anchorPoint(fullState(f,Date.now()).p);
@@ -186,7 +187,7 @@ function updateDetail(now){
 }
 function syncMarkers(now){
  const wanted=new Set();
- const candidates=[...collect(now-DAY,now+15*60000).filter(f=>now<visibleUntil(f)),...trainingFlights(now)];
+ const candidates=[...collect(now-DAY,now+15*60000).filter(f=>now<visibleUntil(f)&&f.start<=now+15*60000),...trainingFlights(now)];
  const parked=new Set(candidates.filter(f=>now>=arrival(f)&&rotationFor(f)).map(f=>aircraftKey(f.s)+'|'+f.s.ends[1]));
  for(const f of candidates){
   if(f.start>now&&parked.has(aircraftKey(f.s)+'|'+f.s.ends[0]))continue;
@@ -224,11 +225,11 @@ function refreshLists(){
   const rows=collect(now-2*3600000,now+DAY).filter(f=>f.s.ends[dir]===boardId&&time(f)>=now-2*3600000&&time(f)<=now+DAY).sort((a,b)=>time(a)-time(b));
   get('boardClock').textContent=times(airportTime(boardId,now))+' local · '+zoneLabel(boardId)+' · Previous 2 h and next 24 h';
   get('deps').setAttribute('aria-pressed',!dir);get('arrs').setAttribute('aria-pressed',!!dir);
-  get('boardRows').innerHTML=rows.length?'<table><thead><tr><th>Local / UTC</th><th>Flight / '+(dir?'From':'To')+'</th><th>Status</th><th>'+(dir?'Belt':'Gate')+'</th></tr></thead><tbody>'+rows.map((f,i)=>'<tr><td>'+clock(airportTime(boardId,time(f)))+'<small>'+clock(time(f))+' UTC</small></td><td><button data-row="'+i+'">'+E(f.s.ident)+'</button><small>'+E(airportName(f.s.ends[1-dir]))+'</small></td><td>'+status(f,now)+'</td><td>'+handling(f.s,dir)[dir?'belt':'gate']+'</td></tr>').join('')+'</tbody></table>':'<p>No flights in this window.</p>';
+  get('boardRows').innerHTML=rows.length?'<table><thead><tr><th>Local / UTC</th><th>Flight / '+(dir?'From':'To')+'</th><th>Status</th><th>'+(dir?'Belt':'Gate')+'</th></tr></thead><tbody>'+rows.map((f,i)=>'<tr><td>'+clock(airportTime(boardId,time(f)))+'<small>'+clock(time(f))+' UTC</small></td><td><button data-row="'+i+'">'+E(f.s.ident)+'</button><small>'+E(airportName(f.s.ends[1-dir]))+'</small></td><td>'+status(f,now)+(timingLabel(f,dir)?'<small>'+timingLabel(f,dir)+'</small>':'')+'</td><td>'+handling(f.s,dir)[dir?'belt':'gate']+'</td></tr>').join('')+'</tbody></table>':'<p>No flights in this window.</p>';
   attach(get('boardRows'),rows);return;
  }
  const term=get('filter').value.trim().toLowerCase();
- const rows=[...collect(now-600000,term?now+DAY:now),...trainingFlights(now)].filter(f=>(term||now<arrival(f))&&[f.s.ident,f.s.carrier,f.s.tail,...f.s.ends.map(airportName)].join(' ').toLowerCase().includes(term)).sort((a,b)=>Math.abs(a.start-now)-Math.abs(b.start-now));
+ const rows=[...collect(now-600000,term?now+DAY:now),...trainingFlights(now)].filter(f=>(term?f.start<=now+DAY:f.start<=now&&now<arrival(f))&&[f.s.ident,f.s.carrier,f.s.tail,...f.s.ends.map(airportName)].join(' ').toLowerCase().includes(term)).sort((a,b)=>Math.abs(a.start-now)-Math.abs(b.start-now));
  get('count').textContent=rows.length+(term?' matching flights':' flights in progress');
  const shown=rows.slice(0,limit);get('flightList').innerHTML=shown.map((f,i)=>'<button class="tile" data-row="'+i+'"><strong>'+E(f.s.ident)+'</strong>'+(f.s.training?(f.s.night?'Night IFR training':'Circuit training'):E(f.s.carrier))+'<small>'+E(f.s.ends.map(i=>codeAt(i)||airports[i].n).join(' → '))+' · '+status(f,now)+'</small></button>').join('')+(rows.length>limit?'<button id="more">Show more flights</button>':'');
  attach(get('flightList'),shown);if(get('more'))get('more').onclick=()=>{limit+=50;refreshLists();};

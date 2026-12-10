@@ -79,11 +79,11 @@ function taxiRoute(runway,airportIndex,standIndex,inbound,passenger){
 }
 function rotationFor(f){
  if('rotation' in f)return f.rotation;
- const landed=arrival(f),airport=f.s.ends[1];
+ const airport=f.s.ends[1],plannedEnd=f.plannedEnd??arrival(f);
  const next=(byAircraft.get(aircraftKey(f.s))||[]).flatMap(s=>
-  s.ends[0]===airport?occurrences(s,landed,landed+DAY).filter(t=>t>=landed).map(start=>({s,start})):[])
+  s.ends[0]===airport?occurrences(s,plannedEnd,plannedEnd+DAY).filter(t=>t>=plannedEnd).map(t=>operationalFlight(s,t)):[])
   .sort((a,b)=>a.start-b.start)[0];
- return f.rotation=next||null;
+ return f.rotation=next&&next.start>=arrival(f)?next:null;
 }
 function aircraftKey(s){return s.carrier+'|'+s.tail;}
 function onboard(s){
