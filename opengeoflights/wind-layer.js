@@ -1,27 +1,91 @@
-// Use the same surface wind snapshot as the active runway selector.
-const windToggle=document.getElementById('showWind');
-const windPane=map.createPane('surfaceWind');
-windPane.style.zIndex=350;
-windPane.style.pointerEvents='none';
-const windLayer=L.layerGroup();
-function drawWind(){
- if(!windToggle.checked)return;
- windLayer.clearLayers();
- const time=runwayWindTime(Date.now()),size=map.getSize();
- for(let y=55;y<size.y-25;y+=96){
-  for(let x=48;x<size.x-25;x+=96){
-   const point=map.containerPointToLatLng([x,y]);
-   const w=weatherAt([point.lat,point.lng],time);
-   const heading=(Math.round(w.windFrom)+180)%360;
-   const icon=L.divIcon({className:'surface-wind',iconSize:[44,38],iconAnchor:[22,19],
-    html:'<span style="transform:rotate('+heading+'deg)">'+(w.wind<2?'•':'↑')+'</span><small>'+w.wind+'</small>'});
-   L.marker(point,{pane:'surfaceWind',icon,interactive:false,keyboard:false}).addTo(windLayer);
-  }
+// Render a sampled surface-wind field and advect particles through it.
+const windToggle=document.getElementById('showWind'),windLegend=document.getElementById('windLegend');
+const windCanvases=['wind-colours','wind-particles'].map(name=>{
+ const canvas=document.createElement('canvas');
+ canvas.className='surface-flow '+name;canvas.hidden=true;canvas.setAttribute('aria-hidden','true');
+ map.getContainer().append(canvas);return canvas;
+});
+const [windColours,windParticles]=windCanvases,windCtx=windParticles.getContext('2d');
+const windStops=[[0,38,87,156],[20,39,154,126],[40,203,174,47],[65,218,105,50],[100,167,61,133],[145,218,117,209],[220,251,213,242]];
+let windGrid,windFrame=0,windPrevious=0,windTimer=0,windMoving=false,windPoints=[];
+function windColour(speed){
+ const i=windStops.findIndex(stop=>speed<=stop[0]);
+ if(i<=0)return i===0?windStops[0].slice(1):windStops.at(-1).slice(1);
+ const a=windStops[i-1],b=windStops[i],mix=(speed-a[0])/(b[0]-a[0]);
+ return a.slice(1).map((v,j)=>Math.round(v+mix*(b[j+1]-v)));
+}
+function resetWindPoint(point,width,height){
+ point.x=Math.random()*width;point.y=Math.random()*height;point.life=40+Math.random()*110;
+}
+function sampleWindMap(){
+ if(!windToggle.checked||windMoving)return;
+ const {x:width,y:height}=map.getSize();
+ if(!width||!height)return;
+ const cols=Math.max(3,Math.ceil(width/15)+1),rows=Math.max(3,Math.ceil(height/15)+1),field=[];
+ const time=Date.now(),storms=activeCyclones(time);
+ const resized=windParticles.width!==width||windParticles.height!==height||!windGrid;
+ windColours.width=cols;windColours.height=rows;
+ const ctx=windColours.getContext('2d'),image=ctx.createImageData(cols,rows);
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+  const point=map.containerPointToLatLng([i*width/(cols-1),j*height/(rows-1)]);
+  const {east,north}=surfaceWind([point.lat,point.lng],time,storms);
+  field.push([east,-north]);
+  const rgb=windColour(Math.hypot(east,north)),k=4*(j*cols+i);
+  image.data.set([...rgb,114],k);
  }
+ ctx.putImageData(image,0,0);
+ windGrid={width,height,cols,rows,field};
+ if(resized){
+  windParticles.width=width;windParticles.height=height;
+  const count=Math.min(1700,Math.max(200,Math.round(width*height/680)));
+  windPoints=Array.from({length:count},()=>{const point={};resetWindPoint(point,width,height);return point;});
+ }
+ windCanvases.forEach(canvas=>canvas.hidden=false);
+}
+function windVector(x,y,{width,height,cols,rows,field}){
+ const gx=x/width*(cols-1),gy=y/height*(rows-1),i=Math.min(cols-2,Math.floor(gx)),j=Math.min(rows-2,Math.floor(gy));
+ const tx=gx-i,ty=gy-j,k=j*cols+i;
+ return field[k].map((a,n)=>{
+  const top=a+(field[k+1][n]-a)*tx,b=field[k+cols][n],bottom=b+(field[k+cols+1][n]-b)*tx;
+  return top+(bottom-top)*ty;
+ });
+}
+function animateWind(time){
+ if(!windToggle.checked)return;
+ const dt=windPrevious?Math.min(2,(time-windPrevious)/16.67):1;
+ windPrevious=time;
+ if(windGrid&&!windMoving){
+  const {width,height}=windGrid;
+  windCtx.globalCompositeOperation='destination-out';
+  windCtx.fillStyle='rgba(0,0,0,.10)';windCtx.fillRect(0,0,width,height);
+  windCtx.globalCompositeOperation='source-over';
+  windCtx.strokeStyle='rgba(245,252,255,.50)';windCtx.lineWidth=.85;windCtx.beginPath();
+  for(const p of windPoints){
+   if(p.life--<=0||p.x<0||p.x>=width||p.y<0||p.y>=height){resetWindPoint(p,width,height);continue;}
+   const [x,y]=windVector(p.x,p.y,windGrid),scale=dt*.12/(1+Math.hypot(x,y)/85);
+   windCtx.moveTo(p.x,p.y);p.x+=x*scale;p.y+=y*scale;windCtx.lineTo(p.x,p.y);
+  }
+  windCtx.stroke();
+ }
+ windFrame=requestAnimationFrame(animateWind);
+}
+function startWind(){
+ sampleWindMap();windPrevious=0;
+ windFrame=requestAnimationFrame(animateWind);
+ windTimer=setInterval(sampleWindMap,20000);
+}
+function stopWind(){
+ cancelAnimationFrame(windFrame);clearInterval(windTimer);
+ windCanvases.forEach(canvas=>canvas.hidden=true);windGrid=null;
 }
 windToggle.addEventListener('change',()=>{
- if(windToggle.checked){windLayer.addTo(map);drawWind();}
- else{windLayer.remove();windLayer.clearLayers();}
+ windLegend.hidden=!windToggle.checked;
+ if(windToggle.checked)startWind();else stopWind();
 });
-map.on('moveend resize',drawWind);
-setInterval(drawWind,60000);
+map.on('movestart zoomstart',()=>{
+ windMoving=true;windCanvases.forEach(canvas=>canvas.hidden=true);
+});
+map.on('moveend zoomend resize',()=>{
+ windMoving=false;windGrid=null;sampleWindMap();
+});
+if(windToggle.checked){windLegend.hidden=false;startWind();}

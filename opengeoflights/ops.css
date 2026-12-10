@@ -39,8 +39,10 @@
 
 .light-plane span{height:28px;display:grid;place-items:center;color:#a7edff;filter:drop-shadow(0 0 1px #153344)}.light-plane span i{display:block;width:24px;height:20px;background:currentColor;clip-path:polygon(0 44%,13% 42%,19% 44%,31% 43%,30% 3%,42% 3%,50% 42%,75% 44%,81% 27%,90% 27%,88% 45%,100% 47%,100% 53%,88% 55%,90% 73%,81% 73%,75% 56%,50% 58%,42% 97%,30% 97%,31% 57%,19% 56%,13% 58%,0 56%);transform:rotate(180deg)}.light-plane.selected span{color:#ff941c}
 
-.surface-wind{display:grid;justify-items:center;align-content:center;color:#145771;text-shadow:0 0 3px #fff,0 0 2px #fff;font-weight:750;pointer-events:none}
-.surface-wind span{display:block;font-size:24px;line-height:24px}
-.surface-wind small{color:inherit;font-size:11px;line-height:13px}
-
 .brand-version{display:inline;font:500 10px system-ui,sans-serif;opacity:.72;vertical-align:middle}
+
+.surface-flow{position:absolute;inset:0;width:100%;height:100%;z-index:350;pointer-events:none}
+.surface-flow[hidden]{display:none}
+.wind-particles{z-index:351}
+#windLegend{margin-top:5px}
+.wind-scale{height:6px;border-radius:4px;margin:3px 0;background:linear-gradient(90deg,#26579c,#279a7e,#cbae2f,#da6932,#a73d85)}

@@ -22,5 +22,6 @@ function windAt([lat, lon], alt, time) {
                            / (2 * ((JET_ALT_MAX - JET_ALT_MIN) / 2) ** 2));
   const u = westerly + JET_PEAK * latTerm * altTerm * coriolis;   // + = towards east
   const v = trade * (lat < 0 ? -1 : 1);                            // slight meridional drift
-  return [u, v];   // km/h, Earth-fixed frame
+  const surface=surfaceWind([lat,lon],time),blend=Math.exp(-Math.max(0,alt)/2800);
+  return [u*(1-blend)+surface.east*blend, v*(1-blend)+surface.north*blend];   // km/h, Earth-fixed frame
 }

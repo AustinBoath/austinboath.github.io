@@ -1,6 +1,7 @@
 // Simulated regional weather and flight variance, shared across viewers.
 const minuteMs=60000;
 function severeWeather(point,time){
+ if(surfaceWind(point,time).cyclone)return 'Tropical cyclone';
  const [lat,lon]=point,band=Math.floor((lat+90)/4),sector=Math.floor((((lon+180)%360+360)%360)/5);
  const window=Math.floor(time/(4*3600000));
  const seed=hash('weather:'+band+':'+sector+':'+window);
