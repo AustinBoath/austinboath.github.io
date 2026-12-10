@@ -1,9 +1,12 @@
 // Render a sampled surface-wind field and advect particles through it.
 const windToggle=document.getElementById('showWind'),windLegend=document.getElementById('windLegend');
+const flowPane=map.createPane('surfaceFlow');
+flowPane.style.zIndex=350;
+flowPane.style.pointerEvents='none';
 const windCanvases=['wind-colours','wind-particles'].map(name=>{
  const canvas=document.createElement('canvas');
  canvas.className='surface-flow '+name;canvas.hidden=true;canvas.setAttribute('aria-hidden','true');
- map.getContainer().append(canvas);return canvas;
+ flowPane.append(canvas);return canvas;
 });
 const [windColours,windParticles]=windCanvases,windCtx=windParticles.getContext('2d');
 const windStops=[[0,38,87,156],[20,39,154,126],[40,203,174,47],[65,218,105,50],[100,167,61,133],[145,218,117,209],[220,251,213,242]];
@@ -21,6 +24,11 @@ function sampleWindMap(){
  if(!windToggle.checked||windMoving)return;
  const {x:width,y:height}=map.getSize();
  if(!width||!height)return;
+ L.DomUtil.setPosition(flowPane,map.containerPointToLayerPoint([0,0]));
+ for(const canvas of windCanvases){
+  canvas.style.width=width+'px';
+  canvas.style.height=height+'px';
+ }
  const cols=Math.max(3,Math.ceil(width/15)+1),rows=Math.max(3,Math.ceil(height/15)+1),field=[];
  const time=Date.now(),storms=activeCyclones(time);
  const resized=windParticles.width!==width||windParticles.height!==height||!windGrid;
