@@ -36,7 +36,6 @@
  .studio-grid .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-.atc-launch{display:inline-block;text-decoration:none;margin-bottom:4px}
 
 .light-plane span{height:28px;display:grid;place-items:center;color:#a7edff;filter:drop-shadow(0 0 1px #153344)}.light-plane span i{display:block;width:24px;height:20px;background:currentColor;clip-path:polygon(0 44%,13% 42%,19% 44%,31% 43%,30% 3%,42% 3%,50% 42%,75% 44%,81% 27%,90% 27%,88% 45%,100% 47%,100% 53%,88% 55%,90% 73%,81% 73%,75% 56%,50% 58%,42% 97%,30% 97%,31% 57%,19% 56%,13% 58%,0 56%);transform:rotate(180deg)}.light-plane.selected span{color:#ff941c}
 

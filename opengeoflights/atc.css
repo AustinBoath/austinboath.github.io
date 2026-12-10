@@ -1,9 +1,0 @@
-.atc{max-width:1150px;margin:auto;padding:16px}
-.atc-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(235px,1fr);gap:12px;align-items:start}
-.atc-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:10px}
-.atc-toolbar button{margin-left:auto}
-#radar{display:block;width:100%;border-radius:10px;background:#102c34}
-.atc-queue{margin:0}.atc-queue h2{margin:0}
-#queue button{display:block;width:100%;min-height:44px;text-align:left;margin:.4rem 0}
-#queue button:disabled{opacity:.58;cursor:default}
-@media(max-width:720px){.atc-grid{grid-template-columns:minmax(0,1fr)}}
