@@ -73,12 +73,12 @@ function directions(a){
     return {p,q,h,id:i+'-'+j,label,km:km(p,q)};
   }));
 }
+const runwayWindTime=time=>Math.floor(time/10800000)*10800000;
 function choose(a,time=Date.now()){
   const concordia=a.c==='DCO';
   const directionsAtAirport=directions(a);
   const allowed=concordia?directionsAtAirport.filter(r=>r.label==='02'||r.label==='20'):directionsAtAirport;
-  const sample=Math.floor(time/10800000)*10800000;
-  const wind=weatherAt(a.p,sample);
+  const wind=weatherAt(a.p,runwayWindTime(time));
   const angle=runway=>Math.abs(wrap(runway.h-wind.windFrom));
   const longest=Math.max(0,...allowed.map(r=>r.km));
   return allowed.filter(r=>r.km>=longest*.8).sort((x,y)=>angle(x)-angle(y)||y.km-x.km)[0];
