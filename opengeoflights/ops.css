@@ -42,3 +42,5 @@
 .surface-wind{display:grid;justify-items:center;align-content:center;color:#145771;text-shadow:0 0 3px #fff,0 0 2px #fff;font-weight:750;pointer-events:none}
 .surface-wind span{display:block;font-size:24px;line-height:24px}
 .surface-wind small{color:inherit;font-size:11px;line-height:13px}
+
+.brand-version{display:inline;font:500 10px system-ui,sans-serif;opacity:.72;vertical-align:middle}

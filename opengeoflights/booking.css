@@ -1,0 +1,6 @@
+.booking{width:min(940px,100%);margin:auto;padding:20px}
+.ticket-search{display:grid;grid-template-columns:1fr 1fr minmax(145px,.6fr) auto;gap:12px;align-items:end}
+.ticket-card{padding:16px}.ticket-card h2{margin:0}.ticket-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ticket-leg{padding:10px 0;border-top:1px solid #dce7e3}.ticket-layover{margin:0;padding:6px 10px;background:#e7f0ed;border-radius:5px}
+.ticket-leg p,.ticket-card p{margin:5px 0}.ticket-fare{font-size:18px}.ticket-note{font-size:13px;color:#4a6468}
+@media(max-width:680px){.booking{padding:12px}.ticket-search{grid-template-columns:1fr 1fr}.ticket-search button{align-self:end}}
