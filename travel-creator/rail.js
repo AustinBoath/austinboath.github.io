@@ -9,6 +9,15 @@ export const stations = [
   'Lawrence', 'Santa Clara', 'College Park', 'San Jose Diridon'
 ];
 
+export const bartRedStations = [
+  'Richmond', 'El Cerrito del Norte', 'El Cerrito Plaza', 'North Berkeley',
+  'Downtown Berkeley', 'Ashby', 'MacArthur', '19th St/Oakland',
+  '12th St/Oakland City Center', 'West Oakland', 'Embarcadero', 'Montgomery St',
+  'Powell St', 'Civic Center/UN Plaza', '16th St Mission', '24th St Mission',
+  'Glen Park', 'Balboa Park', 'Daly City', 'Colma', 'South San Francisco',
+  'San Bruno', 'San Francisco International Airport (SFO)', 'Millbrae'
+];
+
 export function railJourney(names, from, to) {
   const ordered = names.slice(Math.min(from,to), Math.max(from,to)+1);
   return from > to ? ordered.reverse() : ordered;

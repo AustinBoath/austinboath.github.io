@@ -23,7 +23,7 @@
   </div>
   <div id="stops"></div>
   <div id="rail-tools" hidden>
-    <label>Line<select id="rail-line"><option value="caltrain">Caltrain · San Francisco–San Jose</option><option value="custom">Custom line</option></select></label>
+    <label>Line<select id="rail-line"><option value="caltrain">Caltrain · San Francisco–San Jose</option><option value="bart-red">BART Red Line · Richmond–Millbrae via SFO</option><option value="custom">Custom line</option></select></label>
     <div id="rail-custom" hidden>
       <label>Line name<input id="rail-name" maxlength="70" value="Custom line"></label>
       <label>Stations, one per line<textarea id="rail-stations" rows="5" maxlength="3000"></textarea></label>
@@ -41,7 +41,7 @@
   <label>Format<select id="format"><option value="landscape">16:9 YouTube</option><option value="vertical">9:16 Shorts</option><option value="square">1:1 Square</option></select></label></div>
   <div class="pair"><label>Marker<select id="marker"><option value="auto">Match route</option><option value="plane">Plane</option><option value="car">Car</option><option value="pin">Pin</option><option value="image" disabled>Custom image</option></select></label>
   <label class="file-caption">Custom marker<span class="file-button">Upload image<input type="file" id="marker-file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></span></label></div>
-  <div class="pair"><label>Duration<select id="duration"><option>4</option><option selected>6</option><option>8</option><option>12</option><option>20</option><option>30</option></select></label><label>Route colour<input id="accent" type="color" value="#ffb768"></label></div>
+  <div class="pair"><label>Duration<select id="duration"><option>4</option><option selected>6</option><option>8</option><option>12</option><option>20</option><option>30</option></select></label><label id="accent-field">Route colour<input id="accent" type="color" value="#ffb768"></label><label id="bart-accent-field" hidden>Route colour<input id="bart-accent" type="color" value="#ed332b"></label></div>
   <details id="rail-style" hidden><summary>Rail styling and animation</summary>
     <div class="pair"><label>Background<select id="rail-background"><option value="map">Map style</option><option value="green">Green screen</option></select></label>
     <label>Track style<select id="rail-track-style"><option value="solid">Solid</option><option value="dashed">Dashed</option></select></label></div>
@@ -70,7 +70,7 @@
   <div class="export"><p id="status" role="status"></p><div class="export-actions"><button type="button" id="png">↓ PNG frame</button><button class="primary" type="button" id="video">↓ Export video</button></div></div>
 </section>
 </div>
-<footer>Map and city data <a href="https://www.naturalearthdata.com/">Natural Earth</a> · Airports <a href="https://ourairports.com/data/">OurAirports</a> · Road routing <a href="https://project-osrm.org/">OSRM</a> / <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Rail station order <a href="https://www.caltrain.com/media/36351/download?inline=#page=1">Caltrain</a></footer>
+<footer>Map and city data <a href="https://www.naturalearthdata.com/">Natural Earth</a> · Airports <a href="https://ourairports.com/data/">OurAirports</a> · Road routing <a href="https://project-osrm.org/">OSRM</a> / <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Rail station order <a href="https://www.caltrain.com/media/36351/download?inline=#page=1">Caltrain</a> / <a href="https://www.bart.gov/schedules/pdfs">BART</a></footer>
 </main>
 </body>
 </html>

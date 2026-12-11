@@ -1,6 +1,6 @@
 import {clamp, flightPath, makeRoute, parseCoordinates, positionAt} from './geometry.js';
 import {createRenderer} from './renderer.js';
-import {drawRail, railJourney, stations} from './rail.js';
+import {bartRedStations, drawRail, railJourney, stations} from './rail.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('map');
@@ -186,6 +186,7 @@ function setMode(mode) {
   const rail = mode === 'rail';
   for (const id of ['rail-tools','rail-key-field','rail-style']) $(id).hidden = !rail;
   for (const id of ['camera-field','zoom-field','generate']) $(id).hidden = rail;
+  setAccentField(rail && $('rail-line').value === 'bart-red');
   $('labels-caption').textContent = rail ? 'Show station labels' : 'Show map labels and distance';
   for (const option of $('marker').options) option.hidden = rail && !['auto','image'].includes(option.value);
   if ($('marker').selectedOptions[0].hidden) $('marker').value = 'auto';
@@ -392,7 +393,8 @@ function render() {
   if (state.mode === 'rail') {
     drawRail(canvas,journey,position,{
       ...appearance,
-      lineName:$('rail-line').value === 'custom' ? customRail.name : '',
+      lineName:$('rail-line').value === 'bart-red' ? 'BART Red Line' : $('rail-line').value === 'custom' ? customRail.name : '',
+      accent:$('rail-line').value === 'bart-red' ? $('bart-accent').value : appearance.accent,
       green:$('rail-background').value === 'green',
       trackStyle:$('rail-track-style').value,
       trackWidth:Number($('rail-width').value),
@@ -407,7 +409,7 @@ function render() {
 }
 
 for (const id of ['theme','format','marker','duration','accent','title','camera','zoom','labels',
-  'rail-background','rail-track-style','rail-width','rail-track-colour','rail-shape','rail-size','rail-animation','rail-captions']) {
+  'bart-accent','rail-background','rail-track-style','rail-width','rail-track-colour','rail-shape','rail-size','rail-animation','rail-captions']) {
   $(id).addEventListener('input',() => { stopPlayback(); render(); });
 }
 
@@ -554,19 +556,33 @@ function startRail(changed = 'rail-from') {
   render();
 }
 
-function setRailStations(names) {
+function setAccentField(bart) {
+  $('accent-field').hidden = bart;
+  $('bart-accent-field').hidden = !bart;
+}
+
+function setRailStations(names, first = 0) {
   railStations = names;
   for (const id of ['rail-from','rail-to']) fillStations($(id),names);
+  $('rail-from').value = String(first);
   $('rail-to').value = String(names.length-1);
 }
 
 for (const id of ['rail-from','rail-to']) $(id).onchange = () => startRail(id);
 setRailStations(stations);
 $('rail-stations').value = stations.join('\n');
-$('rail-line').onchange = () => {
-  const custom = $('rail-line').value === 'custom';
+function selectRailLine(line) {
+  const custom = line === 'custom';
+  const bart = line === 'bart-red';
+  $('rail-line').value = line;
   $('rail-custom').hidden = !custom;
-  setRailStations(custom ? customRail.stations : stations);
+  setAccentField(bart);
+  if (bart) setRailStations(bartRedStations,bartRedStations.indexOf('Embarcadero'));
+  else setRailStations(custom ? customRail.stations : stations);
+}
+
+$('rail-line').onchange = event => {
+  selectRailLine(event.target.value);
   startRail();
 };
 $('rail-apply').onclick = () => {
@@ -597,4 +613,6 @@ $('rail-key').onchange = event => {
   event.target.value = '';
 };
 
-setMode(new URLSearchParams(location.search).get('mode') === 'rail' ? 'rail' : 'flight');
+const params = new URLSearchParams(location.search);
+if (params.get('mode') === 'rail' && params.get('line') === 'bart-red') selectRailLine('bart-red');
+setMode(params.get('mode') === 'rail' ? 'rail' : 'flight');
