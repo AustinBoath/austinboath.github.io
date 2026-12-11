@@ -6,8 +6,11 @@ const themes = {
   paper: {water:'#b6d0d0', land:'#e4d8b6', border:'#ad9f86', grid:'#647d79', text:'#252f2b', halo:'#f1e7cf', shade:'#e9dec5'}
 };
 
+const planeShape = 'M 0 -17 Q 3 -17 3 -11 L 3 -4 L 16 5 L 16 8 L 3 5 L 3 11 L 8 15 L 8 17 L 0 15 L -8 17 L -8 15 L -3 11 L -3 5 L -16 8 L -16 5 L -3 -4 L -3 -11 Q -3 -17 0 -17 Z';
+export const planePath = new Path2D(planeShape);
+
 const symbols = {
-  plane: 'M 0 -17 Q 3 -17 3 -11 L 3 -4 L 16 5 L 16 8 L 3 5 L 3 11 L 8 15 L 8 17 L 0 15 L -8 17 L -8 15 L -3 11 L -3 5 L -16 8 L -16 5 L -3 -4 L -3 -11 Q -3 -17 0 -17 Z',
+  plane: planeShape,
   car: 'M -11 9 L -11 -4 L -7 -13 Q 0 -16 7 -13 L 11 -4 L 11 9 L 8 13 L -8 13 Z M -7 -4 L 7 -4 L 5 -9 L -5 -9 Z M -7 4 L -7 7 L 7 7 L 7 4 Z',
   pin: 'M 0 15 C -5 8 -12 2 -12 -5 A 12 12 0 1 1 12 -5 C 12 2 5 8 0 15 Z M 4 -5 A 4 4 0 1 1 -4 -5 A 4 4 0 1 1 4 -5 Z'
 };

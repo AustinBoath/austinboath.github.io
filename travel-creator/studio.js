@@ -1,3 +1,4 @@
+import {drawFlightHud, flightHudFrame} from './flight-hud.js';
 import {clamp, flightPath, makeRoute, parseCoordinates, positionAt} from './geometry.js';
 import {createRenderer} from './renderer.js';
 import {bartRedStations, drawRail, railJourney, stations} from './rail.js';
@@ -184,12 +185,24 @@ function setMode(mode) {
   $('generate').firstChild.textContent = mode === 'pin' ? 'Place marker ' : 'Build route ';
   $('stops').replaceChildren();
   const rail = mode === 'rail';
+  const hud = mode === 'hud';
   for (const id of ['rail-tools','rail-key-field','rail-style','rail-layout-fields']) $(id).hidden = !rail;
-  for (const id of ['camera-field','zoom-field','generate']) $(id).hidden = rail;
+  for (const id of ['camera-field','zoom-field']) $(id).hidden = rail;
+  $('hud-tools').hidden = !hud;
+  $('generate').hidden = rail || hud;
+  $('png').disabled = false;
+  for (const id of ['theme-field','marker-fields','duration-field','title-field','advanced-fields','timeline','video']) $(id).hidden = hud;
   setAccentField(rail && $('rail-line').value === 'bart-red');
   $('labels-caption').textContent = rail ? 'Show station labels' : 'Show map labels and distance';
   for (const option of $('marker').options) option.hidden = rail && !['auto','image'].includes(option.value);
   if ($('marker').selectedOptions[0].hidden) $('marker').value = 'auto';
+  if (hud) {
+    stopPlayback();
+    routeMode = 'hud';
+    routeNotice = '';
+    render();
+    return;
+  }
   if (rail) {
     startRail();
     return;
@@ -229,7 +242,7 @@ async function roadPath(points, signal) {
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (state.mode === 'rail') return;
+  if (state.mode === 'rail' || state.mode === 'hud') return;
   routeRequest?.abort();
   const controller = new AbortController();
   routeRequest = controller;
@@ -376,13 +389,17 @@ function routeProgress(time) {
 
 const duration = () => Number($('duration').value);
 function render() {
-  if (state.mode !== 'rail' && !route) return;
+  if (state.mode !== 'rail' && state.mode !== 'hud' && !route) return;
   const [w,h] = dimensions[$('format').value];
   if (canvas.width !== w || canvas.height !== h) {
     canvas.width = w;
     canvas.height = h;
   }
   $('resolution').textContent = `${w} × ${h}`;
+  if (state.mode === 'hud') {
+    renderFlightHud();
+    return;
+  }
   $('scrub').value = Math.round(progress*1000);
   $('time').value = `${(progress*duration()).toFixed(1)} / ${duration()} s`;
   const appearance = {
@@ -414,6 +431,30 @@ for (const id of ['theme','format','marker','duration','accent','title','camera'
   'bart-accent','rail-background','rail-track-style','rail-width','rail-track-colour','rail-shape','rail-size','rail-animation','rail-captions','rail-readout']) {
   $(id).addEventListener('input',() => { stopPlayback(); render(); });
 }
+
+function renderFlightHud() {
+  const departureOffset = $('hud-departure-offset').value;
+  const arrivalOffset = $('hud-arrival-offset').value;
+  const clockOffsets = {departure:departureOffset,arrival:arrivalOffset,custom:$('hud-frame-offset').value};
+  const frame = flightHudFrame(
+    [$('hud-departure').valueAsNumber,departureOffset],
+    [$('hud-arrival').valueAsNumber,arrivalOffset],
+    [$('hud-frame').valueAsNumber,clockOffsets[$('hud-clock').value]]
+  );
+  drawFlightHud(canvas,frame,{
+    accent:$('accent').value,
+    from:$('hud-from').value.trim(),
+    to:$('hud-to').value.trim(),
+    green:$('hud-background').value === 'green'
+  });
+  $('png').disabled = frame.progress === undefined;
+  report(frame.message);
+}
+
+$('hud-tools').addEventListener('input',() => {
+  $('hud-frame-offset-field').hidden = $('hud-clock').value !== 'custom';
+  render();
+});
 
 $('rail-layout').addEventListener('input',() => {
   $('rail-readout-field').hidden = $('rail-layout').value !== 'compact';
@@ -629,4 +670,4 @@ if (params.get('mode') === 'rail') {
     $('rail-readout-field').hidden = false;
   }
 }
-setMode(params.get('mode') === 'rail' ? 'rail' : 'flight');
+setMode(['rail','hud'].includes(params.get('mode')) ? params.get('mode') : 'flight');

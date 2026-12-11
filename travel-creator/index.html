@@ -17,11 +17,29 @@
   <h2>Route</h2>
   <div class="segments" aria-label="Route type">
     <button type="button" data-mode="flight" aria-pressed="true">✈ Flight</button>
+    <button type="button" data-mode="hud" aria-pressed="false">Flight HUD</button>
     <button type="button" data-mode="drive" aria-pressed="false">◈ Drive</button>
     <button type="button" data-mode="rail" aria-pressed="false">Rail</button>
     <button type="button" data-mode="pin" aria-pressed="false">◎ Pin</button>
   </div>
   <div id="stops"></div>
+  <div id="hud-tools" hidden>
+    <div class="hud-time">
+      <label>Departure date and time<input id="hud-departure" type="datetime-local"></label>
+      <label>UTC offset<input id="hud-departure-offset" type="text" value="+00:00" maxlength="6" aria-describedby="hud-offset-help"></label>
+    </div>
+    <div class="hud-time">
+      <label>Arrival date and time<input id="hud-arrival" type="datetime-local"></label>
+      <label>UTC offset<input id="hud-arrival-offset" type="text" value="+00:00" maxlength="6" aria-describedby="hud-offset-help"></label>
+    </div>
+    <p id="hud-offset-help" class="field-note">Use the offset for each local clock, such as +10:30. If all three times use the same clock, both offsets can stay at +00:00.</p>
+    <label>Date and time shown in footage<input id="hud-frame" type="datetime-local"></label>
+    <label>Footage clock<select id="hud-clock"><option value="departure">Departure time zone</option><option value="arrival">Arrival time zone</option><option value="custom">Custom UTC offset</option></select></label>
+    <label id="hud-frame-offset-field" hidden>Footage UTC offset<input id="hud-frame-offset" type="text" value="+00:00" maxlength="6"></label>
+    <div class="pair"><label>From label<input id="hud-from" type="text" maxlength="28" placeholder="Departure"></label>
+    <label>To label<input id="hud-to" type="text" maxlength="28" placeholder="Arrival"></label></div>
+    <label>HUD background<select id="hud-background"><option value="transparent">Transparent</option><option value="green">Green screen</option></select></label>
+  </div>
   <div id="rail-tools" hidden>
     <label>Line<select id="rail-line"><option value="caltrain">Caltrain · San Francisco–San Jose</option><option value="bart-red">BART Red Line · Richmond–Millbrae via SFO</option><option value="custom">Custom line</option></select></label>
     <div id="rail-custom" hidden>
@@ -37,11 +55,11 @@
   <div id="drive-tools" hidden><button type="button" id="add-stop">+ Add stop</button> <label class="file-button">Import GPX<input type="file" id="gpx" accept=".gpx,application/gpx+xml"></label></div>
   <button class="generate" id="generate" type="submit">Build route <span aria-hidden="true">→</span></button>
   <section class="appearance"><h2>Appearance</h2>
-  <div class="pair"><label>Map style<select id="theme"><option value="atlas">Atlas</option><option value="night">Night</option><option value="paper">Paper</option></select></label>
+  <div class="pair"><label id="theme-field">Map style<select id="theme"><option value="atlas">Atlas</option><option value="night">Night</option><option value="paper">Paper</option></select></label>
   <label>Format<select id="format"><option value="landscape">16:9 YouTube</option><option value="vertical">9:16 Shorts</option><option value="square">1:1 Square</option></select></label></div>
-  <div class="pair"><label>Marker<select id="marker"><option value="auto">Match route</option><option value="plane">Plane</option><option value="car">Car</option><option value="pin">Pin</option><option value="image" disabled>Custom image</option></select></label>
+  <div id="marker-fields" class="pair"><label>Marker<select id="marker"><option value="auto">Match route</option><option value="plane">Plane</option><option value="car">Car</option><option value="pin">Pin</option><option value="image" disabled>Custom image</option></select></label>
   <label class="file-caption">Custom marker<span class="file-button">Upload image<input type="file" id="marker-file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></span></label></div>
-  <div class="pair"><label>Duration<select id="duration"><option>4</option><option selected>6</option><option>8</option><option>12</option><option>20</option><option>30</option></select></label><label id="accent-field">Route colour<input id="accent" type="color" value="#ffb768"></label><label id="bart-accent-field" hidden>Route colour<input id="bart-accent" type="color" value="#ed332b"></label></div>
+  <div class="pair"><label id="duration-field">Duration<select id="duration"><option>4</option><option selected>6</option><option>8</option><option>12</option><option>20</option><option>30</option></select></label><label id="accent-field">Route colour<input id="accent" type="color" value="#ffb768"></label><label id="bart-accent-field" hidden>Route colour<input id="bart-accent" type="color" value="#ed332b"></label></div>
   <div id="rail-layout-fields" hidden>
     <label>Rail layout<select id="rail-layout"><option value="full">Full diagram</option><option value="compact">Compact top strip</option></select></label>
     <label id="rail-readout-field" class="check" hidden><input id="rail-readout" type="checkbox"> Show current or next station</label>
@@ -56,8 +74,8 @@
     <label>Station animation<select id="rail-animation"><option value="highlight">Highlight as you pass</option><option value="pulse">Pulse on approach and arrival</option><option value="reveal">Reveal as you arrive</option><option value="static">Static stations</option></select></label>
     <label class="check"><input id="rail-captions" type="checkbox" checked> Show title and next station</label>
   </details>
-  <label>On-screen title<input id="title" type="text" maxlength="70" placeholder="Optional"></label></section>
-  <details><summary>Advanced</summary>
+  <label id="title-field">On-screen title<input id="title" type="text" maxlength="70" placeholder="Optional"></label></section>
+  <details id="advanced-fields"><summary>Advanced</summary>
     <label id="camera-field">Camera<select id="camera"><option value="fit">Fit entire route</option><option value="follow">Follow marker</option></select></label>
     <label id="zoom-field">Zoom<input id="zoom" type="range" min="50" max="250" value="100"></label>
     <label class="check"><input id="labels" type="checkbox" checked> <span id="labels-caption">Show map labels and distance</span></label>
@@ -70,7 +88,7 @@
 <section class="workspace" aria-label="Preview and export">
   <div class="workspace-bar"><h2>Preview</h2><span id="resolution"></span></div>
   <div class="stage"><canvas id="map" width="1920" height="1080" aria-label="Travel map animation preview"></canvas></div>
-  <div class="timeline"><button id="play" type="button" aria-label="Play preview">▸</button><input id="scrub" type="range" min="0" max="1000" value="220" aria-label="Timeline"><output id="time" for="scrub"></output></div>
+  <div id="timeline" class="timeline"><button id="play" type="button" aria-label="Play preview">▸</button><input id="scrub" type="range" min="0" max="1000" value="220" aria-label="Timeline"><output id="time" for="scrub"></output></div>
   <div class="export"><p id="status" role="status"></p><div class="export-actions"><button type="button" id="png">↓ PNG frame</button><button class="primary" type="button" id="video">↓ Export video</button></div></div>
 </section>
 </div>
