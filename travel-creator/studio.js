@@ -184,7 +184,7 @@ function setMode(mode) {
   $('generate').firstChild.textContent = mode === 'pin' ? 'Place marker ' : 'Build route ';
   $('stops').replaceChildren();
   const rail = mode === 'rail';
-  for (const id of ['rail-tools','rail-key-field','rail-style']) $(id).hidden = !rail;
+  for (const id of ['rail-tools','rail-key-field','rail-style','rail-layout-fields']) $(id).hidden = !rail;
   for (const id of ['camera-field','zoom-field','generate']) $(id).hidden = rail;
   setAccentField(rail && $('rail-line').value === 'bart-red');
   $('labels-caption').textContent = rail ? 'Show station labels' : 'Show map labels and distance';
@@ -402,16 +402,24 @@ function render() {
       stationShape:$('rail-shape').value,
       stationSize:Number($('rail-size').value),
       stationAnimation:$('rail-animation').value,
-      captions:$('rail-captions').checked
+      captions:$('rail-captions').checked,
+      compact:$('rail-layout').value === 'compact',
+      compactReadout:$('rail-readout').checked
     });
   }
   else renderer.draw(appearance,positionAt(route,position));
 }
 
 for (const id of ['theme','format','marker','duration','accent','title','camera','zoom','labels',
-  'bart-accent','rail-background','rail-track-style','rail-width','rail-track-colour','rail-shape','rail-size','rail-animation','rail-captions']) {
+  'bart-accent','rail-background','rail-track-style','rail-width','rail-track-colour','rail-shape','rail-size','rail-animation','rail-captions','rail-readout']) {
   $(id).addEventListener('input',() => { stopPlayback(); render(); });
 }
+
+$('rail-layout').addEventListener('input',() => {
+  $('rail-readout-field').hidden = $('rail-layout').value !== 'compact';
+  stopPlayback();
+  render();
+});
 
 function stopPlayback() {
   cancelAnimationFrame(raf);
@@ -614,5 +622,11 @@ $('rail-key').onchange = event => {
 };
 
 const params = new URLSearchParams(location.search);
-if (params.get('mode') === 'rail' && params.get('line') === 'bart-red') selectRailLine('bart-red');
+if (params.get('mode') === 'rail') {
+  if (params.get('line') === 'bart-red') selectRailLine('bart-red');
+  if (params.get('layout') === 'compact') {
+    $('rail-layout').value = 'compact';
+    $('rail-readout-field').hidden = false;
+  }
+}
 setMode(params.get('mode') === 'rail' ? 'rail' : 'flight');

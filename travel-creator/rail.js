@@ -34,11 +34,13 @@ export function drawRail(canvas, journey, progress, state) {
   const {width:w,height:h} = canvas;
   const palette = state.green ? palettes.night : palettes[state.theme];
   const unit = Math.min(w,h)/1080;
-  const portrait = h >= w;
+  const portrait = h >= w && !state.compact;
+  const diagramScale = state.compact ? .62 : 1;
+  const railUnit = unit*diagramScale;
   const span = journey.length - 1;
-  const spread = Math.min(portrait ? h*.72 : w*.83, span*135*unit);
+  const spread = state.compact ? w-96*unit : Math.min(portrait ? h*.72 : w*.83, span*135*unit);
   const centreX = portrait ? w*.26 : w*.5;
-  const centreY = h*.53;
+  const centreY = state.compact ? 39*unit : h*.53;
   const point = index => {
     const offset = (index/span-.5)*spread;
     return portrait ? [centreX,centreY+offset] : [centreX+offset,centreY];
@@ -63,13 +65,13 @@ export function drawRail(canvas, journey, progress, state) {
   ctx.textBaseline = 'middle';
   ctx.fillStyle = state.green ? '#00ff00' : palette.bg;
   ctx.fillRect(0,0,w,h);
-  if (!state.green) {
+  if (!state.green && !state.compact) {
     for (let x = 0; x < w; x += 68*unit) line([x,0],[x,h],palette.grid,1);
     for (let y = 0; y < h; y += 68*unit) line([0,y],[w,y],palette.grid,1);
   }
 
   const margin = 58*unit;
-  if (state.captions) {
+  if (state.captions && !state.compact) {
     const header = state.title || state.lineName || (portrait ? 'Caltrain' : 'Caltrain · Peninsula Corridor');
     if (!state.lineName) text('SAN FRANCISCO BAY AREA',margin,55*unit,19,palette.muted,750,w-2*margin);
     text(header,margin,106*unit,50,palette.text,750,w-2*margin);
@@ -79,13 +81,36 @@ export function drawRail(canvas, journey, progress, state) {
   const index = progress*span;
   const position = point(index);
   if (state.trackStyle === 'dashed') {
-    const dash = Math.max(state.trackWidth*1.6,18)*unit;
+    const dash = Math.max(state.trackWidth*1.6,18)*railUnit;
     ctx.setLineDash([dash,dash]);
   }
-  line(point(0),point(span),state.trackColour,state.trackWidth);
-  if (index > 0) line(point(0),position,state.accent,state.trackWidth);
+  line(point(0),point(span),state.trackColour,state.trackWidth*diagramScale);
+  if (index > 0) line(point(0),position,state.accent,state.trackWidth*diagramScale);
   ctx.setLineDash([]);
   const labelSize = portrait ? Math.min(29, spread/span/unit*.62) : Math.min(25,spread/span/unit*.34);
+  const compactLabels = new Map();
+  if (state.compact && state.labels) {
+    const size = 17;
+    const maxWidth = Math.min(190*unit,w*.24);
+    const labelWidth = (name,weight) => {
+      ctx.font = `${weight} ${size*unit}px system-ui, sans-serif`;
+      return Math.min(ctx.measureText(name).width,maxWidth);
+    };
+    const [left] = point(0);
+    const [right] = point(span);
+    const rightLimit = right-labelWidth(journey[span],770)-12*unit;
+    let occupied = left+labelWidth(journey[0],770)+12*unit;
+    compactLabels.set(0,{x:left,align:'left'});
+    compactLabels.set(span,{x:right,align:'right'});
+    for (let i = 1; i < span; i++) {
+      const [x] = point(i);
+      const width = labelWidth(journey[i],600);
+      if (x-width/2 >= occupied && x+width/2 <= rightLimit) {
+        compactLabels.set(i,{x,align:'center'});
+        occupied = x+width/2+12*unit;
+      }
+    }
+  }
   journey.forEach((name,i) => {
     const [x,y] = point(i);
     const terminal = i === 0 || i === span;
@@ -93,13 +118,13 @@ export function drawRail(canvas, journey, progress, state) {
     if (state.stationAnimation === 'reveal' && !visited && !terminal) return;
     const lit = visited && state.stationAnimation !== 'static';
     const pulse = state.stationAnimation === 'pulse' ? Math.max(0,1-Math.abs(i-index)/.65) : 0;
-    const radius = (state.stationSize + (terminal ? 3 : 0))*unit;
+    const radius = (state.stationSize + (terminal ? 3 : 0))*railUnit;
     if (pulse > 0) {
       ctx.globalAlpha = .8*pulse;
       ctx.strokeStyle = state.accent;
       ctx.lineWidth = 3*unit;
       ctx.beginPath();
-      ctx.arc(x,y,Math.max(31*unit,radius+10*unit)+10*unit*pulse,0,Math.PI*2);
+      ctx.arc(x,y,Math.max(31*railUnit,radius+10*railUnit)+10*railUnit*pulse,0,Math.PI*2);
       ctx.stroke();
       ctx.globalAlpha = 1;
     }
@@ -120,6 +145,14 @@ export function drawRail(canvas, journey, progress, state) {
     }
     ctx.fill();
     ctx.stroke();
+    if (state.compact) {
+      const label = compactLabels.get(i);
+      if (label) {
+        ctx.textAlign = label.align;
+        text(name,label.x,72*unit,17,palette.text,terminal ? 770 : 600,Math.min(190*unit,w*.24));
+      }
+      return;
+    }
     if (!state.labels && !terminal) return;
     if (portrait) {
       text(name,x+34*unit,y,labelSize,palette.text,terminal ? 770 : 600,w-x-65*unit);
@@ -136,7 +169,7 @@ export function drawRail(canvas, journey, progress, state) {
 
   const [x,y] = position;
   ctx.translate(x,y);
-  ctx.scale(unit,unit);
+  ctx.scale(railUnit,railUnit);
   ctx.fillStyle = palette.bg;
   ctx.strokeStyle = state.accent;
   ctx.lineWidth = 4;
@@ -168,7 +201,7 @@ export function drawRail(canvas, journey, progress, state) {
   }
   ctx.restore();
 
-  if (!state.captions || !state.labels) return;
+  if (!(state.compact ? state.compactReadout : state.captions && state.labels)) return;
   const previous = Math.floor(index);
   const atStation = Math.abs(index-Math.round(index)) < .025;
   const status = atStation ? 'AT STATION' : 'NEXT STATION';
@@ -176,7 +209,11 @@ export function drawRail(canvas, journey, progress, state) {
   ctx.save();
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
-  text(status,margin,h-92*unit,17,palette.muted,750,w-2*margin);
-  text(name,margin,h-54*unit,37,palette.text,750,w-2*margin);
+  if (state.compact) {
+    text(`${atStation ? 'At' : 'Next'} · ${name}`,48*unit,99*unit,17,palette.text,700,w-96*unit);
+  } else {
+    text(status,margin,h-92*unit,17,palette.muted,750,w-2*margin);
+    text(name,margin,h-54*unit,37,palette.text,750,w-2*margin);
+  }
   ctx.restore();
 }

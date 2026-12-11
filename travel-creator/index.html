@@ -42,6 +42,10 @@
   <div class="pair"><label>Marker<select id="marker"><option value="auto">Match route</option><option value="plane">Plane</option><option value="car">Car</option><option value="pin">Pin</option><option value="image" disabled>Custom image</option></select></label>
   <label class="file-caption">Custom marker<span class="file-button">Upload image<input type="file" id="marker-file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></span></label></div>
   <div class="pair"><label>Duration<select id="duration"><option>4</option><option selected>6</option><option>8</option><option>12</option><option>20</option><option>30</option></select></label><label id="accent-field">Route colour<input id="accent" type="color" value="#ffb768"></label><label id="bart-accent-field" hidden>Route colour<input id="bart-accent" type="color" value="#ed332b"></label></div>
+  <div id="rail-layout-fields" hidden>
+    <label>Rail layout<select id="rail-layout"><option value="full">Full diagram</option><option value="compact">Compact top strip</option></select></label>
+    <label id="rail-readout-field" class="check" hidden><input id="rail-readout" type="checkbox"> Show current or next station</label>
+  </div>
   <details id="rail-style" hidden><summary>Rail styling and animation</summary>
     <div class="pair"><label>Background<select id="rail-background"><option value="map">Map style</option><option value="green">Green screen</option></select></label>
     <label>Track style<select id="rail-track-style"><option value="solid">Solid</option><option value="dashed">Dashed</option></select></label></div>
