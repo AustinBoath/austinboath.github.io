@@ -19,6 +19,8 @@ const builtRoutes = new Map();
 const keys = new Map();
 let route;
 let journey;
+let railStations = stations;
+let customRail = {name:'Custom line',stations:[...stations]};
 let routeMode;
 let routeRequest;
 let airports = [];
@@ -182,7 +184,7 @@ function setMode(mode) {
   $('generate').firstChild.textContent = mode === 'pin' ? 'Place marker ' : 'Build route ';
   $('stops').replaceChildren();
   const rail = mode === 'rail';
-  for (const id of ['rail-tools','rail-key-field']) $(id).hidden = !rail;
+  for (const id of ['rail-tools','rail-key-field','rail-style']) $(id).hidden = !rail;
   for (const id of ['camera-field','zoom-field','generate']) $(id).hidden = rail;
   $('labels-caption').textContent = rail ? 'Show station labels' : 'Show map labels and distance';
   for (const option of $('marker').options) option.hidden = rail && !['auto','image'].includes(option.value);
@@ -387,11 +389,25 @@ function render() {
     zoom:Number($('zoom').value)/100, accent:$('accent').value, labels:$('labels').checked, title:$('title').value.trim()
   };
   const position = routeProgress(progress);
-  if (state.mode === 'rail') drawRail(canvas,journey,position,appearance);
+  if (state.mode === 'rail') {
+    drawRail(canvas,journey,position,{
+      ...appearance,
+      lineName:$('rail-line').value === 'custom' ? customRail.name : '',
+      green:$('rail-background').value === 'green',
+      trackStyle:$('rail-track-style').value,
+      trackWidth:Number($('rail-width').value),
+      trackColour:$('rail-track-colour').value,
+      stationShape:$('rail-shape').value,
+      stationSize:Number($('rail-size').value),
+      stationAnimation:$('rail-animation').value,
+      captions:$('rail-captions').checked
+    });
+  }
   else renderer.draw(appearance,positionAt(route,position));
 }
 
-for (const id of ['theme','format','marker','duration','accent','title','camera','zoom','labels']) {
+for (const id of ['theme','format','marker','duration','accent','title','camera','zoom','labels',
+  'rail-background','rail-track-style','rail-width','rail-track-colour','rail-shape','rail-size','rail-animation','rail-captions']) {
   $(id).addEventListener('input',() => { stopPlayback(); render(); });
 }
 
@@ -446,7 +462,7 @@ $('video').onclick = async () => {
   if (document.hidden) return;
   stopPlayback();
   const previous = progress;
-  const disabled = [ ...form.querySelectorAll('button,input,select'), $('play'),$('scrub'),$('png'),$('video') ].filter(element => !element.disabled);
+  const disabled = [ ...form.querySelectorAll('button,input,select,textarea'), $('play'),$('scrub'),$('png'),$('video') ].filter(element => !element.disabled);
   disabled.forEach(element => { element.disabled = true; });
   exporting = true;
   let stream;
@@ -527,22 +543,42 @@ function startRail(changed = 'rail-from') {
   const to = $('rail-to');
   if (from.value === to.value) {
     const other = changed === 'rail-to' ? from : to;
-    other.value = from.value === '0' ? String(stations.length-1) : '0';
+    other.value = from.value === '0' ? String(railStations.length-1) : '0';
   }
-  journey = railJourney(Number(from.value),Number(to.value));
+  journey = railJourney(railStations,Number(from.value),Number(to.value));
   routeMode = 'rail';
-  routeNotice = 'Caltrain corridor diagram. Trains may skip stations.';
+  routeNotice = $('rail-line').value === 'caltrain' ? 'Caltrain corridor diagram. Trains may skip stations.' : '';
   progress = 0;
   for (const id of ['rail-jump','rail-key']) fillStations($(id),journey,'Select a station');
   report();
   render();
 }
 
-for (const id of ['rail-from','rail-to']) {
-  fillStations($(id),stations);
-  $(id).onchange = () => startRail(id);
+function setRailStations(names) {
+  railStations = names;
+  for (const id of ['rail-from','rail-to']) fillStations($(id),names);
+  $('rail-to').value = String(names.length-1);
 }
-$('rail-to').value = String(stations.length-1);
+
+for (const id of ['rail-from','rail-to']) $(id).onchange = () => startRail(id);
+setRailStations(stations);
+$('rail-stations').value = stations.join('\n');
+$('rail-line').onchange = () => {
+  const custom = $('rail-line').value === 'custom';
+  $('rail-custom').hidden = !custom;
+  setRailStations(custom ? customRail.stations : stations);
+  startRail();
+};
+$('rail-apply').onclick = () => {
+  const names = $('rail-stations').value.split(/\r?\n/).map(name => name.trim()).filter(Boolean);
+  if (names.length < 2 || names.length > 30 || names.some(name => name.length > 70)) {
+    report('Enter 2–30 stations, with up to 70 characters per station.');
+    return;
+  }
+  customRail = {name:$('rail-name').value.trim() || 'Custom line',stations:names};
+  setRailStations(names);
+  startRail();
+};
 
 $('rail-jump').onchange = event => {
   if (!event.target.value) return;

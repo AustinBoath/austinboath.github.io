@@ -9,21 +9,21 @@ export const stations = [
   'Lawrence', 'Santa Clara', 'College Park', 'San Jose Diridon'
 ];
 
-export function railJourney(from, to) {
-  const ordered = stations.slice(Math.min(from,to), Math.max(from,to)+1);
+export function railJourney(names, from, to) {
+  const ordered = names.slice(Math.min(from,to), Math.max(from,to)+1);
   return from > to ? ordered.reverse() : ordered;
 }
 
 const palettes = {
-  atlas: {bg:'#192822', text:'#f8f3e6', muted:'#a6bdb0', track:'#5d7669', grid:'#263c33'},
-  night: {bg:'#101827', text:'#f3f6ff', muted:'#a8b8d4', track:'#526784', grid:'#1d2b42'},
-  paper: {bg:'#f4eddf', text:'#272e29', muted:'#53645b', track:'#9eaa9f', grid:'#e8dfcf'}
+  atlas: {bg:'#192822', text:'#f8f3e6', muted:'#a6bdb0', grid:'#263c33'},
+  night: {bg:'#101827', text:'#f3f6ff', muted:'#a8b8d4', grid:'#1d2b42'},
+  paper: {bg:'#f4eddf', text:'#272e29', muted:'#53645b', grid:'#e8dfcf'}
 };
 
 export function drawRail(canvas, journey, progress, state) {
   const ctx = canvas.getContext('2d');
   const {width:w,height:h} = canvas;
-  const palette = palettes[state.theme];
+  const palette = state.green ? palettes.night : palettes[state.theme];
   const unit = Math.min(w,h)/1080;
   const portrait = h >= w;
   const span = journey.length - 1;
@@ -52,31 +52,63 @@ export function drawRail(canvas, journey, progress, state) {
   ctx.save();
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = palette.bg;
+  ctx.fillStyle = state.green ? '#00ff00' : palette.bg;
   ctx.fillRect(0,0,w,h);
-  // Quiet grid gives the single-line diagram some visual context.
-  for (let x = 0; x < w; x += 68*unit) line([x,0],[x,h],palette.grid,1);
-  for (let y = 0; y < h; y += 68*unit) line([0,y],[w,y],palette.grid,1);
+  if (!state.green) {
+    for (let x = 0; x < w; x += 68*unit) line([x,0],[x,h],palette.grid,1);
+    for (let y = 0; y < h; y += 68*unit) line([0,y],[w,y],palette.grid,1);
+  }
 
   const margin = 58*unit;
-  const header = state.title || (portrait ? 'Caltrain' : 'Caltrain · Peninsula Corridor');
-  text('SAN FRANCISCO BAY AREA',margin,55*unit,19,palette.muted,750,w-2*margin);
-  text(header,margin,106*unit,50,palette.text,750,w-2*margin);
-  if (portrait) text('Peninsula Corridor',margin,151*unit,25,palette.muted,650,w-2*margin);
+  if (state.captions) {
+    const header = state.title || state.lineName || (portrait ? 'Caltrain' : 'Caltrain · Peninsula Corridor');
+    if (!state.lineName) text('SAN FRANCISCO BAY AREA',margin,55*unit,19,palette.muted,750,w-2*margin);
+    text(header,margin,106*unit,50,palette.text,750,w-2*margin);
+    if (portrait && !state.lineName) text('Peninsula Corridor',margin,151*unit,25,palette.muted,650,w-2*margin);
+  }
 
   const index = progress*span;
   const position = point(index);
-  line(point(0),point(span),palette.track,12);
-  if (index > 0) line(point(0),position,state.accent,12);
+  if (state.trackStyle === 'dashed') {
+    const dash = Math.max(state.trackWidth*1.6,18)*unit;
+    ctx.setLineDash([dash,dash]);
+  }
+  line(point(0),point(span),state.trackColour,state.trackWidth);
+  if (index > 0) line(point(0),position,state.accent,state.trackWidth);
+  ctx.setLineDash([]);
   const labelSize = portrait ? Math.min(29, spread/span/unit*.62) : Math.min(25,spread/span/unit*.34);
   journey.forEach((name,i) => {
     const [x,y] = point(i);
     const terminal = i === 0 || i === span;
-    ctx.fillStyle = i <= index ? state.accent : palette.bg;
-    ctx.strokeStyle = i <= index ? state.accent : palette.muted;
+    const visited = i <= index + 1e-6;
+    if (state.stationAnimation === 'reveal' && !visited && !terminal) return;
+    const lit = visited && state.stationAnimation !== 'static';
+    const pulse = state.stationAnimation === 'pulse' ? Math.max(0,1-Math.abs(i-index)/.65) : 0;
+    const radius = (state.stationSize + (terminal ? 3 : 0))*unit;
+    if (pulse > 0) {
+      ctx.globalAlpha = .8*pulse;
+      ctx.strokeStyle = state.accent;
+      ctx.lineWidth = 3*unit;
+      ctx.beginPath();
+      ctx.arc(x,y,Math.max(31*unit,radius+10*unit)+10*unit*pulse,0,Math.PI*2);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    ctx.fillStyle = lit ? state.accent : palette.bg;
+    ctx.strokeStyle = lit ? state.accent : palette.muted;
     ctx.lineWidth = 3.5*unit;
     ctx.beginPath();
-    ctx.arc(x,y,(terminal ? 10 : 7)*unit,0,Math.PI*2);
+    if (state.stationShape === 'square') {
+      ctx.rect(x-radius,y-radius,2*radius,2*radius);
+    } else if (state.stationShape === 'diamond') {
+      ctx.moveTo(x,y-radius);
+      ctx.lineTo(x+radius,y);
+      ctx.lineTo(x,y+radius);
+      ctx.lineTo(x-radius,y);
+      ctx.closePath();
+    } else {
+      ctx.arc(x,y,radius,0,Math.PI*2);
+    }
     ctx.fill();
     ctx.stroke();
     if (!state.labels && !terminal) return;
@@ -89,7 +121,7 @@ export function drawRail(canvas, journey, progress, state) {
     ctx.translate(x,y+direction*24*unit);
     ctx.rotate(-Math.PI/3.6);
     ctx.textAlign = direction < 0 ? 'left' : 'right';
-    text(name,0,0,labelSize,palette.text,terminal ? 770 : 600);
+    text(name,0,0,labelSize,palette.text,terminal ? 770 : 600,Math.min(265*unit,w*.22));
     ctx.restore();
   });
 
@@ -127,7 +159,7 @@ export function drawRail(canvas, journey, progress, state) {
   }
   ctx.restore();
 
-  if (!state.labels) return;
+  if (!state.captions || !state.labels) return;
   const previous = Math.floor(index);
   const atStation = Math.abs(index-Math.round(index)) < .025;
   const status = atStation ? 'AT STATION' : 'NEXT STATION';

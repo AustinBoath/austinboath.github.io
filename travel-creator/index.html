@@ -23,7 +23,12 @@
   </div>
   <div id="stops"></div>
   <div id="rail-tools" hidden>
-    <label>Line<select id="rail-line"><option>Caltrain · San Francisco–San Jose</option></select></label>
+    <label>Line<select id="rail-line"><option value="caltrain">Caltrain · San Francisco–San Jose</option><option value="custom">Custom line</option></select></label>
+    <div id="rail-custom" hidden>
+      <label>Line name<input id="rail-name" maxlength="70" value="Custom line"></label>
+      <label>Stations, one per line<textarea id="rail-stations" rows="5" maxlength="3000"></textarea></label>
+      <button id="rail-apply" type="button">Apply stations</button>
+    </div>
     <label>From station<select id="rail-from"></select></label>
     <label>To station<select id="rail-to"></select></label>
     <label>Jump to station<select id="rail-jump"></select></label>
@@ -37,6 +42,16 @@
   <div class="pair"><label>Marker<select id="marker"><option value="auto">Match route</option><option value="plane">Plane</option><option value="car">Car</option><option value="pin">Pin</option><option value="image" disabled>Custom image</option></select></label>
   <label class="file-caption">Custom marker<span class="file-button">Upload image<input type="file" id="marker-file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></span></label></div>
   <div class="pair"><label>Duration<select id="duration"><option>4</option><option selected>6</option><option>8</option><option>12</option><option>20</option><option>30</option></select></label><label>Route colour<input id="accent" type="color" value="#ffb768"></label></div>
+  <details id="rail-style" hidden><summary>Rail styling and animation</summary>
+    <div class="pair"><label>Background<select id="rail-background"><option value="map">Map style</option><option value="green">Green screen</option></select></label>
+    <label>Track style<select id="rail-track-style"><option value="solid">Solid</option><option value="dashed">Dashed</option></select></label></div>
+    <div class="pair"><label>Track width<input id="rail-width" type="range" min="4" max="24" value="12"></label>
+    <label>Untravelled track<input id="rail-track-colour" type="color" value="#687e74"></label></div>
+    <div class="pair"><label>Station shape<select id="rail-shape"><option value="circle">Circle</option><option value="square">Square</option><option value="diamond">Diamond</option></select></label>
+    <label>Station size<input id="rail-size" type="range" min="4" max="16" value="7"></label></div>
+    <label>Station animation<select id="rail-animation"><option value="highlight">Highlight as you pass</option><option value="pulse">Pulse on approach and arrival</option><option value="reveal">Reveal as you arrive</option><option value="static">Static stations</option></select></label>
+    <label class="check"><input id="rail-captions" type="checkbox" checked> Show title and next station</label>
+  </details>
   <label>On-screen title<input id="title" type="text" maxlength="70" placeholder="Optional"></label></section>
   <details><summary>Advanced</summary>
     <label id="camera-field">Camera<select id="camera"><option value="fit">Fit entire route</option><option value="follow">Follow marker</option></select></label>
