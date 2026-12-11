@@ -1,0 +1,141 @@
+import {clamp} from './geometry.js';
+
+// Caltrain Peninsula Corridor, north to south. The diagram shows station order.
+export const stations = [
+  'San Francisco (4th & King)', '22nd Street', 'Bayshore', 'South San Francisco',
+  'San Bruno', 'Millbrae', 'Broadway', 'Burlingame', 'San Mateo', 'Hayward Park',
+  'Hillsdale', 'Belmont', 'San Carlos', 'Redwood City', 'Menlo Park', 'Palo Alto',
+  'Stanford', 'California Avenue', 'San Antonio', 'Mountain View', 'Sunnyvale',
+  'Lawrence', 'Santa Clara', 'College Park', 'San Jose Diridon'
+];
+
+export function railJourney(from, to) {
+  const ordered = stations.slice(Math.min(from,to), Math.max(from,to)+1);
+  return from > to ? ordered.reverse() : ordered;
+}
+
+const palettes = {
+  atlas: {bg:'#192822', text:'#f8f3e6', muted:'#a6bdb0', track:'#5d7669', grid:'#263c33'},
+  night: {bg:'#101827', text:'#f3f6ff', muted:'#a8b8d4', track:'#526784', grid:'#1d2b42'},
+  paper: {bg:'#f4eddf', text:'#272e29', muted:'#53645b', track:'#9eaa9f', grid:'#e8dfcf'}
+};
+
+export function drawRail(canvas, journey, progress, state) {
+  const ctx = canvas.getContext('2d');
+  const {width:w,height:h} = canvas;
+  const palette = palettes[state.theme];
+  const unit = Math.min(w,h)/1080;
+  const portrait = h >= w;
+  const span = journey.length - 1;
+  const spread = Math.min(portrait ? h*.72 : w*.83, span*135*unit);
+  const centreX = portrait ? w*.26 : w*.5;
+  const centreY = h*.53;
+  const point = index => {
+    const offset = (index/span-.5)*spread;
+    return portrait ? [centreX,centreY+offset] : [centreX+offset,centreY];
+  };
+  const text = (value,x,y,size,colour,weight=600,maxWidth) => {
+    ctx.fillStyle = colour;
+    ctx.font = `${weight} ${size*unit}px system-ui, sans-serif`;
+    ctx.fillText(value,x,y,maxWidth);
+  };
+  const line = (a,b,colour,width) => {
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = width*unit;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(...a);
+    ctx.lineTo(...b);
+    ctx.stroke();
+  };
+
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = palette.bg;
+  ctx.fillRect(0,0,w,h);
+  // Quiet grid gives the single-line diagram some visual context.
+  for (let x = 0; x < w; x += 68*unit) line([x,0],[x,h],palette.grid,1);
+  for (let y = 0; y < h; y += 68*unit) line([0,y],[w,y],palette.grid,1);
+
+  const margin = 58*unit;
+  const header = state.title || (portrait ? 'Caltrain' : 'Caltrain · Peninsula Corridor');
+  text('SAN FRANCISCO BAY AREA',margin,55*unit,19,palette.muted,750,w-2*margin);
+  text(header,margin,106*unit,50,palette.text,750,w-2*margin);
+  if (portrait) text('Peninsula Corridor',margin,151*unit,25,palette.muted,650,w-2*margin);
+
+  const index = progress*span;
+  const position = point(index);
+  line(point(0),point(span),palette.track,12);
+  if (index > 0) line(point(0),position,state.accent,12);
+  const labelSize = portrait ? Math.min(29, spread/span/unit*.62) : Math.min(25,spread/span/unit*.34);
+  journey.forEach((name,i) => {
+    const [x,y] = point(i);
+    const terminal = i === 0 || i === span;
+    ctx.fillStyle = i <= index ? state.accent : palette.bg;
+    ctx.strokeStyle = i <= index ? state.accent : palette.muted;
+    ctx.lineWidth = 3.5*unit;
+    ctx.beginPath();
+    ctx.arc(x,y,(terminal ? 10 : 7)*unit,0,Math.PI*2);
+    ctx.fill();
+    ctx.stroke();
+    if (!state.labels && !terminal) return;
+    if (portrait) {
+      text(name,x+34*unit,y,labelSize,palette.text,terminal ? 770 : 600,w-x-65*unit);
+      return;
+    }
+    const direction = i % 2 ? 1 : -1;
+    ctx.save();
+    ctx.translate(x,y+direction*24*unit);
+    ctx.rotate(-Math.PI/3.6);
+    ctx.textAlign = direction < 0 ? 'left' : 'right';
+    text(name,0,0,labelSize,palette.text,terminal ? 770 : 600);
+    ctx.restore();
+  });
+
+  const [x,y] = position;
+  ctx.translate(x,y);
+  ctx.scale(unit,unit);
+  ctx.fillStyle = palette.bg;
+  ctx.strokeStyle = state.accent;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(0,0,28,0,Math.PI*2);
+  ctx.fill();
+  ctx.stroke();
+  if (state.marker === 'image' && state.image) {
+    const size = Math.min(state.image.width,state.image.height);
+    ctx.clip();
+    ctx.drawImage(state.image,(state.image.width-size)/2,(state.image.height-size)/2,size,size,-25,-25,50,50);
+  } else {
+    ctx.fillStyle = state.accent;
+    ctx.beginPath();
+    ctx.roundRect(-12,-17,24,29,5);
+    ctx.fill();
+    ctx.fillStyle = palette.bg;
+    ctx.fillRect(-8,-12,16,10);
+    ctx.fillRect(-8,4,4,4);
+    ctx.fillRect(4,4,4,4);
+    ctx.strokeStyle = state.accent;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-10,17);
+    ctx.lineTo(-5,11);
+    ctx.moveTo(10,17);
+    ctx.lineTo(5,11);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  if (!state.labels) return;
+  const previous = Math.floor(index);
+  const atStation = Math.abs(index-Math.round(index)) < .025;
+  const status = atStation ? 'AT STATION' : 'NEXT STATION';
+  const name = journey[clamp(atStation ? Math.round(index) : previous+1,0,span)];
+  ctx.save();
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  text(status,margin,h-92*unit,17,palette.muted,750,w-2*margin);
+  text(name,margin,h-54*unit,37,palette.text,750,w-2*margin);
+  ctx.restore();
+}

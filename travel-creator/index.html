@@ -18,9 +18,16 @@
   <div class="segments" aria-label="Route type">
     <button type="button" data-mode="flight" aria-pressed="true">✈ Flight</button>
     <button type="button" data-mode="drive" aria-pressed="false">◈ Drive</button>
+    <button type="button" data-mode="rail" aria-pressed="false">Rail</button>
     <button type="button" data-mode="pin" aria-pressed="false">◎ Pin</button>
   </div>
   <div id="stops"></div>
+  <div id="rail-tools" hidden>
+    <label>Line<select id="rail-line"><option>Caltrain · San Francisco–San Jose</option></select></label>
+    <label>From station<select id="rail-from"></select></label>
+    <label>To station<select id="rail-to"></select></label>
+    <label>Jump to station<select id="rail-jump"></select></label>
+  </div>
   <button type="button" id="locate" hidden>Use my location</button>
   <div id="drive-tools" hidden><button type="button" id="add-stop">+ Add stop</button> <label class="file-button">Import GPX<input type="file" id="gpx" accept=".gpx,application/gpx+xml"></label></div>
   <button class="generate" id="generate" type="submit">Build route <span aria-hidden="true">→</span></button>
@@ -32,10 +39,11 @@
   <div class="pair"><label>Duration<select id="duration"><option>4</option><option selected>6</option><option>8</option><option>12</option><option>20</option><option>30</option></select></label><label>Route colour<input id="accent" type="color" value="#ffb768"></label></div>
   <label>On-screen title<input id="title" type="text" maxlength="70" placeholder="Optional"></label></section>
   <details><summary>Advanced</summary>
-    <label>Camera<select id="camera"><option value="fit">Fit entire route</option><option value="follow">Follow marker</option></select></label>
-    <label>Zoom<input id="zoom" type="range" min="50" max="250" value="100"></label>
-    <label class="check"><input id="labels" type="checkbox" checked> Show map labels and distance</label>
+    <label id="camera-field">Camera<select id="camera"><option value="fit">Fit entire route</option><option value="follow">Follow marker</option></select></label>
+    <label id="zoom-field">Zoom<input id="zoom" type="range" min="50" max="250" value="100"></label>
+    <label class="check"><input id="labels" type="checkbox" checked> <span id="labels-caption">Show map labels and distance</span></label>
     <div class="pair"><label>Frame time (%)<input type="number" id="key-time" min="1" max="99" value="50"></label><label>Route progress (%)<input type="number" id="key-progress" min="0" max="100" value="25"></label></div>
+    <label id="rail-key-field" hidden>Set progress to station<select id="rail-key"></select></label>
     <button type="button" id="add-key">Set speed keyframe</button>
     <ul id="keys"></ul>
   </details>
@@ -47,7 +55,7 @@
   <div class="export"><p id="status" role="status"></p><div class="export-actions"><button type="button" id="png">↓ PNG frame</button><button class="primary" type="button" id="video">↓ Export video</button></div></div>
 </section>
 </div>
-<footer>Map and city data <a href="https://www.naturalearthdata.com/">Natural Earth</a> · Airports <a href="https://ourairports.com/data/">OurAirports</a> · Road routing <a href="https://project-osrm.org/">OSRM</a> / <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></footer>
+<footer>Map and city data <a href="https://www.naturalearthdata.com/">Natural Earth</a> · Airports <a href="https://ourairports.com/data/">OurAirports</a> · Road routing <a href="https://project-osrm.org/">OSRM</a> / <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Rail station order <a href="https://www.caltrain.com/media/36351/download?inline=#page=1">Caltrain</a></footer>
 </main>
 </body>
 </html>

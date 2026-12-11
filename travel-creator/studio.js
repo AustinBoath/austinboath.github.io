@@ -1,5 +1,6 @@
 import {clamp, flightPath, makeRoute, parseCoordinates, positionAt} from './geometry.js';
 import {createRenderer} from './renderer.js';
+import {drawRail, railJourney, stations} from './rail.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('map');
@@ -17,6 +18,7 @@ const drafts = new Map();
 const builtRoutes = new Map();
 const keys = new Map();
 let route;
+let journey;
 let routeMode;
 let routeRequest;
 let airports = [];
@@ -179,6 +181,16 @@ function setMode(mode) {
   $('generate').disabled = false;
   $('generate').firstChild.textContent = mode === 'pin' ? 'Place marker ' : 'Build route ';
   $('stops').replaceChildren();
+  const rail = mode === 'rail';
+  for (const id of ['rail-tools','rail-key-field']) $(id).hidden = !rail;
+  for (const id of ['camera-field','zoom-field','generate']) $(id).hidden = rail;
+  $('labels-caption').textContent = rail ? 'Show station labels' : 'Show map labels and distance';
+  for (const option of $('marker').options) option.hidden = rail && !['auto','image'].includes(option.value);
+  if ($('marker').selectedOptions[0].hidden) $('marker').value = 'auto';
+  if (rail) {
+    startRail();
+    return;
+  }
   for (const args of drafts.get(mode) ?? defaults[mode].map(stop => [stop.label,stop])) addStop(...args);
 
   if (builtRoutes.has(mode)) {
@@ -214,6 +226,7 @@ async function roadPath(points, signal) {
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
+  if (state.mode === 'rail') return;
   routeRequest?.abort();
   const controller = new AbortController();
   routeRequest = controller;
@@ -360,7 +373,7 @@ function routeProgress(time) {
 
 const duration = () => Number($('duration').value);
 function render() {
-  if (!route) return;
+  if (state.mode !== 'rail' && !route) return;
   const [w,h] = dimensions[$('format').value];
   if (canvas.width !== w || canvas.height !== h) {
     canvas.width = w;
@@ -369,10 +382,13 @@ function render() {
   $('resolution').textContent = `${w} × ${h}`;
   $('scrub').value = Math.round(progress*1000);
   $('time').value = `${(progress*duration()).toFixed(1)} / ${duration()} s`;
-  renderer.draw({
+  const appearance = {
     ...state, theme:$('theme').value, camera:$('camera').value, marker:$('marker').value,
     zoom:Number($('zoom').value)/100, accent:$('accent').value, labels:$('labels').checked, title:$('title').value.trim()
-  },positionAt(route,routeProgress(progress)));
+  };
+  const position = routeProgress(progress);
+  if (state.mode === 'rail') drawRail(canvas,journey,position,appearance);
+  else renderer.draw(appearance,positionAt(route,position));
 }
 
 for (const id of ['theme','format','marker','duration','accent','title','camera','zoom','labels']) {
@@ -500,4 +516,49 @@ $('video').onclick = async () => {
   }
 };
 
-setMode('flight');
+function fillStations(select, names, placeholder) {
+  select.replaceChildren(...(placeholder ? [new Option(placeholder,'')] : []),
+    ...names.map((name,index) => new Option(name,String(index))));
+}
+
+function startRail(changed = 'rail-from') {
+  stopPlayback();
+  const from = $('rail-from');
+  const to = $('rail-to');
+  if (from.value === to.value) {
+    const other = changed === 'rail-to' ? from : to;
+    other.value = from.value === '0' ? String(stations.length-1) : '0';
+  }
+  journey = railJourney(Number(from.value),Number(to.value));
+  routeMode = 'rail';
+  routeNotice = 'Caltrain corridor diagram. Trains may skip stations.';
+  progress = 0;
+  for (const id of ['rail-jump','rail-key']) fillStations($(id),journey,'Select a station');
+  report();
+  render();
+}
+
+for (const id of ['rail-from','rail-to']) {
+  fillStations($(id),stations);
+  $(id).onchange = () => startRail(id);
+}
+$('rail-to').value = String(stations.length-1);
+
+$('rail-jump').onchange = event => {
+  if (!event.target.value) return;
+  stopPlayback();
+  const target = Number(event.target.value)/(journey.length-1);
+  const i = speedCurve.findIndex(([time,value],i) => i && value >= target);
+  const [start,a] = speedCurve[i-1];
+  const [end,b] = speedCurve[i];
+  progress = b === a ? start : start + (end-start)*(target-a)/(b-a);
+  event.target.value = '';
+  render();
+};
+$('rail-key').onchange = event => {
+  if (!event.target.value) return;
+  $('key-progress').value = String(Number(event.target.value)*100/(journey.length-1));
+  event.target.value = '';
+};
+
+setMode(new URLSearchParams(location.search).get('mode') === 'rail' ? 'rail' : 'flight');
