@@ -67,3 +67,6 @@ details[open] .result-chevron{transform:rotate(180deg)}
 .ticket-remove:hover{background:#f3cfcf}
 #clearTickets{margin:6px 0 12px;background:#fbeaea;color:#8a2222}
 #clearHotels{margin:6px 0 12px;background:#fbeaea;color:#8a2222}
+
+.cabin-picker{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:13px;font-weight:650;color:#304b4c}
+.cabin-picker select{height:36px}
