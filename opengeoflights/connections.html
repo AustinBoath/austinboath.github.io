@@ -30,6 +30,8 @@ input#q{width:100%;padding:6px;margin-bottom:8px;box-sizing:border-box}
 .dest-code{font-weight:600;min-width:34px}
 .dest-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dest-info{color:#666;font-size:12px;flex:0 0 auto;text-align:right}
+.tags{display:flex;gap:3px;flex:0 0 auto}
+.tag{font-size:10px;font-weight:600;line-height:1;padding:2px 4px;border-radius:3px;color:#fff;background:#555;cursor:help}
 </style>
 </head>
 
@@ -96,6 +98,7 @@ let airports=[];
 let direct=new Map();
 const markers=[];
 let selected=-1;
+let routeAirlines=new Map();
 
 
 // ---------- map ----------
@@ -222,6 +225,32 @@ function greatCircle(p1,p2,n=48){
   return pts;
 }
 
+  function esc(s){
+  return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function airlinesFor(fromRef,toRef){
+  return routeAirlines.get(fromRef+'>'+toRef)||routeAirlines.get(toRef+'>'+fromRef)||[];
+}
+
+function tagsFor(i,d){
+
+  const list=airlinesFor(codeOf(i),codeOf(d));
+
+  if(!list.length)return '';
+
+  const MAX=4;
+
+  const shown=list.slice(0,MAX).map(a=>
+    `<span class="tag" style="background:${esc(a.color||'#555')}" title="${esc(a.name)} (${esc(a.code)})">${esc(a.code)}</span>`
+  ).join('');
+
+  const extra=list.length>MAX
+    ?`<span class="tag" title="${esc(list.slice(MAX).map(a=>a.name+' ('+a.code+')').join(', '))}">+${list.length-MAX}</span>`
+    :'';
+
+  return `<span class="tags">${shown}${extra}</span>`;
+}
 
 // ---------- data loading ----------
 
@@ -255,6 +284,36 @@ async function loadData(){
 
     }
   });
+
+    routeAirlines=new Map();
+
+  try{
+
+    const r=await fetch(DATA_BASE+'airline_routes.json',{cache:'no-cache'});
+
+    if(!r.ok)throw new Error('HTTP '+r.status);
+
+    const routes=await r.json();
+
+    for(const rt of routes){
+
+      const key=rt.origin_code+'>'+rt.dest_code;
+
+      if(!routeAirlines.has(key))routeAirlines.set(key,[]);
+
+      routeAirlines.get(key).push({
+        code:rt.airline_code,
+        name:rt.airline_name,
+        color:rt.color
+      });
+
+    }
+
+  }catch(e){
+
+    console.warn('airline_routes.json non disponibile',e);
+
+  }
 }
 
 
@@ -355,6 +414,7 @@ function select(i){
       ${flagOf(d)}
       <span class="dest-code">${codeOf(d)}</span>
       <span class="dest-name" title="${nameOf(d).replace(/"/g,'&quot;')}">${nameOf(d)}</span>
+      ${tagsFor(i,d)}
       <span class="dest-info">${dist} km<br>${flightTime(dist)}</span>
     </div>`;
   }
