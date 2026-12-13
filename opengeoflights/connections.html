@@ -14,16 +14,22 @@ body{margin:0;font:14px system-ui,sans-serif}
 header{display:flex;align-items:center;gap:16px;padding:8px 14px;background:#123840;color:#fff}
 header a{color:#cfe6ee;text-decoration:none;margin-right:12px}
 #wrap{display:flex;height:calc(100vh - 44px)}
-#panel{width:320px;overflow-y:auto;padding:12px;border-right:1px solid #ddd;background:#fafafa}
+#panel{width:340px;overflow-y:auto;padding:12px;border-right:1px solid #ddd;background:#fafafa}
 #map{flex:1}
 .circle-dot{border-radius:50%}
 .legend{position:absolute;bottom:18px;right:10px;z-index:800;background:#ffffffee;padding:8px 12px;border-radius:6px;font-size:12px}
 .legend span.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
-.destrow{padding:2px 0;border-bottom:1px solid #eee;cursor:pointer}
+.destrow{display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid #eee;cursor:pointer}
 .destrow:hover{background:#eef}
 h3{margin:4px 0}
+h4{margin:10px 0 4px;font-size:13px}
 .muted{color:#666;font-size:12px}
 input#q{width:100%;padding:6px;margin-bottom:8px;box-sizing:border-box}
+.flag{display:inline-block;width:18px;text-align:center;flex:0 0 auto}
+.flag.placeholder{width:14px;height:10px;border:1px solid #999;border-radius:2px;background:#ddd}
+.dest-code{font-weight:600;min-width:34px}
+.dest-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dest-info{color:#666;font-size:12px;flex:0 0 auto;text-align:right}
 </style>
 </head>
 
@@ -40,14 +46,14 @@ input#q{width:100%;padding:6px;margin-bottom:8px;box-sizing:border-box}
 
 <aside id="panel">
 
-<input id="q" type="search" placeholder="Search airport (name, IATA, ICAO)">
+<input id="q" type="search" placeholder="Search airport (name, IATA, country)">
 
 <button id="closeSel" hidden style="margin-bottom:6px">
 ✕ Close selection
 </button>
 
 <div id="info">
-<p class="muted">Click an airport to see its direct connections.</p>
+<p class="muted">Loading data…</p>
 </div>
 
 </aside>
@@ -62,57 +68,34 @@ input#q{width:100%;padding:6px;margin-bottom:8px;box-sizing:border-box}
 
 <script src="vendor/leaflet.min.js"></script>
 <script src="geo.js"></script>
-<script src="airports.js"></script>
-<script src="airport-codes.js"></script>
-<script src="aviation-index.js"></script>
 
 <script>
 (function(){
 
-// ---------- categorise airports from their names ----------
+// ---------- configuration ----------
 
-function categoryOf(a){
+const DATA_BASE='data/snapshot-2026-12-13/';
+// const DATA_BASE='https://data.opengeofiction.net/';   // live (path to verify)
 
-  const n=(a.n||'').toLowerCase();
-
-  if(n.includes('intercontinental'))return 4;
-  if(n.includes('international'))return 3;
-  if(n.includes('regional'))return 2;
-  if(n.includes('domestic')||n.includes('airstrip')||n.includes('aerodrome'))return 1;
-
-  const rw=(a.r||[]).length;
-
-  return rw>=3?3:rw===2?2:1;
-}
+const CRUISE_KMH=800;
+const OVERHEAD_H=0.5;
 
 const CAT={
-  4:{label:'Intercontinental hub',color:'#c0392b'},
+  4:{label:'Global hub',color:'#c0392b'},
   3:{label:'International',color:'#e67e22'},
   2:{label:'Regional',color:'#2980b9'},
   1:{label:'Domestic / minor',color:'#7f8c8d'}
 };
 
+const TYPE_CAT={global:4,international:3,regional:2};
 
-// ---------- route graph from publishedPairs ----------
 
-const direct=new Map();
+// ---------- state ----------
 
-function addPair(a,b){
-
-  if(!direct.has(a))direct.set(a,new Set());
-
-  direct.get(a).add(b);
-}
-
-for(const [, ,pairs] of publishedPairs){
-
-  for(const [a,b] of pairs){
-
-    addPair(a,b);
-    addPair(b,a);
-
-  }
-}
+let airports=[];
+let direct=new Map();
+const markers=[];
+let selected=-1;
 
 
 // ---------- map ----------
@@ -131,79 +114,67 @@ L.tileLayer(
   }
 ).addTo(map);
 
-
-const markers=[];
-
-
-// ---------- airport codes ----------
-
-function codeOf(i){
-
-  const c=airports[i].c||airports[i].i;
-
-  if(c&&c!=='???')return c;
-
-  const p=airportPlaces[i];
-
-  return p?p[0]:'—';
-}
-
-
-function nameOf(i){
-
-  const a=airports[i],p=airportPlaces[i];
-
-  return (a.n||'').replace(/^\((.*)\)$/,'$1')+
-    (p&&p[1]&&!a.n.includes(p[1].split(',')[0])?` — ${p[1]}`:'');
-
-}
-
-
-// ---------- markers ----------
-
-airports.forEach((a,i)=>{
-
-  const cat=categoryOf(a);
-  const deg=direct.get(i);
-
-  const size=3+Math.min(9,(deg?deg.size:0)*0.35)+(cat-1);
-
-  const color=deg?CAT[cat].color:'#bdc3c7';
-
-  const m=L.circleMarker(a.p,{
-    radius:Math.min(size,12),
-    color:'#222',
-    weight:.5,
-    fillColor:color,
-    fillOpacity:.85
-  });
-
-  m.bindTooltip(`${codeOf(i)} · ${a.n}`,{
-    direction:'top'
-  });
-
-  m.on('click',e=>{
-
-    L.DomEvent.stop(e);
-    select(i);
-
-  });
-
-  m.addTo(map);
-
-  markers.push({m,i,cat});
-
-});
-
-
-// ---------- selection & great-circle arcs ----------
-
-let arcs=L.layerGroup().addTo(map);
-
-let selected=-1;
-
+const markerLayer=L.layerGroup().addTo(map);
+const arcs=L.layerGroup().addTo(map);
 const closeBtn=document.getElementById('closeSel');
 
+
+// ---------- helpers ----------
+
+function categoryOf(a){
+  return TYPE_CAT[a.type]||1;
+}
+
+function posOf(i){
+  return [airports[i].lat,airports[i].lon];
+}
+
+function codeOf(i){
+  return airports[i].ref||'—';
+}
+
+function countryOf(i){
+  const a=airports[i];
+  return a['is_in:country:wiki']||a['is_in:country']||'';
+}
+
+function countryKey(i){
+  return airports[i]['ogf:id']||countryOf(i);
+}
+
+function nameOf(i){
+  const a=airports[i];
+  const place=[a.serves,countryOf(i)].filter(Boolean).join(', ');
+  return a.name+(place?` — ${place}`:'');
+}
+
+function flagOf(i){
+  return `<span class="flag placeholder" title="${countryOf(i).replace(/"/g,'&quot;')}"></span>`;
+}
+
+function km(p1,p2){
+  const R=6371;
+  const rad=Math.PI/180;
+
+  const lat1=p1[0]*rad;
+  const lon1=p1[1]*rad;
+  const lat2=p2[0]*rad;
+  const lon2=p2[1]*rad;
+
+  const a=
+    Math.sin((lat2-lat1)/2)**2+
+    Math.cos(lat1)*Math.cos(lat2)*
+    Math.sin((lon2-lon1)/2)**2;
+
+  return 2*R*Math.asin(Math.sqrt(a));
+}
+
+function flightTime(distKm){
+  const total=Math.round((distKm/CRUISE_KMH+OVERHEAD_H)*60);
+  const h=Math.floor(total/60);
+  const m=total%60;
+  return `${h}h ${String(m).padStart(2,'0')}m`;
+}
 
 function greatCircle(p1,p2,n=48){
 
@@ -251,73 +222,109 @@ function greatCircle(p1,p2,n=48){
   return pts;
 }
 
-  // ---------- distance between two [lat, lon] points ----------
 
-function km(p1, p2) {
-  const R = 6371;
-  const rad = Math.PI / 180;
+// ---------- data loading ----------
 
-  const lat1 = p1[0] * rad;
-  const lon1 = p1[1] * rad;
-  const lat2 = p2[0] * rad;
-  const lon2 = p2[1] * rad;
+async function loadData(){
 
-  const dLat = lat2 - lat1;
-  const dLon = lon2 - lon1;
+  const res=await fetch(DATA_BASE+'airports.json',{cache:'no-cache'});
 
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(lat1) * Math.cos(lat2) *
-    Math.sin(dLon / 2) ** 2;
+  if(!res.ok)throw new Error('airports.json: HTTP '+res.status);
 
-  return 2 * R * Math.asin(Math.sqrt(a));
+  airports=await res.json();
+
+  const byRef=new Map(airports.map((a,i)=>[a.ref,i]));
+
+  direct=new Map();
+
+  airports.forEach((a,i)=>{
+
+    if(!Array.isArray(a.destinations))return;
+
+    for(const code of a.destinations){
+
+      const j=byRef.get(code);
+
+      if(j===undefined||j===i)continue;
+
+      if(!direct.has(i))direct.set(i,new Set());
+      if(!direct.has(j))direct.set(j,new Set());
+
+      direct.get(i).add(j);
+      direct.get(j).add(i);
+
+    }
+  });
 }
+
+
+// ---------- markers ----------
+
+function buildMarkers(){
+
+  markerLayer.clearLayers();
+  markers.length=0;
+
+  airports.forEach((a,i)=>{
+
+    const cat=categoryOf(a);
+    const deg=direct.get(i);
+
+    const size=3+Math.min(9,(deg?deg.size:0)*0.35)+(cat-1);
+
+    const m=L.circleMarker(posOf(i),{
+      radius:Math.min(size,12),
+      color:'#222',
+      weight:.5,
+      fillColor:deg?CAT[cat].color:'#bdc3c7',
+      fillOpacity:.85
+    });
+
+    m.bindTooltip(`${codeOf(i)} · ${a.name}`,{direction:'top'});
+
+    m.on('click',e=>{
+      L.DomEvent.stop(e);
+      select(i);
+    });
+
+    m.addTo(markerLayer);
+
+    markers.push({m,i,cat});
+
+  });
+}
+
 
 // ---------- select airport ----------
-
-  function km(p1, p2) {
-  const R = 6371;
-  const rad = Math.PI / 180;
-
-  const lat1 = p1[0] * rad;
-  const lon1 = p1[1] * rad;
-  const lat2 = p2[0] * rad;
-  const lon2 = p2[1] * rad;
-
-  const a =
-    Math.sin((lat2 - lat1) / 2) ** 2 +
-    Math.cos(lat1) * Math.cos(lat2) *
-    Math.sin((lon2 - lon1) / 2) ** 2;
-
-  return 2 * R * Math.asin(Math.sqrt(a));
-}
 
 function select(i){
 
   if(selected===i){
-
     clear();
     return;
-
   }
 
   selected=i;
-
   closeBtn.hidden=false;
-
   arcs.clearLayers();
 
-  const deg=[...(direct.get(i)||[])].sort(
-    (x,y)=>km(airports[i].p,airports[x].p)-
-           km(airports[i].p,airports[y].p)
-  );
+  const source=posOf(i);
+  const home=countryKey(i);
 
-  for(const d of deg){
+  const byDistance=(x,y)=>km(source,posOf(x))-km(source,posOf(y));
+
+  const all=[...(direct.get(i)||[])];
+
+  const domestic=all.filter(d=>countryKey(d)===home).sort(byDistance);
+  const international=all.filter(d=>countryKey(d)!==home).sort(byDistance);
+  const ordered=[...domestic,...international];
+
+  for(const d of ordered){
 
     L.polyline(
-      greatCircle(airports[i].p,airports[d].p),
+      greatCircle(source,posOf(d)),
       {
-        color:'#c0392b',
+        color:countryKey(d)===home?'#2980b9':'#c0392b',
         weight:1.4,
         opacity:.75
       }
@@ -325,54 +332,63 @@ function select(i){
 
   }
 
-  if(deg.length){
+  if(ordered.length){
 
-    const b=L.latLngBounds(
-      deg.map(d=>airports[d].p).concat([airports[i].p])
-    );
-
+    const b=L.latLngBounds(ordered.map(posOf).concat([source]));
     map.fitBounds(b.pad(0.15));
 
   }else{
 
-    map.setView(airports[i].p,6);
+    map.setView(source,6);
 
   }
 
   const a=airports[i];
   const cat=categoryOf(a);
+  const runways=a.runways?a.runways.length:0;
+
+  function row(d){
+
+    const dist=Math.round(km(source,posOf(d)));
+
+    return `<div class="destrow" data-i="${d}">
+      ${flagOf(d)}
+      <span class="dest-code">${codeOf(d)}</span>
+      <span class="dest-name" title="${nameOf(d).replace(/"/g,'&quot;')}">${nameOf(d)}</span>
+      <span class="dest-info">${dist} km<br>${flightTime(dist)}</span>
+    </div>`;
+  }
 
   document.getElementById('info').innerHTML=
 
-    `<h3>${codeOf(i)} — ${nameOf(i)}</h3>
+    `<h3>${flagOf(i)} ${codeOf(i)} — ${nameOf(i)}</h3>
 
      <p>
        <span class="dot"
          style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${CAT[cat].color};margin-right:6px">
        </span>
-       ${CAT[cat].label} · ${a.r?a.r.length:0} runway(s)
+       ${CAT[cat].label} · ${runways} runway(s)
      </p>
 
      <p>
-       <strong>${deg.length}</strong>
-       direct destination${deg.length===1?'':'s'}:
+       <strong>${ordered.length}</strong>
+       direct destination${ordered.length===1?'':'s'}
      </p>`+
 
-    (deg.length
-      ?deg.map(d=>
-        `<div class="destrow" data-i="${d}">
-          ${codeOf(d)} · ${nameOf(d)}
-        </div>`
-      ).join('')
+    (domestic.length
+      ?`<h4>Domestic · ${domestic.length}</h4>`+domestic.map(row).join('')
+      :'')+
 
-      :'<p class="muted">No scheduled routes in publishedPairs.</p>'
-    );
+    (international.length
+      ?`<h4>International · ${international.length}</h4>`+international.map(row).join('')
+      :'')+
 
+    (!ordered.length
+      ?'<p class="muted">No scheduled routes in the data.</p>'
+      :'');
 
   document.querySelectorAll('.destrow').forEach(el=>{
-
     el.onclick=()=>select(+el.dataset.i);
-
   });
 
 }
@@ -402,15 +418,11 @@ document.getElementById('q').addEventListener('input',e=>{
 
   const q=e.target.value.trim().toLowerCase();
 
-  if(q.length<2){
-
-    return;
-
-  }
+  if(q.length<2)return;
 
   const hit=markers.find(({i})=>
 
-    (codeOf(i)+' '+(airports[i].n||'')+' '+(airports[i].i||''))
+    (codeOf(i)+' '+(airports[i].name||'')+' '+(airports[i].serves||'')+' '+countryOf(i))
       .toLowerCase()
       .includes(q)
 
@@ -420,7 +432,7 @@ document.getElementById('q').addEventListener('input',e=>{
 
     select(hit.i);
 
-    map.panTo(airports[hit.i].p);
+    map.panTo(posOf(hit.i));
 
   }
 
@@ -442,6 +454,28 @@ document.getElementById('legend').innerHTML=
 
   '<div><span class="dot" style="background:#bdc3c7"></span>No scheduled routes</div>';
 
+
+// ---------- init ----------
+
+async function init(){
+
+  try{
+
+    await loadData();
+    buildMarkers();
+    clear();
+
+  }catch(err){
+
+    console.error(err);
+
+    document.getElementById('info').innerHTML=
+      `<p class="muted">Data not available: ${err.message}</p>`;
+
+  }
+}
+
+init();
 
 })();
 </script>
