@@ -1651,6 +1651,7 @@
          "CAR",
          "DIA",
          "HMG",
+         "HRT",
          "QBX",
          "SUL"
       ],
@@ -3040,6 +3041,7 @@
          "BAR",
          "CAR",
          "DKT",
+         "DSS",
          "DVO",
          "ESD",
          "ETT",
@@ -6101,6 +6103,8 @@
       "destinations": [
          "ASQ",
          "MDH",
+         "MGC",
+         "OSI",
          "QBX"
       ],
       "gates:count": 34,
@@ -6781,6 +6785,7 @@
          "CLR",
          "COS",
          "CPN",
+         "DHY",
          "DKT",
          "DTU",
          "ESD",
@@ -7011,8 +7016,11 @@
    {
       "description": "",
       "destinations": [
+         "DSS",
          "GWP",
-         "KHA"
+         "KHA",
+         "SLR",
+         "TYN"
       ],
       "gates:count": 9,
       "id": "way/34081878",
@@ -7051,8 +7059,10 @@
          "EVA",
          "GIL",
          "GWP",
+         "ISN",
          "KHA",
          "LLW",
+         "MPI",
          "PEA"
       ],
       "gates:count": 0,
@@ -7196,7 +7206,9 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "SLR"
+      ],
       "gates:count": 0,
       "id": "way/46030514",
       "is_in:continent": "East Uletha",
@@ -7229,7 +7241,10 @@
    {
       "description": "Samiloor's access gateway",
       "destinations": [
-         "KHA"
+         "GWP",
+         "KHA",
+         "MAK",
+         "NUA"
       ],
       "gates:count": 3,
       "id": "relation/605484",
@@ -7576,6 +7591,8 @@
    {
       "description": "Gateway to Ocean Deodeca",
       "destinations": [
+         "BAK",
+         "MAK",
          "RBJ",
          "SUL"
       ],
@@ -9726,6 +9743,7 @@
    {
       "description": "Lankanikta International Airport, largest airport of Tay'yanar.",
       "destinations": [
+         "MAK",
          "RBJ"
       ],
       "gates:count": 36,
@@ -10872,6 +10890,8 @@
       "destinations": [
          "EVA",
          "GDM",
+         "GWP",
+         "KHA",
          "NAX"
       ],
       "gates:count": 22,
@@ -11271,6 +11291,7 @@
          "MON",
          "NTC",
          "OSI",
+         "PCL",
          "SUL",
          "TEM",
          "ULI"
@@ -11660,6 +11681,7 @@
       "destinations": [
          "CAR",
          "CHA",
+         "DHY",
          "EVA",
          "GDM",
          "GWP",
@@ -12998,6 +13020,8 @@
          "EVA",
          "GDM",
          "GIL",
+         "GWP",
+         "LNW",
          "MGC",
          "NAX",
          "OSI",
@@ -13623,6 +13647,7 @@
          "DDA",
          "ESD",
          "EVA",
+         "FIN",
          "FTN",
          "GDM",
          "GIL",
@@ -13631,12 +13656,14 @@
          "HCB",
          "HRT",
          "IOL",
+         "ISN",
          "JIX",
          "JKA",
          "KHA",
          "KOR",
          "LLW",
          "LNW",
+         "LOR",
          "MAK",
          "MDH",
          "MGC",
@@ -13647,8 +13674,10 @@
          "NTC",
          "OSI",
          "PLG",
+         "PSM",
          "QBX",
          "RME",
+         "SLR",
          "SUL",
          "TEM",
          "ULI",
@@ -13716,7 +13745,8 @@
       "description": "",
       "destinations": [
          "EVA",
-         "GWP"
+         "GWP",
+         "LNW"
       ],
       "gates:count": 50,
       "id": "relation/144914",
@@ -13768,6 +13798,7 @@
          "JKA",
          "KTS",
          "LNW",
+         "LOR",
          "MAK",
          "MDH",
          "MNI",
@@ -13874,6 +13905,7 @@
       "description": "One of the main international airports for the greater Poulvanne-Temisa Megalopolis",
       "destinations": [
          "ACL",
+         "GDF",
          "OSI"
       ],
       "gates:count": 100,
@@ -14636,6 +14668,7 @@
          "KMO",
          "KNU",
          "KWD",
+         "LCX",
          "MRY",
          "NTC",
          "PSM",
@@ -14645,6 +14678,7 @@
          "SNP",
          "SRN",
          "SUL",
+         "SYS",
          "WRN",
          "YYM"
       ],
@@ -14776,6 +14810,7 @@
       "description": "",
       "destinations": [
          "BKG",
+         "GWP",
          "HRT",
          "KCT",
          "KWD",
@@ -15019,6 +15054,7 @@
          "FIN",
          "FTN",
          "GDM",
+         "GWP",
          "HRT",
          "IAU",
          "IOL",
@@ -15100,9 +15136,11 @@
       "destinations": [
          "FIN",
          "JAK",
+         "KTS",
          "KWD",
          "MNL",
          "PSM",
+         "TSW",
          "WOM"
       ],
       "gates:count": 9,
@@ -15527,6 +15565,7 @@
          "JAK",
          "KCT",
          "KNU",
+         "MRY",
          "NTC",
          "OSI",
          "PSM",
@@ -15908,6 +15947,7 @@
          "SRN",
          "STI",
          "SUL",
+         "SYS",
          "SZH",
          "TRG",
          "TYS",
@@ -15953,6 +15993,7 @@
    {
       "description": "Main Low Cost Carrier for Warohan Area",
       "destinations": [
+         "BKG",
          "FTN",
          "FYN",
          "KHA",
@@ -16179,7 +16220,9 @@
          "PSM",
          "SAG",
          "SNP",
+         "SYS",
          "SZH",
+         "THP",
          "WRN"
       ],
       "gates:count": 22,
@@ -16341,6 +16384,7 @@
       "description": "",
       "destinations": [
          "APX",
+         "KLS",
          "KTS",
          "NTC",
          "SNP",
@@ -16588,6 +16632,7 @@
          "PSM",
          "SAG",
          "SNP",
+         "SRN",
          "SUL",
          "SZH",
          "TMA",
@@ -16832,6 +16877,7 @@
       "destinations": [
          "AJL",
          "APX",
+         "BKG",
          "DAI",
          "EUF",
          "EVA",
@@ -17016,6 +17062,7 @@
          "SNP",
          "SRN",
          "STI",
+         "SYS",
          "SZH",
          "THP",
          "TMA",
@@ -17708,7 +17755,12 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "HRT",
+         "KLS",
+         "SUL",
+         "WRN"
+      ],
       "gates:count": 57,
       "id": "way/39948151",
       "is_in:continent": "North Archanta",
