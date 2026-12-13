@@ -174,7 +174,16 @@ function renderWallet(){
  get('savedTickets').replaceChildren(...tickets.map(ticket=>{
   const card=ticket.returnTrip?roundReceipt(ticket):ticketCard(ticket,false);
   const hotel=element('button','Find hotels at destination');hotel.type='button';hotel.onclick=()=>offerHotels(ticket);
-  card.append(hotel);return card;
+  const remove=element('button','✕','ticket-remove');
+  remove.type='button';remove.title='Delete this booking';remove.setAttribute('aria-label','Delete this booking');
+  remove.onclick=()=>{
+   if(!confirm('Delete booking '+(ticket.reference||'')+'? This cannot be undone.'))return;
+   const rest=localJSON(walletKey,[]).filter(t=>t.key!==ticket.key);
+   try{localStorage.setItem(walletKey,JSON.stringify(rest));}
+   catch{get('ticketStatus').textContent='This browser could not update the saved tickets.';return;}
+   renderWallet();
+  };
+  card.prepend(remove);card.append(hotel);return card;
  }));
 }
 function purchase(ticket,button){
@@ -292,5 +301,11 @@ get('ticketSearch').onsubmit=e=>{
  if(round&&valueDay('returnDate')<date){get('ticketStatus').textContent='The return date must be on or after departure.';return;}
  search={origins,destinations,now,round,cache:new Map()};
  calendarStart=Math.max(date,minimumDate());showDirection();
+};
+get('clearTickets').onclick=()=>{
+ const count=localJSON(walletKey,[]).length;
+ if(!count||!confirm('Delete all '+count+' saved ticket'+(count===1?'':'s')+'? This cannot be undone.'))return;
+ try{localStorage.removeItem(walletKey);}catch{}
+ renderWallet();
 };
 renderWallet();
