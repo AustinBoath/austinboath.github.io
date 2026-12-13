@@ -13,12 +13,24 @@ async function nearbyHotels(airport,signal){
   return [{key:item.type+'/'+item.id,name:item.tags?.name||'Unnamed hotel',distance:km([lat,lon],[point.lat,point.lon])}];
  }).sort((a,b)=>a.distance-b.distance).slice(0,15);
 }
+function sameStay(a,b){
+ return a.key===b.key&&a.reference===b.reference&&a.checkIn===b.checkIn&&a.checkOut===b.checkOut;
+}
 function renderHotels(){
  const stays=localJSON(hotelWalletKey,[]);
  get('hotelWallet').hidden=!stays.length;
  get('savedHotels').replaceChildren(...stays.map(stay=>{
   const card=element('article','','sheet hotel-item');
-  card.append(element('strong',stay.name),element('p',stay.checkIn+' → '+stay.checkOut+' · Flight booking '+stay.reference));
+  const remove=element('button','✕','ticket-remove');
+  remove.type='button';remove.title='Delete this stay';remove.setAttribute('aria-label','Delete this stay');
+  remove.onclick=()=>{
+   if(!confirm('Delete your stay at '+stay.name+' ('+stay.checkIn+' → '+stay.checkOut+')? This cannot be undone.'))return;
+   const rest=localJSON(hotelWalletKey,[]).filter(s=>!sameStay(s,stay));
+   try{localStorage.setItem(hotelWalletKey,JSON.stringify(rest));}
+   catch{get('hotelStatus').textContent='This browser could not update the saved stays.';return;}
+   renderHotels();
+  };
+  card.append(element('strong',stay.name),element('p',stay.checkIn+' → '+stay.checkOut+' · Flight booking '+stay.reference),remove);
   return card;
  }));
 }
@@ -65,4 +77,10 @@ async function offerHotels(ticket){
   status.textContent='The hotel lookup could not load. Try again from your flight ticket.';
  }finally{clearTimeout(timeout);}
 }
+get('clearHotels').onclick=()=>{
+ const count=localJSON(hotelWalletKey,[]).length;
+ if(!count||!confirm('Delete all '+count+' saved hotel stay'+(count===1?'':'s')+'? This cannot be undone.'))return;
+ try{localStorage.removeItem(hotelWalletKey);}catch{}
+ renderHotels();
+};
 renderHotels();
