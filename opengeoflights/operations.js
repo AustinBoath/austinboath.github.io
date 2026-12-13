@@ -7,7 +7,12 @@ const airportName=i=>[codeAt(i),airports[i].n].filter(Boolean).join(' · ');
 const clock=t=>new Date(t).toISOString().slice(11,16);
 const duration=s=>Math.floor(s/3600)+'h '+String(Math.floor(s/60)%60).padStart(2,'0')+'m';
 const equipment=Object.fromEntries(Object.entries(fleet).map(([k,p])=>[k,[p.icao,p.engine]]));
+
+// Local standard-time offset (minutes) of an airport.
 const localOffset=i=>airportOffsets[i]??Math.floor(airports[i].p[1]/15)*60;
+
+// Long flights (>5 h): choose a UTC start so that no departure or arrival
+// falls between 01:00 and 05:00 local time at the airport concerned.
 function quietStart(a,b,out,back,turn,seed){
  const base=hash(seed)%1440;
  if(out<=18000&&back<=18000)return base;
@@ -21,20 +26,55 @@ function quietStart(a,b,out,back,turn,seed){
  }
  return good.length?good[base%good.length]:base;
 }
+
+// Feeder routes: short flights (up to 4 h per leg) that touch the carrier's hub.
+// Daily round trips grow with the number of connections of the feeder airport.
+const feederMaxSeconds=4*3600;
+const feederTiers=[[20,6],[12,5],[7,4],[4,3],[2,2]];
+const feederFrequency=w=>(feederTiers.find(([min])=>w>=min)||[0,1])[1];
+const networkDegree=new Map();
+{
+ const seen=new Set();
+ for(const [,,pairs] of publishedPairs)for(const [a,b] of pairs){
+  const key=a<b?a+'-'+b:b+'-'+a;
+  if(seen.has(key))continue;
+  seen.add(key);
+  networkDegree.set(a,1+(networkDegree.get(a)||0));
+  networkDegree.set(b,1+(networkDegree.get(b)||0));
+ }
+}
+function carrierHub(pairs){
+ const degree=new Map();
+ for(const [a,b] of pairs){
+  degree.set(a,1+(degree.get(a)||0));
+  degree.set(b,1+(degree.get(b)||0));
+ }
+ return [...degree.keys()].sort((x,y)=>degree.get(y)-degree.get(x))[0];
+}
+
 const defaultCarriers=publishedPairs.map(([code,name,pairs],ci)=>{
- const id='wiki-'+code,services=[],freq=new Map();
+ const id='wiki-'+code,services=[],hub=carrierHub(pairs);
  pairs.forEach(([a,b],j)=>{
-  const [type,out,back]=rotationTimes[ci][j],number=100+2*j,tail='OG-'+code+String(j+1).padStart(3,'0');
+  const [type,out,back]=rotationTimes[ci][j],tail0='OG-'+code+String(j+1).padStart(3,'0');
   const turn=['wide','heavy'].includes(fleet[type].family)?95:['prop','utility','light'].includes(fleet[type].family)?40:60;
-  const start=anchor+quietStart(a,b,out,back,turn,id+a+'-'+b)*60000;
-  const period=DAY*Math.ceil((out+back+120*turn)/86400);
-  for(const [k,ends,seconds,first] of [[0,[a,b],out,start],[1,[b,a],back,start+(Math.ceil(out/60)+turn)*60000]]){
-   services.push({key:id+'-'+number+'-'+k,number:number+k,ends,seconds,first,period,type,tail,runways:['','']});
-   freq.set(ends[0],1+(freq.get(ends[0])||0));
+  const period=DAY*Math.ceil((out+back+120*turn)/86400),cycleDays=period/DAY;
+  const feeder=(a===hub||b===hub)&&Math.max(out,back)<=feederMaxSeconds;
+  const other=a===hub?b:a;
+  const slots=feeder?feederFrequency(networkDegree.get(other)||1):1,days=feeder?cycleDays:1;
+  const h=hash(id+a+'-'+b),slotLen=Math.floor(840/slots);
+  for(let s=0;s<slots;s++)for(let d=0;d<days;d++){
+   const number=100+2*j+2*pairs.length*s;
+   const copy=slots*days>1,tail=copy?tail0+String.fromCharCode(65+s*days+d):tail0;
+   const minute=feeder?360+h%slotLen+s*slotLen-localOffset(a):quietStart(a,b,out,back,turn,id+a+'-'+b);
+   const start=anchor+(minute+d*1440)*60000;
+   for(const [k,ends,seconds,first] of [[0,[a,b],out,start],[1,[b,a],back,start+(Math.ceil(out/60)+turn)*60000]]){
+    services.push({key:id+'-'+number+'-'+k+(copy?'-'+tail:''),number:number+k,ends,seconds,first,period,type,tail,runways:['','']});
+   }
   }
  });
- return {id,name,code,call:name.toUpperCase(),hubs:[...freq.keys()].sort((a,b)=>freq.get(b)-freq.get(a)).slice(0,1),services};
+ return {id,name,code,call:name.toUpperCase(),hubs:hub===undefined?[]:[hub],services};
 });
+
 function localJSON(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}}
 function carriers(){
  const list=new Map(defaultCarriers.map(c=>[c.id,c]));
@@ -74,8 +114,8 @@ const oceanicRoutes=[
  [1527,211,'a320',[1000]],
  [newReydon,221,'a320',[1030]]
 ];
-function hubServices(code,hub,[airport,number,type,departures],turn){
- const [out,back]=[[hub,airport],[airport,hub]].map(ends=>
+function hubServices(code,hub,[airport,number,type,departures,fixed],turn){
+ const [out,back]=fixed?[fixed,fixed]:[[hub,airport],[airport,hub]].map(ends=>
   Math.ceil(geometry({ends,type,key:code+'-'+hub+'-'+airport}).p.seconds/60));
  const cycle=Math.ceil((out+turn+back+60)/1440);
  return departures.flatMap((hhmm,i)=>Array.from({length:cycle},(_,day)=>{
@@ -132,6 +172,27 @@ airKhaiwoon.services.push(
  ...hubServices('KH',khaiwoon,[concordia,7101,'a359',[2130]],120),
  ...hubServices('KH',khaiwoon,[1376,7103,'a359',[1930]],120)
 );
+// IZ: hub KNU, feeders and the 180-minute international transit link to SUL.
+const iataIndex=code=>airports.findIndex((_,i)=>codeAt(i)===code);
+const izAir=defaultCarriers.find(c=>c.code==='IZ');
+const knu=iataIndex('KNU');
+const knuRoutes=[
+ ['SNP',6101,'a359',[800,1500]],
+ ['SZH',6111,'a320',[700,1200,1800]],
+ ['SAG',6121,'a359',[900,1700]],
+ ['AJL',6131,'a359',[1000,1900]],
+ ['TYS',6141,'a320',[730,1330,1930]],
+ ['MRY',6151,'a320',[830,1630]],
+ ['SUL',6901,'a359',[930,2130],180]
+].flatMap(([iata,number,type,times,fixed])=>{
+ const airport=iataIndex(iata);
+ if(airport<0){console.warn('IZ: airport '+iata+' not found');return [];}
+ return [[airport,number,type,times,fixed]];
+});
+if(knu>=0){
+ izAir.hubs.push(knu);
+ izAir.services.push(...knuRoutes.flatMap(route=>hubServices('IZ',knu,route,60)));
+}else console.warn('IZ: hub KNU not found');
 function timetable(){
  const rows=carriers().flatMap(c=>c.services.map(s=>({...s,carrier:c.name,call:c.call,ident:c.code+s.number})));
  for(const r of localJSON('ogf-flight-log-v1',[]))rows.push({...r,key:'single-'+r.id,ident:r.id,carrier:r.airline||'Private flight',call:r.id,first:r.start,period:0,tail:'OG-'+r.id,type:r.type});
