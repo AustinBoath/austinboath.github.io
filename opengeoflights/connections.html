@@ -32,6 +32,11 @@ input#q{width:100%;padding:6px;margin-bottom:8px;box-sizing:border-box}
 .dest-info{color:#666;font-size:12px;flex:0 0 auto;text-align:right}
 .tags{display:flex;gap:3px;flex:0 0 auto}
 .tag{font-size:10px;font-weight:600;line-height:1;padding:2px 4px;border-radius:3px;color:#fff;background:#555;cursor:help}
+#results{margin:-4px 0 8px}
+#results .res{display:flex;gap:6px;padding:3px 4px;cursor:pointer;border-bottom:1px solid #eee}
+#results .res:hover,#results .res.top{background:#eef}
+#results .res b{min-width:34px}
+#results .res span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 
@@ -49,6 +54,7 @@ input#q{width:100%;padding:6px;margin-bottom:8px;box-sizing:border-box}
 <aside id="panel">
 
 <input id="q" type="search" placeholder="Search airport (name, IATA, country)">
+<div id="results"></div>
 
 <button id="closeSel" hidden style="margin-bottom:6px">
 ✕ Close selection
@@ -57,6 +63,8 @@ input#q{width:100%;padding:6px;margin-bottom:8px;box-sizing:border-box}
 <div id="info">
 <p class="muted">Loading data…</p>
 </div>
+
+</aside>
 
 </aside>
 
@@ -474,30 +482,86 @@ closeBtn.onclick=clear;
 
 // ---------- search ----------
 
-document.getElementById('q').addEventListener('input',e=>{
+const qInput=document.getElementById('q');
+const resultsBox=document.getElementById('results');
 
-  const q=e.target.value.trim().toLowerCase();
+function searchAirports(q){
 
-  if(q.length<2)return;
+  const out=[];
 
-  const hit=markers.find(({i})=>
+  for(const {i} of markers){
 
-    (codeOf(i)+' '+(airports[i].name||'')+' '+(airports[i].serves||'')+' '+countryOf(i))
-      .toLowerCase()
-      .includes(q)
+    const a=airports[i];
+    const ref=(codeOf(i)||'').toLowerCase();
+    const name=(a.name||'').toLowerCase();
+    const rest=((a.serves||'')+' '+countryOf(i)).toLowerCase();
 
-  );
+    let score;
 
-  if(hit){
+    if(ref===q)score=0;
+    else if(ref.startsWith(q))score=1;
+    else if(name.startsWith(q))score=2;
+    else if(name.includes(q))score=3;
+    else if(rest.includes(q))score=4;
+    else continue;
 
-    select(hit.i);
-
-    map.panTo(posOf(hit.i));
+    out.push({i,score});
 
   }
 
+  out.sort((x,y)=>x.score-y.score||codeOf(x.i).localeCompare(codeOf(y.i)));
+
+  return out.slice(0,12);
+}
+
+function renderResults(list){
+
+  resultsBox.innerHTML=list.map((r,n)=>
+    `<div class="res${n===0?' top':''}" data-i="${r.i}">
+      <b>${esc(codeOf(r.i))}</b>
+      <span>${esc(nameOf(r.i))}</span>
+    </div>`
+  ).join('');
+
+  resultsBox.querySelectorAll('.res').forEach(el=>{
+    el.onclick=()=>pick(+el.dataset.i);
+  });
+
+}
+
+function pick(i){
+
+  resultsBox.innerHTML='';
+  qInput.value='';
+
+  if(selected!==i)select(i);
+
+  map.panTo(posOf(i));
+
+}
+
+qInput.addEventListener('input',e=>{
+
+  const q=e.target.value.trim().toLowerCase();
+
+  if(q.length<2){
+    resultsBox.innerHTML='';
+    return;
+  }
+
+  renderResults(searchAirports(q));
+
 });
 
+qInput.addEventListener('keydown',e=>{
+
+  if(e.key!=='Enter')return;
+
+  const top=resultsBox.querySelector('.res');
+
+  if(top)pick(+top.dataset.i);
+
+});
 
 // ---------- legend ----------
 
