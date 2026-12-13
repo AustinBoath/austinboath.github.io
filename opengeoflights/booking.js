@@ -13,19 +13,26 @@ for(const s of ticketSchedule){
  if(!byAircraft.has(key))byAircraft.set(key,[]);
  byAircraft.get(key).push(s);
 }
-const options=new Set();
+const options=new Set(),codeOptions=[];
 for(const i of served){
  const airport=airports[i],name=airportName(i),code=codeAt(i);
  const cities=[airport.city?.split(',')[0],airportPlaces[i]?.[1]?.split(',')[0]].filter(Boolean);
  const short=airport.n.replace(/\s+(?:International\s+)?(?:Airport|Aerodrome).*$/i,'');
  const city=cities[0]||short;
- options.add(city);options.add(name);
+  options.add(city);
+ if(code)codeOptions.push([code,code+' · '+name+(city&&!name.includes(city)?', '+city:'')]);
+ else options.add(name);
  addPlace(places,name,i);addPlace(places,code,i);addPlace(places,airport.n,i);
  for(const label of [short,...cities,short.split(' ')[0]])addPlace(aliases,label,i);
 }
-get('ticketPlaces').replaceChildren(...[...options].sort((a,b)=>a.localeCompare(b)).map(s=>new Option(s)));
+get('ticketPlaces').replaceChildren(
+ ...codeOptions.sort((a,b)=>a[0].localeCompare(b[0])).map(([,label])=>new Option(label)),
+ ...[...options].sort((a,b)=>a.localeCompare(b)).map(s=>new Option(s))
+);
 function resolvePlace(value){
- const key=value.trim().toLowerCase();
+ const text=value.trim(),key=text.toLowerCase();
+ const code=text.match(/^([A-Za-z0-9]{3})(?:\s*·|$)/)?.[1].toLowerCase();
+ if(code&&places.has(code))return [...places.get(code)];
  return [...(places.get(key)||aliases.get(key)||[])];
 }
 const maxLayover=12*3600000,minLayover=75*60000;
