@@ -62,3 +62,7 @@ details[open] .result-chevron{transform:rotate(180deg)}
 
 .currency-picker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:650;color:#304b4c;margin:0 0 6px}
 .currency-picker select{height:36px}
+
+.ticket-remove{float:right;width:32px;height:32px;padding:0;margin-left:8px;border-radius:50%;background:#fbeaea;color:#8a2222;font-size:16px;line-height:1}
+.ticket-remove:hover{background:#f3cfcf}
+#clearTickets{margin:6px 0 12px;background:#fbeaea;color:#8a2222}
