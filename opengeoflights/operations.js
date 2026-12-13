@@ -7,12 +7,26 @@ const airportName=i=>[codeAt(i),airports[i].n].filter(Boolean).join(' · ');
 const clock=t=>new Date(t).toISOString().slice(11,16);
 const duration=s=>Math.floor(s/3600)+'h '+String(Math.floor(s/60)%60).padStart(2,'0')+'m';
 const equipment=Object.fromEntries(Object.entries(fleet).map(([k,p])=>[k,[p.icao,p.engine]]));
+const localOffset=i=>airportOffsets[i]??Math.floor(airports[i].p[1]/15)*60;
+function quietStart(a,b,out,back,turn,seed){
+ const base=hash(seed)%1440;
+ if(out<=18000&&back<=18000)return base;
+ const oa=localOffset(a),ob=localOffset(b),legOut=Math.ceil(out/60),ret=legOut+turn;
+ const quiet=x=>{const t=((x%1440)+1440)%1440;return t>=60&&t<300;};
+ const good=[];
+ for(let m=0;m<1440;m+=5){
+  const bad=(out>18000&&(quiet(m+oa)||quiet(m+out/60+ob)))
+   ||(back>18000&&(quiet(m+ret+ob)||quiet(m+ret+back/60+oa)));
+  if(!bad)good.push(m);
+ }
+ return good.length?good[base%good.length]:base;
+}
 const defaultCarriers=publishedPairs.map(([code,name,pairs],ci)=>{
  const id='wiki-'+code,services=[],freq=new Map();
  pairs.forEach(([a,b],j)=>{
   const [type,out,back]=rotationTimes[ci][j],number=100+2*j,tail='OG-'+code+String(j+1).padStart(3,'0');
-  const start=anchor+hash(id+a+'-'+b)%1440*60000;
   const turn=['wide','heavy'].includes(fleet[type].family)?95:['prop','utility','light'].includes(fleet[type].family)?40:60;
+  const start=anchor+quietStart(a,b,out,back,turn,id+a+'-'+b)*60000;
   const period=DAY*Math.ceil((out+back+120*turn)/86400);
   for(const [k,ends,seconds,first] of [[0,[a,b],out,start],[1,[b,a],back,start+(Math.ceil(out/60)+turn)*60000]]){
    services.push({key:id+'-'+number+'-'+k,number:number+k,ends,seconds,first,period,type,tail,runways:['','']});
