@@ -59,3 +59,6 @@ details[open] .result-chevron{transform:rotate(180deg)}
 .hotel-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 15px;margin:10px 0;padding:10px;border-bottom:1px solid #cbded5}
 .hotel-item a{color:#125c4d;font-weight:700}.hotel-item small{grid-column:1}
 .hotel-item button{grid-column:2;grid-row:1/3;align-self:center}
+
+.currency-picker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:650;color:#304b4c;margin:0 0 6px}
+.currency-picker select{height:36px}
