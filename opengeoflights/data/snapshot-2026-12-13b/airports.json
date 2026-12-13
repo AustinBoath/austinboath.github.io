@@ -14,7 +14,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "PBX",
-      "runway": "7/25 (3500m), 13/31 (2500m)",
+      "runway": "7/25 (3500m), 13/31 (2500m)",
       "runways": [
          {
             "length": "3500",
@@ -52,7 +52,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "BUX",
-      "runway": "03/21 (2500m), 11/29 (2500m)",
+      "runway": "03/21 (2500m), 11/29 (2500m)",
       "runways": [
          {
             "length": "2500",
@@ -135,7 +135,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "LKG",
-      "runway": "5C/23C (1900m), 11R/29L (2250m), 11L/29R (1750m), 5L/23R (1500m), 5R/23L (1250m)",
+      "runway": "5C/23C (1900m), 11R/29L (2250m), 11L/29R (1750m), 5L/23R (1500m), 5R/23L (1250m)",
       "runways": [
          {
             "length": "1900",
@@ -195,7 +195,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MCC",
-      "runway": "18/36 (1065m)",
+      "runway": "18/36 (1065m)",
       "runways": [
          {
             "length": "1065",
@@ -227,7 +227,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "VPM",
-      "runway": "01/19 (1267m)",
+      "runway": "01/19 (1267m)",
       "runways": [
          {
             "length": "1267",
@@ -259,7 +259,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MSE",
-      "runway": "4/22 (1348m), 14/32 (1712m)",
+      "runway": "4/22 (1348m), 14/32 (1712m)",
       "runways": [
          {
             "length": "1348",
@@ -299,7 +299,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MKX",
-      "runway": "10/28 (3181m), 16L/34R (3641m), 16R/34L (3799m)",
+      "runway": "10/28 (3181m), 16L/34R (3641m), 16R/34L (3799m)",
       "runways": [
          {
             "length": "3181",
@@ -420,7 +420,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ODV",
-      "runway": "5/23 (1304m), 9/27 (1975m)",
+      "runway": "5/23 (1304m), 9/27 (1975m)",
       "runways": [
          {
             "length": "1304",
@@ -500,7 +500,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "IAH",
-      "runway": "02R/20L, 09R/27L (4940m), 02L/20R (3970m), 09L/27R (4990m)",
+      "runway": "02R/20L, 09R/27L (4940m), 02L/20R (3970m), 09L/27R (4990m)",
       "runways": [
          {
             "length": "",
@@ -587,7 +587,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "WAH",
-      "runway": "6/24 (2964m), 13/31 (2770m)",
+      "runway": "6/24 (2964m), 13/31 (2770m)",
       "runways": [
          {
             "length": "2964",
@@ -668,7 +668,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "DIA",
-      "runway": "13L/31R (3645m), 13R/31L (4801m)",
+      "runway": "13L/31R (3645m), 13R/31L (4801m)",
       "runways": [
          {
             "length": "3645",
@@ -756,7 +756,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "COL",
-      "runway": "15/33 (2920m), 10/28 (1660m)",
+      "runway": "15/33 (2920m), 10/28 (1660m)",
       "runways": [
          {
             "length": "2920",
@@ -961,7 +961,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SND",
-      "runway": "09/27 (3850m)",
+      "runway": "09/27 (3850m)",
       "runways": [
          {
             "length": "3850",
@@ -993,7 +993,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "RGA",
-      "runway": "10/26 (3289m)",
+      "runway": "10/26 (3289m)",
       "runways": [
          {
             "length": "3289",
@@ -1027,7 +1027,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "TSO",
-      "runway": "05/23 (2864m)",
+      "runway": "05/23 (2864m)",
       "runways": [
          {
             "length": "2864",
@@ -1061,7 +1061,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "DGV",
-      "runway": "17/35 (2542m)",
+      "runway": "17/35 (2542m)",
       "runways": [
          {
             "length": "2542",
@@ -1093,7 +1093,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SPO",
-      "runway": "05/23 (2864m), 18/36 (2414m)",
+      "runway": "05/23 (2864m), 18/36 (2414m)",
       "runways": [
          {
             "length": "2864",
@@ -1138,7 +1138,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "LRV",
-      "runway": "08L/26R (3025m), 08R/26L (3572m), 35/17 (2333m)",
+      "runway": "08L/26R (3025m), 08R/26L (3572m), 35/17 (2333m)",
       "runways": [
          {
             "length": "3025",
@@ -1182,7 +1182,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "GFM",
-      "runway": "09/27 (1551m), 17/35 (2122m)",
+      "runway": "09/27 (1551m), 17/35 (2122m)",
       "runways": [
          {
             "length": "1551",
@@ -1220,7 +1220,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MAN",
-      "runway": "03/21 (1374m)",
+      "runway": "03/21 (1374m)",
       "runways": [
          {
             "length": "1374",
@@ -1252,7 +1252,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MDF",
-      "runway": "12/30 (4073m)",
+      "runway": "12/30 (4073m)",
       "runways": [
          {
             "length": "4073",
@@ -1285,7 +1285,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "WYY",
-      "runway": "6/24 (1892m)",
+      "runway": "6/24 (1892m)",
       "runways": [
          {
             "length": "1892",
@@ -1317,7 +1317,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "CCX",
-      "runway": "9L/27R (3003m), 9R/27L (3170m), 15/33 (2545m)",
+      "runway": "9L/27R (3003m), 9R/27L (3170m), 15/33 (2545m)",
       "runways": [
          {
             "length": "3003",
@@ -1407,7 +1407,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MYC",
-      "runway": "10/28 (3090m), 18/36 (3090m)",
+      "runway": "10/28 (3090m), 18/36 (3090m)",
       "runways": [
          {
             "length": "3090",
@@ -1445,7 +1445,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MWM",
-      "runway": "14/32 (1643m)",
+      "runway": "14/32 (1643m)",
       "runways": [
          {
             "length": "1643",
@@ -1543,7 +1543,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "STM",
-      "runway": "03/21 (2500m), 09/27",
+      "runway": "03/21 (2500m), 09/27",
       "runways": [
          {
             "length": "2500",
@@ -1625,7 +1625,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "GHA",
-      "runway": "17/35 (2700m)",
+      "runway": "17/35 (2700m)",
       "runways": [
          {
             "length": "2700",
@@ -1666,7 +1666,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "LCX",
-      "runway": "10R/28L (4250m), 9R/27L (4250m), 10L/28R (4000m), 3/21 (4000m), 9L/27R (3500m), 12L/30R (2500m), 9R/27L (3000m), 12R/30L (3000m)",
+      "runway": "10R/28L (4250m), 9R/27L (4250m), 10L/28R (4000m), 3/21 (4000m), 9L/27R (3500m), 12L/30R (2500m), 9R/27L (3000m), 12R/30L (3000m)",
       "runways": [
          {
             "length": "4250",
@@ -2350,7 +2350,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "WHN",
-      "runway": "6L/24R (2950m), 6R/24L (4000m), 12/30 (3650m)",
+      "runway": "6L/24R (2950m), 6R/24L (4000m), 12/30 (3650m)",
       "runways": [
          {
             "length": "2950",
@@ -2403,7 +2403,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "KBY",
-      "runway": "34L/16R (3000m), 34R/16L (3500m)",
+      "runway": "34L/16R (3000m), 34R/16L (3500m)",
       "runways": [
          {
             "length": "3000",
@@ -2441,7 +2441,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "PFK",
-      "runway": "02/20 (3240m)",
+      "runway": "02/20 (3240m)",
       "runways": [
          {
             "length": "3240",
@@ -2548,7 +2548,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ABX",
-      "runway": "14/32 (1294m)",
+      "runway": "14/32 (1294m)",
       "runways": [
          {
             "length": "1294",
@@ -2612,7 +2612,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "NRA",
-      "runway": "8/26 (3600m)",
+      "runway": "8/26 (3600m)",
       "runways": [
          {
             "length": "3600",
@@ -2651,7 +2651,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "TAR",
-      "runway": "08R/26L (3500m), 08L/26R (4000m)",
+      "runway": "08R/26L (3500m), 08L/26R (4000m)",
       "runways": [
          {
             "length": "3500",
@@ -2692,7 +2692,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ISU",
-      "runway": "14/32 (1800m)",
+      "runway": "14/32 (1800m)",
       "runways": [
          {
             "length": "1800",
@@ -2744,7 +2744,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "VIA",
-      "runway": "08/26 (2650m), 33/15 (2650m), 15/33 (3500m)",
+      "runway": "08/26 (2650m), 33/15 (2650m), 15/33 (3500m)",
       "runways": [
          {
             "length": "2650",
@@ -2789,7 +2789,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "TKP",
-      "runway": "13/23 (3188m), 09/27 (2915m)",
+      "runway": "13/23 (3188m), 09/27 (2915m)",
       "runways": [
          {
             "length": "3188",
@@ -2828,7 +2828,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "IXD",
-      "runway": "05/23 (1000m)",
+      "runway": "05/23 (1000m)",
       "runways": [
          {
             "length": "1000",
@@ -2909,7 +2909,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "DVO",
-      "runway": "10/28 (1005m)",
+      "runway": "10/28 (1005m)",
       "runways": [
          {
             "length": "1005",
@@ -2944,7 +2944,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "KAB",
-      "runway": "13/31 (1001m)",
+      "runway": "13/31 (1001m)",
       "runways": [
          {
             "length": "1001",
@@ -2980,7 +2980,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "VNY",
-      "runway": "15/33 (3000m)",
+      "runway": "15/33 (3000m)",
       "runways": [
          {
             "length": "3000",
@@ -3015,7 +3015,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "HUZ",
-      "runway": "17/35 (1563m)",
+      "runway": "17/35 (1563m)",
       "runways": [
          {
             "length": "1563",
@@ -3071,7 +3071,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "BAK",
-      "runway": "02/20 (3106m), 17L/35R (3245m), 17R/35L (3506m)",
+      "runway": "02/20 (3106m), 17L/35R (3245m), 17R/35L (3506m)",
       "runways": [
          {
             "length": "3106",
@@ -3178,7 +3178,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "JXJ",
-      "runway": "10/28 (487m)",
+      "runway": "10/28 (487m)",
       "runways": [
          {
             "length": "487",
@@ -3213,7 +3213,7 @@
       "ogf:logo": "",
       "ogf:permission": "no",
       "ref": "TRT",
-      "runway": "24/06 (1660m)",
+      "runway": "24/06 (1660m)",
       "runways": [
          {
             "length": "1660",
@@ -3245,7 +3245,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "EQP",
-      "runway": "10/28 (809m)",
+      "runway": "10/28 (809m)",
       "runways": [
          {
             "length": "809",
@@ -3281,7 +3281,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "PES",
-      "runway": "10L/28R (2810m), 10R/28L (3630m)",
+      "runway": "10L/28R (2810m), 10R/28L (3630m)",
       "runways": [
          {
             "length": "2810",
@@ -3326,7 +3326,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "PUG",
-      "runway": "14R/32L (3640m), 14L/32R (3640m), 17/35 (3640m)",
+      "runway": "14R/32L (3640m), 14L/32R (3640m), 17/35 (3640m)",
       "runways": [
          {
             "length": "3640",
@@ -3379,7 +3379,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MVP",
-      "runway": "11/29 (3333m)",
+      "runway": "11/29 (3333m)",
       "runways": [
          {
             "length": "3333",
@@ -3414,7 +3414,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ACM",
-      "runway": "33/15 (2420m)",
+      "runway": "33/15 (2420m)",
       "runways": [
          {
             "length": "2420",
@@ -3446,7 +3446,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "YVJ",
-      "runway": "14/32 (1232m)",
+      "runway": "14/32 (1232m)",
       "runways": [
          {
             "length": "1232",
@@ -3481,7 +3481,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "JSC",
-      "runway": "03/21 (1087m)",
+      "runway": "03/21 (1087m)",
       "runways": [
          {
             "length": "1087",
@@ -3521,7 +3521,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ALU",
-      "runway": "15L/33R, 04/22 (2685m), 15R/33L",
+      "runway": "15L/33R, 04/22 (2685m), 15R/33L",
       "runways": [
          {
             "length": "",
@@ -3610,7 +3610,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MSY",
-      "runway": "7/25 (3831m)",
+      "runway": "7/25 (3831m)",
       "runways": [
          {
             "length": "3831",
@@ -3647,7 +3647,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MEG",
-      "runway": "4/24 (3477m)",
+      "runway": "4/24 (3477m)",
       "runways": [
          {
             "length": "3477",
@@ -3682,7 +3682,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MSM",
-      "runway": "02/20 (2606m)",
+      "runway": "02/20 (2606m)",
       "runways": [
          {
             "length": "2606",
@@ -3718,7 +3718,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SKY",
-      "runway": "8/26 (4687m)",
+      "runway": "8/26 (4687m)",
       "runways": [
          {
             "length": "4687",
@@ -3777,7 +3777,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "IOL",
-      "runway": "5L/23R (4000m), 16/34 (2908m), 5R/23L (3375m)",
+      "runway": "5L/23R (4000m), 16/34 (2908m), 5R/23L (3375m)",
       "runways": [
          {
             "length": "4000",
@@ -4322,7 +4322,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "CLB",
-      "runway": "14L/32R (3763m), 14R/32L (4105m)",
+      "runway": "14L/32R (3763m), 14R/32L (4105m)",
       "runways": [
          {
             "length": "3763",
@@ -4362,7 +4362,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "FJA",
-      "runway": "13/31 (2000m), 03/21 (2900m)",
+      "runway": "13/31 (2000m), 03/21 (2900m)",
       "runways": [
          {
             "length": "2000",
@@ -4394,6 +4394,7 @@
          "BAR",
          "BRG",
          "BUS",
+         "CHA",
          "DKT",
          "GIL",
          "GRD",
@@ -4457,7 +4458,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SVG",
-      "runway": "04/22 (1955m)",
+      "runway": "04/22 (1955m)",
       "runways": [
          {
             "length": "1955",
@@ -4540,7 +4541,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MDR",
-      "runway": "10/28 (2005m)",
+      "runway": "10/28 (2005m)",
       "runways": [
          {
             "length": "2005",
@@ -4574,7 +4575,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "LCY",
-      "runway": "11/29 (1640m)",
+      "runway": "11/29 (1640m)",
       "runways": [
          {
             "length": "1640",
@@ -4608,7 +4609,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "BUS",
-      "runway": "14/32 (1800m)",
+      "runway": "14/32 (1800m)",
       "runways": [
          {
             "length": "1800",
@@ -4643,7 +4644,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "NAR",
-      "runway": "16/31 (2144m)",
+      "runway": "16/31 (2144m)",
       "runways": [
          {
             "length": "2144",
@@ -4677,7 +4678,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "CAM",
-      "runway": "04/22 (1020m)",
+      "runway": "04/22 (1020m)",
       "runways": [
          {
             "length": "1020",
@@ -4796,7 +4797,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "HCB",
-      "runway": "9L/27R (4683m), 9R/27L (4184m)",
+      "runway": "9L/27R (4683m), 9R/27L (4184m)",
       "runways": [
          {
             "length": "4683",
@@ -4841,7 +4842,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "MIM",
-      "runway": "9/27 (2672m)",
+      "runway": "9/27 (2672m)",
       "runways": [
          {
             "length": "2672",
@@ -4886,7 +4887,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "GRD",
-      "runway": "12/30 (4850m), 06/24 (2745m), 17/35 (3570m)",
+      "runway": "12/30 (4850m), 06/24 (2745m), 17/35 (3570m)",
       "runways": [
          {
             "length": "4850",
@@ -4941,7 +4942,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "MER",
-      "runway": "12/30 (3814m)",
+      "runway": "12/30 (3814m)",
       "runways": [
          {
             "length": "3814",
@@ -4999,7 +5000,7 @@
       "ogf:logo": "Aéroport ART - Logo.png",
       "ogf:permission": "yes",
       "ref": "ART",
-      "runway": "12L/30R (3800m), 12R/30L (2850m)",
+      "runway": "12L/30R (3800m), 12R/30L (2850m)",
       "runways": [
          {
             "length": "3800",
@@ -5042,7 +5043,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "ROK",
-      "runway": "12/30 (2500m)",
+      "runway": "12/30 (2500m)",
       "runways": [
          {
             "length": "2500",
@@ -5090,7 +5091,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "ASQ",
-      "runway": "17L/35R (3620m), 17R/35L (3620m), 6R/24L (3620m), 6L/24R (3620m), 5L/23R (3620m), 5R/23L (3620m)",
+      "runway": "17L/35R (3620m), 17R/35L (3620m), 6R/24L (3620m), 6L/24R (3620m), 5L/23R (3620m), 5R/23L (3620m)",
       "runways": [
          {
             "length": "3620",
@@ -5160,7 +5161,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "QTL",
-      "runway": "06/24 (2690m)",
+      "runway": "06/24 (2690m)",
       "runways": [
          {
             "length": "2690",
@@ -5195,7 +5196,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "BAV",
-      "runway": "05/23 (2180m)",
+      "runway": "05/23 (2180m)",
       "runways": [
          {
             "length": "2180",
@@ -5213,7 +5214,7 @@
       "type": "regional"
    },
    {
-      "description": "",
+      "description": "Primary international gateway to Raqar, also linked to the country's smaller airports.",
       "destinations": [
          "GRD"
       ],
@@ -5229,7 +5230,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "OMJ",
-      "runway": "36L/18R (3494m), 36R/18L (2500m)",
+      "runway": "36L/18R (3494m), 36R/18L (2500m)",
       "runways": [
          {
             "length": "3494",
@@ -5256,7 +5257,7 @@
       "type": "global"
    },
    {
-      "description": "",
+      "description": "Regional airport for Northern Raqar, likely linked to places with relations to its mining industries",
       "destinations": {},
       "gates:count": 7,
       "id": "way/37940623",
@@ -5270,7 +5271,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "BTQ",
-      "runway": "29L/11R (3000m)",
+      "runway": "29L/11R (3000m)",
       "runways": [
          {
             "length": "3000",
@@ -5308,7 +5309,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "GER",
-      "runway": "16/34 (3500m)",
+      "runway": "16/34 (3500m)",
       "runways": [
          {
             "length": "3500",
@@ -5347,7 +5348,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "SIL",
-      "runway": "16/34 (2840m), 04/22 (3440m)",
+      "runway": "16/34 (2840m), 04/22 (3440m)",
       "runways": [
          {
             "length": "2840",
@@ -5392,7 +5393,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "WEL",
-      "runway": "18/36 (2000m), 07/25 (3320m)",
+      "runway": "18/36 (2000m), 07/25 (3320m)",
       "runways": [
          {
             "length": "2000",
@@ -5453,7 +5454,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "SAV",
-      "runway": "14/32 (3430m), 5R/23L (3860m), 5L/23R (3710m)",
+      "runway": "14/32 (3430m), 5R/23L (3860m), 5L/23R (3710m)",
       "runways": [
          {
             "length": "3430",
@@ -5502,7 +5503,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "CRF",
-      "runway": "12/30 (1940m)",
+      "runway": "12/30 (1940m)",
       "runways": [
          {
             "length": "1940",
@@ -5542,7 +5543,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "HOL",
-      "runway": "06/24 (2470m), 15/33 (3850m)",
+      "runway": "06/24 (2470m), 15/33 (3850m)",
       "runways": [
          {
             "length": "2470",
@@ -5583,7 +5584,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SFE",
-      "runway": "03/21 (1100m)",
+      "runway": "03/21 (1100m)",
       "runways": [
          {
             "length": "1100",
@@ -5618,7 +5619,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "WIN",
-      "runway": "16/34 (1250m)",
+      "runway": "16/34 (1250m)",
       "runways": [
          {
             "length": "1250",
@@ -5650,7 +5651,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ACK",
-      "runway": "04/22 (2170m)",
+      "runway": "04/22 (2170m)",
       "runways": [
          {
             "length": "2170",
@@ -5687,7 +5688,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "BON",
-      "runway": "17/35 (2650m)",
+      "runway": "17/35 (2650m)",
       "runways": [
          {
             "length": "2650",
@@ -5719,7 +5720,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "CBO",
-      "runway": "03R/21L (3000m), 03L/21R (2400m)",
+      "runway": "03R/21L (3000m), 03L/21R (2400m)",
       "runways": [
          {
             "length": "3000",
@@ -5763,7 +5764,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "MAC",
-      "runway": "03/21 (3241m)",
+      "runway": "03/21 (3241m)",
       "runways": [
          {
             "length": "3241",
@@ -5795,7 +5796,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "TRJ",
-      "runway": "09L/27R (4230m), 09R/27L (4230m)",
+      "runway": "09L/27R (4230m), 09R/27L (4230m)",
       "runways": [
          {
             "length": "4230",
@@ -5834,7 +5835,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SMR",
-      "runway": "09C/27C (3900m), 09L/27R (3900m), 17/35 (2480m), 09R/27L (3400m)",
+      "runway": "09C/27C (3900m), 09L/27R (3900m), 17/35 (2480m), 09R/27L (3400m)",
       "runways": [
          {
             "length": "3900",
@@ -5918,7 +5919,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SLT",
-      "runway": "05/23 (3200m)",
+      "runway": "05/23 (3200m)",
       "runways": [
          {
             "length": "3200",
@@ -5950,7 +5951,7 @@
       "ogf:logo": "",
       "ogf:permission": "no",
       "ref": "DHM",
-      "runway": "08/26 (1896m)",
+      "runway": "08/26 (1896m)",
       "runways": [
          {
             "length": "1896",
@@ -5982,7 +5983,7 @@
       "ogf:logo": "",
       "ogf:permission": "no",
       "ref": "HDB",
-      "runway": "13/31 (2234m)",
+      "runway": "13/31 (2234m)",
       "runways": [
          {
             "length": "2234",
@@ -6014,7 +6015,7 @@
       "ogf:logo": "",
       "ogf:permission": "no",
       "ref": "DHR",
-      "runway": "14/32 (2370m)",
+      "runway": "14/32 (2370m)",
       "runways": [
          {
             "length": "2370",
@@ -6046,7 +6047,7 @@
       "ogf:logo": "",
       "ogf:permission": "no",
       "ref": "DHA",
-      "runway": "06/24 (1810m)",
+      "runway": "06/24 (1810m)",
       "runways": [
          {
             "length": "1810",
@@ -6078,7 +6079,7 @@
       "ogf:logo": "",
       "ogf:permission": "no",
       "ref": "DHS",
-      "runway": "17/34 (2730m)",
+      "runway": "17/34 (2730m)",
       "runways": [
          {
             "length": "2730",
@@ -6114,7 +6115,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "DHY",
-      "runway": "17/35 (2651m)",
+      "runway": "17/35 (2651m)",
       "runways": [
          {
             "length": "2651",
@@ -6146,7 +6147,7 @@
       "ogf:logo": "",
       "ogf:permission": "no",
       "ref": "DHV",
-      "runway": "12/30 (1625m)",
+      "runway": "12/30 (1625m)",
       "runways": [
          {
             "length": "1625",
@@ -6178,7 +6179,7 @@
       "ogf:logo": "",
       "ogf:permission": "no",
       "ref": "DHK",
-      "runway": "7/25 (2645m)",
+      "runway": "7/25 (2645m)",
       "runways": [
          {
             "length": "2645",
@@ -6214,7 +6215,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "VIC",
-      "runway": "3/21 (2600m)",
+      "runway": "3/21 (2600m)",
       "runways": [
          {
             "length": "2600",
@@ -6248,7 +6249,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "PPT",
-      "runway": "21/4 (2840m)",
+      "runway": "21/4 (2840m)",
       "runways": [
          {
             "length": "2840",
@@ -6277,7 +6278,9 @@
          "GDM",
          "GWP",
          "HAR",
+         "ISN",
          "KHA",
+         "LLW",
          "LNW",
          "MDH",
          "MON",
@@ -6351,7 +6354,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "ZAR",
-      "runway": "32/4 (2500m), 19/1 (3100m)",
+      "runway": "32/4 (2500m), 19/1 (3100m)",
       "runways": [
          {
             "length": "2500",
@@ -6398,7 +6401,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "MVA",
-      "runway": "21/4 (2810m)",
+      "runway": "21/4 (2810m)",
       "runways": [
          {
             "length": "2810",
@@ -6438,7 +6441,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "COS",
-      "runway": "23/5 (2900m)",
+      "runway": "23/5 (2900m)",
       "runways": [
          {
             "length": "2900",
@@ -6499,6 +6502,7 @@
          "MON",
          "NAX",
          "NVG",
+         "PBS",
          "TEM"
       ],
       "gates:count": 23,
@@ -6626,6 +6630,7 @@
       "description": "",
       "destinations": [
          "NAX",
+         "OCL",
          "OSI",
          "TEM",
          "ZAR"
@@ -6674,7 +6679,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "AAL",
-      "runway": "12/30 (2900m)",
+      "runway": "12/30 (2900m)",
       "runways": [
          {
             "length": "2900",
@@ -6739,7 +6744,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "TEM",
-      "runway": "27L/9R (3900m), 27R/9L (3800m)",
+      "runway": "27L/9R (3900m), 27R/9L (3800m)",
       "runways": [
          {
             "length": "3900",
@@ -6924,7 +6929,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SOI",
-      "runway": "06C/24C (5020m), 06L/24R (4000m), 06R/24L (5020m)",
+      "runway": "06C/24C (5020m), 06L/24R (4000m), 06R/24L (5020m)",
       "runways": [
          {
             "length": "5020",
@@ -6961,6 +6966,49 @@
       "type": "global"
    },
    {
+      "description": "Onnutu International gateway airport",
+      "destinations": [
+         "GIL",
+         "GWP",
+         "LNW"
+      ],
+      "gates:count": 0,
+      "id": "way/99178",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Onnutu",
+      "is_in:country:wiki": "Onnutu",
+      "lat": 16.2556638,
+      "lon": 72.0686613,
+      "name": "Leluwa International Airport",
+      "ogf:id": "UL05d",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "LLW",
+      "runway": "22/15, 3/21",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "22/15",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "3/21",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Leluwa",
+      "terminals": [
+         "Main Terminal",
+         "Freight Terminal"
+      ],
+      "terminals:count": 2,
+      "type": "international"
+   },
+   {
       "description": "",
       "destinations": [
          "GWP",
@@ -6978,7 +7026,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MAK",
-      "runway": "03/21 (1889m)",
+      "runway": "03/21 (1889m)",
       "runways": [
          {
             "length": "1889",
@@ -6998,9 +7046,13 @@
    {
       "description": "",
       "destinations": [
+         "BOH",
+         "CIO",
          "EVA",
          "GIL",
          "GWP",
+         "KHA",
+         "LLW",
          "PEA"
       ],
       "gates:count": 0,
@@ -7015,7 +7067,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "LNW",
-      "runway": "08/24 (4000m)",
+      "runway": "08/24 (4000m)",
       "runways": [
          {
             "length": "4000",
@@ -7028,6 +7080,46 @@
       "serves": "Lonowai Islands",
       "terminals": [
          "Jallaman Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "LNW"
+      ],
+      "gates:count": 39,
+      "id": "way/1493358",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Lonowai (Gobrassanya)",
+      "is_in:country:wiki": "Lonowai (Gobrassanya)",
+      "lat": 13.8163523,
+      "lon": 83.5345552,
+      "name": "Lito Island Regional Airport",
+      "ogf:id": "UL05b",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "CIO",
+      "runway": "04/20 (3570m), 17/35 (1520m)",
+      "runways": [
+         {
+            "length": "3570",
+            "runway:ref": "04/20",
+            "surface": "concrete",
+            "width": "45"
+         },
+         {
+            "length": "1520",
+            "runway:ref": "17/35",
+            "surface": "asphalt",
+            "width": "30"
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Lito Island, Lonowai",
+      "terminals": [
+         "Main Terminal"
       ],
       "terminals:count": 1,
       "type": "international"
@@ -7070,7 +7162,8 @@
       "description": "",
       "destinations": [
          "EVA",
-         "GWP"
+         "GWP",
+         "LNW"
       ],
       "gates:count": 17,
       "id": "way/411713",
@@ -7102,6 +7195,78 @@
       "type": "international"
    },
    {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "way/46030514",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "Samiloor",
+      "is_in:country:wiki": "Samiloor",
+      "lat": 6.3450462,
+      "lon": 96.1803515,
+      "name": "Nui Kairannui Airport",
+      "ogf:id": "UL33i",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "NUA",
+      "runway": "3/21 (2960m)",
+      "runways": [
+         {
+            "length": "2960",
+            "runway:ref": "3/21",
+            "surface": "asphalt",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "",
+      "terminals": [
+         "Main Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "Samiloor's access gateway",
+      "destinations": [
+         "KHA"
+      ],
+      "gates:count": 3,
+      "id": "relation/605484",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "Samiloor",
+      "is_in:country:wiki": "Samiloor",
+      "lat": 5.5160216,
+      "lon": 95.8165762,
+      "name": "Samiloor - Carispoole International Airport",
+      "ogf:id": "UL33i",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "SLR",
+      "runway": "2/20, 5/23",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "2/20",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "5/23",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "",
+      "terminals": [
+         "Main Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
       "description": "Second airport of Mitne Region",
       "destinations": {},
       "gates:count": 19,
@@ -7116,7 +7281,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "DMS",
-      "runway": "09/27 (2500m)",
+      "runway": "09/27 (2500m)",
       "runways": [
          {
             "length": "2500",
@@ -7187,7 +7352,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "DMB",
-      "runway": "18/36 (1395m)",
+      "runway": "18/36 (1395m)",
       "runways": [
          {
             "length": "1395",
@@ -7219,7 +7384,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "OVQ",
-      "runway": "8/29 (1936m)",
+      "runway": "8/29 (1936m)",
       "runways": [
          {
             "length": "1936",
@@ -7266,7 +7431,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "DKT",
-      "runway": "13R/31L (3500m), 04R/22L (2700m), 04L/22R (2800m), 13L/31R (3050m)",
+      "runway": "13R/31L (3500m), 04R/22L (2700m), 04L/22R (2800m), 13L/31R (3050m)",
       "runways": [
          {
             "length": "3500",
@@ -7350,7 +7515,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "DBR",
-      "runway": "18/36 (1090m)",
+      "runway": "18/36 (1090m)",
       "runways": [
          {
             "length": "1090",
@@ -7385,7 +7550,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "DLA",
-      "runway": "03/21 (2180m), 16/34 (3600m)",
+      "runway": "03/21 (2180m), 16/34 (3600m)",
       "runways": [
          {
             "length": "2180",
@@ -7426,7 +7591,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "DSS",
-      "runway": "09R/27L (2800m), 09C/27C (3600m), 09L/27R (3800m)",
+      "runway": "09R/27L (2800m), 09C/27C (3600m), 09L/27R (3800m)",
       "runways": [
          {
             "length": "2800",
@@ -7472,7 +7637,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "TBD",
-      "runway": "08/26 (1850m)",
+      "runway": "08/26 (1850m)",
       "runways": [
          {
             "length": "1850",
@@ -7504,7 +7669,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "DSW",
-      "runway": "17/35 (2600m), 11L/29R (2920m), 11R/29L (3150m)",
+      "runway": "17/35 (2600m), 11L/29R (2920m), 11R/29L (3150m)",
       "runways": [
          {
             "length": "2600",
@@ -7553,7 +7718,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "DMG",
-      "runway": "13R/31L (2750m)",
+      "runway": "13R/31L (2750m)",
       "runways": [
          {
             "length": "2750",
@@ -7638,7 +7803,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "VLU",
-      "runway": "6/12 (2170m), 04/27 (3200m)",
+      "runway": "6/12 (2170m), 04/27 (3200m)",
       "runways": [
          {
             "length": "2170",
@@ -7681,7 +7846,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "PLG",
-      "runway": "15L/33R (4000m), 15R/33L (3000m)",
+      "runway": "15L/33R (4000m), 15R/33L (3000m)",
       "runways": [
          {
             "length": "4000",
@@ -7776,7 +7941,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "HWC",
-      "runway": "13/31 (3400m)",
+      "runway": "13/31 (3400m)",
       "runways": [
          {
             "length": "3400",
@@ -7808,7 +7973,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "LCB",
-      "runway": "09/27 (3270m)",
+      "runway": "09/27 (3270m)",
       "runways": [
          {
             "length": "3270",
@@ -7844,7 +8009,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "JSS",
-      "runway": "03/21 (3700m)",
+      "runway": "03/21 (3700m)",
       "runways": [
          {
             "length": "3700",
@@ -7900,7 +8065,7 @@
       "ogf:logo": "Gaoyang Haicang Int'l Airport.svg",
       "ogf:permission": "ask",
       "ref": "GYX",
-      "runway": "02R/20L (3650m), 02L/20R (3350m), 09/27 (2500m)",
+      "runway": "02R/20L (3650m), 02L/20R (3350m), 09/27 (2500m)",
       "runways": [
          {
             "length": "3650",
@@ -8121,7 +8286,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SDN",
-      "runway": "03/21 (910m)",
+      "runway": "03/21 (910m)",
       "runways": [
          {
             "length": "910",
@@ -8156,7 +8321,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "TBC",
-      "runway": "12/30 (3810m)",
+      "runway": "12/30 (3810m)",
       "runways": [
          {
             "length": "3810",
@@ -8191,7 +8356,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "DZN",
-      "runway": "03/21 (5340m)",
+      "runway": "03/21 (5340m)",
       "runways": [
          {
             "length": "5340",
@@ -8229,7 +8394,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "JCR",
-      "runway": "15/33 (3300m)",
+      "runway": "15/33 (3300m)",
       "runways": [
          {
             "length": "3300",
@@ -8265,7 +8430,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "LYX",
-      "runway": "05R/23L (3600m), 05L/23R (3600m)",
+      "runway": "05R/23L (3600m), 05L/23R (3600m)",
       "runways": [
          {
             "length": "3600",
@@ -8303,7 +8468,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "CMN",
-      "runway": "03/21 (3053m)",
+      "runway": "03/21 (3053m)",
       "runways": [
          {
             "length": "3053",
@@ -8335,7 +8500,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ZJJ",
-      "runway": "06L/24R (3200m), 06R/24L (3200m), 09/27 (2500m)",
+      "runway": "06L/24R (3200m), 06R/24L (3200m), 09/27 (2500m)",
       "runways": [
          {
             "length": "3200",
@@ -8382,7 +8547,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "YGF",
-      "runway": "13/31 (2670m)",
+      "runway": "13/31 (2670m)",
       "runways": [
          {
             "length": "2670",
@@ -8416,7 +8581,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SYY",
-      "runway": "14/32 (1670m)",
+      "runway": "14/32 (1670m)",
       "runways": [
          {
             "length": "1670",
@@ -8450,7 +8615,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SKV",
-      "runway": "11L/29R (4720m), 11R/29L (4720m)",
+      "runway": "11L/29R (4720m), 11R/29L (4720m)",
       "runways": [
          {
             "length": "4720",
@@ -8491,7 +8656,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MBD",
-      "runway": "07/25 (2600m)",
+      "runway": "07/25 (2600m)",
       "runways": [
          {
             "length": "2600",
@@ -8525,7 +8690,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MMO",
-      "runway": "12L/30R (3300m), 12R/30L (3150m)",
+      "runway": "12L/30R (3300m), 12R/30L (3150m)",
       "runways": [
          {
             "length": "3300",
@@ -8569,7 +8734,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "XLA",
-      "runway": "01R/19L (3540m), 01L/19R (3540m)",
+      "runway": "01R/19L (3540m), 01L/19R (3540m)",
       "runways": [
          {
             "length": "3540",
@@ -8611,7 +8776,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ZRR",
-      "runway": "06/24 (3300m)",
+      "runway": "06/24 (3300m)",
       "runways": [
          {
             "length": "3300",
@@ -8647,7 +8812,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ZBA",
-      "runway": "13L/30R (4010m), 13R/30L (3570m), 12R/30L (4230m), 12L/30R (3790m)",
+      "runway": "13L/30R (4010m), 13R/30L (3570m), 12R/30L (4230m), 12L/30R (3790m)",
       "runways": [
          {
             "length": "4010",
@@ -8699,7 +8864,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "DFN",
-      "runway": "03R/21L (3970m), 03C/21C (3540m), 03L/21R (4000m)",
+      "runway": "03R/21L (3970m), 03C/21C (3540m), 03L/21R (4000m)",
       "runways": [
          {
             "length": "3970",
@@ -8756,7 +8921,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "TCH",
-      "runway": "11/29 (4000m)",
+      "runway": "11/29 (4000m)",
       "runways": [
          {
             "length": "4000",
@@ -8790,7 +8955,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "BIO",
-      "runway": "14/32 (2900m)",
+      "runway": "14/32 (2900m)",
       "runways": [
          {
             "length": "2900",
@@ -8824,7 +8989,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "JWW",
-      "runway": "7R/25L (2985m)",
+      "runway": "7R/25L (2985m)",
       "runways": [
          {
             "length": "2985",
@@ -8861,7 +9026,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "GGG",
-      "runway": "04/22 (3410m)",
+      "runway": "04/22 (3410m)",
       "runways": [
          {
             "length": "3410",
@@ -8897,7 +9062,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "KKM",
-      "runway": "18/36 (3800m), 12/30 (3800m)",
+      "runway": "18/36 (3800m), 12/30 (3800m)",
       "runways": [
          {
             "length": "3800",
@@ -8941,7 +9106,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "RXY",
-      "runway": "04R/22L (3600m), 04L/22R (3800m), 05/23 (3800m)",
+      "runway": "04R/22L (3600m), 04L/22R (3800m), 05/23 (3800m)",
       "runways": [
          {
             "length": "3600",
@@ -8991,7 +9156,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "YHX",
-      "runway": "02L/20R (4570m), 02R/20L (4570m)",
+      "runway": "02L/20R (4570m), 02R/20L (4570m)",
       "runways": [
          {
             "length": "4570",
@@ -9017,44 +9182,6 @@
    {
       "description": "",
       "destinations": {},
-      "gates:count": 69,
-      "id": "way/22071839",
-      "is_in:continent": "North Archanta",
-      "is_in:country": "Cordinia",
-      "is_in:country:wiki": "Cordinia",
-      "lat": -19.184031,
-      "lon": 128.298387,
-      "name": "Aeropuerto Internacional de Salerna",
-      "ogf:id": "AR018",
-      "ogf:logo": "",
-      "ogf:permission": "ask",
-      "ref": "SLR",
-      "runway": "9L/27R, 9R/27L",
-      "runways": [
-         {
-            "length": "",
-            "runway:ref": "9L/27R",
-            "surface": "concrete",
-            "width": 45
-         },
-         {
-            "length": "",
-            "runway:ref": "9R/27L",
-            "surface": "concrete",
-            "width": 45
-         }
-      ],
-      "runways:count": 2,
-      "serves": "",
-      "terminals": [
-         "Executive Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "regional"
-   },
-   {
-      "description": "",
-      "destinations": {},
       "gates:count": 4,
       "id": "way/12782277",
       "is_in:continent": "North Archanta",
@@ -9067,7 +9194,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "TRA",
-      "runway": "18/36 (2560m)",
+      "runway": "18/36 (2560m)",
       "runways": [
          {
             "length": "2560",
@@ -9099,7 +9226,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "CYA",
-      "runway": "15/33 (3380m)",
+      "runway": "15/33 (3380m)",
       "runways": [
          {
             "length": "3380",
@@ -9138,7 +9265,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ASA",
-      "runway": "8/26 (1830m)",
+      "runway": "8/26 (1830m)",
       "runways": [
          {
             "length": "1830",
@@ -9301,7 +9428,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "TLC",
-      "runway": "08L/26R (2530m), 08R/26L (2537m), 16/34 (2046m)",
+      "runway": "08L/26R (2530m), 08R/26L (2537m), 16/34 (2046m)",
       "runways": [
          {
             "length": "2530",
@@ -9498,7 +9625,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "HMG",
-      "runway": "15/33 (2100m), 12/30 (1800m)",
+      "runway": "15/33 (2100m), 12/30 (1800m)",
       "runways": [
          {
             "length": "2100",
@@ -9537,7 +9664,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "DCA",
-      "runway": "11/29 (2300m), 02/20 (3500m)",
+      "runway": "11/29 (2300m), 02/20 (3500m)",
       "runways": [
          {
             "length": "2300",
@@ -9579,7 +9706,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "TAD",
-      "runway": "04/22 (1850m)",
+      "runway": "04/22 (1850m)",
       "runways": [
          {
             "length": "1850",
@@ -9613,7 +9740,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "TYN",
-      "runway": "07L/25R (3650m), 07R/25L (3650m), 03/21 (2060m)",
+      "runway": "07L/25R (3650m), 07R/25L (3650m), 03/21 (2060m)",
       "runways": [
          {
             "length": "3650",
@@ -9658,7 +9785,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "TND",
-      "runway": "04/22 (4010m)",
+      "runway": "04/22 (4010m)",
       "runways": [
          {
             "length": "4010",
@@ -9694,7 +9821,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SDG",
-      "runway": "14L/32R (3430m), 14R/32L (3130m)",
+      "runway": "14L/32R (3430m), 14R/32L (3130m)",
       "runways": [
          {
             "length": "3430",
@@ -10012,7 +10139,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "CRQ",
-      "runway": "09/27 (1030m)",
+      "runway": "09/27 (1030m)",
       "runways": [
          {
             "length": "1030",
@@ -10047,7 +10174,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "TST",
-      "runway": "02/20 (1020m)",
+      "runway": "02/20 (1020m)",
       "runways": [
          {
             "length": "1020",
@@ -10081,7 +10208,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SHA",
-      "runway": "01/19 (730m)",
+      "runway": "01/19 (730m)",
       "runways": [
          {
             "length": "730",
@@ -10118,7 +10245,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SCA",
-      "runway": "07/25 (1737m)",
+      "runway": "07/25 (1737m)",
       "runways": [
          {
             "length": "1737",
@@ -10192,7 +10319,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "RBA",
-      "runway": "03/21 (660m)",
+      "runway": "03/21 (660m)",
       "runways": [
          {
             "length": "660",
@@ -10334,7 +10461,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "CLR",
-      "runway": "10/28 (3860m), 15/33 (2850m)",
+      "runway": "10/28 (3860m), 15/33 (2850m)",
       "runways": [
          {
             "length": "3860",
@@ -10358,6 +10485,777 @@
       ],
       "terminals:count": 3,
       "type": "global"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 34,
+      "id": "way/41733640",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 38.5195633,
+      "lon": 71.2343657,
+      "name": "Sultan Mehmet V Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "DDM",
+      "runway": "10L/30R (4070m), 10R/30L (4070m)",
+      "runways": [
+         {
+            "length": "4070",
+            "runway:ref": "10L/30R",
+            "surface": "asphalt",
+            "width": "70"
+         },
+         {
+            "length": "4070",
+            "runway:ref": "10R/30L",
+            "surface": "asphalt",
+            "width": "70"
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Dağezan",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "global"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 8,
+      "id": "way/13955891",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 38.1797608,
+      "lon": 77.6733259,
+      "name": "Sultan III. Demirhan Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "DDK",
+      "runway": "01/19 (2443m)",
+      "runways": [
+         {
+            "length": "2443",
+            "runway:ref": "01/19",
+            "surface": "asphalt",
+            "width": "36"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Kayramtor",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 10,
+      "id": "way/34705149",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 36.5864745,
+      "lon": 79.2199382,
+      "name": "Şalom Yusuf Paşa Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "DYP",
+      "runway": "01/19 (2860m)",
+      "runways": [
+         {
+            "length": "2860",
+            "runway:ref": "01/19",
+            "surface": "asphalt",
+            "width": "50"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Haderot",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "Used as Cargo Airport",
+      "destinations": {},
+      "gates:count": 8,
+      "id": "way/14040128",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 38.7197265,
+      "lon": 79.5728695,
+      "name": "Sultan Mustafa II Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "DDD",
+      "runway": "03/21 (2867m)",
+      "runways": [
+         {
+            "length": "2867",
+            "runway:ref": "03/21",
+            "surface": "asphalt",
+            "width": "25"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Akdalyakale",
+      "terminals": [
+         "Yolcu Terminalı",
+         "Navlun Terminalı"
+      ],
+      "terminals:count": 2,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 7,
+      "id": "way/14041306",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 38.9980925,
+      "lon": 79.6561155,
+      "name": "Sultan Bayezid Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "DDI",
+      "runway": "01/19 (4686m), 15/33 (4599m)",
+      "runways": [
+         {
+            "length": "4686",
+            "runway:ref": "01/19",
+            "surface": "asphalt",
+            "width": "38"
+         },
+         {
+            "length": "4599",
+            "runway:ref": "15/33",
+            "surface": "asphalt",
+            "width": "33"
+         }
+      ],
+      "runways:count": 2,
+      "serves": "İslahisar",
+      "terminals": [
+         "Navlun Terminalı",
+         "Yolcu Terminali"
+      ],
+      "terminals:count": 2,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "EVA",
+         "NAX"
+      ],
+      "gates:count": 12,
+      "id": "way/22077584",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 40.281924,
+      "lon": 76.3712036,
+      "name": "Sultan VI. Mehmet Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "DNH",
+      "runway": "14R/32L (4352m), 14L/32R (4474m)",
+      "runways": [
+         {
+            "length": "4352",
+            "runway:ref": "14R/32L",
+            "surface": "asphalt",
+            "width": "50"
+         },
+         {
+            "length": "4474",
+            "runway:ref": "14L/32R",
+            "surface": "concrete",
+            "width": "50"
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Nehirhisar, Ölmeyen",
+      "terminals": [
+         "Yolcu Terminalı"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 6,
+      "id": "way/26564155",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 35.6554926,
+      "lon": 84.8941033,
+      "name": "Tavial Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "LOT",
+      "runway": "11/29 (3433m)",
+      "runways": [
+         {
+            "length": "3433",
+            "runway:ref": "11/29",
+            "surface": "asphalt",
+            "width": "42"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Tavial",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 3,
+      "id": "way/25354996",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 35.491599,
+      "lon": 85.1760164,
+      "name": "Ralin Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "LRA",
+      "runway": "09/27 (2003m)",
+      "runways": [
+         {
+            "length": "2003",
+            "runway:ref": "09/27",
+            "surface": "gravel",
+            "width": "30"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Ralın",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 16,
+      "id": "way/35006007",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 36.2393367,
+      "lon": 83.9830406,
+      "name": "Aghen Lerather Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "LOV",
+      "runway": "16L/34R (2880m), 16R/34L (2880m)",
+      "runways": [
+         {
+            "length": "2880",
+            "runway:ref": "16L/34R",
+            "surface": "asphalt",
+            "width": "50"
+         },
+         {
+            "length": "2880",
+            "runway:ref": "16R/34L",
+            "surface": "asphalt",
+            "width": "50"
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Vilosetra",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 2,
+      "id": "way/22615333",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 35.5770322,
+      "lon": 85.6962951,
+      "name": "Narlın Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "LNA",
+      "runway": "12/30 (1625m)",
+      "runways": [
+         {
+            "length": "1625",
+            "runway:ref": "12/30",
+            "surface": "gravel",
+            "width": "30"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Narlın",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 12,
+      "id": "way/14534784",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 35.4638325,
+      "lon": 87.1592109,
+      "name": "Şneldorf Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "DDS",
+      "runway": "13/31 (4152m)",
+      "runways": [
+         {
+            "length": "4152",
+            "runway:ref": "13/31",
+            "surface": "concrete",
+            "width": "35"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Şneldorf",
+      "terminals": [
+         "Şneldorf Havalimanı"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "EVA",
+         "GDM",
+         "NAX"
+      ],
+      "gates:count": 22,
+      "id": "way/14539122",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 35.8137466,
+      "lon": 85.8253521,
+      "name": "Revith Leiran Paşa Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "LOR",
+      "runway": "14R/32L (4577m), 14L/32R (4374m)",
+      "runways": [
+         {
+            "length": "4577",
+            "runway:ref": "14R/32L",
+            "surface": "asphalt",
+            "width": "45"
+         },
+         {
+            "length": "4374",
+            "runway:ref": "14L/32R",
+            "surface": "asphalt",
+            "width": "45"
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Neril",
+      "terminals": [
+         "Cargo Terminali",
+         "Yolcu Terminali"
+      ],
+      "terminals:count": 2,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 2,
+      "id": "way/40687658",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 35.7515159,
+      "lon": 87.0852605,
+      "name": "Meredil Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "LME",
+      "runway": "6/24 (1625m)",
+      "runways": [
+         {
+            "length": "1625",
+            "runway:ref": "6/24",
+            "surface": "asphalt",
+            "width": "30"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Meredil",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "Former main Tarsınar airport",
+      "destinations": [
+         "NAX"
+      ],
+      "gates:count": 17,
+      "id": "way/14052201",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 37.6807593,
+      "lon": 81.1599314,
+      "name": "Sultan Selim II Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "DDT",
+      "runway": "11/29 (3632m)",
+      "runways": [
+         {
+            "length": "3632",
+            "runway:ref": "11/29",
+            "surface": "asphalt",
+            "width": "42"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Tarsınar",
+      "terminals": [
+         "Navlun Terminali",
+         "Yolcu Terminali"
+      ],
+      "terminals:count": 2,
+      "type": "international"
+   },
+   {
+      "description": "New Tarsınar main airport",
+      "destinations": [
+         "EVA",
+         "GDM",
+         "GHY",
+         "IOL",
+         "MDH",
+         "OSI",
+         "SUL",
+         "TEM",
+         "ULI"
+      ],
+      "gates:count": 66,
+      "id": "way/30234372",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 37.5887755,
+      "lon": 81.4804179,
+      "name": "Sultan Selim III International Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "DTU",
+      "runway": "16L/34R (4120m), 16R/34L (4120m), 15L/33R (4120m), 15R/33L (4120m)",
+      "runways": [
+         {
+            "length": "4120",
+            "runway:ref": "16L/34R",
+            "surface": "asphalt",
+            "width": "70"
+         },
+         {
+            "length": "4120",
+            "runway:ref": "16R/34L",
+            "surface": "asphalt",
+            "width": "70"
+         },
+         {
+            "length": "4120",
+            "runway:ref": "15L/33R",
+            "surface": "asphalt",
+            "width": "70"
+         },
+         {
+            "length": "4120",
+            "runway:ref": "15R/33L",
+            "surface": "asphalt",
+            "width": "70"
+         }
+      ],
+      "runways:count": 4,
+      "serves": "Tarsınar",
+      "terminals": [
+         "B. Terminalı",
+         "A. Terminalı"
+      ],
+      "terminals:count": 2,
+      "type": "global"
+   },
+   {
+      "description": "Main international airport of the country",
+      "destinations": [
+         "ASQ",
+         "GDM",
+         "GWP",
+         "MON",
+         "NAX",
+         "QBX",
+         "SUL"
+      ],
+      "gates:count": 50,
+      "id": "way/19477596",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 39.2489949,
+      "lon": 84.3355424,
+      "name": "Erdoğan Ahmet Paşa Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "DDA",
+      "runway": "08L/26R (2981m), 08R/26L (2981m), 09R/27L (2981m), 09L/27R (2981m)",
+      "runways": [
+         {
+            "length": "2981",
+            "runway:ref": "08L/26R",
+            "surface": "asphalt",
+            "width": "50"
+         },
+         {
+            "length": "2981",
+            "runway:ref": "08R/26L",
+            "surface": "asphalt",
+            "width": "50"
+         },
+         {
+            "length": "2981",
+            "runway:ref": "09R/27L",
+            "surface": "asphalt",
+            "width": "50"
+         },
+         {
+            "length": "2981",
+            "runway:ref": "09L/27R",
+            "surface": "asphalt",
+            "width": "50"
+         }
+      ],
+      "runways:count": 4,
+      "serves": "Ardeşrhir, İskenderiya;Hörezöy;Almıros",
+      "terminals": [
+         "Navlun Terminalı",
+         "Yolcu Terminalı",
+         "Yeni Yolcu Terminalı"
+      ],
+      "terminals:count": 3,
+      "type": "global"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "DTU"
+      ],
+      "gates:count": 6,
+      "id": "way/36413053",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Malësoria",
+      "is_in:country:wiki": "Malesoria",
+      "lat": 42.9625821,
+      "lon": 46.5524736,
+      "name": "Alba Carolina International Airport",
+      "ogf:id": "UL17g",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "GHY",
+      "runway": "13/31 (1820m)",
+      "runways": [
+         {
+            "length": "1820",
+            "runway:ref": "13/31",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Guiouladassy exclave, south Malesoria",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "EVA",
+         "FIN",
+         "GDM",
+         "IOL",
+         "MVZ",
+         "NAX",
+         "OMI",
+         "RIV",
+         "RME",
+         "RRA",
+         "TSW",
+         "ULI",
+         "ZSP"
+      ],
+      "gates:count": 0,
+      "id": "way/39555380",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Malësoria",
+      "is_in:country:wiki": "Malesoria",
+      "lat": 40.6201071,
+      "lon": 80.5231332,
+      "name": "Talrasin Ursaq International Airport",
+      "ogf:id": "UL17g",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "TEL",
+      "runway": "01/19 (3390m)",
+      "runways": [
+         {
+            "length": "3390",
+            "runway:ref": "01/19",
+            "surface": "asphalt",
+            "width": "60"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Malesoria",
+      "terminals": [
+         "Terminal 1"
+      ],
+      "terminals:count": 1,
+      "type": "global"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "GDM",
+         "KHA",
+         "LNW",
+         "LRC",
+         "MGC",
+         "MVA",
+         "NAX",
+         "RAD",
+         "SOI",
+         "ULI"
+      ],
+      "gates:count": 0,
+      "id": "way/30691177",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Malësoria",
+      "is_in:country:wiki": "Malesoria",
+      "lat": 39.5556519,
+      "lon": 83.5836999,
+      "name": "Portat e Arta Sorës International Airport",
+      "ogf:id": "UL17g",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "PEA",
+      "runway": "07/25 (3250m)",
+      "runways": [
+         {
+            "length": "3250",
+            "runway:ref": "07/25",
+            "surface": "asphalt",
+            "width": "55"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Portat e Arta",
+      "terminals": [
+         "Terminal A"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "Few low-cost destinations",
+      "destinations": [
+         "ARR",
+         "TEL",
+         "ULI"
+      ],
+      "gates:count": 0,
+      "id": "way/27429267",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Malësoria",
+      "is_in:country:wiki": "Malesoria",
+      "lat": 40.7631484,
+      "lon": 82.9209349,
+      "name": "Voges International Airport",
+      "ogf:id": "UL17g",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "RRA",
+      "runway": "16/34 (2110m)",
+      "runways": [
+         {
+            "length": "2110",
+            "runway:ref": "16/34",
+            "surface": "asphalt",
+            "width": "57"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Northeastern Malesoria;North Qennes",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
    },
    {
       "description": "",
@@ -10389,7 +11287,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "GDF",
-      "runway": "09R/27L (2800m), 09L/27R (4120m), 06L/24R (2850m), 06R/24L (3100m)",
+      "runway": "09R/27L (2800m), 09L/27R (4120m), 06L/24R (2850m), 06R/24L (3100m)",
       "runways": [
          {
             "length": "2800",
@@ -10453,7 +11351,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "LRC",
-      "runway": "15/33 (2664m)",
+      "runway": "15/33 (2664m)",
       "runways": [
          {
             "length": "2664",
@@ -10498,7 +11396,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "RIV",
-      "runway": "05R/23L (3425m), 05L/23R (3330m), 06L/24R (3100m), 06R/24L (3700m)",
+      "runway": "05R/23L (3425m), 05L/23R (3330m), 06L/24R (3100m), 06R/24L (3700m)",
       "runways": [
          {
             "length": "3425",
@@ -10561,7 +11459,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "NVX",
-      "runway": "29L/11R (4322m), 28/10 (4324m), 29R/11L (3211m)",
+      "runway": "29L/11R (4322m), 28/10 (4324m), 29R/11L (3211m)",
       "runways": [
          {
             "length": "4322",
@@ -10614,7 +11512,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "NVG",
-      "runway": "14/32 (2078m), 04/22 (2861m)",
+      "runway": "14/32 (2078m), 04/22 (2861m)",
       "runways": [
          {
             "length": "2078",
@@ -10676,7 +11574,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "MDH",
-      "runway": "05L/23R (3790m), 18/36 (900m), 05R/23L (3980m)",
+      "runway": "05L/23R (3790m), 18/36 (900m), 05R/23L (3980m)",
       "runways": [
          {
             "length": "3790",
@@ -10709,10 +11607,13 @@
    {
       "description": "",
       "destinations": [
+         "CAR",
          "EVA",
          "IOL",
+         "MGC",
          "NAX",
          "OSI",
+         "PTD",
          "QBX",
          "TEM",
          "ULI",
@@ -10730,7 +11631,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "CHA",
-      "runway": "08L/26R (3216m), 08R/26L (3216m)",
+      "runway": "08L/26R (3216m), 08R/26L (3216m)",
       "runways": [
          {
             "length": "3216",
@@ -10758,15 +11659,19 @@
       "description": "",
       "destinations": [
          "CAR",
+         "CHA",
          "EVA",
          "GDM",
          "GWP",
          "IOL",
+         "ISN",
          "JSC",
          "NAX",
          "OSI",
          "PEA",
+         "PTD",
          "QBX",
+         "RIC",
          "SUL",
          "TEM",
          "ULI",
@@ -10822,9 +11727,12 @@
    {
       "description": "",
       "destinations": [
+         "CHA",
          "EVA",
          "LRC",
+         "MGC",
          "NAX",
+         "RIC",
          "ULI"
       ],
       "gates:count": 0,
@@ -10866,8 +11774,10 @@
       "description": "",
       "destinations": [
          "EVA",
+         "MGC",
          "NAX",
          "OSI",
+         "PTD",
          "TEM"
       ],
       "gates:count": 0,
@@ -11063,7 +11973,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "DUN",
-      "runway": "16R/34L (3050m), 16L/34R (3970m)",
+      "runway": "16R/34L (3050m), 16L/34R (3970m)",
       "runways": [
          {
             "length": "3050",
@@ -11149,7 +12059,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "EKE",
-      "runway": "05/23 (3000m), 23/05 (3000m), 10/28 (3000m)",
+      "runway": "05/23 (3000m), 23/05 (3000m), 10/28 (3000m)",
       "runways": [
          {
             "length": "3000",
@@ -11249,7 +12159,7 @@
       "ogf:logo": "EVA_Airport.png",
       "ogf:permission": "yes",
       "ref": "EVA",
-      "runway": "14R/32L (3016m), 14L/32R (2024m)",
+      "runway": "14R/32L (3016m), 14L/32R (2024m)",
       "runways": [
          {
             "length": "3016",
@@ -11365,7 +12275,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "YKO",
-      "runway": "12/30R (3530m), 12/30L (3820m)",
+      "runway": "12/30R (3530m), 12/30L (3820m)",
       "runways": [
          {
             "length": "3530",
@@ -11406,7 +12316,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "LOM",
-      "runway": "08/28 (3220m)",
+      "runway": "08/28 (3220m)",
       "runways": [
          {
             "length": "3220",
@@ -11440,7 +12350,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ZAV",
-      "runway": "02/20 (3170m)",
+      "runway": "02/20 (3170m)",
       "runways": [
          {
             "length": "3170",
@@ -11472,7 +12382,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ELV",
-      "runway": "10/28 (3070m)",
+      "runway": "10/28 (3070m)",
       "runways": [
          {
             "length": "3070",
@@ -11504,7 +12414,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "TRI",
-      "runway": "08/26 (3190m), 11/29 (3020m)",
+      "runway": "08/26 (3190m), 11/29 (3020m)",
       "runways": [
          {
             "length": "3190",
@@ -11545,7 +12455,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "GUM",
-      "runway": "03/21R (4000m), 03/21L (4890m)",
+      "runway": "03/21R (4000m), 03/21L (4890m)",
       "runways": [
          {
             "length": "4000",
@@ -11583,7 +12493,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "KTD",
-      "runway": "06/30 (1900m)",
+      "runway": "06/30 (1900m)",
       "runways": [
          {
             "length": "1900",
@@ -11615,7 +12525,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ATD",
-      "runway": "01/19 (3080m)",
+      "runway": "01/19 (3080m)",
       "runways": [
          {
             "length": "3080",
@@ -11647,7 +12557,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ENA",
-      "runway": "16/34 (2510m)",
+      "runway": "16/34 (2510m)",
       "runways": [
          {
             "length": "2510",
@@ -11679,7 +12589,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "PKS",
-      "runway": "08/26 (1600m)",
+      "runway": "08/26 (1600m)",
       "runways": [
          {
             "length": "1600",
@@ -11711,7 +12621,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "PNG",
-      "runway": "08/26 (3140m)",
+      "runway": "08/26 (3140m)",
       "runways": [
          {
             "length": "3140",
@@ -11745,7 +12655,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ZRN",
-      "runway": "01/35 (3000m)",
+      "runway": "01/35 (3000m)",
       "runways": [
          {
             "length": "3000",
@@ -11779,7 +12689,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "PJK",
-      "runway": "10/28 (2920m)",
+      "runway": "10/28 (2920m)",
       "runways": [
          {
             "length": "2920",
@@ -11821,7 +12731,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "RAD",
-      "runway": "13/31 (3610m), 05/23 (3260m), 09/27 (2800m)",
+      "runway": "13/31 (3610m), 05/23 (3260m), 09/27 (2800m)",
       "runways": [
          {
             "length": "3610",
@@ -12087,6 +12997,8 @@
       "destinations": [
          "EVA",
          "GDM",
+         "GIL",
+         "MGC",
          "NAX",
          "OSI",
          "QBX"
@@ -12103,7 +13015,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ISN",
-      "runway": "18/36 (1600m)",
+      "runway": "18/36 (1600m)",
       "runways": [
          {
             "length": "1600",
@@ -12184,7 +13096,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "VAN",
-      "runway": "17R/35L (3200m), 4/22 (2400m), 17L/35R (3200m)",
+      "runway": "17R/35L (3200m), 4/22 (2400m), 17L/35R (3200m)",
       "runways": [
          {
             "length": "3200",
@@ -12232,7 +13144,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "CIR",
-      "runway": "05R/23L (3502m), 05L/23R (3343m)",
+      "runway": "05R/23L (3502m), 05L/23R (3343m)",
       "runways": [
          {
             "length": "3502",
@@ -12316,7 +13228,7 @@
       "ogf:logo": "NAX airport.png",
       "ogf:permission": "yes",
       "ref": "NAX",
-      "runway": "04L/22R (4000m), 04R/22L (2850m)",
+      "runway": "04L/22R (4000m), 04R/22L (2850m)",
       "runways": [
          {
             "length": "4000",
@@ -12374,7 +13286,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "ZSP",
-      "runway": "02/20 (2000m)",
+      "runway": "02/20 (2000m)",
       "runways": [
          {
             "length": "2000",
@@ -12396,742 +13308,6 @@
    {
       "description": "",
       "destinations": {},
-      "gates:count": 34,
-      "id": "way/41733640",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 38.5195633,
-      "lon": 71.2343657,
-      "name": "Sultan Mehmet V Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "yes",
-      "ref": "DDM",
-      "runway": "10L/30R (4070m), 10R/30L (4070m)",
-      "runways": [
-         {
-            "length": "4070",
-            "runway:ref": "10L/30R",
-            "surface": "asphalt",
-            "width": "70"
-         },
-         {
-            "length": "4070",
-            "runway:ref": "10R/30L",
-            "surface": "asphalt",
-            "width": "70"
-         }
-      ],
-      "runways:count": 2,
-      "serves": "Dağezan",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "global"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 8,
-      "id": "way/13955891",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 38.1797608,
-      "lon": 77.6733259,
-      "name": "Sultan III. Demirhan Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "DDK",
-      "runway": "01/19 (2443m)",
-      "runways": [
-         {
-            "length": "2443",
-            "runway:ref": "01/19",
-            "surface": "asphalt",
-            "width": "36"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Kayramtor",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "regional"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 10,
-      "id": "way/34705149",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 36.5864745,
-      "lon": 79.2199382,
-      "name": "Şalom Yusuf Paşa Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "DYP",
-      "runway": "01/19 (2860m)",
-      "runways": [
-         {
-            "length": "2860",
-            "runway:ref": "01/19",
-            "surface": "asphalt",
-            "width": "50"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Haderot",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "regional"
-   },
-   {
-      "description": "Used as Cargo Airport",
-      "destinations": {},
-      "gates:count": 8,
-      "id": "way/14040128",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 38.7197265,
-      "lon": 79.5728695,
-      "name": "Sultan Mustafa II Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "DDD",
-      "runway": "03/21 (2867m)",
-      "runways": [
-         {
-            "length": "2867",
-            "runway:ref": "03/21",
-            "surface": "asphalt",
-            "width": "25"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Akdalyakale",
-      "terminals": [
-         "Yolcu Terminalı",
-         "Navlun Terminalı"
-      ],
-      "terminals:count": 2,
-      "type": "regional"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 7,
-      "id": "way/14041306",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 38.9980925,
-      "lon": 79.6561155,
-      "name": "Sultan Bayezid Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "DDI",
-      "runway": "01/19 (4686m), 15/33 (4599m)",
-      "runways": [
-         {
-            "length": "4686",
-            "runway:ref": "01/19",
-            "surface": "asphalt",
-            "width": "38"
-         },
-         {
-            "length": "4599",
-            "runway:ref": "15/33",
-            "surface": "asphalt",
-            "width": "33"
-         }
-      ],
-      "runways:count": 2,
-      "serves": "İslahisar",
-      "terminals": [
-         "Navlun Terminalı",
-         "Yolcu Terminali"
-      ],
-      "terminals:count": 2,
-      "type": "regional"
-   },
-   {
-      "description": "",
-      "destinations": [
-         "EVA",
-         "NAX"
-      ],
-      "gates:count": 12,
-      "id": "way/22077584",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 40.281924,
-      "lon": 76.3712036,
-      "name": "Sultan VI. Mehmet Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "yes",
-      "ref": "DNH",
-      "runway": "14R/32L (4352m), 14L/32R (4474m)",
-      "runways": [
-         {
-            "length": "4352",
-            "runway:ref": "14R/32L",
-            "surface": "asphalt",
-            "width": "50"
-         },
-         {
-            "length": "4474",
-            "runway:ref": "14L/32R",
-            "surface": "concrete",
-            "width": "50"
-         }
-      ],
-      "runways:count": 2,
-      "serves": "Nehirhisar, Ölmeyen",
-      "terminals": [
-         "Yolcu Terminalı"
-      ],
-      "terminals:count": 1,
-      "type": "international"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 6,
-      "id": "way/26564155",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 35.6554926,
-      "lon": 84.8941033,
-      "name": "Tavial Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "LOT",
-      "runway": "11/29 (3433m)",
-      "runways": [
-         {
-            "length": "3433",
-            "runway:ref": "11/29",
-            "surface": "asphalt",
-            "width": "42"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Tavial",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "international"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 3,
-      "id": "way/25354996",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 35.491599,
-      "lon": 85.1760164,
-      "name": "Ralin Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "LRA",
-      "runway": "09/27 (2003m)",
-      "runways": [
-         {
-            "length": "2003",
-            "runway:ref": "09/27",
-            "surface": "gravel",
-            "width": "30"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Ralın",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "regional"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 16,
-      "id": "way/35006007",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 36.2393367,
-      "lon": 83.9830406,
-      "name": "Aghen Lerather Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "LOV",
-      "runway": "16L/34R (2880m), 16R/34L (2880m)",
-      "runways": [
-         {
-            "length": "2880",
-            "runway:ref": "16L/34R",
-            "surface": "asphalt",
-            "width": "50"
-         },
-         {
-            "length": "2880",
-            "runway:ref": "16R/34L",
-            "surface": "asphalt",
-            "width": "50"
-         }
-      ],
-      "runways:count": 2,
-      "serves": "Vilosetra",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "international"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 2,
-      "id": "way/22615333",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 35.5770322,
-      "lon": 85.6962951,
-      "name": "Narlın Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "LNA",
-      "runway": "12/30 (1625m)",
-      "runways": [
-         {
-            "length": "1625",
-            "runway:ref": "12/30",
-            "surface": "gravel",
-            "width": "30"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Narlın",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "regional"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 12,
-      "id": "way/14534784",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 35.4638325,
-      "lon": 87.1592109,
-      "name": "Şneldorf Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "DDS",
-      "runway": "13/31 (4152m)",
-      "runways": [
-         {
-            "length": "4152",
-            "runway:ref": "13/31",
-            "surface": "concrete",
-            "width": "35"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Şneldorf",
-      "terminals": [
-         "Şneldorf Havalimanı"
-      ],
-      "terminals:count": 1,
-      "type": "regional"
-   },
-   {
-      "description": "",
-      "destinations": [
-         "EVA",
-         "GDM",
-         "NAX"
-      ],
-      "gates:count": 22,
-      "id": "way/14539122",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 35.8137466,
-      "lon": 85.8253521,
-      "name": "Revith Leiran Paşa Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "yes",
-      "ref": "LOR",
-      "runway": "14R/32L (4577m), 14L/32R (4374m)",
-      "runways": [
-         {
-            "length": "4577",
-            "runway:ref": "14R/32L",
-            "surface": "asphalt",
-            "width": "45"
-         },
-         {
-            "length": "4374",
-            "runway:ref": "14L/32R",
-            "surface": "asphalt",
-            "width": "45"
-         }
-      ],
-      "runways:count": 2,
-      "serves": "Neril",
-      "terminals": [
-         "Cargo Terminali",
-         "Yolcu Terminali"
-      ],
-      "terminals:count": 2,
-      "type": "international"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 2,
-      "id": "way/40687658",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 35.7515159,
-      "lon": 87.0852605,
-      "name": "Meredil Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "LME",
-      "runway": "6/24 (1625m)",
-      "runways": [
-         {
-            "length": "1625",
-            "runway:ref": "6/24",
-            "surface": "asphalt",
-            "width": "30"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Meredil",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "regional"
-   },
-   {
-      "description": "Former main Tarsınar airport",
-      "destinations": [
-         "NAX"
-      ],
-      "gates:count": 17,
-      "id": "way/14052201",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 37.6807593,
-      "lon": 81.1599314,
-      "name": "Sultan Selim II Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "DDT",
-      "runway": "11/29 (3632m)",
-      "runways": [
-         {
-            "length": "3632",
-            "runway:ref": "11/29",
-            "surface": "asphalt",
-            "width": "42"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Tarsınar",
-      "terminals": [
-         "Navlun Terminali",
-         "Yolcu Terminali"
-      ],
-      "terminals:count": 2,
-      "type": "international"
-   },
-   {
-      "description": "New Tarsınar main airport",
-      "destinations": [
-         "EVA",
-         "GDM",
-         "IOL",
-         "MDH",
-         "OSI",
-         "SUL",
-         "TEM",
-         "ULI"
-      ],
-      "gates:count": 66,
-      "id": "way/30234372",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 37.5887755,
-      "lon": 81.4804179,
-      "name": "Sultan Selim III International Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "yes",
-      "ref": "DTU",
-      "runway": "16L/34R (4120m), 16R/34L (4120m), 15L/33R (4120m), 15R/33L (4120m)",
-      "runways": [
-         {
-            "length": "4120",
-            "runway:ref": "16L/34R",
-            "surface": "asphalt",
-            "width": "70"
-         },
-         {
-            "length": "4120",
-            "runway:ref": "16R/34L",
-            "surface": "asphalt",
-            "width": "70"
-         },
-         {
-            "length": "4120",
-            "runway:ref": "15L/33R",
-            "surface": "asphalt",
-            "width": "70"
-         },
-         {
-            "length": "4120",
-            "runway:ref": "15R/33L",
-            "surface": "asphalt",
-            "width": "70"
-         }
-      ],
-      "runways:count": 4,
-      "serves": "Tarsınar",
-      "terminals": [
-         "B. Terminalı",
-         "A. Terminalı"
-      ],
-      "terminals:count": 2,
-      "type": "global"
-   },
-   {
-      "description": "Main international airport of the country",
-      "destinations": [
-         "ASQ",
-         "GDM",
-         "GWP",
-         "MON",
-         "NAX",
-         "QBX",
-         "SUL"
-      ],
-      "gates:count": 50,
-      "id": "way/19477596",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 39.2489949,
-      "lon": 84.3355424,
-      "name": "Erdoğan Ahmet Paşa Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "yes",
-      "ref": "DDA",
-      "runway": "08L/26R (2981m), 08R/26L (2981m), 09R/27L (2981m), 09L/27R (2981m)",
-      "runways": [
-         {
-            "length": "2981",
-            "runway:ref": "08L/26R",
-            "surface": "asphalt",
-            "width": "50"
-         },
-         {
-            "length": "2981",
-            "runway:ref": "08R/26L",
-            "surface": "asphalt",
-            "width": "50"
-         },
-         {
-            "length": "2981",
-            "runway:ref": "09R/27L",
-            "surface": "asphalt",
-            "width": "50"
-         },
-         {
-            "length": "2981",
-            "runway:ref": "09L/27R",
-            "surface": "asphalt",
-            "width": "50"
-         }
-      ],
-      "runways:count": 4,
-      "serves": "Ardeşrhir, İskenderiya;Hörezöy;Almıros",
-      "terminals": [
-         "Navlun Terminalı",
-         "Yolcu Terminalı",
-         "Yeni Yolcu Terminalı"
-      ],
-      "terminals:count": 3,
-      "type": "global"
-   },
-   {
-      "description": "",
-      "destinations": [
-         "EVA",
-         "FIN",
-         "GDM",
-         "IOL",
-         "MVZ",
-         "NAX",
-         "OMI",
-         "RIV",
-         "RME",
-         "RRA",
-         "TSW",
-         "ULI",
-         "ZSP"
-      ],
-      "gates:count": 0,
-      "id": "way/39555380",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Malësoria",
-      "is_in:country:wiki": "Malesoria",
-      "lat": 40.6201071,
-      "lon": 80.5231332,
-      "name": "Talrasin Ursaq International Airport",
-      "ogf:id": "UL17g",
-      "ogf:logo": "",
-      "ogf:permission": "yes",
-      "ref": "TEL",
-      "runway": "01/19 (3390m)",
-      "runways": [
-         {
-            "length": "3390",
-            "runway:ref": "01/19",
-            "surface": "asphalt",
-            "width": "60"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Malesoria",
-      "terminals": [
-         "Terminal 1"
-      ],
-      "terminals:count": 1,
-      "type": "global"
-   },
-   {
-      "description": "",
-      "destinations": [
-         "GDM",
-         "KHA",
-         "LNW",
-         "LRC",
-         "MGC",
-         "MVA",
-         "NAX",
-         "RAD",
-         "SOI",
-         "ULI"
-      ],
-      "gates:count": 0,
-      "id": "way/30691177",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Malësoria",
-      "is_in:country:wiki": "Malesoria",
-      "lat": 39.5556519,
-      "lon": 83.5836999,
-      "name": "Portat e Arta Sorës International Airport",
-      "ogf:id": "UL17g",
-      "ogf:logo": "",
-      "ogf:permission": "ask",
-      "ref": "PEA",
-      "runway": "07/25 (3250m)",
-      "runways": [
-         {
-            "length": "3250",
-            "runway:ref": "07/25",
-            "surface": "asphalt",
-            "width": "55"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Portat e Arta",
-      "terminals": [
-         "Terminal A"
-      ],
-      "terminals:count": 1,
-      "type": "international"
-   },
-   {
-      "description": "Few low-cost destinations",
-      "destinations": [
-         "ARR",
-         "TEL",
-         "ULI"
-      ],
-      "gates:count": 0,
-      "id": "way/27429267",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Malësoria",
-      "is_in:country:wiki": "Malesoria",
-      "lat": 40.7631484,
-      "lon": 82.9209349,
-      "name": "Voges International Airport",
-      "ogf:id": "UL17g",
-      "ogf:logo": "",
-      "ogf:permission": "yes",
-      "ref": "RRA",
-      "runway": "16/34 (2110m)",
-      "runways": [
-         {
-            "length": "2110",
-            "runway:ref": "16/34",
-            "surface": "asphalt",
-            "width": "57"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Northeastern Malesoria;North Qennes",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "international"
-   },
-   {
-      "description": "",
-      "destinations": {},
       "gates:count": 96,
       "id": "way/12430826",
       "is_in:continent": "West Uletha",
@@ -13144,7 +13320,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "KKR",
-      "runway": "10L/28R (2820m), 10R/28L (2490m), 16/34 (2590m)",
+      "runway": "10L/28R (2820m), 10R/28L (2490m), 16/34 (2590m)",
       "runways": [
          {
             "length": "2820",
@@ -13191,7 +13367,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "GEO",
-      "runway": "11/29 (4240m)",
+      "runway": "11/29 (4240m)",
       "runways": [
          {
             "length": "4240",
@@ -13226,7 +13402,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "CRR",
-      "runway": "03/21 (2840m), 07/25 (2900m)",
+      "runway": "03/21 (2840m), 07/25 (2900m)",
       "runways": [
          {
             "length": "2840",
@@ -13267,7 +13443,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "OMI",
-      "runway": "01/19 (2310m), 12/32 (3380m), 08/26 (1620m)",
+      "runway": "01/19 (2310m), 12/32 (3380m), 08/26 (1620m)",
       "runways": [
          {
             "length": "2310",
@@ -13314,7 +13490,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "GCC",
-      "runway": "11/29 (2600m)",
+      "runway": "11/29 (2600m)",
       "runways": [
          {
             "length": "2600",
@@ -13347,7 +13523,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "OFR",
-      "runway": "06/24 (2400m)",
+      "runway": "06/24 (2400m)",
       "runways": [
          {
             "length": "2400",
@@ -13413,7 +13589,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MIA",
-      "runway": "13L/31R (3240m), 13R/31L (3220m)",
+      "runway": "13L/31R (3240m), 13R/31L (3220m)",
       "runways": [
          {
             "length": "3240",
@@ -13447,6 +13623,7 @@
          "DDA",
          "ESD",
          "EVA",
+         "FTN",
          "GDM",
          "GIL",
          "GRD",
@@ -13458,6 +13635,7 @@
          "JKA",
          "KHA",
          "KOR",
+         "LLW",
          "LNW",
          "MAK",
          "MDH",
@@ -13490,7 +13668,7 @@
       "ogf:logo": "Senalizacion para Aeropuertos 2011 S1.15.svg",
       "ogf:permission": "yes",
       "ref": "GWP",
-      "runway": "08/26 (3000m), 03/21 (3540m), 12R/30L (3000m), 12L/30R (3000m), 12C/30C (4050m)",
+      "runway": "08/26 (3000m), 03/21 (3540m), 12R/30L (3000m), 12L/30R (3000m), 12C/30C (4050m)",
       "runways": [
          {
             "length": "3000",
@@ -13552,7 +13730,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MPI",
-      "runway": "12/30 (3750m), 03/21 (4007m)",
+      "runway": "12/30 (3750m), 03/21 (4007m)",
       "runways": [
          {
             "length": "3750",
@@ -13589,6 +13767,7 @@
          "JIX",
          "JKA",
          "KTS",
+         "LNW",
          "MAK",
          "MDH",
          "MNI",
@@ -13600,6 +13779,7 @@
          "QBX",
          "RBJ",
          "SAV",
+         "SLR",
          "SUL",
          "VIA",
          "WRN"
@@ -13673,7 +13853,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MNI",
-      "runway": "18L/36R (4000m)",
+      "runway": "18L/36R (4000m)",
       "runways": [
          {
             "length": "4000",
@@ -13708,7 +13888,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "PCL",
-      "runway": "16/34 (3000m), 17L/35R (2420m), 17R/34L (3000m)",
+      "runway": "16/34 (3000m), 17L/35R (2420m), 17R/34L (3000m)",
       "runways": [
          {
             "length": "3000",
@@ -13764,7 +13944,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ACL",
-      "runway": "01/19 (1500m)",
+      "runway": "01/19 (1500m)",
       "runways": [
          {
             "length": "1500",
@@ -13797,7 +13977,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "LIR",
-      "runway": "14/32 (2000m)",
+      "runway": "14/32 (2000m)",
       "runways": [
          {
             "length": "2000",
@@ -13829,7 +14009,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "SAL",
-      "runway": "08/26 (1660m)",
+      "runway": "08/26 (1660m)",
       "runways": [
          {
             "length": "1660",
@@ -13937,7 +14117,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "KOR",
-      "runway": "11/29 (4090m)",
+      "runway": "11/29 (4090m)",
       "runways": [
          {
             "length": "4090",
@@ -14001,7 +14181,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "GDM",
-      "runway": "3L/21R (4170m), 3R/21L (3950m)",
+      "runway": "3L/21R (4170m), 3R/21L (3950m)",
       "runways": [
          {
             "length": "4170",
@@ -14079,7 +14259,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "DRA",
-      "runway": "02L/20R (3900m), 02R/20L (3300m)",
+      "runway": "02L/20R (3900m), 02R/20L (3300m)",
       "runways": [
          {
             "length": "3900",
@@ -14122,7 +14302,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SZP",
-      "runway": "09/27 (3389m), 06/24 (3205m)",
+      "runway": "09/27 (3389m), 06/24 (3205m)",
       "runways": [
          {
             "length": "3389",
@@ -14188,7 +14368,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "ULI",
-      "runway": "15/33 (1880m), 04/22 (3300m)",
+      "runway": "15/33 (1880m), 04/22 (3300m)",
       "runways": [
          {
             "length": "1880",
@@ -14221,6 +14401,7 @@
          "EUF",
          "EVA",
          "GDF",
+         "GWP",
          "HRT",
          "KTS",
          "MRY",
@@ -14252,7 +14433,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "FTN",
-      "runway": "27/2 (2640m), 24/12 (3030m)",
+      "runway": "27/2 (2640m), 24/12 (3030m)",
       "runways": [
          {
             "length": "2640",
@@ -14423,7 +14604,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SCG",
-      "runway": "36/22 (2030m)",
+      "runway": "36/22 (2030m)",
       "runways": [
          {
             "length": "2030",
@@ -14574,7 +14755,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MNL",
-      "runway": "6/24 (3512m)",
+      "runway": "6/24 (3512m)",
       "runways": [
          {
             "length": "3512",
@@ -14621,7 +14802,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "FIN",
-      "runway": "23L/5R (4000m), 23R/5L (3100m)",
+      "runway": "23L/5R (4000m), 23R/5L (3100m)",
       "runways": [
          {
             "length": "4000",
@@ -14706,7 +14887,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "JAK",
-      "runway": "8/26 (3800m)",
+      "runway": "8/26 (3800m)",
       "runways": [
          {
             "length": "3800",
@@ -14741,7 +14922,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "ORE",
-      "runway": "13/31 (2471m)",
+      "runway": "13/31 (2471m)",
       "runways": [
          {
             "length": "2471",
@@ -14775,7 +14956,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "KIM",
-      "runway": "18/36 (3535m)",
+      "runway": "18/36 (3535m)",
       "runways": [
          {
             "length": "3535",
@@ -14876,7 +15057,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "PSM",
-      "runway": "5L/12R (4016m), 6L/12R (3516m), 6R/12L (4035m), 5R/12L (3604m)",
+      "runway": "5L/12R (4016m), 6L/12R (3516m), 6R/12L (4035m), 5R/12L (3604m)",
       "runways": [
          {
             "length": "4016",
@@ -14936,7 +15117,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "BKG",
-      "runway": "2/20 (3017m)",
+      "runway": "2/20 (3017m)",
       "runways": [
          {
             "length": "3017",
@@ -14980,7 +15161,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "YYM",
-      "runway": "31R/13L (2400m), 31L/13R (3800m), 24/12 (2640m)",
+      "runway": "31R/13L (2400m), 31L/13R (3800m), 24/12 (2640m)",
       "runways": [
          {
             "length": "2400",
@@ -15034,7 +15215,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "KWD",
-      "runway": "18/36 (2364m)",
+      "runway": "18/36 (2364m)",
       "runways": [
          {
             "length": "2364",
@@ -15076,7 +15257,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "MLI",
-      "runway": "06L/24R (4000m), 11/29 (3500m), 06L/24R (4000m), 06L/24R (4000m)",
+      "runway": "06L/24R (4000m), 11/29 (3500m), 06L/24R (4000m), 06L/24R (4000m)",
       "runways": [
          {
             "length": "4000",
@@ -15138,7 +15319,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "KOS",
-      "runway": "02/20 (1720m)",
+      "runway": "02/20 (1720m)",
       "runways": [
          {
             "length": "1720",
@@ -15173,7 +15354,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "LHV",
-      "runway": "12/30 (2550m)",
+      "runway": "12/30 (2550m)",
       "runways": [
          {
             "length": "2550",
@@ -15212,7 +15393,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "IAU",
-      "runway": "05/23 (3530m)",
+      "runway": "05/23 (3530m)",
       "runways": [
          {
             "length": "3530",
@@ -15261,7 +15442,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "RME",
-      "runway": "05/23 (3590m), 07R/25L (3110m), 07L/25R (3110m)",
+      "runway": "05/23 (3590m), 07R/25L (3110m), 07L/25R (3110m)",
       "runways": [
          {
             "length": "3590",
@@ -15526,7 +15707,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "KTK",
-      "runway": "34R/2L (3460m), 34L/2R (3460m)",
+      "runway": "34R/2L (3460m), 34L/2R (3460m)",
       "runways": [
          {
             "length": "3460",
@@ -16013,7 +16194,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "KLS",
-      "runway": "31/13 (2500m)",
+      "runway": "31/13 (2500m)",
       "runways": [
          {
             "length": "2500",
@@ -16058,7 +16239,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "RLS",
-      "runway": "24/6 (3400m)",
+      "runway": "24/6 (3400m)",
       "runways": [
          {
             "length": "3400",
@@ -16179,7 +16360,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "THP",
-      "runway": "14/32 (2800m)",
+      "runway": "14/32 (2800m)",
       "runways": [
          {
             "length": "2800",
@@ -16215,7 +16396,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "KKX",
-      "runway": "24/6 (3100m)",
+      "runway": "24/6 (3100m)",
       "runways": [
          {
             "length": "3100",
@@ -16288,7 +16469,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "FDA",
-      "runway": "02/31 (3080m)",
+      "runway": "02/31 (3080m)",
       "runways": [
          {
             "length": "3080",
@@ -16562,7 +16743,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "RDA",
-      "runway": "16/32 (3300m), 13/27 (3300m)",
+      "runway": "16/32 (3300m), 13/27 (3300m)",
       "runways": [
          {
             "length": "3300",
@@ -16861,7 +17042,7 @@
       "ogf:logo": "SUL Airports logo.svg",
       "ogf:permission": "yes",
       "ref": "SUL",
-      "runway": "06L/24R (3700m), 06L/24R, 05R/25L (3700m), 06R/24L (4120m)",
+      "runway": "06L/24R (3700m), 06L/24R, 05R/25L (3700m), 06R/24L (4120m)",
       "runways": [
          {
             "length": "3700",
@@ -17093,7 +17274,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "CTF",
-      "runway": "14/32 (2000m)",
+      "runway": "14/32 (2000m)",
       "runways": [
          {
             "length": "2000",
@@ -17196,7 +17377,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "JGL",
-      "runway": "08/28 (2390m)",
+      "runway": "08/28 (2390m)",
       "runways": [
          {
             "length": "2390",
@@ -17228,7 +17409,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "HDU",
-      "runway": "34R/16L (3600m), 34L/16R (4000m)",
+      "runway": "34R/16L (3600m), 34L/16R (4000m)",
       "runways": [
          {
             "length": "3600",
@@ -17269,7 +17450,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "HBD",
-      "runway": "01/19 (3500m)",
+      "runway": "01/19 (3500m)",
       "runways": [
          {
             "length": "3500",
@@ -17304,7 +17485,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "QZA",
-      "runway": "05/23 (3220m)",
+      "runway": "05/23 (3220m)",
       "runways": [
          {
             "length": "3220",
@@ -17508,7 +17689,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SNM",
-      "runway": "12/30 (2500m)",
+      "runway": "12/30 (2500m)",
       "runways": [
          {
             "length": "2500",
@@ -17540,7 +17721,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SYS",
-      "runway": "06R/24L (3700m), 06C/24C (3700m), 06L/24R (3700m)",
+      "runway": "06R/24L (3700m), 06C/24C (3700m), 06L/24R (3700m)",
       "runways": [
          {
             "length": "3700",
@@ -17588,7 +17769,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "SNW",
-      "runway": "02R/20L (3040m)",
+      "runway": "02R/20L (3040m)",
       "runways": [
          {
             "length": "3040",
@@ -17982,7 +18163,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "VNA",
-      "runway": "31R/1L (2500m), 31L/1R (2680m)",
+      "runway": "31R/1L (2500m), 31L/1R (2680m)",
       "runways": [
          {
             "length": "2500",
@@ -18026,7 +18207,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "FYN",
-      "runway": "14/32 (1755m)",
+      "runway": "14/32 (1755m)",
       "runways": [
          {
             "length": "1755",
@@ -18087,7 +18268,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "ESD",
-      "runway": "04C/22C (3466m), 04L/22R (3462m), 13R/31L (3463m), 13L/31R (3461m), 04R/22L (3466m)",
+      "runway": "04C/22C (3466m), 04L/22R (3462m), 13R/31L (3463m), 13L/31R (3461m), 04R/22L (3466m)",
       "runways": [
          {
             "length": "3466",
@@ -18148,7 +18329,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "KRA",
-      "runway": "10/26 (2500m), 14/22 (2600m)",
+      "runway": "10/26 (2500m), 14/22 (2600m)",
       "runways": [
          {
             "length": "2500",
@@ -18186,7 +18367,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "WHL",
-      "runway": "02R/20L (2850m), 08/26 (3000m), 02L/20R (3000m)",
+      "runway": "02R/20L (2850m), 08/26 (3000m), 02L/20R (3000m)",
       "runways": [
          {
             "length": "2850",
@@ -18237,7 +18418,7 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "NBL",
-      "runway": "15/33 (4210m), 06/24 (3120m), 10/28 (3580m)",
+      "runway": "15/33 (4210m), 06/24 (3120m), 10/28 (3580m)",
       "runways": [
          {
             "length": "4210",
