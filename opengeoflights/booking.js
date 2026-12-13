@@ -84,8 +84,45 @@ function rankTickets(paths){
  return paths.map(legs=>({legs,minutes:Math.round((arrive(legs.at(-1))-legs[0].start)/60000),fare:itineraryFare(legs)}))
   .sort((a,b)=>a.minutes-b.minutes||a.fare-b.fare||a.legs[0].start-b.legs[0].start);
 }
-const currency=new Intl.NumberFormat('en',{maximumFractionDigits:0});
-const fareText=value=>currency.format(value)+' FSD';
+const numberFormat=new Intl.NumberFormat('en',{maximumFractionDigits:0});
+const currencies=[
+ ['FSD','Federal States Dollar','$',1],
+ ['EGL','Egal','Ⲉ',.541],
+ ['BZL','Barzonan lira','L',.035],
+ ['IZE','Etsi','Є',.832],
+ ['FRD','Freedemian Freedin','FĐ',.9317],
+ ['GDU','Geklin-Dregolesian Universa','Ʉ',.2163],
+ ['GOD','Gobrassian Dara','Ð',1.154],
+ ['GWP','Gwopai','GP',.728],
+ ['IVL','Iviran Leŭ','L',.0391],
+ ['NAD','Navennese Ducat','∂',.877],
+ ['MAN','Maureti Numa','Ɲ',.291],
+ ['OKD','Ohemian Kod','Ӄ',.612],
+ ['KZB','Zubi','Z',.0435]
+];
+const currencyKey='ogf-currency-v1',currencyByCode=new Map(currencies.map(c=>[c[0],c]));
+let savedCurrency=null;
+try{savedCurrency=localStorage.getItem(currencyKey);}catch{}
+let activeCurrency=currencyByCode.get(savedCurrency)||currencies[0];
+const fareText=value=>numberFormat.format(value/activeCurrency[3])+' '+activeCurrency[0];
+function priced(tag,pre,value,post,cls){
+ const node=document.createElement(tag);
+ if(cls)node.className=cls;
+ node.dataset.fsd=value;node.dataset.pre=pre;node.dataset.post=post;
+ node.textContent=pre+fareText(value)+post;
+ return node;
+}
+function refreshPrices(){
+ document.querySelectorAll('[data-fsd]').forEach(n=>{n.textContent=n.dataset.pre+fareText(Number(n.dataset.fsd))+n.dataset.post;});
+}
+const picker=get('currency');
+picker.replaceChildren(...currencies.map(([code,name,symbol])=>new Option(code+' · '+name+' ('+symbol+')',code)));
+picker.value=activeCurrency[0];
+picker.onchange=()=>{
+ activeCurrency=currencyByCode.get(picker.value)||currencies[0];
+ try{localStorage.setItem(currencyKey,activeCurrency[0]);}catch{}
+ refreshPrices();
+};
 const localDate=(i,t)=>new Date(airportTime(i,t)).toISOString().slice(0,10);
 const localTime=(i,t)=>localDate(i,t)+' '+clock(airportTime(i,t))+' local';
 get('travelDate').value=localDate(801,Date.now());
@@ -95,7 +132,7 @@ function element(tag,value,cls){
 function ticketCard(ticket,bookable){
  const {legs,minutes,fare}=ticket,first=legs[0],last=legs.at(-1),a=first.s.ends[0],b=last.s.ends[1];
  const card=element('article','','sheet ticket-card'),top=element('div','','ticket-head');
- top.append(element('h2',airportName(a)+' → '+airportName(b)),element('strong',fareText(fare),'ticket-fare'));card.append(top);
+ top.append(element('h2',airportName(a)+' → '+airportName(b)),priced('strong','',fare,'','ticket-fare'));card.append(top);
  const stops=legs.length===1?'Nonstop':(legs.length-1)+' stop'+(legs.length===2?'':'s');
  let body=card;
  if(bookable){
@@ -110,7 +147,7 @@ function ticketCard(ticket,bookable){
     element('small',(codeAt(a)||airports[a].n)+' → '+(codeAt(b)||airports[b].n)));
   const journey=element('span','','result-journey');
   journey.append(element('strong',duration(minutes*60)),element('small',stops));
-  summary.append(operator,time,journey,element('span',fareText(fare),'result-price'),element('span','⌄','result-chevron'));
+  summary.append(operator,time,journey,priced('span','',fare,'','result-price'),element('span','⌄','result-chevron'));
   body=element('div','','result-expanded');
   details.append(summary,body);card.append(details);
  }else card.append(element('p',stops+' · '+duration(minutes*60)+' total'));
@@ -189,7 +226,7 @@ function renderCalendar(){
   const best=available.reduce((fare,option)=>Math.min(fare,option.fare),Infinity);
   const button=element('button','','fare-day');
   button.type='button';button.disabled=!available.length;button.setAttribute('aria-pressed',date===selected);
-  button.append(element('strong',dateFormat.format(date)),element('small',available.length?'From '+fareText(best):'No flights'));
+    button.append(element('strong',dateFormat.format(date)),available.length?priced('small','From ',best,''):element('small','No flights'));
   button.onclick=()=>{
    get(outbound?'returnDate':'travelDate').value=isoDay(date);
    if(!outbound&&valueDay('returnDate')<date)get('returnDate').value=isoDay(date+DAY);
@@ -207,7 +244,7 @@ function showDirection(){
 }
 function roundReceipt(ticket){
  const container=element('div','','round-receipt');
- container.append(element('h3','Round trip · '+fareText(ticket.fare)+' total'));
+  container.append(priced('h3','Round trip · ',ticket.fare,' total'));
  for(const [label,part] of [['Outbound',ticket],['Return',ticket.returnTrip]]){
   container.append(element('strong',label),ticketCard({...part,fare:part.directionFare??part.fare,reference:ticket.reference},false));
  }
@@ -219,7 +256,7 @@ function selectDirection(ticket){
   const selection=get('tripSelection'),change=element('button','Change outbound');
   change.type='button';change.onclick=()=>{outbound=null;selection.hidden=true;selection.replaceChildren();calendarStart=valueDay('travelDate');showDirection();};
   const first=ticket.legs[0],last=ticket.legs.at(-1);
-  selection.replaceChildren(element('strong','Outbound selected · '+airportName(first.s.ends[0])+' → '+airportName(last.s.ends[1])+' · '+fareText(ticket.fare)),change);
+    selection.replaceChildren(priced('strong','Outbound selected · '+airportName(first.s.ends[0])+' → '+airportName(last.s.ends[1])+' · ',ticket.fare,''),change);
   selection.hidden=false;
   for(const key of search.cache.keys())if(key.startsWith('return:'))search.cache.delete(key);
   calendarStart=Math.max(valueDay('returnDate'),minimumDate());
