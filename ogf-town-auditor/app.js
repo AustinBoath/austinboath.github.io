@@ -1,8 +1,8 @@
 const {createApp,ref,computed,watch,onMounted,nextTick,toRaw}=Vue
 const levels=['Village','Small settlement','Rural town','Large town','Small city','Major city','Metropolitan city']
-const modes=['Required','Optional','Not applicable','Already planned','Intentionally absent']
-const pages=['Overview','Business inventory','Missing businesses','Geographic coverage','Duplicate checker','Planned businesses','Reports','Settings']
-function blank(){return {uid:crypto.randomUUID(),name:'',country:'',level:2,pop:null,density:1,reach:1,trade:1,focus:-1,area:[],holes:[],zones:[],rows:[],plans:[],rules:{},date:'',base:'',source:''}}
+const modes=['Automatic','Done manually','Not needed','Already planned']
+const pages=['Overview','Business inventory','To do','Geographic coverage','Duplicate checker','Planned businesses','Reports','Settings']
+function blank(){return {uid:crypto.randomUUID(),name:'',country:'',level:2,pop:null,area:[],holes:[],zones:[],rows:[],plans:[],rules:{},date:'',base:'',source:''}}
 const app=createApp({setup(){
  const t=ref(blank()),saved=ref([]),page=ref(0),editing=ref(true),busy=ref(''),error=ref(''),search=ref(''),hits=ref([]),filter=ref(''),group=ref(-1),zone=ref(''),drawing=ref(false),points=ref([]),minutes=ref(0),selected=ref('pharmacy'),stored=ref(''),limit=ref(80)
  let map,layer,dbReady=false
@@ -79,17 +79,14 @@ const app=createApp({setup(){
  const byType=computed(()=>{const m=new Map();for(const r of t.value.rows){if(!m.has(r.id))m.set(r.id,[]);m.get(r.id).push(r)}return m})
  const list=computed(()=>types.map(k=>{
  const a=t.value,r=a.rules[k.id]||{},rows=byType.value.get(k.id)||[],n=rows.length
- const regional=r.regional??k.regional
- const pop=(a.pop||[450,1200,3500,15000,60000,300000,1500000][a.level])*a.density*a.trade*(regional?a.reach:1)*(a.focus===k.i?1.6:1)
- const divisor=regional?50000:[0,3000,6500,18000][k.priority]
- const target=r.target??Math.max(pop>=1500&&k.priority===1?1:0,Math.round(pop/divisor))
- const mode=r.mode||modes[0],active=target>0&&mode===modes[0]
+ const mode=r.override||(['Optional','Not applicable','Intentionally absent'].includes(r.mode)||r.target===0?'Not needed':r.mode==='Already planned'?'Already planned':'Automatic')
+ const active=mode!=='Not needed',done=n>0||mode==='Done manually'
  const planned=a.plans.filter(p=>p.id===k.id&&!['Abandoned','Mapped'].includes(p.status)).length
- const status=!active?(mode===modes[0]?'No target':mode):!n?'Missing':n<target?'Underrepresented':n===target?'Complete':'Above target'
- return {...k,regional,rows,n,target,mode,active,status,planned}
+ const status=!active?'Not needed':n?'Mapped':done?'Done manually':planned||mode==='Already planned'?'Planned':'Missing'
+ return {...k,rows,n,mode,active,status,planned,done}
  }))
- const gaps=computed(()=>list.value.filter(k=>k.active&&k.n<k.target).sort((a,b)=>a.priority-b.priority||a.n-b.n))
- const score=arr=>{const active=arr.filter(k=>k.active);return active.length?Math.round(100*active.reduce((s,k)=>s+Math.min(1,k.n/k.target),0)/active.length)+'%':'—'}
+ const gaps=computed(()=>list.value.filter(k=>k.active&&!k.done).sort((a,b)=>a.priority-b.priority))
+ const score=arr=>{const active=arr.filter(k=>k.active);return active.length?Math.round(100*active.filter(k=>k.done).length/active.length)+'%':'—'}
  const stats=computed(()=>groups.map((g,i)=>{const l=list.value.filter(k=>k.i===i);return {...g,count:l.reduce((s,k)=>s+k.n,0),score:score(l)}}))
  const service=computed(()=>t.value.rows.filter(x=>x.public).length)
  const pairs=computed(()=>duplicates(t.value.rows))
@@ -131,10 +128,15 @@ const app=createApp({setup(){
  })
  function reconcile(p){return (byType.value.get(p.id)||[]).filter(r=>p.name&&normal(p.name)===normal(r.name))}
  function csv(){
- const lines=[[t.value.name,t.value.source,t.value.date,t.value.base],['Priority','Group','Type','Count','Target','Status','Plans'],...[...list.value].sort((a,b)=>a.priority-b.priority).map(k=>[k.priority,groups[k.i].title,k.label,k.n,k.target,k.status,k.planned]),['Name','ID','Tags','Latitude','Longitude'],...t.value.rows.map(r=>[r.name,r.key,r.tag,...(r.p||[])]),['District','Type','Count'],...districts.value.flatMap(z=>z.counts.map(k=>[z.name,k.label,k.count])),['Review','Object A','Object B','Metres'],...pairs.value.map(p=>[p.why,p.a.key,p.b.key,p.d])]
+ const lines=[[t.value.name,t.value.source,t.value.date,t.value.base],['Priority','Group','Type','Mapped count','Override','Status','Plans'],...[...list.value].sort((a,b)=>a.priority-b.priority).map(k=>[k.priority,groups[k.i].title,k.label,k.n,k.mode,k.status,k.planned]),['Name','ID','Tags','Latitude','Longitude'],...t.value.rows.map(r=>[r.name,r.key,r.tag,...(r.p||[])]),['District','Type','Count'],...districts.value.flatMap(z=>z.counts.map(k=>[z.name,k.label,k.count])),['Review','Object A','Object B','Metres'],...pairs.value.map(p=>[p.why,p.a.key,p.b.key,p.d])]
  const a=document.createElement('a');a.download=t.value.name+'.csv';a.href=URL.createObjectURL(new Blob([lines.map(row=>row.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
  }
  return {t,saved,page,editing,busy,error,search,hits,filter,group,zone,drawing,points,minutes,selected,stored,limit,date,stale,go,open,frame,find,choose,analyse,list,gaps,score,stats,service,pairs,visible,objects,change,finish,districts,reconcile,csv,pages,levels,modes,groups,types,print:()=>window.print(),byType}
 }})
 app.component('location-row',{props:['r'],template:`<a class="location" target="_blank" rel="noopener" :href="'https://opengeofiction.net/'+r.key"><b>{{r.name||r.id}}</b> {{r.form}} · {{r.key}} ↗ <small>{{r.tag}} · {{r.p?.map(v=>v.toFixed(5)).join(', ')||'Unlocated'}}</small></a>`})
+app.component('checks',{props:['k'],emits:['set'],template:`<span class="checks" @click.stop.prevent>
+<button v-if="k.active&&!k.done" @click="$emit('set','Done manually')">Mark done</button>
+<button v-if="k.active" class="light" @click="$emit('set','Not needed')">Not needed</button>
+<button v-if="k.mode!=='Automatic'" class="light" @click="$emit('set','Automatic')">Reset</button>
+</span>`})
 app.mount('#app')
