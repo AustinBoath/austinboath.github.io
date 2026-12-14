@@ -86,9 +86,18 @@ function stopWind(){
  cancelAnimationFrame(windFrame);clearInterval(windTimer);
  windCanvases.forEach(canvas=>canvas.hidden=true);windGrid=null;
 }
+const windPopup=L.popup({className:'wind-readout',autoPan:false});
+map.on('click',({latlng})=>{
+ if(!windToggle.checked)return;
+ const {wind}=weatherAt([latlng.lat,latlng.lng],Date.now());
+ const content=document.createElement('div');
+ content.textContent='Surface wind: '+wind+' km/h';
+ windPopup.setLatLng(latlng).setContent(content).openOn(map);
+});
 windToggle.addEventListener('change',()=>{
  windLegend.hidden=!windToggle.checked;
- if(windToggle.checked)startWind();else stopWind();
+ if(windToggle.checked)startWind();
+ else{windPopup.remove();stopWind();}
 });
 map.on('movestart zoomstart',()=>{
  windMoving=true;windCanvases.forEach(canvas=>canvas.hidden=true);
