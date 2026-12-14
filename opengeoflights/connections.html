@@ -37,6 +37,7 @@ input#q{width:100%;padding:6px;margin-bottom:8px;box-sizing:border-box}
 #results .res:hover,#results .res.top{background:#eef}
 #results .res b{min-width:34px}
 #results .res span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#results .res .alcode{color:#fff;border-radius:3px;padding:1px 4px;font-size:12px;min-width:26px;text-align:center}
 </style>
 </head>
 
@@ -53,7 +54,7 @@ input#q{width:100%;padding:6px;margin-bottom:8px;box-sizing:border-box}
 
 <aside id="panel">
 
-<input id="q" type="search" placeholder="Search airport (name, IATA, country)">
+<input id="q" type="search" placeholder="Search airport or airline (name, IATA, country)">
 <div id="results"></div>
 
 <button id="closeSel" hidden style="margin-bottom:6px">
@@ -63,8 +64,6 @@ input#q{width:100%;padding:6px;margin-bottom:8px;box-sizing:border-box}
 <div id="info">
 <p class="muted">Loading data…</p>
 </div>
-
-</aside>
 
 </aside>
 
@@ -106,7 +105,10 @@ let airports=[];
 let direct=new Map();
 const markers=[];
 let selected=-1;
-let routeAirlines=new Map();
+let selectedAirline=null;
+let routeAirlines=new Map();   // "ORG>DST" -> [{code,name,color}]
+let airlineRoutes=new Map();   // airline key -> {key,code,name,country,color,routes[]}
+let refIndex=new Map();        // airport ref -> index
 
 
 // ---------- map ----------
@@ -131,6 +133,14 @@ const closeBtn=document.getElementById('closeSel');
 
 
 // ---------- helpers ----------
+
+function esc(s){
+  return String(s??'')
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
 
 function categoryOf(a){
   return TYPE_CAT[a.type]||1;
@@ -160,7 +170,7 @@ function nameOf(i){
 }
 
 function flagOf(i){
-  return `<span class="flag placeholder" title="${countryOf(i).replace(/"/g,'&quot;')}"></span>`;
+  return `<span class="flag placeholder" title="${esc(countryOf(i))}"></span>`;
 }
 
 function km(p1,p2){
@@ -233,10 +243,6 @@ function greatCircle(p1,p2,n=48){
   return pts;
 }
 
-  function esc(s){
-  return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
 function airlinesFor(fromRef,toRef){
   return routeAirlines.get(fromRef+'>'+toRef)||routeAirlines.get(toRef+'>'+fromRef)||[];
 }
@@ -260,6 +266,7 @@ function tagsFor(i,d){
   return `<span class="tags">${shown}${extra}</span>`;
 }
 
+
 // ---------- data loading ----------
 
 async function loadData(){
@@ -271,6 +278,7 @@ async function loadData(){
   airports=await res.json();
 
   const byRef=new Map(airports.map((a,i)=>[a.ref,i]));
+  refIndex=byRef;
 
   direct=new Map();
 
@@ -293,7 +301,8 @@ async function loadData(){
     }
   });
 
-    routeAirlines=new Map();
+  routeAirlines=new Map();
+  airlineRoutes=new Map();
 
   try{
 
@@ -314,6 +323,21 @@ async function loadData(){
         name:rt.airline_name,
         color:rt.color
       });
+
+      const akey=(rt.airline_code||'')+'|'+(rt['airline_ogf:id']||'');
+
+      if(!airlineRoutes.has(akey)){
+        airlineRoutes.set(akey,{
+          key:akey,
+          code:rt.airline_code,
+          name:rt.airline_name,
+          country:rt.airline_country,
+          color:rt.color,
+          routes:[]
+        });
+      }
+
+      airlineRoutes.get(akey).routes.push(rt);
 
     }
 
@@ -365,6 +389,8 @@ function buildMarkers(){
 // ---------- select airport ----------
 
 function select(i){
+
+  selectedAirline=null;
 
   if(selected===i){
     clear();
@@ -420,8 +446,8 @@ function select(i){
 
     return `<div class="destrow" data-i="${d}">
       ${flagOf(d)}
-      <span class="dest-code">${codeOf(d)}</span>
-      <span class="dest-name" title="${nameOf(d).replace(/"/g,'&quot;')}">${nameOf(d)}</span>
+      <span class="dest-code">${esc(codeOf(d))}</span>
+      <span class="dest-name" title="${esc(nameOf(d))}">${esc(nameOf(d))}</span>
       ${tagsFor(i,d)}
       <span class="dest-info">${dist} km<br>${flightTime(dist)}</span>
     </div>`;
@@ -429,7 +455,7 @@ function select(i){
 
   document.getElementById('info').innerHTML=
 
-    `<h3>${flagOf(i)} ${codeOf(i)} — ${nameOf(i)}</h3>
+    `<h3>${flagOf(i)} ${esc(codeOf(i))} — ${esc(nameOf(i))}</h3>
 
      <p>
        <span class="dot"
@@ -455,7 +481,77 @@ function select(i){
       ?'<p class="muted">No scheduled routes in the data.</p>'
       :'');
 
-  document.querySelectorAll('.destrow').forEach(el=>{
+  document.querySelectorAll('#info .destrow').forEach(el=>{
+    el.onclick=()=>select(+el.dataset.i);
+  });
+
+}
+
+
+// ---------- select airline ----------
+
+function selectAirline(key){
+
+  const al=airlineRoutes.get(key);
+  if(!al)return;
+
+  selected=-1;
+  selectedAirline=key;
+  closeBtn.hidden=false;
+  arcs.clearLayers();
+
+  const color=al.color||'#c0392b';
+  const pts=[];
+  const served=new Set();
+  const pairs=new Map();
+
+  for(const rt of al.routes){
+
+    const p1=[rt.origin_lat,rt.origin_lon];
+    const p2=[rt.dest_lat,rt.dest_lon];
+
+    L.polyline(greatCircle(p1,p2),{color,weight:2,opacity:.8}).addTo(arcs);
+    pts.push(p1,p2);
+
+    for(const [code,p] of [[rt.origin_code,p1],[rt.dest_code,p2]]){
+      if(served.has(code))continue;
+      served.add(code);
+      L.circleMarker(p,{
+        radius:4,
+        color:'#222',
+        weight:.5,
+        fillColor:color,
+        fillOpacity:.95,
+        interactive:false
+      }).addTo(arcs);
+    }
+
+    const pk=[rt.origin_code,rt.dest_code].sort().join('-');
+    if(!pairs.has(pk))pairs.set(pk,rt);
+
+  }
+
+  if(pts.length)map.fitBounds(L.latLngBounds(pts).pad(0.15));
+
+  const rows=[...pairs.values()]
+    .sort((x,y)=>(x.origin_code+x.dest_code).localeCompare(y.origin_code+y.dest_code))
+    .map(rt=>{
+      const o=refIndex.get(rt.origin_code);
+      const dist=Math.round(rt.distance_km||0);
+      return `<div class="destrow"${o!==undefined?` data-i="${o}"`:''}>
+        <span class="dest-code" style="min-width:80px">${esc(rt.origin_code)} – ${esc(rt.dest_code)}</span>
+        <span class="dest-name" title="${esc(rt.origin_name)} – ${esc(rt.dest_name)}">${esc(rt.origin_name)} – ${esc(rt.dest_name)}</span>
+        <span class="dest-info">${dist} km<br>${flightTime(dist)}</span>
+      </div>`;
+    }).join('');
+
+  document.getElementById('info').innerHTML=
+    `<h3>✈ ${esc(al.name)} (${esc(al.code)})</h3>
+     <p class="muted">${esc(al.country||'')}</p>
+     <p><strong>${pairs.size}</strong> route${pairs.size===1?'':'s'} ·
+        <strong>${served.size}</strong> airport${served.size===1?'':'s'}</p>`+rows;
+
+  document.querySelectorAll('#info .destrow[data-i]').forEach(el=>{
     el.onclick=()=>select(+el.dataset.i);
   });
 
@@ -467,6 +563,7 @@ function select(i){
 function clear(){
 
   selected=-1;
+  selectedAirline=null;
 
   arcs.clearLayers();
 
@@ -505,27 +602,65 @@ function searchAirports(q){
     else if(rest.includes(q))score=4;
     else continue;
 
-    out.push({i,score});
+    out.push({type:'airport',i,score});
 
   }
 
-  out.sort((x,y)=>x.score-y.score||codeOf(x.i).localeCompare(codeOf(y.i)));
+  for(const al of airlineRoutes.values()){
+
+    const code=(al.code||'').toLowerCase();
+    const name=(al.name||'').toLowerCase();
+
+    let score;
+
+    if(code===q)score=1.2;
+    else if(name.startsWith(q))score=2.5;
+    else if(name.includes(q))score=3.5;
+    else if(code.startsWith(q))score=3.8;
+    else continue;
+
+    out.push({type:'airline',key:al.key,score});
+
+  }
+
+  const label=r=>r.type==='airport'?codeOf(r.i):(airlineRoutes.get(r.key).code||'');
+
+  out.sort((x,y)=>x.score-y.score||label(x).localeCompare(label(y)));
 
   return out.slice(0,12);
 }
 
 function renderResults(list){
 
-  resultsBox.innerHTML=list.map((r,n)=>
-    `<div class="res${n===0?' top':''}" data-i="${r.i}">
+  resultsBox.innerHTML=list.map((r,n)=>{
+
+    const top=n===0?' top':'';
+
+    if(r.type==='airline'){
+      const al=airlineRoutes.get(r.key);
+      return `<div class="res airline${top}" data-airline="${esc(r.key)}">
+        <b class="alcode" style="background:${esc(al.color||'#555')}">${esc(al.code)}</b>
+        <span>✈ ${esc(al.name)} · ${esc(al.country||'')} · ${al.routes.length} routes</span>
+      </div>`;
+    }
+
+    return `<div class="res${top}" data-i="${r.i}">
       <b>${esc(codeOf(r.i))}</b>
       <span>${esc(nameOf(r.i))}</span>
-    </div>`
-  ).join('');
+    </div>`;
+
+  }).join('');
 
   resultsBox.querySelectorAll('.res').forEach(el=>{
-    el.onclick=()=>pick(+el.dataset.i);
+    el.onclick=()=>activate(el);
   });
+
+}
+
+function activate(el){
+
+  if(el.dataset.airline!==undefined)pickAirline(el.dataset.airline);
+  else pick(+el.dataset.i);
 
 }
 
@@ -537,6 +672,15 @@ function pick(i){
   if(selected!==i)select(i);
 
   map.panTo(posOf(i));
+
+}
+
+function pickAirline(key){
+
+  resultsBox.innerHTML='';
+  qInput.value='';
+
+  selectAirline(key);
 
 }
 
@@ -559,9 +703,10 @@ qInput.addEventListener('keydown',e=>{
 
   const top=resultsBox.querySelector('.res');
 
-  if(top)pick(+top.dataset.i);
+  if(top)activate(top);
 
 });
+
 
 // ---------- legend ----------
 
@@ -594,7 +739,7 @@ async function init(){
     console.error(err);
 
     document.getElementById('info').innerHTML=
-      `<p class="muted">Data not available: ${err.message}</p>`;
+      `<p class="muted">Data not available: ${esc(err.message)}</p>`;
 
   }
 }
