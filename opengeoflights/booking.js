@@ -14,25 +14,52 @@ for(const s of ticketSchedule){
  if(!byAircraft.has(key))byAircraft.set(key,[]);
  byAircraft.get(key).push(s);
 }
-const options=new Set(),codeOptions=[],iataPattern=/^[A-Za-z0-9]{3}$/;
+const iataPattern=/^[A-Za-z0-9]{3}$/,placeEntries=[],cityNames=new Set();
 for(const i of served){
  const airport=airports[i];
  if(!airport)continue;
- const name=String(airportName(i)||airport.n||''),code=String(codeAt(i)||'').trim().toUpperCase();
+ const full=String(airportName(i)||airport.n||''),plain=String(airport.n||full),code=String(codeAt(i)||'').trim().toUpperCase();
  const extra=typeof airportPlaces!=='undefined'?airportPlaces[i]?.[1]?.split(',')[0]:'';
  const cities=[airport.city?.split(',')[0],extra].filter(Boolean);
- const short=String(airport.n||name).replace(/\s+(?:International\s+)?(?:Airport|Aerodrome).*$/i,'');
+ const short=plain.replace(/\s+(?:International\s+)?(?:Airport|Aerodrome).*$/i,'');
  const city=cities[0]||short;
- options.add(city);
- if(iataPattern.test(code))codeOptions.push([code,code+' · '+name+(city&&!name.includes(city)?', '+city:'')]);
- else options.add(name);
- addPlace(places,name,i);addPlace(places,code,i);addPlace(places,airport.n,i);
+ const hasCode=iataPattern.test(code);
+ placeEntries.push({
+  code:hasCode?code:'',
+  label:hasCode?code+' · '+plain+(city&&!plain.includes(city)?', '+city:''):plain,
+  name:plain.toLowerCase(),
+  city:city.toLowerCase()
+ });
+ cityNames.add(city);
+ addPlace(places,full,i);addPlace(places,code,i);addPlace(places,airport.n,i);
  for(const label of [short,...cities,short.split(' ')[0]])addPlace(aliases,label,i);
 }
-get('ticketPlaces').replaceChildren(
- ...codeOptions.sort((a,b)=>a[0].localeCompare(b[0])).map(([,label])=>new Option(label)),
- ...[...options].sort((a,b)=>a.localeCompare(b)).map(s=>new Option(s))
-);
+for(const city of cityNames)placeEntries.push({code:'',label:city,name:city.toLowerCase(),city:'',cityOnly:true});
+placeEntries.sort((x,y)=>(x.code?0:1)-(y.code?0:1)||(x.code||x.label).localeCompare(y.code||y.label));
+
+function placeRank(e,q){
+ const c=e.code.toLowerCase();
+ if(c&&c===q)return 0;
+ if(c&&c.startsWith(q))return 1;
+ if(e.cityOnly)return e.name.startsWith(q)?2.5:e.name.includes(q)?3.5:-1;
+ if(e.name.startsWith(q))return 2;
+ if(e.city.startsWith(q))return 2.5;
+ if(e.name.includes(q))return 3;
+ if(e.city.includes(q))return 3.5;
+ return -1;
+}
+function refreshPlaces(value){
+ const q=String(value||'').trim().toLowerCase();
+ const list=q
+  ?placeEntries.map(e=>[placeRank(e,q),e]).filter(([r])=>r>=0)
+    .sort((x,y)=>x[0]-y[0]||(x[1].code||x[1].label).localeCompare(y[1].code||y[1].label))
+    .slice(0,30).map(([,e])=>e)
+  :placeEntries.slice(0,30);
+ get('ticketPlaces').replaceChildren(...list.map(e=>new Option(e.label)));
+}
+get('from').addEventListener('input',e=>refreshPlaces(e.target.value));
+get('to').addEventListener('input',e=>refreshPlaces(e.target.value));
+refreshPlaces('');
 function resolvePlace(value){
  const text=String(value||'').trim(),key=text.toLowerCase();
  const code=text.match(/^([A-Za-z0-9]{3})(?:\s*·|$)/)?.[1].toLowerCase();
