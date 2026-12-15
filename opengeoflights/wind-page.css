@@ -1,0 +1,16 @@
+.wind-page{height:100dvh;display:flex;flex-direction:column;background:#eaf3f1}
+.wind-page>header{flex:none}
+.wind-workspace{flex:1;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.wind-map-wrap{position:relative;min-height:0}
+.wind-map-wrap #map{height:100%}
+.wind-map-key{position:absolute;z-index:600;right:12px;top:8px;width:min(205px,60%);padding:9px 12px;background:#f7fcfaee;border-radius:9px;box-shadow:0 2px 12px #10363f29}
+.wind-map-key h1{font-size:18px;margin:0 0 5px}
+.wind-map-key select{margin-top:2px;padding:4px}
+#windScaleLabels,.wind-range-labels,.wind-controls-top{display:flex;justify-content:space-between;gap:8px}
+#windScaleLabels{font-size:11px}
+.wind-controls{padding:10px 16px max(10px,env(safe-area-inset-bottom))}
+.wind-controls-top{align-items:center;flex-wrap:wrap}
+.wind-buttons{display:flex;gap:6px}
+#windHours{padding:0;border:none;accent-color:#146452}
+.wind-range-labels{font-size:12px;color:#4a6662}
+#windDate{font-size:13px;color:#4a6662}

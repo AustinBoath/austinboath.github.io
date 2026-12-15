@@ -1,4 +1,8 @@
 // Render a sampled surface-wind field and advect particles through it.
+const windUnits={'km/h':1,kt:1/1.852,mph:1/1.609344};
+let windUnit='km/h',windTimeOverride=null;
+const windTime=()=>windTimeOverride??Date.now();
+const windSpeedLabel=speed=>Math.round(speed*windUnits[windUnit])+' '+windUnit;
 const windToggle=document.getElementById('showWind'),windLegend=document.getElementById('windLegend');
 const flowPane=map.createPane('surfaceFlow');
 flowPane.style.zIndex=350;
@@ -30,7 +34,7 @@ function sampleWindMap(){
   canvas.style.height=height+'px';
  }
  const cols=Math.max(3,Math.ceil(width/15)+1),rows=Math.max(3,Math.ceil(height/15)+1),field=[];
- const time=Date.now(),storms=activeCyclones(time);
+ const time=windTime(),storms=activeCyclones(time);
  const resized=windParticles.width!==width||windParticles.height!==height||!windGrid;
  windColours.width=cols;windColours.height=rows;
  const ctx=windColours.getContext('2d'),image=ctx.createImageData(cols,rows);
@@ -49,6 +53,7 @@ function sampleWindMap(){
   windPoints=Array.from({length:count},()=>{const point={};resetWindPoint(point,width,height);return point;});
  }
  windCanvases.forEach(canvas=>canvas.hidden=false);
+ refreshWindReadout();
 }
 function windVector(x,y,{width,height,cols,rows,field}){
  const gx=x/width*(cols-1),gy=y/height*(rows-1),i=Math.min(cols-2,Math.floor(gx)),j=Math.min(rows-2,Math.floor(gy));
@@ -87,12 +92,15 @@ function stopWind(){
  windCanvases.forEach(canvas=>canvas.hidden=true);windGrid=null;
 }
 const windPopup=L.popup({className:'wind-readout',autoPan:false});
+function refreshWindReadout(){
+ if(!windPopup.isOpen())return;
+ const point=windPopup.getLatLng(),{wind}=weatherAt([point.lat,point.lng],windTime());
+ windPopup.setContent('Surface wind: '+windSpeedLabel(wind));
+}
 map.on('click',({latlng})=>{
  if(!windToggle.checked)return;
- const {wind}=weatherAt([latlng.lat,latlng.lng],Date.now());
- const content=document.createElement('div');
- content.textContent='Surface wind: '+wind+' km/h';
- windPopup.setLatLng(latlng).setContent(content).openOn(map);
+ windPopup.setLatLng(latlng).setContent('').openOn(map);
+ refreshWindReadout();
 });
 windToggle.addEventListener('change',()=>{
  windLegend.hidden=!windToggle.checked;

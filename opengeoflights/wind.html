@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123840">
+<title>Wind map · OpenGeoFlights</title>
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="ops.css?v=flow31"><link rel="stylesheet" href="wind-page.css">
+</head>
+<body class="wind-page">
+<header><a class="brand" href="./">✈ OpenGeoFlights</a><nav><a href="./">Live flights</a></nav></header>
+<main class="wind-workspace">
+<section class="wind-map-wrap">
+<div id="map" aria-label="Simulated surface wind map"></div>
+<input id="showWind" type="checkbox" checked hidden>
+<div id="windLegend" class="wind-map-key">
+<h1>Surface wind</h1>
+<label for="windUnit">Speed unit</label>
+<select id="windUnit"><option value="km/h">km/h</option><option value="kt">Knots</option><option value="mph">mph</option></select>
+<div class="wind-scale"></div><div id="windScaleLabels"></div>
+<small>Click or tap the map for wind speed.</small>
+</div>
+</section>
+<section class="wind-controls" aria-label="Wind timeline">
+<div class="wind-controls-top">
+<div><strong id="windPhase">Live wind</strong> <output id="windDate" for="windHours"></output></div>
+<div class="wind-buttons"><button id="windPlay" type="button">Play</button><button id="windNow" type="button">Now</button></div>
+</div>
+<input id="windHours" type="range" min="-72" max="72" step="1" value="0" aria-label="Hours from now">
+<div class="wind-range-labels"><span>72 h ago</span><span>Now</span><span>72 h ahead</span></div>
+<small>Past and future conditions come from the OpenGeoFlights weather simulation.</small>
+</section>
+</main>
+<script src="vendor/leaflet.min.js"></script><script src="weather.js?v=flow30"></script>
+<script src="wind-page-map.js"></script><script src="wind-layer.js?v=timeline37"></script><script src="wind-page.js"></script>
+</body>
+</html>
