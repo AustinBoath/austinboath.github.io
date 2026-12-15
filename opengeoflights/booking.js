@@ -249,7 +249,7 @@ function renderWallet(){
 }
 function purchase(ticket,button){
  if(ticket.legs[0].start<=Date.now()){get('ticketStatus').textContent='This flight has already departed. Search again for a later itinerary.';return;}
-  const cabins=[ticket.cabin,ticket.returnTrip?.cabin].map(c=>c==='business'?'J':'Y').join('');
+ const cabins=[ticket.cabin,ticket.returnTrip?.cabin].map(c=>c==='business'?'J':'Y').join('');
  const tickets=localJSON(walletKey,[]),key=[...ticket.legs,...(ticket.returnTrip?.legs||[])].map(f=>f.id).join('|')+(cabins.includes('J')?'|'+cabins:'');
  if(tickets.some(t=>t.key===key)){button.textContent='Already booked';button.disabled=true;return;}
  const reference=hash(key).toString(36).toUpperCase();
@@ -297,7 +297,7 @@ function renderCalendar(){
   const best=available.reduce((fare,option)=>Math.min(fare,option.fare),Infinity);
   const button=element('button','','fare-day');
   button.type='button';button.disabled=!available.length;button.setAttribute('aria-pressed',date===selected);
-    button.append(element('strong',dateFormat.format(date)),available.length?priced('small','From ',best,''):element('small','No flights'));
+  button.append(element('strong',dateFormat.format(date)),available.length?priced('small','From ',best,''):element('small','No flights'));
   button.onclick=()=>{
    get(outbound?'returnDate':'travelDate').value=isoDay(date);
    if(!outbound&&valueDay('returnDate')<date)get('returnDate').value=isoDay(date+DAY);
@@ -315,7 +315,7 @@ function showDirection(){
 }
 function roundReceipt(ticket){
  const container=element('div','','round-receipt');
-  container.append(priced('h3','Round trip · ',ticket.fare,' total'));
+ container.append(priced('h3','Round trip · ',ticket.fare,' total'));
  for(const [label,part] of [['Outbound',ticket],['Return',ticket.returnTrip]]){
   container.append(element('strong',label),ticketCard({...part,fare:part.directionFare??part.fare,reference:ticket.reference},false));
  }
@@ -327,7 +327,7 @@ function selectDirection(ticket){
   const selection=get('tripSelection'),change=element('button','Change outbound');
   change.type='button';change.onclick=()=>{outbound=null;selection.hidden=true;selection.replaceChildren();calendarStart=valueDay('travelDate');showDirection();};
   const first=ticket.legs[0],last=ticket.legs.at(-1);
-    selection.replaceChildren(priced('strong','Outbound selected · '+airportName(first.s.ends[0])+' → '+airportName(last.s.ends[1])+' · ',ticket.fare,''),change);
+  selection.replaceChildren(priced('strong','Outbound selected · '+airportName(first.s.ends[0])+' → '+airportName(last.s.ends[1])+' · ',ticket.fare,''),change);
   selection.hidden=false;
   for(const key of search.cache.keys())if(key.startsWith('return:'))search.cache.delete(key);
   calendarStart=Math.max(valueDay('returnDate'),minimumDate());
@@ -349,18 +349,28 @@ get('swap').onclick=()=>{
  const from=get('from'),to=get('to');
  [from.value,to.value]=[to.value,from.value];
 };
-const tripInput=get('tripType'),tripButtons=[...document.querySelectorAll('.trip-toggle button')];
-function setTrip(value){
- tripInput.value=value;
- tripButtons.forEach(b=>{
-  const on=b.dataset.trip===value;
-  b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));
+(()=>{
+ const input=document.getElementById('tripType'),box=document.querySelector('.trip-toggle');
+ if(!input||!box)return;
+ const apply=value=>{
+  input.value=value;
+  box.querySelectorAll('button[data-trip]').forEach(b=>{
+   const on=b.dataset.trip===value;
+   b.classList.toggle('active',on);
+   b.setAttribute('aria-pressed',String(on));
+  });
+  const one=value==='one',ret=document.getElementById('returnField'),retDate=document.getElementById('returnDate');
+  if(ret){ret.hidden=one;ret.style.display=one?'none':'';}
+  if(retDate)retDate.required=!one;
+ };
+ box.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-trip]');
+  if(!b)return;
+  e.preventDefault();
+  apply(b.dataset.trip);
  });
- const one=value==='one';
- get('returnField').hidden=one;get('returnDate').required=!one;
-}
-tripButtons.forEach(b=>b.onclick=()=>setTrip(b.dataset.trip));
-setTrip(tripInput.value);
+ apply(input.value||'round');
+})();
 get('ticketSearch').onsubmit=e=>{
  e.preventDefault();
  const origins=resolvePlace(get('from').value),destinations=resolvePlace(get('to').value).filter(i=>!origins.includes(i));
