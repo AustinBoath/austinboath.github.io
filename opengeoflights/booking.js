@@ -70,10 +70,28 @@ const maxLayover=12*3600000,minLayover=75*60000;
 const arrive=f=>f.start+f.s.seconds*1000;
 const businessMinSeconds=5*3600;
 const businessMultiplier=seconds=>2.4+Math.min(1.1,(seconds-businessMinSeconds)/3600*.1);
+const advanceTiers=[[2,1.45],[6,1.30],[13,1.15],[20,1.05],[59,1],[120,.90],[Infinity,.93]];
+const weekdayFactor=[1.10,1.00,.92,.92,1.00,1.12,.95];            // Sun … Sat
+const seasonFactor=[.92,.92,.95,1,1,1.12,1.18,1.18,1,1,.92,1];  // Jan … Dec (northern)
+const holidays=[                                                  // [from mmdd, to mmdd, factor, zone]
+ [1225,1225,1,'all'],[101,101,1,'all'],
+ [1220,1231,1.35,'all'],[101,105,1.35,'all'],
+ [710,831,1.30,'north'],[106,131,1.25,'south']
+];
+function fareMultiplier(f,now){
+ const a=f.s.ends[0],local=new Date(airportTime(a,f.start)),lat=airports[a].p[0];
+ const month=local.getUTCMonth(),md=(month+1)*100+local.getUTCDate();
+ const days=Math.max(0,(f.start-now)/DAY);
+ const advance=advanceTiers.find(([max])=>days<=max)[1];
+ const weekday=weekdayFactor[local.getUTCDay()];
+ const holiday=holidays.find(([from,to,,zone])=>md>=from&&md<=to&&(zone==='all'||(zone==='north'?lat>=15:lat<=-15)));
+ const season=Math.abs(lat)<15?1:seasonFactor[lat>=0?month:(month+6)%12];
+ return Math.min(2,Math.max(.7,advance*weekday*(holiday?holiday[2]:season)));
+}
 function legFare(f,cabin){
  const [a,b]=f.s.ends.map(i=>airports[i].p),distance=km(a,b);
  const factor=.91+(hash(f.id)%22)/100;
- const economy=Math.round((42+distance*(distance>3000?.064:.105))*factor);
+ const economy=Math.round((42+distance*(distance>3000?.064:.105))*factor*fareMultiplier(f,Date.now()));
  return cabin==='business'&&f.s.seconds>businessMinSeconds?Math.round(economy*businessMultiplier(f.s.seconds)):economy;
 }
 const itineraryFare=(legs,cabin='economy')=>legs.reduce((price,f)=>price+legFare(f,cabin),0);
