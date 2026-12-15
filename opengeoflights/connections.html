@@ -24,7 +24,9 @@ header a{color:#cfe6ee;text-decoration:none;margin-right:12px}
 h3{margin:4px 0}
 h4{margin:10px 0 4px;font-size:13px}
 .muted{color:#666;font-size:12px}
-input#q{width:100%;padding:6px;margin-bottom:8px;box-sizing:border-box}
+.searchrow{display:flex;gap:6px;margin-bottom:8px}
+input#q{flex:1;min-width:0;padding:6px;box-sizing:border-box}
+#togglePanel{display:none;flex:0 0 auto;min-width:44px;font-size:18px}
 .flag{display:inline-block;width:18px;text-align:center;flex:0 0 auto}
 .flag.placeholder{width:14px;height:10px;border:1px solid #999;border-radius:2px;background:#ddd}
 .dest-code{font-weight:600;min-width:34px}
@@ -38,6 +40,22 @@ input#q{width:100%;padding:6px;margin-bottom:8px;box-sizing:border-box}
 #results .res b{min-width:34px}
 #results .res span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #results .res .alcode{color:#fff;border-radius:3px;padding:1px 4px;font-size:12px;min-width:26px;text-align:center}
+@media (max-width:720px){
+  body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+  header{flex-wrap:wrap;gap:4px 12px;padding:6px 10px}
+  header a{margin-right:0}
+  #wrap{flex:1;min-height:0;height:auto;flex-direction:column}
+  #panel{width:auto;flex:0 0 auto;max-height:42vh;max-height:42dvh;border-right:0;border-bottom:1px solid #ddd;padding:8px 10px}
+  #panel.collapsed #info{display:none}
+  #panel.collapsed{padding-bottom:2px}
+  #wrap>section{min-height:0}
+  #map{height:100%}
+  #togglePanel{display:block}
+  input#q{font-size:16px;padding:10px}
+  .destrow{padding:8px 0}
+  #results .res{padding:9px 6px}
+  .legend{bottom:8px;right:6px;padding:4px 8px;font-size:11px}
+}
 </style>
 </head>
 
@@ -54,7 +72,10 @@ input#q{width:100%;padding:6px;margin-bottom:8px;box-sizing:border-box}
 
 <aside id="panel">
 
+<div class="searchrow">
 <input id="q" type="search" placeholder="Search airport or airline (name, IATA, country)">
+<button id="togglePanel" type="button" aria-expanded="true" title="Show / hide details">▾</button>
+</div>
 <div id="results"></div>
 
 <button id="closeSel" hidden style="margin-bottom:6px">
@@ -115,6 +136,7 @@ let refIndex=new Map();        // airport ref -> index
 
 const map=L.map('map',{
   preferCanvas:true,
+  renderer:L.canvas({tolerance:8}),
   minZoom:2,
   maxZoom:12
 }).setView([15,60],3);
@@ -130,6 +152,18 @@ L.tileLayer(
 const markerLayer=L.layerGroup().addTo(map);
 const arcs=L.layerGroup().addTo(map);
 const closeBtn=document.getElementById('closeSel');
+const panel=document.getElementById('panel');
+const toggleBtn=document.getElementById('togglePanel');
+
+function setCollapsed(c){
+  panel.classList.toggle('collapsed',c);
+  toggleBtn.textContent=c?'▸':'▾';
+  toggleBtn.setAttribute('aria-expanded',String(!c));
+  map.invalidateSize();
+}
+
+toggleBtn.onclick=()=>setCollapsed(!panel.classList.contains('collapsed'));
+window.addEventListener('resize',()=>map.invalidateSize());
 
 
 // ---------- helpers ----------
@@ -399,6 +433,7 @@ function select(i){
 
   selected=i;
   closeBtn.hidden=false;
+  setCollapsed(false);
   arcs.clearLayers();
 
   const source=posOf(i);
@@ -498,6 +533,7 @@ function selectAirline(key){
   selected=-1;
   selectedAirline=key;
   closeBtn.hidden=false;
+    setCollapsed(false);
   arcs.clearLayers();
 
   const color=al.color||'#c0392b';
