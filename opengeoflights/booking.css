@@ -104,8 +104,8 @@ details[open] .result-chevron{transform:rotate(180deg)}
 }
 
 #ticketSearch{grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr) minmax(130px,.7fr) minmax(130px,.7fr);row-gap:12px}
-#ticketSearch .trip-toggle{grid-column:1/-1;display:inline-flex;justify-self:start;gap:2px;padding:3px;background:#e4efe9;border-radius:999px}
-#ticketSearch .trip-toggle button{height:36px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#215c50;font-weight:650;box-shadow:none}
+#ticketSearch .trip-toggle{grid-column:1/-1;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;justify-self:start;gap:2px;padding:3px;background:#e4efe9;border-radius:999px}
+#ticketSearch .trip-toggle button{height:38px;min-width:max-content;padding:0 24px;border:0;border-radius:999px;background:transparent;color:#215c50;font-weight:650;line-height:1;white-space:nowrap;box-shadow:none}
 #ticketSearch .trip-toggle button.active{background:#fff;color:#125c4d;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 #ticketSearch .f-from{grid-column:1}
 #ticketSearch .swap{grid-column:2}
