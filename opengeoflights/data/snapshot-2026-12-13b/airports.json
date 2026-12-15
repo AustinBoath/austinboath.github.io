@@ -7092,7 +7092,9 @@
          "GWP",
          "KHA",
          "SLR",
-         "TYN"
+         "SUL",
+         "TYN",
+         "WRN"
       ],
       "gates:count": 9,
       "id": "way/34081878",
@@ -8287,8 +8289,8 @@
       "runways:count": 2,
       "serves": "高阳",
       "terminals": [
-         "T2",
-         "T1"
+         "T1",
+         "T2"
       ],
       "terminals:count": 2,
       "type": "regional"
@@ -14746,6 +14748,7 @@
          "DDA",
          "DTU",
          "ESD",
+         "EUF",
          "EVA",
          "GDF",
          "GDM",
@@ -15197,6 +15200,7 @@
          "GWP",
          "HRT",
          "KCT",
+         "KTS",
          "KWD",
          "NTC",
          "ORE",
@@ -15287,6 +15291,7 @@
       "destinations": [
          "BKG",
          "HRT",
+         "NAM",
          "NTC",
          "PSM",
          "SRN",
@@ -15453,6 +15458,7 @@
          "KWD",
          "MNL",
          "MRY",
+         "NAM",
          "NTC",
          "OSI",
          "RLS",
@@ -15847,6 +15853,7 @@
          "KOS",
          "NTC",
          "PSM",
+         "SAI",
          "SNP",
          "SUL",
          "SZH",
@@ -15898,7 +15905,17 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": {
+         "LY": [
+            "ESD"
+         ],
+         "NS": [
+            "SNP"
+         ],
+         "UE": [
+            "SUL"
+         ]
+      },
       "gates:count": 0,
       "id": "way/40665352",
       "is_in:continent": "East Uletha",
@@ -15906,7 +15923,7 @@
       "is_in:country:wiki": "Remsfalen",
       "lat": 42.0613746,
       "lon": 122.7134205,
-      "name": "Franz Alexander International Airport (unfinished)",
+      "name": "Franz Alexander International Airport",
       "ogf:id": "UL28b",
       "ogf:logo": "",
       "ogf:permission": "ask",
@@ -15939,7 +15956,7 @@
          "Terminal 1"
       ],
       "terminals:count": 2,
-      "type": "regional"
+      "type": "global"
    },
    {
       "description": "Serves Kosaka River MEA. Taira's main international gateway.",
@@ -16161,7 +16178,10 @@
    {
       "description": "",
       "destinations": [
+         "JAK",
          "KNU",
+         "PSM",
+         "SAI",
          "SNP",
          "SUL",
          "TSW",
@@ -16315,6 +16335,7 @@
          "KLS",
          "KMO",
          "KNU",
+         "MAK",
          "MNI",
          "MRY",
          "NAM",
@@ -16382,6 +16403,7 @@
       "destinations": [
          "BKG",
          "EUF",
+         "FIN",
          "FTN",
          "FYN",
          "KHA",
@@ -16966,6 +16988,7 @@
    {
       "description": "",
       "destinations": [
+         "KNU",
          "NTC"
       ],
       "gates:count": 0,
@@ -17263,6 +17286,40 @@
       "type": "international"
    },
    {
+      "description": "",
+      "destinations": [
+         "NTC"
+      ],
+      "gates:count": 0,
+      "id": "relation/301231",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "華邦 Izaland",
+      "is_in:country:wiki": "Izaland",
+      "lat": 36.4420147,
+      "lon": 125.8433957,
+      "name": "Hirasa \"Ryānkuku\" International Airport",
+      "ogf:id": "UL31e",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "HIA",
+      "runway": "23/13",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "23/13",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Hirasa & South Eastern Pyeokchin",
+      "terminals": [
+         "Main Terminal 本Tāminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
       "description": "Mainly used for budget carriers and a number of domestic and international flights; Former main Inte",
       "destinations": [
          "AJL",
@@ -17352,6 +17409,7 @@
          "SRN",
          "SZH",
          "TMA",
+         "TPR",
          "TYS",
          "WRN"
       ],
@@ -17427,6 +17485,7 @@
          "LCX",
          "LGD",
          "LRV",
+         "MAK",
          "MGC",
          "MNI",
          "MON",
@@ -17531,6 +17590,7 @@
          "ESD",
          "FDA",
          "FTN",
+         "FYN",
          "HRT",
          "IAU",
          "JKA",
@@ -17539,6 +17599,7 @@
          "KLS",
          "KNU",
          "KOS",
+         "KRA",
          "MRY",
          "NAM",
          "NBL",
@@ -17654,7 +17715,10 @@
          "EUF",
          "FTN",
          "KNU",
+         "KRA",
+         "NAM",
          "PSM",
+         "RME",
          "SNP",
          "SUL",
          "TSW",
@@ -17754,6 +17818,7 @@
          "TRG",
          "TSW",
          "TYS",
+         "ULI",
          "VNA",
          "WRN"
       ],
@@ -18438,6 +18503,7 @@
          "GDF",
          "GDM",
          "GWP",
+         "HIA",
          "HRT",
          "JAK",
          "KCT",
@@ -18611,7 +18677,9 @@
       "description": "Primarily regional, some intra-EU flights",
       "destinations": [
          "ESD",
+         "KRA",
          "KTS",
+         "SNP",
          "SUL",
          "TSW"
       ],
@@ -18656,6 +18724,7 @@
          "GWP",
          "HRT",
          "KHA",
+         "KRA",
          "MRY",
          "NBL",
          "NTC",
@@ -18737,6 +18806,10 @@
    {
       "description": "",
       "destinations": [
+         "ESD",
+         "FYN",
+         "SAI",
+         "SNP",
          "SUL"
       ],
       "gates:count": 0,
