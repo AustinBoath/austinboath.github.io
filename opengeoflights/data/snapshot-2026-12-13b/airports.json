@@ -3036,6 +3036,7 @@
    {
       "description": "",
       "destinations": [
+         "ALU",
          "ART",
          "ASQ",
          "BAR",
@@ -3045,6 +3046,7 @@
          "DVO",
          "ESD",
          "ETT",
+         "GIL",
          "GRD",
          "GWP",
          "HUZ",
@@ -3052,11 +3054,13 @@
          "JSC",
          "KAB",
          "KBY",
+         "KHA",
          "LCX",
          "NTC",
          "PES",
          "PUG",
          "QBX",
+         "SAV",
          "SUL",
          "VIA",
          "VNY"
@@ -3504,6 +3508,7 @@
       "description": "",
       "destinations": [
          "ART",
+         "BAK",
          "GIL",
          "GWP",
          "KHA",
@@ -3741,6 +3746,7 @@
       "description": "",
       "destinations": [
          "CHA",
+         "CIR",
          "CLR",
          "CPN",
          "DTU",
@@ -5260,7 +5266,11 @@
    },
    {
       "description": "Regional airport for Northern Raqar, likely linked to places with relations to its mining industries",
-      "destinations": {},
+      "destinations": {
+         "RQ": [
+            "OMJ"
+         ]
+      },
       "gates:count": 7,
       "id": "way/37940623",
       "is_in:continent": "Tarephia",
@@ -5421,9 +5431,11 @@
    {
       "description": "Primary international gateway to Vodeo and international transfer hub.",
       "destinations": [
+         "BAK",
          "BAR",
          "BON",
          "CAR",
+         "DDA",
          "DKT",
          "DLA",
          "GER",
@@ -6275,6 +6287,7 @@
       "destinations": [
          "ALU",
          "ART",
+         "BAK",
          "CAR",
          "COS",
          "CPN",
@@ -6503,10 +6516,13 @@
    {
       "description": "",
       "destinations": [
+         "AAL",
+         "CPN",
          "MON",
          "NAX",
          "NVG",
          "PBS",
+         "PCA",
          "TEM"
       ],
       "gates:count": 23,
@@ -6551,10 +6567,14 @@
       "description": "Mostly used for Low Cost Carriers",
       "destinations": [
          "EVA",
+         "KKB",
+         "KOR",
+         "LGD",
          "LRC",
          "RIV",
          "SOI",
-         "TEL"
+         "TEL",
+         "ZSP"
       ],
       "gates:count": 16,
       "id": "way/21947686",
@@ -6595,6 +6615,7 @@
          "IOL",
          "MVA",
          "NAX",
+         "OCL",
          "OSI",
          "TEM",
          "TRG",
@@ -6633,6 +6654,49 @@
    {
       "description": "",
       "destinations": [
+         "OCL",
+         "OSI",
+         "TEM"
+      ],
+      "gates:count": 0,
+      "id": "way/46035376",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Plevia",
+      "is_in:country:wiki": "Plevia",
+      "lat": 48.6446979,
+      "lon": 64.3481392,
+      "name": "Pichi Amendolea - Vigliarno International Airport",
+      "ogf:id": "UL08f",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "PCA",
+      "runway": "35/17 (2650m), 4/22 (2600m)",
+      "runways": [
+         {
+            "length": "2650",
+            "runway:ref": "35/17",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "2600",
+            "runway:ref": "4/22",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Pichi Amendolea and Central-Northenr Plevia",
+      "terminals": [
+         "Terminale Viaggiatori"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "AAL",
          "NAX",
          "OCL",
          "OSI",
@@ -6670,7 +6734,11 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "OCL",
+         "PBS",
+         "TEM"
+      ],
       "gates:count": 0,
       "id": "way/23597901",
       "is_in:continent": "West Uletha",
@@ -6703,6 +6771,7 @@
    {
       "description": "",
       "destinations": [
+         "AAL",
          "ACL",
          "CHA",
          "CLR",
@@ -6726,6 +6795,7 @@
          "OCL",
          "OSI",
          "PBS",
+         "PCA",
          "RIC",
          "RIV",
          "SAV",
@@ -6782,6 +6852,7 @@
          "ART",
          "CAR",
          "CHA",
+         "CIR",
          "CLR",
          "COS",
          "CPN",
@@ -6808,6 +6879,7 @@
          "NTC",
          "NVX",
          "PBS",
+         "PCA",
          "PCL",
          "PSM",
          "QBX",
@@ -7947,6 +8019,72 @@
       "description": "",
       "destinations": {},
       "gates:count": 0,
+      "id": "way/24303631",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "Commonwealth of Central Archanta",
+      "is_in:country:wiki": "Commonwealth of Central Archanta",
+      "lat": -3.4685796,
+      "lon": 132.2256273,
+      "name": "Krapatai Airport",
+      "ogf:id": "AR066",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "KRP",
+      "runway": "13/31",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "13/31",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Krapatai",
+      "terminals": [
+         "Terminal A"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "RBJ"
+      ],
+      "gates:count": 0,
+      "id": "way/29480149",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "Commonwealth of Central Archanta",
+      "is_in:country:wiki": "Commonwealth of Central Archanta",
+      "lat": -3.169467,
+      "lon": 132.6505468,
+      "name": "Raja Andriantsoa International Airport",
+      "ogf:id": "AR066",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "KUP",
+      "runway": "26/08",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "26/08",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Kutepari",
+      "terminals": [
+         "Main Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
       "id": "way/45906672",
       "is_in:continent": "North Archanta",
       "is_in:country": "华夏共和国",
@@ -8054,6 +8192,7 @@
          "JKA",
          "JWW",
          "KCT",
+         "KHA",
          "KKM",
          "LGH",
          "MBD",
@@ -8118,7 +8257,7 @@
          "JCR",
          "XLA"
       ],
-      "gates:count": 0,
+      "gates:count": 12,
       "id": "way/32566106",
       "is_in:continent": "North Archanta",
       "is_in:country": "华夏共和国",
@@ -9198,6 +9337,231 @@
    },
    {
       "description": "",
+      "destinations": [
+         "RBJ"
+      ],
+      "gates:count": 0,
+      "id": "way/28958016",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "ꦩꦗꦺꦱꦶꦪ Majésia",
+      "is_in:country:wiki": "ꦩꦗꦺꦱꦶꦪ Majésia",
+      "lat": -10.9297451,
+      "lon": 126.0036179,
+      "name": "Bandar Udara Internasional Raja Rama",
+      "ogf:id": "AR007",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "JGL",
+      "runway": "6/24",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "6/24",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Jenggala",
+      "terminals": [
+         "Main Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "way/25518959",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "ꦩꦗꦺꦱꦶꦪ Majésia",
+      "is_in:country:wiki": "ꦩꦗꦺꦱꦶꦪ Majésia",
+      "lat": -9.4292687,
+      "lon": 123.7952914,
+      "name": "Bandar Udara Habib Yakub",
+      "ogf:id": "AR007",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "HBY",
+      "runway": "4/22",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "4/22",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Gaganapura",
+      "terminals": [
+         "Main Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 20,
+      "id": "way/16372492",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "ꦩꦗꦺꦱꦶꦪ Majésia",
+      "is_in:country:wiki": "ꦩꦗꦺꦱꦶꦪ Majésia",
+      "lat": -6.6899014,
+      "lon": 125.7270882,
+      "name": "Majapura International Airport",
+      "ogf:id": "AR007",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "MAJ",
+      "runway": "2R/34L (3000m), 2L/34R (3000m)",
+      "runways": [
+         {
+            "length": "3000",
+            "runway:ref": "2R/34L",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "3000",
+            "runway:ref": "2L/34R",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Majapura",
+      "terminals": [
+         "Main Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "RBJ"
+      ],
+      "gates:count": 0,
+      "id": "way/46040677",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "ꦩꦗꦺꦱꦶꦪ Majésia",
+      "is_in:country:wiki": "ꦩꦗꦺꦱꦶꦪ Majésia",
+      "lat": -5.5093786,
+      "lon": 125.6565332,
+      "name": "Rajapura International Airport",
+      "ogf:id": "AR007",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "RAJ",
+      "runway": "7R/26L, 7L/26R, 7C/26C",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "7R/26L",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "7L/26R",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "7C/26C",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 3,
+      "serves": "Rajapura, Majesia",
+      "terminals": [
+         "Satellite Terminal 1",
+         "Satellite Terminal 2"
+      ],
+      "terminals:count": 2,
+      "type": "global"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "way/20504254",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "ꦩꦗꦺꦱꦶꦪ Majésia",
+      "is_in:country:wiki": "ꦩꦗꦺꦱꦶꦪ Majésia",
+      "lat": -3.1556528,
+      "lon": 126.069897,
+      "name": "Bandar Udara Sakai Pracharam",
+      "ogf:id": "AR007",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "SKP",
+      "runway": "3/20",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "3/20",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Sakai and Northern Majesia",
+      "terminals": [
+         "Main Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "RBJ"
+      ],
+      "gates:count": 0,
+      "id": "way/12053921",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "ꢡꢭꢶꢫ Wallea",
+      "is_in:country:wiki": "ꢡꢭꢶꢫ Wallea",
+      "lat": -15.1622176,
+      "lon": 128.4522431,
+      "name": "Raja Damai International Airport",
+      "ogf:id": "AR003",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "SMT",
+      "runway": "05L/23R, 05L/23L",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "05L/23R",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "05L/23L",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "",
+      "terminals": [
+         "Terminal 1",
+         "Terminal 3",
+         "Terminal 2"
+      ],
+      "terminals:count": 3,
+      "type": "global"
+   },
+   {
+      "description": "",
       "destinations": {},
       "gates:count": 4,
       "id": "way/12782277",
@@ -9869,14 +10233,18 @@
          "DIA",
          "DSS",
          "GYX",
+         "JGL",
          "JKA",
          "KHA",
          "KNU",
+         "KUP",
          "LRV",
          "PLG",
+         "RAJ",
          "RMB",
          "SDG",
          "SLS",
+         "SMT",
          "SUL",
          "TYN",
          "WRN"
@@ -10359,6 +10727,7 @@
       "destinations": [
          "EVA",
          "GDM",
+         "MVZ",
          "NAX",
          "OSI",
          "SUL",
@@ -10503,779 +10872,6 @@
       ],
       "terminals:count": 3,
       "type": "global"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 34,
-      "id": "way/41733640",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 38.5195633,
-      "lon": 71.2343657,
-      "name": "Sultan Mehmet V Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "yes",
-      "ref": "DDM",
-      "runway": "10L/30R (4070m), 10R/30L (4070m)",
-      "runways": [
-         {
-            "length": "4070",
-            "runway:ref": "10L/30R",
-            "surface": "asphalt",
-            "width": "70"
-         },
-         {
-            "length": "4070",
-            "runway:ref": "10R/30L",
-            "surface": "asphalt",
-            "width": "70"
-         }
-      ],
-      "runways:count": 2,
-      "serves": "Dağezan",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "global"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 8,
-      "id": "way/13955891",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 38.1797608,
-      "lon": 77.6733259,
-      "name": "Sultan III. Demirhan Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "DDK",
-      "runway": "01/19 (2443m)",
-      "runways": [
-         {
-            "length": "2443",
-            "runway:ref": "01/19",
-            "surface": "asphalt",
-            "width": "36"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Kayramtor",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "regional"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 10,
-      "id": "way/34705149",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 36.5864745,
-      "lon": 79.2199382,
-      "name": "Şalom Yusuf Paşa Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "DYP",
-      "runway": "01/19 (2860m)",
-      "runways": [
-         {
-            "length": "2860",
-            "runway:ref": "01/19",
-            "surface": "asphalt",
-            "width": "50"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Haderot",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "regional"
-   },
-   {
-      "description": "Used as Cargo Airport",
-      "destinations": {},
-      "gates:count": 8,
-      "id": "way/14040128",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 38.7197265,
-      "lon": 79.5728695,
-      "name": "Sultan Mustafa II Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "DDD",
-      "runway": "03/21 (2867m)",
-      "runways": [
-         {
-            "length": "2867",
-            "runway:ref": "03/21",
-            "surface": "asphalt",
-            "width": "25"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Akdalyakale",
-      "terminals": [
-         "Yolcu Terminalı",
-         "Navlun Terminalı"
-      ],
-      "terminals:count": 2,
-      "type": "regional"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 7,
-      "id": "way/14041306",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 38.9980925,
-      "lon": 79.6561155,
-      "name": "Sultan Bayezid Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "DDI",
-      "runway": "01/19 (4686m), 15/33 (4599m)",
-      "runways": [
-         {
-            "length": "4686",
-            "runway:ref": "01/19",
-            "surface": "asphalt",
-            "width": "38"
-         },
-         {
-            "length": "4599",
-            "runway:ref": "15/33",
-            "surface": "asphalt",
-            "width": "33"
-         }
-      ],
-      "runways:count": 2,
-      "serves": "İslahisar",
-      "terminals": [
-         "Navlun Terminalı",
-         "Yolcu Terminali"
-      ],
-      "terminals:count": 2,
-      "type": "regional"
-   },
-   {
-      "description": "",
-      "destinations": [
-         "EVA",
-         "NAX"
-      ],
-      "gates:count": 12,
-      "id": "way/22077584",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 40.281924,
-      "lon": 76.3712036,
-      "name": "Sultan VI. Mehmet Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "yes",
-      "ref": "DNH",
-      "runway": "14R/32L (4352m), 14L/32R (4474m)",
-      "runways": [
-         {
-            "length": "4352",
-            "runway:ref": "14R/32L",
-            "surface": "asphalt",
-            "width": "50"
-         },
-         {
-            "length": "4474",
-            "runway:ref": "14L/32R",
-            "surface": "concrete",
-            "width": "50"
-         }
-      ],
-      "runways:count": 2,
-      "serves": "Nehirhisar, Ölmeyen",
-      "terminals": [
-         "Yolcu Terminalı"
-      ],
-      "terminals:count": 1,
-      "type": "international"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 6,
-      "id": "way/26564155",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 35.6554926,
-      "lon": 84.8941033,
-      "name": "Tavial Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "LOT",
-      "runway": "11/29 (3433m)",
-      "runways": [
-         {
-            "length": "3433",
-            "runway:ref": "11/29",
-            "surface": "asphalt",
-            "width": "42"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Tavial",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "international"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 3,
-      "id": "way/25354996",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 35.491599,
-      "lon": 85.1760164,
-      "name": "Ralin Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "LRA",
-      "runway": "09/27 (2003m)",
-      "runways": [
-         {
-            "length": "2003",
-            "runway:ref": "09/27",
-            "surface": "gravel",
-            "width": "30"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Ralın",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "regional"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 16,
-      "id": "way/35006007",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 36.2393367,
-      "lon": 83.9830406,
-      "name": "Aghen Lerather Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "LOV",
-      "runway": "16L/34R (2880m), 16R/34L (2880m)",
-      "runways": [
-         {
-            "length": "2880",
-            "runway:ref": "16L/34R",
-            "surface": "asphalt",
-            "width": "50"
-         },
-         {
-            "length": "2880",
-            "runway:ref": "16R/34L",
-            "surface": "asphalt",
-            "width": "50"
-         }
-      ],
-      "runways:count": 2,
-      "serves": "Vilosetra",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "international"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 2,
-      "id": "way/22615333",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 35.5770322,
-      "lon": 85.6962951,
-      "name": "Narlın Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "LNA",
-      "runway": "12/30 (1625m)",
-      "runways": [
-         {
-            "length": "1625",
-            "runway:ref": "12/30",
-            "surface": "gravel",
-            "width": "30"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Narlın",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "regional"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 12,
-      "id": "way/14534784",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 35.4638325,
-      "lon": 87.1592109,
-      "name": "Şneldorf Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "DDS",
-      "runway": "13/31 (4152m)",
-      "runways": [
-         {
-            "length": "4152",
-            "runway:ref": "13/31",
-            "surface": "concrete",
-            "width": "35"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Şneldorf",
-      "terminals": [
-         "Şneldorf Havalimanı"
-      ],
-      "terminals:count": 1,
-      "type": "regional"
-   },
-   {
-      "description": "",
-      "destinations": [
-         "EVA",
-         "GDM",
-         "GWP",
-         "KHA",
-         "NAX"
-      ],
-      "gates:count": 22,
-      "id": "way/14539122",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 35.8137466,
-      "lon": 85.8253521,
-      "name": "Revith Leiran Paşa Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "yes",
-      "ref": "LOR",
-      "runway": "14R/32L (4577m), 14L/32R (4374m)",
-      "runways": [
-         {
-            "length": "4577",
-            "runway:ref": "14R/32L",
-            "surface": "asphalt",
-            "width": "45"
-         },
-         {
-            "length": "4374",
-            "runway:ref": "14L/32R",
-            "surface": "asphalt",
-            "width": "45"
-         }
-      ],
-      "runways:count": 2,
-      "serves": "Neril",
-      "terminals": [
-         "Cargo Terminali",
-         "Yolcu Terminali"
-      ],
-      "terminals:count": 2,
-      "type": "international"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 2,
-      "id": "way/40687658",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 35.7515159,
-      "lon": 87.0852605,
-      "name": "Meredil Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "LME",
-      "runway": "6/24 (1625m)",
-      "runways": [
-         {
-            "length": "1625",
-            "runway:ref": "6/24",
-            "surface": "asphalt",
-            "width": "30"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Meredil",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "regional"
-   },
-   {
-      "description": "Former main Tarsınar airport",
-      "destinations": [
-         "NAX"
-      ],
-      "gates:count": 17,
-      "id": "way/14052201",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 37.6807593,
-      "lon": 81.1599314,
-      "name": "Sultan Selim II Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "no",
-      "ref": "DDT",
-      "runway": "11/29 (3632m)",
-      "runways": [
-         {
-            "length": "3632",
-            "runway:ref": "11/29",
-            "surface": "asphalt",
-            "width": "42"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Tarsınar",
-      "terminals": [
-         "Navlun Terminali",
-         "Yolcu Terminali"
-      ],
-      "terminals:count": 2,
-      "type": "international"
-   },
-   {
-      "description": "New Tarsınar main airport",
-      "destinations": [
-         "EVA",
-         "GDM",
-         "GHY",
-         "IOL",
-         "MDH",
-         "OSI",
-         "SUL",
-         "TEM",
-         "ULI"
-      ],
-      "gates:count": 66,
-      "id": "way/30234372",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 37.5887755,
-      "lon": 81.4804179,
-      "name": "Sultan Selim III International Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "yes",
-      "ref": "DTU",
-      "runway": "16L/34R (4120m), 16R/34L (4120m), 15L/33R (4120m), 15R/33L (4120m)",
-      "runways": [
-         {
-            "length": "4120",
-            "runway:ref": "16L/34R",
-            "surface": "asphalt",
-            "width": "70"
-         },
-         {
-            "length": "4120",
-            "runway:ref": "16R/34L",
-            "surface": "asphalt",
-            "width": "70"
-         },
-         {
-            "length": "4120",
-            "runway:ref": "15L/33R",
-            "surface": "asphalt",
-            "width": "70"
-         },
-         {
-            "length": "4120",
-            "runway:ref": "15R/33L",
-            "surface": "asphalt",
-            "width": "70"
-         }
-      ],
-      "runways:count": 4,
-      "serves": "Tarsınar",
-      "terminals": [
-         "B. Terminalı",
-         "A. Terminalı"
-      ],
-      "terminals:count": 2,
-      "type": "global"
-   },
-   {
-      "description": "Main international airport of the country",
-      "destinations": [
-         "ASQ",
-         "GDM",
-         "GWP",
-         "MON",
-         "NAX",
-         "QBX",
-         "SUL"
-      ],
-      "gates:count": 50,
-      "id": "way/19477596",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Demirhan Empire",
-      "is_in:country:wiki": "Demirhan Empire",
-      "lat": 39.2489949,
-      "lon": 84.3355424,
-      "name": "Erdoğan Ahmet Paşa Airport",
-      "ogf:id": "UL07a",
-      "ogf:logo": "",
-      "ogf:permission": "yes",
-      "ref": "DDA",
-      "runway": "08L/26R (2981m), 08R/26L (2981m), 09R/27L (2981m), 09L/27R (2981m)",
-      "runways": [
-         {
-            "length": "2981",
-            "runway:ref": "08L/26R",
-            "surface": "asphalt",
-            "width": "50"
-         },
-         {
-            "length": "2981",
-            "runway:ref": "08R/26L",
-            "surface": "asphalt",
-            "width": "50"
-         },
-         {
-            "length": "2981",
-            "runway:ref": "09R/27L",
-            "surface": "asphalt",
-            "width": "50"
-         },
-         {
-            "length": "2981",
-            "runway:ref": "09L/27R",
-            "surface": "asphalt",
-            "width": "50"
-         }
-      ],
-      "runways:count": 4,
-      "serves": "Ardeşrhir, İskenderiya;Hörezöy;Almıros",
-      "terminals": [
-         "Navlun Terminalı",
-         "Yolcu Terminalı",
-         "Yeni Yolcu Terminalı"
-      ],
-      "terminals:count": 3,
-      "type": "global"
-   },
-   {
-      "description": "",
-      "destinations": [
-         "DTU"
-      ],
-      "gates:count": 6,
-      "id": "way/36413053",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Malësoria",
-      "is_in:country:wiki": "Malesoria",
-      "lat": 42.9625821,
-      "lon": 46.5524736,
-      "name": "Alba Carolina International Airport",
-      "ogf:id": "UL17g",
-      "ogf:logo": "",
-      "ogf:permission": "yes",
-      "ref": "GHY",
-      "runway": "13/31 (1820m)",
-      "runways": [
-         {
-            "length": "1820",
-            "runway:ref": "13/31",
-            "surface": "concrete",
-            "width": 45
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Guiouladassy exclave, south Malesoria",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "regional"
-   },
-   {
-      "description": "",
-      "destinations": [
-         "EVA",
-         "FIN",
-         "GDM",
-         "IOL",
-         "MVZ",
-         "NAX",
-         "OMI",
-         "RIV",
-         "RME",
-         "RRA",
-         "TSW",
-         "ULI",
-         "ZSP"
-      ],
-      "gates:count": 0,
-      "id": "way/39555380",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Malësoria",
-      "is_in:country:wiki": "Malesoria",
-      "lat": 40.6201071,
-      "lon": 80.5231332,
-      "name": "Talrasin Ursaq International Airport",
-      "ogf:id": "UL17g",
-      "ogf:logo": "",
-      "ogf:permission": "yes",
-      "ref": "TEL",
-      "runway": "01/19 (3390m)",
-      "runways": [
-         {
-            "length": "3390",
-            "runway:ref": "01/19",
-            "surface": "asphalt",
-            "width": "60"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Malesoria",
-      "terminals": [
-         "Terminal 1"
-      ],
-      "terminals:count": 1,
-      "type": "global"
-   },
-   {
-      "description": "",
-      "destinations": [
-         "GDM",
-         "KHA",
-         "LNW",
-         "LRC",
-         "MGC",
-         "MVA",
-         "NAX",
-         "RAD",
-         "SOI",
-         "ULI"
-      ],
-      "gates:count": 0,
-      "id": "way/30691177",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Malësoria",
-      "is_in:country:wiki": "Malesoria",
-      "lat": 39.5556519,
-      "lon": 83.5836999,
-      "name": "Portat e Arta Sorës International Airport",
-      "ogf:id": "UL17g",
-      "ogf:logo": "",
-      "ogf:permission": "ask",
-      "ref": "PEA",
-      "runway": "07/25 (3250m)",
-      "runways": [
-         {
-            "length": "3250",
-            "runway:ref": "07/25",
-            "surface": "asphalt",
-            "width": "55"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Portat e Arta",
-      "terminals": [
-         "Terminal A"
-      ],
-      "terminals:count": 1,
-      "type": "international"
-   },
-   {
-      "description": "Few low-cost destinations",
-      "destinations": [
-         "ARR",
-         "TEL",
-         "ULI"
-      ],
-      "gates:count": 0,
-      "id": "way/27429267",
-      "is_in:continent": "West Uletha",
-      "is_in:country": "Malësoria",
-      "is_in:country:wiki": "Malesoria",
-      "lat": 40.7631484,
-      "lon": 82.9209349,
-      "name": "Voges International Airport",
-      "ogf:id": "UL17g",
-      "ogf:logo": "",
-      "ogf:permission": "yes",
-      "ref": "RRA",
-      "runway": "16/34 (2110m)",
-      "runways": [
-         {
-            "length": "2110",
-            "runway:ref": "16/34",
-            "surface": "asphalt",
-            "width": "57"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Northeastern Malesoria;North Qennes",
-      "terminals": [
-         "Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "international"
    },
    {
       "description": "",
@@ -11629,6 +11225,7 @@
       "description": "",
       "destinations": [
          "CAR",
+         "CIR",
          "EVA",
          "IOL",
          "MGC",
@@ -11681,6 +11278,8 @@
       "destinations": [
          "CAR",
          "CHA",
+         "CIR",
+         "DDA",
          "DHY",
          "EVA",
          "GDM",
@@ -11795,6 +11394,7 @@
    {
       "description": "",
       "destinations": [
+         "CIR",
          "EVA",
          "MGC",
          "NAX",
@@ -12023,6 +11623,7 @@
    {
       "description": "",
       "destinations": [
+         "MVZ",
          "NAX",
          "ZSP"
       ],
@@ -12147,6 +11748,7 @@
          "OMI",
          "OSI",
          "OWI",
+         "PCL",
          "PJK",
          "PSM",
          "PTD",
@@ -12239,7 +11841,27 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": {
+         "EL": [
+            "ULI"
+         ],
+         "JA": [
+            "YAK"
+         ],
+         "LI": [
+            "FTN",
+            "TRG"
+         ],
+         "LY": [
+            "ESD"
+         ],
+         "UE": [
+            "SUL"
+         ],
+         "UR": [
+            "GDM"
+         ]
+      },
       "gates:count": 0,
       "id": "way/43221733",
       "is_in:continent": "East Uletha",
@@ -12268,12 +11890,12 @@
          }
       ],
       "runways:count": 2,
-      "serves": "",
+      "serves": "Gateway to Ostland",
       "terminals": [
          "1"
       ],
       "terminals:count": 1,
-      "type": "regional"
+      "type": "international"
    },
    {
       "description": "",
@@ -13152,9 +12774,14 @@
    {
       "description": "",
       "destinations": [
+         "CHA",
          "EVA",
          "GDM",
-         "NAX"
+         "IOL",
+         "MGC",
+         "NAX",
+         "OSI",
+         "RIC"
       ],
       "gates:count": 0,
       "id": "way/34175475",
@@ -13225,6 +12852,7 @@
          "OCL",
          "OSI",
          "PBS",
+         "PCL",
          "PEA",
          "PTD",
          "RAD",
@@ -13288,9 +12916,11 @@
          "KKB",
          "KOR",
          "LGD",
+         "MVZ",
          "NAX",
          "NVX",
          "OSI",
+         "PCL",
          "RAD",
          "RIV",
          "TEL",
@@ -13327,6 +12957,749 @@
          "Aereoporto internasionaƚe de Z"
       ],
       "terminals:count": 3,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 34,
+      "id": "way/41733640",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 38.5195633,
+      "lon": 71.2343657,
+      "name": "Sultan Mehmet V Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "DDM",
+      "runway": "10L/30R (4070m), 10R/30L (4070m)",
+      "runways": [
+         {
+            "length": "4070",
+            "runway:ref": "10L/30R",
+            "surface": "asphalt",
+            "width": "70"
+         },
+         {
+            "length": "4070",
+            "runway:ref": "10R/30L",
+            "surface": "asphalt",
+            "width": "70"
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Dağezan",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "global"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 8,
+      "id": "way/13955891",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 38.1797608,
+      "lon": 77.6733259,
+      "name": "Sultan III. Demirhan Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "DDK",
+      "runway": "01/19 (2443m)",
+      "runways": [
+         {
+            "length": "2443",
+            "runway:ref": "01/19",
+            "surface": "asphalt",
+            "width": "36"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Kayramtor",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 10,
+      "id": "way/34705149",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 36.5864745,
+      "lon": 79.2199382,
+      "name": "Şalom Yusuf Paşa Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "DYP",
+      "runway": "01/19 (2860m)",
+      "runways": [
+         {
+            "length": "2860",
+            "runway:ref": "01/19",
+            "surface": "asphalt",
+            "width": "50"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Haderot",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "Used as Cargo Airport",
+      "destinations": {},
+      "gates:count": 8,
+      "id": "way/14040128",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 38.7197265,
+      "lon": 79.5728695,
+      "name": "Sultan Mustafa II Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "DDD",
+      "runway": "03/21 (2867m)",
+      "runways": [
+         {
+            "length": "2867",
+            "runway:ref": "03/21",
+            "surface": "asphalt",
+            "width": "25"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Akdalyakale",
+      "terminals": [
+         "Yolcu Terminalı",
+         "Navlun Terminalı"
+      ],
+      "terminals:count": 2,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 7,
+      "id": "way/14041306",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 38.9980925,
+      "lon": 79.6561155,
+      "name": "Sultan Bayezid Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "DDI",
+      "runway": "01/19 (4686m), 15/33 (4599m)",
+      "runways": [
+         {
+            "length": "4686",
+            "runway:ref": "01/19",
+            "surface": "asphalt",
+            "width": "38"
+         },
+         {
+            "length": "4599",
+            "runway:ref": "15/33",
+            "surface": "asphalt",
+            "width": "33"
+         }
+      ],
+      "runways:count": 2,
+      "serves": "İslahisar",
+      "terminals": [
+         "Navlun Terminalı",
+         "Yolcu Terminali"
+      ],
+      "terminals:count": 2,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "EVA",
+         "NAX"
+      ],
+      "gates:count": 12,
+      "id": "way/22077584",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 40.281924,
+      "lon": 76.3712036,
+      "name": "Sultan VI. Mehmet Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "DNH",
+      "runway": "14R/32L (4352m), 14L/32R (4474m)",
+      "runways": [
+         {
+            "length": "4352",
+            "runway:ref": "14R/32L",
+            "surface": "asphalt",
+            "width": "50"
+         },
+         {
+            "length": "4474",
+            "runway:ref": "14L/32R",
+            "surface": "concrete",
+            "width": "50"
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Nehirhisar, Ölmeyen",
+      "terminals": [
+         "Yolcu Terminalı"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 6,
+      "id": "way/26564155",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 35.6554926,
+      "lon": 84.8941033,
+      "name": "Tavial Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "LOT",
+      "runway": "11/29 (3433m)",
+      "runways": [
+         {
+            "length": "3433",
+            "runway:ref": "11/29",
+            "surface": "asphalt",
+            "width": "42"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Tavial",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 3,
+      "id": "way/25354996",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 35.491599,
+      "lon": 85.1760164,
+      "name": "Ralin Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "LRA",
+      "runway": "09/27 (2003m)",
+      "runways": [
+         {
+            "length": "2003",
+            "runway:ref": "09/27",
+            "surface": "gravel",
+            "width": "30"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Ralın",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 16,
+      "id": "way/35006007",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 36.2393367,
+      "lon": 83.9830406,
+      "name": "Aghen Lerather Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "LOV",
+      "runway": "16L/34R (2880m), 16R/34L (2880m)",
+      "runways": [
+         {
+            "length": "2880",
+            "runway:ref": "16L/34R",
+            "surface": "asphalt",
+            "width": "50"
+         },
+         {
+            "length": "2880",
+            "runway:ref": "16R/34L",
+            "surface": "asphalt",
+            "width": "50"
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Vilosetra",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 2,
+      "id": "way/22615333",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 35.5770322,
+      "lon": 85.6962951,
+      "name": "Narlın Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "LNA",
+      "runway": "12/30 (1625m)",
+      "runways": [
+         {
+            "length": "1625",
+            "runway:ref": "12/30",
+            "surface": "gravel",
+            "width": "30"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Narlın",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 12,
+      "id": "way/14534784",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 35.4638325,
+      "lon": 87.1592109,
+      "name": "Şneldorf Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "DDS",
+      "runway": "13/31 (4152m)",
+      "runways": [
+         {
+            "length": "4152",
+            "runway:ref": "13/31",
+            "surface": "concrete",
+            "width": "35"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Şneldorf",
+      "terminals": [
+         "Şneldorf Havalimanı"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "EVA",
+         "GDM",
+         "GWP",
+         "KHA",
+         "NAX"
+      ],
+      "gates:count": 22,
+      "id": "way/14539122",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 35.8137466,
+      "lon": 85.8253521,
+      "name": "Revith Leiran Paşa Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "LOR",
+      "runway": "14R/32L (4577m), 14L/32R (4374m)",
+      "runways": [
+         {
+            "length": "4577",
+            "runway:ref": "14R/32L",
+            "surface": "asphalt",
+            "width": "45"
+         },
+         {
+            "length": "4374",
+            "runway:ref": "14L/32R",
+            "surface": "asphalt",
+            "width": "45"
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Neril",
+      "terminals": [
+         "Cargo Terminali",
+         "Yolcu Terminali"
+      ],
+      "terminals:count": 2,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 2,
+      "id": "way/40687658",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 35.7515159,
+      "lon": 87.0852605,
+      "name": "Meredil Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "LME",
+      "runway": "6/24 (1625m)",
+      "runways": [
+         {
+            "length": "1625",
+            "runway:ref": "6/24",
+            "surface": "asphalt",
+            "width": "30"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Meredil",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "Former main Tarsınar airport",
+      "destinations": [
+         "NAX"
+      ],
+      "gates:count": 17,
+      "id": "way/14052201",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 37.6807593,
+      "lon": 81.1599314,
+      "name": "Sultan Selim II Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "DDT",
+      "runway": "11/29 (3632m)",
+      "runways": [
+         {
+            "length": "3632",
+            "runway:ref": "11/29",
+            "surface": "asphalt",
+            "width": "42"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Tarsınar",
+      "terminals": [
+         "Navlun Terminali",
+         "Yolcu Terminali"
+      ],
+      "terminals:count": 2,
+      "type": "international"
+   },
+   {
+      "description": "New Tarsınar main airport",
+      "destinations": [
+         "EVA",
+         "GDM",
+         "IOL",
+         "MDH",
+         "OSI",
+         "SUL",
+         "TEM",
+         "ULI"
+      ],
+      "gates:count": 66,
+      "id": "way/30234372",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 37.5887755,
+      "lon": 81.4804179,
+      "name": "Sultan Selim III International Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "DTU",
+      "runway": "16L/34R (4120m), 16R/34L (4120m), 15L/33R (4120m), 15R/33L (4120m)",
+      "runways": [
+         {
+            "length": "4120",
+            "runway:ref": "16L/34R",
+            "surface": "asphalt",
+            "width": "70"
+         },
+         {
+            "length": "4120",
+            "runway:ref": "16R/34L",
+            "surface": "asphalt",
+            "width": "70"
+         },
+         {
+            "length": "4120",
+            "runway:ref": "15L/33R",
+            "surface": "asphalt",
+            "width": "70"
+         },
+         {
+            "length": "4120",
+            "runway:ref": "15R/33L",
+            "surface": "asphalt",
+            "width": "70"
+         }
+      ],
+      "runways:count": 4,
+      "serves": "Tarsınar",
+      "terminals": [
+         "B. Terminalı",
+         "A. Terminalı"
+      ],
+      "terminals:count": 2,
+      "type": "global"
+   },
+   {
+      "description": "Main international airport of the country",
+      "destinations": [
+         "ASQ",
+         "GDM",
+         "GWP",
+         "KHA",
+         "MGC",
+         "MON",
+         "NAX",
+         "QBX",
+         "SAV",
+         "SUL",
+         "TSW",
+         "ULI"
+      ],
+      "gates:count": 50,
+      "id": "way/19477596",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Demirhan Empire",
+      "is_in:country:wiki": "Demirhan Empire",
+      "lat": 39.2489949,
+      "lon": 84.3355424,
+      "name": "Erdoğan Ahmet Paşa Airport",
+      "ogf:id": "UL07a",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "DDA",
+      "runway": "08L/26R (2981m), 08R/26L (2981m), 09R/27L (2981m), 09L/27R (2981m)",
+      "runways": [
+         {
+            "length": "2981",
+            "runway:ref": "08L/26R",
+            "surface": "asphalt",
+            "width": "50"
+         },
+         {
+            "length": "2981",
+            "runway:ref": "08R/26L",
+            "surface": "asphalt",
+            "width": "50"
+         },
+         {
+            "length": "2981",
+            "runway:ref": "09R/27L",
+            "surface": "asphalt",
+            "width": "50"
+         },
+         {
+            "length": "2981",
+            "runway:ref": "09L/27R",
+            "surface": "asphalt",
+            "width": "50"
+         }
+      ],
+      "runways:count": 4,
+      "serves": "Ardeşrhir, İskenderiya;Hörezöy;Almıros",
+      "terminals": [
+         "Navlun Terminalı",
+         "Yolcu Terminalı",
+         "Yeni Yolcu Terminalı"
+      ],
+      "terminals:count": 3,
+      "type": "global"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "EVA",
+         "FIN",
+         "GDM",
+         "IOL",
+         "MVZ",
+         "NAX",
+         "OMI",
+         "RIV",
+         "RME",
+         "RRA",
+         "TSW",
+         "ULI",
+         "ZSP"
+      ],
+      "gates:count": 0,
+      "id": "way/39555380",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Malësoria",
+      "is_in:country:wiki": "Malesoria",
+      "lat": 40.6201071,
+      "lon": 80.5231332,
+      "name": "Talrasin Ursaq International Airport",
+      "ogf:id": "UL17g",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "TEL",
+      "runway": "01/19 (3390m)",
+      "runways": [
+         {
+            "length": "3390",
+            "runway:ref": "01/19",
+            "surface": "asphalt",
+            "width": "60"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Malesoria",
+      "terminals": [
+         "Terminal 1"
+      ],
+      "terminals:count": 1,
+      "type": "global"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "GDM",
+         "KHA",
+         "LNW",
+         "LRC",
+         "MGC",
+         "MVA",
+         "NAX",
+         "RAD",
+         "SOI",
+         "ULI"
+      ],
+      "gates:count": 0,
+      "id": "way/30691177",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Malësoria",
+      "is_in:country:wiki": "Malesoria",
+      "lat": 39.5556519,
+      "lon": 83.5836999,
+      "name": "Portat e Arta Sorës International Airport",
+      "ogf:id": "UL17g",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "PEA",
+      "runway": "07/25 (3250m)",
+      "runways": [
+         {
+            "length": "3250",
+            "runway:ref": "07/25",
+            "surface": "asphalt",
+            "width": "55"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Portat e Arta",
+      "terminals": [
+         "Terminal A"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "Few low-cost destinations",
+      "destinations": [
+         "ARR",
+         "TEL",
+         "ULI"
+      ],
+      "gates:count": 0,
+      "id": "way/27429267",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Malësoria",
+      "is_in:country:wiki": "Malesoria",
+      "lat": 40.7631484,
+      "lon": 82.9209349,
+      "name": "Voges International Airport",
+      "ogf:id": "UL17g",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "RRA",
+      "runway": "16/34 (2110m)",
+      "runways": [
+         {
+            "length": "2110",
+            "runway:ref": "16/34",
+            "surface": "asphalt",
+            "width": "57"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Northeastern Malesoria;North Qennes",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
       "type": "international"
    },
    {
@@ -13788,11 +14161,15 @@
       "destinations": [
          "ALU",
          "ASQ",
+         "BAK",
+         "DDA",
          "DIA",
          "ESD",
          "EVA",
+         "FTN",
          "GIL",
          "GWP",
+         "GYX",
          "HOL",
          "JIX",
          "JKA",
@@ -13905,8 +14282,11 @@
       "description": "One of the main international airports for the greater Poulvanne-Temisa Megalopolis",
       "destinations": [
          "ACL",
+         "EVA",
          "GDF",
-         "OSI"
+         "NAX",
+         "OSI",
+         "ZSP"
       ],
       "gates:count": 100,
       "id": "way/33514108",
@@ -14132,6 +14512,7 @@
          "LRC",
          "MON",
          "MVA",
+         "MVZ",
          "NAX",
          "RIV",
          "TEM",
@@ -14362,6 +14743,7 @@
       "description": "Gateway to Zalivnija",
       "destinations": [
          "CHA",
+         "DDA",
          "DTU",
          "ESD",
          "EVA",
@@ -14435,6 +14817,7 @@
          "GDF",
          "GWP",
          "HRT",
+         "KHA",
          "KTS",
          "MRY",
          "NAX",
@@ -14451,7 +14834,8 @@
          "TRG",
          "TSW",
          "VNA",
-         "WRN"
+         "WRN",
+         "YAK"
       ],
       "gates:count": 0,
       "id": "way/536217",
@@ -14682,7 +15066,7 @@
          "WRN",
          "YYM"
       ],
-      "gates:count": 0,
+      "gates:count": 76,
       "id": "way/37049133",
       "is_in:continent": "East Uletha",
       "is_in:country": "鵜河国",
@@ -15050,6 +15434,7 @@
          "BKG",
          "DAI",
          "ESD",
+         "EUF",
          "EVA",
          "FIN",
          "FTN",
@@ -15412,6 +15797,7 @@
    {
       "description": "",
       "destinations": [
+         "EUF",
          "KOS",
          "LHV",
          "PSM",
@@ -15452,6 +15838,7 @@
       "description": "",
       "destinations": [
          "ESD",
+         "EUF",
          "EVA",
          "FTN",
          "GWP",
@@ -15994,6 +16381,7 @@
       "description": "Main Low Cost Carrier for Warohan Area",
       "destinations": [
          "BKG",
+         "EUF",
          "FTN",
          "FYN",
          "KHA",
@@ -16302,6 +16690,7 @@
    {
       "description": "",
       "destinations": [
+         "EUF",
          "KNU",
          "SNP",
          "SZH",
@@ -16720,6 +17109,7 @@
       "description": "",
       "destinations": [
          "AJL",
+         "EUF",
          "KCT",
          "KLS",
          "KNU",
@@ -16879,6 +17269,7 @@
          "APX",
          "BKG",
          "DAI",
+         "DDA",
          "EUF",
          "EVA",
          "FDA",
@@ -17031,6 +17422,7 @@
          "JKA",
          "KHA",
          "KKM",
+         "KRA",
          "KTK",
          "LCX",
          "LGD",
@@ -17259,6 +17651,7 @@
       "description": "",
       "destinations": [
          "ESD",
+         "EUF",
          "FTN",
          "KNU",
          "PSM",
@@ -17345,15 +17738,22 @@
          "DAI",
          "ESD",
          "FTN",
+         "IAU",
          "KCT",
          "KLS",
          "KNU",
+         "KTS",
          "NTC",
+         "PSM",
          "REM",
+         "RME",
          "SAG",
+         "SAI",
          "SUL",
+         "SZH",
          "TRG",
          "TSW",
+         "TYS",
          "VNA",
          "WRN"
       ],
@@ -17408,38 +17808,6 @@
       ],
       "terminals:count": 6,
       "type": "global"
-   },
-   {
-      "description": "International hub for Kinglavia",
-      "destinations": {},
-      "gates:count": 0,
-      "id": "way/40886393",
-      "is_in:continent": "North Archanta",
-      "is_in:country": "百州",
-      "is_in:country:wiki": "百州",
-      "lat": 19.1673532,
-      "lon": 149.2085204,
-      "name": "勤柑露王子机场 Kêng Kan Lò Ûang Cí Gi Dîen",
-      "ogf:id": "AR909",
-      "ogf:logo": "",
-      "ogf:permission": "ask",
-      "ref": "JGL",
-      "runway": "08/28 (2390m)",
-      "runways": [
-         {
-            "length": "2390",
-            "runway:ref": "08/28",
-            "surface": "asphalt",
-            "width": "30"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Hieh Liang and Kinglavia",
-      "terminals": [
-         "航站楼 Hâng Zăm Lâo"
-      ],
-      "terminals:count": 1,
-      "type": "regional"
    },
    {
       "description": "Hionggian Global Gateway",
@@ -18368,7 +18736,9 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "SUL"
+      ],
       "gates:count": 0,
       "id": "way/42582659",
       "is_in:continent": "East Uletha",
@@ -18376,7 +18746,7 @@
       "is_in:country:wiki": "Fjörnåde Repúblikke Kåra",
       "lat": 52.1693614,
       "lon": 127.5581516,
-      "name": "Kåra Internationälle-Flughävn",
+      "name": "Kara International Airport",
       "ogf:id": "UL22f",
       "ogf:logo": "",
       "ogf:permission": "ask",
@@ -18397,12 +18767,12 @@
          }
       ],
       "runways:count": 2,
-      "serves": "",
+      "serves": "Kara",
       "terminals": [
          "Terminal Som-Än"
       ],
       "terminals:count": 1,
-      "type": "regional"
+      "type": "international"
    },
    {
       "description": "Main airport for both Wa̤ino̤la̤ and Híenlinna, among with smaller Kaartian cities",
@@ -18505,6 +18875,7 @@
       "description": "",
       "destinations": [
          "ESD",
+         "FTN",
          "GYX",
          "JCR",
          "NBL",
