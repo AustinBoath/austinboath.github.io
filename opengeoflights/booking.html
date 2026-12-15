@@ -3,15 +3,15 @@
 <body><header><a class="brand" href="./">✈ OpenGeoFlights <small class="brand-version">1.0</small></a><time id="utcClock"></time><nav><a href="./">Live viewer</a></nav></header>
 <main class="booking">
 <div class="booking-intro"><h1>Find flights</h1></div>
-<p class="muted">Fictional tickets in Federal States Dollars. 1 FSD has roughly the purchasing value of 1 USD.</p>
+<p class="muted">Fictional tickets in Federal States Dollars and other OGF fictional currencies. 1 FSD has roughly the purchasing value of 1 USD.</p>
 <label class="currency-picker">Currency <select id="currency"></select></label>
 <form id="ticketSearch" class="ticket-search sheet">
-<label>Trip type<select id="tripType"><option value="round">Round trip</option><option value="one">One way</option></select></label>
-<label>From<input id="from" list="ticketPlaces" placeholder="City or airport code" required></label>
+<div class="trip-toggle" role="group" aria-label="Trip type"><input type="hidden" id="tripType" value="round"><button type="button" class="active" data-trip="round" aria-pressed="true">Round trip</button><button type="button" data-trip="one" aria-pressed="false">One way</button></div>
+<label class="f-from">From<input id="from" list="ticketPlaces" placeholder="City or airport code" required></label>
 <button class="swap" id="swap" type="button" aria-label="Swap origin and destination" title="Swap origin and destination">⇄</button>
-<label>To<input id="to" list="ticketPlaces" placeholder="City or airport code" required></label>
-<label>Departure date<input type="date" id="travelDate" required></label>
-<label id="returnField">Return date<input type="date" id="returnDate" required></label>
+<label class="f-to">To<input id="to" list="ticketPlaces" placeholder="City or airport code" required></label>
+<label class="f-dep">Departure date<input type="date" id="travelDate" required></label>
+<label id="returnField" class="f-ret">Return date<input type="date" id="returnDate" required></label>
 <button class="primary search-button">Search</button>
 </form>
 <datalist id="ticketPlaces"></datalist>
