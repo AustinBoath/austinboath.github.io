@@ -70,3 +70,35 @@ details[open] .result-chevron{transform:rotate(180deg)}
 
 .cabin-picker{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:13px;font-weight:650;color:#304b4c}
 .cabin-picker select{height:36px}
+
+@media (max-width:720px){
+ .booking{padding:16px 10px}
+ .booking-intro h1{font-size:30px}
+
+ /* 16px avoids iPhone auto zoom */
+ .ticket-search input,.ticket-search select,.hotel-dates input,.results-bar select,.cabin-picker select{font-size:16px}
+
+ .search-button{grid-column:1/-1;width:100%}
+
+ .results-bar{flex-wrap:wrap;align-items:center}
+ .results-bar label{width:100%;justify-content:space-between}
+ .results-bar select{flex:1;max-width:60%}
+
+ .calendar-header{flex-wrap:wrap}
+ .fare-days{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+ .fare-day{flex:0 0 96px;scroll-snap-align:start}
+ .trip-selection{flex-direction:column;align-items:stretch}
+
+ .ticket-head h2{font-size:17px}
+ .result-expanded button.primary{width:100%;height:46px;margin-top:8px}
+ .cabin-picker{flex-wrap:wrap}
+ .cabin-picker select{flex:1;height:42px}
+
+ .hotel-panel{padding:12px}
+ .hotel-dates{flex-direction:column;gap:8px}
+ .hotel-dates input{width:100%;height:42px;box-sizing:border-box}
+ .hotel-item{grid-template-columns:minmax(0,1fr)}
+ .hotel-item button{grid-column:1;grid-row:auto;width:100%;height:42px;margin-top:6px}
+
+ #savedTickets button:not(.ticket-remove),.round-receipt>button{width:100%;height:42px;margin:6px 0 0}
+}
