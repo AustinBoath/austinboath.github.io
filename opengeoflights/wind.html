@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#123840">
-<title>Wind map · OpenGeoFlights</title>
-<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="ops.css?v=flow31"><link rel="stylesheet" href="wind-page.css">
+<title>Weather map · OpenGeoFlights</title>
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="ops.css?v=flow31"><link rel="stylesheet" href="wind-page.css?v=heat38">
 </head>
 <body class="wind-page">
 <header><a class="brand" href="./">✈ OpenGeoFlights</a><nav><a href="./">Live flights</a></nav></header>
@@ -14,11 +14,14 @@
 <div id="map" aria-label="Simulated surface wind map"></div>
 <input id="showWind" type="checkbox" checked hidden>
 <div id="windLegend" class="wind-map-key">
-<h1>Surface wind</h1>
+<h1 id="weatherLayerTitle">Surface wind</h1>
+<label for="weatherLayer">Map layer</label>
+<select id="weatherLayer"><option value="wind">Surface wind</option><option value="air">Air temperature</option><option value="sea">Sea surface temperature</option></select>
+<div id="windUnitRow">
 <label for="windUnit">Speed unit</label>
 <select id="windUnit"><option value="km/h">km/h</option><option value="kt">Knots</option><option value="mph">mph</option></select>
-<div class="wind-scale"></div><div id="windScaleLabels"></div>
-<small>Click or tap the map for wind speed.</small>
+</div><div class="wind-scale" id="weatherScale"></div><div id="windScaleLabels"></div>
+<small>Click or tap the map for a reading.</small>
 </div>
 </section>
 <section class="wind-controls" aria-label="Wind timeline">
@@ -32,6 +35,6 @@
 </section>
 </main>
 <script src="vendor/leaflet.min.js"></script><script src="weather.js?v=flow30"></script>
-<script src="wind-page-map.js"></script><script src="wind-layer.js?v=timeline37"></script><script src="wind-page.js"></script>
+<script src="wind-page-map.js"></script><script src="wind-layer.js?v=heat38"></script><script src="ocean-temperature.js"></script><script src="wind-page.js?v=heat38"></script>
 </body>
 </html>

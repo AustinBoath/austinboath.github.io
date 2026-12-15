@@ -1,6 +1,6 @@
 // Render a sampled surface-wind field and advect particles through it.
 const windUnits={'km/h':1,kt:1/1.852,mph:1/1.609344};
-let windUnit='km/h',windTimeOverride=null;
+let windUnit='km/h',windTimeOverride=null,scalarOverlay=null;
 const windTime=()=>windTimeOverride??Date.now();
 const windSpeedLabel=speed=>Math.round(speed*windUnits[windUnit])+' '+windUnit;
 const windToggle=document.getElementById('showWind'),windLegend=document.getElementById('windLegend');
@@ -15,10 +15,10 @@ const windCanvases=['wind-colours','wind-particles'].map(name=>{
 const [windColours,windParticles]=windCanvases,windCtx=windParticles.getContext('2d');
 const windStops=[[0,38,87,156],[20,39,154,126],[40,203,174,47],[65,218,105,50],[100,167,61,133],[145,218,117,209],[220,251,213,242]];
 let windGrid,windFrame=0,windPrevious=0,windTimer=0,windMoving=false,windPoints=[];
-function windColour(speed){
- const i=windStops.findIndex(stop=>speed<=stop[0]);
- if(i<=0)return i===0?windStops[0].slice(1):windStops.at(-1).slice(1);
- const a=windStops[i-1],b=windStops[i],mix=(speed-a[0])/(b[0]-a[0]);
+function windColour(speed,stops=windStops){
+ const i=stops.findIndex(stop=>speed<=stop[0]);
+ if(i<=0)return i===0?stops[0].slice(1):stops.at(-1).slice(1);
+ const a=stops[i-1],b=stops[i],mix=(speed-a[0])/(b[0]-a[0]);
  return a.slice(1).map((v,j)=>Math.round(v+mix*(b[j+1]-v)));
 }
 function resetWindPoint(point,width,height){
@@ -40,10 +40,15 @@ function sampleWindMap(){
  const ctx=windColours.getContext('2d'),image=ctx.createImageData(cols,rows);
  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
   const point=map.containerPointToLatLng([i*width/(cols-1),j*height/(rows-1)]);
-  const {east,north}=surfaceWind([point.lat,point.lng],time,storms);
-  field.push([east,-north]);
-  const rgb=windColour(Math.hypot(east,north)),k=4*(j*cols+i);
-  image.data.set([...rgb,114],k);
+  const location=[point.lat,point.lng],k=4*(j*cols+i);
+  if(scalarOverlay){
+   const value=scalarOverlay.sample(location,time);
+   if(value!==null)image.data.set([...windColour(value,scalarOverlay.stops),145],k);
+  }else{
+   const {east,north}=surfaceWind(location,time,storms);
+   field.push([east,-north]);
+   image.data.set([...windColour(Math.hypot(east,north)),114],k);
+  }
  }
  ctx.putImageData(image,0,0);
  windGrid={width,height,cols,rows,field};
@@ -52,7 +57,7 @@ function sampleWindMap(){
   const count=Math.min(1700,Math.max(200,Math.round(width*height/680)));
   windPoints=Array.from({length:count},()=>{const point={};resetWindPoint(point,width,height);return point;});
  }
- windCanvases.forEach(canvas=>canvas.hidden=false);
+ windColours.hidden=false;windParticles.hidden=!!scalarOverlay;
  refreshWindReadout();
 }
 function windVector(x,y,{width,height,cols,rows,field}){
@@ -67,7 +72,7 @@ function animateWind(time){
  if(!windToggle.checked)return;
  const dt=windPrevious?Math.min(2,(time-windPrevious)/16.67):1;
  windPrevious=time;
- if(windGrid&&!windMoving){
+ if(windGrid&&!windMoving&&!scalarOverlay){
   const {width,height}=windGrid;
   windCtx.globalCompositeOperation='destination-out';
   windCtx.fillStyle='rgba(0,0,0,.10)';windCtx.fillRect(0,0,width,height);
@@ -94,8 +99,11 @@ function stopWind(){
 const windPopup=L.popup({className:'wind-readout',autoPan:false});
 function refreshWindReadout(){
  if(!windPopup.isOpen())return;
- const point=windPopup.getLatLng(),{wind}=weatherAt([point.lat,point.lng],windTime());
- windPopup.setContent('Surface wind: '+windSpeedLabel(wind));
+ const point=windPopup.getLatLng(),location=[point.lat,point.lng],time=windTime();
+ if(scalarOverlay){
+  const temperature=scalarOverlay.sample(location,time);
+  windPopup.setContent(temperature===null?'No mapped water at this point':scalarOverlay.label+': '+temperature.toFixed(1)+' °C');
+ }else windPopup.setContent('Surface wind: '+windSpeedLabel(weatherAt(location,time).wind));
 }
 map.on('click',({latlng})=>{
  if(!windToggle.checked)return;
