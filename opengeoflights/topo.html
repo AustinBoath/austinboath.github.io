@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Global topographic map · OpenGeoFlights</title>
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="ops.css?v=flow31"><link rel="stylesheet" href="topo.css">
+</head><body class="topo-page">
+<header><a class="brand" href="./">✈ OpenGeoFlights</a><nav><a href="./">Live flights</a><a href="wind.html">Weather map</a></nav></header>
+<main class="topo-workspace">
+<div id="topoMap" aria-label="Global topographic map"></div>
+<section class="topo-key" aria-label="Terrain controls">
+<h1>Global topography</h1>
+<label><input id="inferTerrain" type="checkbox" checked> Inferred relief</label>
+<label><input id="showCoverage" type="checkbox"> Outline mapped contour squares</label>
+<div class="topo-gradient"></div><div class="topo-range"><span>0 m</span><span>500 m</span><span>1,500 m</span><span>2,500 m+</span></div>
+<small>Colours show estimated elevation outside mapped contour squares. Click for source details.</small>
+</section>
+</main>
+<script src="vendor/leaflet.min.js"></script><script src="ocean-temperature.js"></script><script src="topo-coverage.js"></script><script src="topo.js"></script>
+</body></html>

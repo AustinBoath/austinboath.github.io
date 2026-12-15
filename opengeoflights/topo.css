@@ -1,0 +1,9 @@
+.topo-page{height:100dvh;display:flex;flex-direction:column;background:#edf5f2}
+.topo-page>header{flex:none}
+.topo-workspace{position:relative;flex:1;min-height:0}
+#topoMap{height:100%;background:#c4dbe5}
+.topo-key{position:absolute;z-index:600;right:12px;top:12px;width:min(270px,67%);padding:13px;background:#f9fdf9f3;border-radius:9px;box-shadow:0 3px 14px #20393433}
+.topo-key h1{font-size:20px;margin:0 0 8px}
+.topo-key label{display:block;margin:5px 0}
+.topo-gradient{height:8px;margin-top:9px;border-radius:4px;background:linear-gradient(90deg,#8fb272,#c7b472,#9d7761,#efede4)}
+.topo-range{display:flex;justify-content:space-between;gap:3px;font-size:11px;margin:2px 0 6px}
