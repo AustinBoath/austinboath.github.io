@@ -349,10 +349,18 @@ get('swap').onclick=()=>{
  const from=get('from'),to=get('to');
  [from.value,to.value]=[to.value,from.value];
 };
-get('tripType').onchange=()=>{
- const one=get('tripType').value==='one';
+const tripInput=get('tripType'),tripButtons=[...document.querySelectorAll('.trip-toggle button')];
+function setTrip(value){
+ tripInput.value=value;
+ tripButtons.forEach(b=>{
+  const on=b.dataset.trip===value;
+  b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));
+ });
+ const one=value==='one';
  get('returnField').hidden=one;get('returnDate').required=!one;
-};
+}
+tripButtons.forEach(b=>b.onclick=()=>setTrip(b.dataset.trip));
+setTrip(tripInput.value);
 get('ticketSearch').onsubmit=e=>{
  e.preventDefault();
  const origins=resolvePlace(get('from').value),destinations=resolvePlace(get('to').value).filter(i=>!origins.includes(i));
