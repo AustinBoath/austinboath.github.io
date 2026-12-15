@@ -12,6 +12,18 @@
 <label class="f-to">To<input id="to" list="ticketPlaces" placeholder="City or airport code" required></label>
 <label class="f-dep">Departure date<input type="date" id="travelDate" required></label>
 <label id="returnField" class="f-ret">Return date<input type="date" id="returnDate" required></label>
+<div class="f-pax">
+ <label for="paxButton">Passengers</label>
+ <button type="button" id="paxButton" class="pax-button" aria-expanded="false" aria-controls="paxPanel"><span id="paxSummary">1 adult</span></button>
+ <div id="paxPanel" class="pax-panel" hidden>
+  <div class="pax-row"><span><strong>Adults</strong><small>12 years and over</small></span><span class="stepper"><button type="button" data-pax="adults" data-step="-1" aria-label="Fewer adults">−</button><output id="paxAdults">1</output><button type="button" data-pax="adults" data-step="1" aria-label="More adults">+</button></span></div>
+  <div class="pax-row"><span><strong>Children</strong><small>2–11 years</small></span><span class="stepper"><button type="button" data-pax="children" data-step="-1" aria-label="Fewer children">−</button><output id="paxChildren">0</output><button type="button" data-pax="children" data-step="1" aria-label="More children">+</button></span></div>
+  <div class="pax-row"><span><strong>Infants</strong><small>Under 2, on lap</small></span><span class="stepper"><button type="button" data-pax="infants" data-step="-1" aria-label="Fewer infants">−</button><output id="paxInfants">0</output><button type="button" data-pax="infants" data-step="1" aria-label="More infants">+</button></span></div>
+  <button type="button" id="paxDone" class="primary pax-done">Done</button>
+ </div>
+</div>
+<label class="f-cabin">Class<select id="cabinClass"><option value="economy">Economy</option><option value="business">Business</option></select></label>
+<label class="f-time">Time of day<select id="timeSlot"><option value="any">Any time</option><option value="morning">Morning (05:00–11:59)</option><option value="afternoon">Afternoon (12:00–17:59)</option><option value="evening">Evening &amp; night (18:00–04:59)</option></select></label>
 <button class="primary search-button">Search</button>
 </form>
 <datalist id="ticketPlaces"></datalist>
