@@ -19025,6 +19025,130 @@
       "type": "international"
    },
    {
+      "description": "",
+      "destinations": {
+         "CW": [
+            "HRW",
+            "IDG"
+         ]
+      },
+      "gates:count": 0,
+      "id": "way/42754796",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "Wyster",
+      "is_in:country:wiki": "Wyster",
+      "lat": 51.1736248,
+      "lon": 131.248579,
+      "name": "Solyista Aerport Seenth Crustofyr",
+      "ogf:id": "UL22d",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "SCY",
+      "runway": "2/20",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "2/20",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Seenth Crustofyr",
+      "terminals": [
+         "Main Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {
+         "CW": [
+            "SUL",
+            "WRN",
+            "SNP",
+            "MRY",
+            "AJL",
+            "SAG",
+            "DAI",
+            "KLS",
+            "KRA",
+            "TRG",
+            "FTN",
+            "NBL",
+            "NTC",
+            "ULI",
+            "SYS",
+            "PSM",
+            "IDG"
+         ],
+         "GO": [
+            "GWP"
+         ],
+         "KD": [
+            "YAK"
+         ],
+         "LI": [
+            "TRG"
+         ],
+         "LY": [
+            "ESD",
+            "FYN"
+         ],
+         "NS": [
+            "SNP",
+            "EUL",
+            "YAK",
+            "NTC",
+            "NAM"
+         ],
+         "SM": [
+            "RME"
+         ],
+         "TR": [
+            "SRN"
+         ],
+         "UG": [
+            "HRT"
+         ]
+      },
+      "gates:count": 0,
+      "id": "relation/605786",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "Wyster",
+      "is_in:country:wiki": "Wyster",
+      "lat": 51.9800943,
+      "lon": 130.1471011,
+      "name": "Hreawirc \"Yrvic Noraen\" International Airport",
+      "ogf:id": "UL22d",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "HRW",
+      "runway": "15L/34R, 15R/34L",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "15L/34R",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "15R/34L",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Hreawirc",
+      "terminals": [
+         "Main Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "global"
+   },
+   {
       "description": "Primarily regional, some intra-EU flights",
       "destinations": [
          "ESD",
