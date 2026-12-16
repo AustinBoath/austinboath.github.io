@@ -143,8 +143,39 @@ document.addEventListener('click',e=>{if(!e.target.closest('.f-pax'))togglePax(f
 document.addEventListener('keydown',e=>{if(e.key==='Escape')togglePax(false);});
 renderPax();
 
+// Cache operational flights so the 7-day fare calendar does not recompute the same flights.
+const flightCache=new Map();
+function cachedFlight(s,t){
+ const key=s.key+'|'+t;
+ let f=flightCache.get(key);
+ if(!f){
+  if(flightCache.size>60000)flightCache.clear();
+  const f=cachedFlight(s,t);flightCache.set(key,f);
+ }
+ return f;
+}
+// Reverse links of the timetable graph, used to prune connection searches.
+const reverseLinks=new Map();
+for(const s of ticketSchedule){
+ const [from,to]=s.ends;
+ if(!reverseLinks.has(to))reverseLinks.set(to,new Set());
+ reverseLinks.get(to).add(from);
+}
+// Minimum number of legs from each airport to the targets (0, 1 or 2).
+function legsTo(targets){
+ const hops=new Map([...targets].map(i=>[i,0]));
+ let frontier=[...targets];
+ for(let n=1;n<=2&&frontier.length;n++){
+  const next=[];
+  for(const t of frontier)for(const f of reverseLinks.get(t)||[])if(!hops.has(f)){hops.set(f,n);next.push(f);}
+  frontier=next;
+ }
+ return hops;
+}
+
 function searchTickets(schedule,origins,destinations,date,now,options={}){
  const target=new Set(destinations),offsets=origins.map(i=>offsetAt(i)*60000);
+  const hops=legsTo(target);
  const from=Math.max(now,date-Math.max(...offsets)),until=date+DAY-Math.min(...offsets);
  const departures=new Map();
  for(const s of schedule){
@@ -162,18 +193,22 @@ function searchTickets(schedule,origins,destinations,date,now,options={}){
  const direct=first.filter(f=>target.has(f.s.ends[1])).map(f=>[f]);
  if(direct.length)return rankTickets(direct,options);
  const connected=[];
- function extend(path,seen){
+  function extend(path,seen){
+  if(connected.length>=500)return;
   const last=path.at(-1),airport=last.s.ends[1],land=arrive(last);
   if(target.has(airport)){connected.push(path);return;}
   if(path.length===3)return;
+  const left=3-path.length;
   for(const next of departures.get(airport)||[]){
    if(next.start<land+minConnection(last,next))continue;
    if(next.start>land+maxLayover)break;
+   const reach=hops.get(next.s.ends[1]);
+   if(reach===undefined||reach>left-1)continue;
    if(seen.includes(next.s.ends[1]))continue;
    extend([...path,next],[...seen,next.s.ends[1]]);
   }
  }
- for(const f of first)extend([f],f.s.ends);
+  for(const f of first){const r=hops.get(f.s.ends[1]);if(r!==undefined&&r<=2)extend([f],f.s.ends);}
  // Prefer itineraries where every connection is partnered; keep the others only if none exists.
  const linked=connected.filter(path=>path.every((f,i)=>!i||partnership(f.s.code,path[i-1].s.code)));
  return rankTickets(linked.length?linked:connected,options);
@@ -419,6 +454,7 @@ get('swap').onclick=()=>{
 })();
 get('ticketSearch').onsubmit=e=>{
  e.preventDefault();
+  flightCache.clear();
  const origins=resolvePlace(get('from').value),destinations=resolvePlace(get('to').value).filter(i=>!origins.includes(i));
  const date=valueDay('travelDate'),now=Date.now(),round=get('tripType').value==='round';
  get('fareCalendar').hidden=true;get('tripSelection').hidden=true;outbound=null;
