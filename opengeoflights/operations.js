@@ -56,10 +56,30 @@ function carrierHub(pairs){
  return [...degree.keys()].sort((x,y)=>degree.get(y)-degree.get(x))[0];
 }
 
+// Rotation fallback: used when rotation-times.js has no (or an implausible) entry for a pair.
+const rotationClasses=[
+ [400,['dh8d','at46','atr','pc12']],
+ [1500,['e175','e190','crj9','a220','dh8d']],
+ [4000,['a320','b738','a321','a220','e295']],
+ [9000,['a339','b789','a359','b752','a333']],
+ [Infinity,['b789','a359','b77w','a35k','a388']]
+];
+function estimateRotation(a,b,seed){
+ const d=km(airports[a].p,airports[b].p),h=hash(seed);
+ const list=rotationClasses.find(([max])=>d<max)[1],type=list[h%list.length];
+ const base=Math.round(900+d/(fleet[type].cruise*.88)*3600);
+ return [type,base,base+(h>>>8)%240-120];
+}
+function rotationFor(a,b,saved,seed){
+ const guess=estimateRotation(a,b,seed+a+'-'+b);
+ const ok=saved&&fleet[saved[0]]&&[saved[1],saved[2]].every(s=>s>guess[1]*.5&&s<guess[1]*2);
+ return ok?saved:guess;
+}
+
 const defaultCarriers=publishedPairs.map(([code,name,pairs],ci)=>{
  const id='wiki-'+code,services=[],hub=carrierHub(pairs);
  pairs.forEach(([a,b],j)=>{
-  const [type,out,back]=rotationTimes[ci][j],tail0='OG-'+code+String(j+1).padStart(3,'0');
+  const [type,out,back]=rotationFor(a,b,rotationTimes[ci]?.[j],id),tail0='OG-'+code+String(j+1).padStart(3,'0');
   const turn=['wide','heavy'].includes(fleet[type].family)?95:['prop','utility','light'].includes(fleet[type].family)?40:60;
   const period=DAY*Math.ceil((out+back+120*turn)/86400),cycleDays=period/DAY;
   const feeder=(a===hub||b===hub)&&Math.max(out,back)<=feederMaxSeconds;
