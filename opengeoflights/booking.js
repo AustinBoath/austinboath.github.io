@@ -18,7 +18,7 @@ const iataPattern=/^[A-Za-z0-9]{3}$/,placeEntries=[],cityNames=new Set();
 for(const i of served){
  const airport=airports[i];
  if(!airport)continue;
- const full=String(airportName(i)||airport.n||''),plain=String(airport.n||full),code=String(codeAt(i)||'').trim().toUpperCase();
+ const full=String(airportName(i)||airport.n||''),plain=String(airport.n||full),code=String(codeAt(i)||(typeof airportPlaces!=='undefined'?airportPlaces[i]?.[0]:'')||'').trim().toUpperCase();
  const extra=typeof airportPlaces!=='undefined'?airportPlaces[i]?.[1]?.split(',')[0]:'';
  const cities=[airport.city?.split(',')[0],extra].filter(Boolean);
  const short=plain.replace(/\s+(?:International\s+)?(?:Airport|Aerodrome).*$/i,'');
