@@ -218,7 +218,7 @@ function rankTickets(paths,options={}){
  return paths.map(legs=>{
   const long=legs.some(f=>f.s.seconds>businessMinSeconds),cabin=wanted==='business'&&long?'business':'economy';
   return {legs,cabin,cabinNote:wanted==='business'&&!long,pax:paxText(p),
-   separate:legs.some((f,i)=>i&&!partnership(f.s.code,legs[i-1].s.code)),
+   separate:legs.some((f,i)=>i&&f.s.carrier!==legs[i-1].s.carrier&&!partnership(f.s.code,legs[i-1].s.code)),
    minutes:Math.round((arrive(legs.at(-1))-legs[0].start)/60000),
    fare:Math.round(itineraryFare(legs,cabin)*factor)};
  }).sort((a,b)=>a.minutes-b.minutes||a.fare-b.fare||a.legs[0].start-b.legs[0].start);
