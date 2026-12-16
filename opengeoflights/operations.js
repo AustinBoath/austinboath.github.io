@@ -70,7 +70,7 @@ function estimateRotation(a,b,seed){
  const base=Math.round(900+d/(fleet[type].cruise*.88)*3600);
  return [type,base,base+(h>>>8)%240-120];
 }
-function rotationFor(a,b,saved,seed){
+function pairRotation(a,b,saved,seed){
  const guess=estimateRotation(a,b,seed+a+'-'+b);
  const ok=saved&&fleet[saved[0]]&&[saved[1],saved[2]].every(s=>s>guess[1]*.5&&s<guess[1]*2);
  return ok?saved:guess;
@@ -79,7 +79,7 @@ function rotationFor(a,b,saved,seed){
 const defaultCarriers=publishedPairs.map(([code,name,pairs],ci)=>{
  const id='wiki-'+code,services=[],hub=carrierHub(pairs);
  pairs.forEach(([a,b],j)=>{
-  const [type,out,back]=rotationFor(a,b,rotationTimes[ci]?.[j],id),tail0='OG-'+code+String(j+1).padStart(3,'0');
+  const [type,out,back]=pairRotation(a,b,rotationTimes[ci]?.[j],id),tail0='OG-'+code+String(j+1).padStart(3,'0');
   const turn=['wide','heavy'].includes(fleet[type].family)?95:['prop','utility','light'].includes(fleet[type].family)?40:60;
   const period=DAY*Math.ceil((out+back+120*turn)/86400),cycleDays=period/DAY;
   const feeder=(a===hub||b===hub)&&Math.max(out,back)<=feederMaxSeconds;
