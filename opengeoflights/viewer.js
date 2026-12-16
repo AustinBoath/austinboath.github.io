@@ -14,7 +14,9 @@ for(const service of schedule){
 }
 const visibleUntil=f=>rotationFor(f)?.start??arrival(f)+600000;
 const times=t=>new Date(t).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
-const anchorPoint=p=>[p[0],p[1]+360*Math.round((map.getCenter().lng-p[1])/360)];
+let centerLng=map.getCenter().lng;
+map.on('move',()=>{centerLng=map.getCenter().lng;});
+const anchorPoint=p=>[p[0],p[1]+360*Math.round((centerLng-p[1])/360)];
 const arrival=f=>f.start+f.s.seconds*1000;
 function status(f,now){return now<f.start?(f.start>(f.plannedStart??f.start)?'Delayed':'Scheduled'):now>=arrival(f)?'Landed':'En route';}
 function groundState(route,elapsed,d,phase){
@@ -197,15 +199,30 @@ function syncMarkers(now){
  }
  for(const [id,m] of marks)if(!wanted.has(id)){m.marker.remove();marks.delete(id);}
 }
-let previous=0;
+let previous=0,slow=0;
 function animate(t){
- if(t-previous>=40){
-  previous=t;const now=Date.now();
-  for(const [id,{f,marker}] of marks){
-   if(now>=visibleUntil(f)){marker.remove();marks.delete(id);continue;}
-   const state=fullState(f,now),p=anchorPoint(state.p),h=state.heading,moving=state.speed>.01;
-   marker.setLatLng(p);const icon=marker.getElement(),px=map.project(p);
-   icon.classList.toggle('idle',!moving);icon.classList.toggle('selected',id===selected?.id);icon.firstChild.style.transform='translate('+(px.x-Math.round(px.x))+'px,'+(px.y-Math.round(px.y))+'px) rotate('+(h-90)+'deg)';
+ // Update rate depends on zoom: planes barely move on screen when zoomed out.
+ const zoom=map.getZoom(),gap=zoom<5?1000:zoom<7?400:zoom<9?150:40;
+ if(t-previous>=gap){
+  previous=t;
+  const now=Date.now(),full=t-slow>=1000,view=map.getBounds().pad(.3);
+  if(full)slow=t;
+  for(const [id,m] of marks){
+   const {f,marker}=m,isSel=id===selected?.id;
+   if(full||m.until===undefined)m.until=visibleUntil(f);
+   if(now>=m.until){marker.remove();marks.delete(id);continue;}
+   // Parked and off-screen planes are refreshed only once per second.
+   if(!full&&!isSel&&m.sel===isSel&&(m.idle||(m.p&&!view.contains(m.p))))continue;
+   const state=fullState(f,now),p=anchorPoint(state.p),h=state.heading,moving=state.speed>.01,px=map.project(p);
+   m.p=p;m.idle=!moving;
+   // Skip the DOM write when the plane has not visibly moved.
+   if(m.px&&m.sel===isSel&&m.moving===moving&&Math.abs(px.x-m.px.x)<.4&&Math.abs(px.y-m.px.y)<.4&&Math.abs(h-m.h)<2)continue;
+   m.px=px;m.h=h;m.moving=moving;m.sel=isSel;
+   marker.setLatLng(p);
+   const icon=marker.getElement();
+   if(!icon)continue;
+   icon.classList.toggle('idle',!moving);icon.classList.toggle('selected',isSel);
+   icon.firstChild.style.transform='translate('+(px.x-Math.round(px.x))+'px,'+(px.y-Math.round(px.y))+'px) rotate('+(h-90)+'deg)';
   }
  }
  requestAnimationFrame(animate);
@@ -254,4 +271,4 @@ get('showAirways').onchange=e=>{
  airways.addTo(map);
 };
 setMode('traffic');refreshAirportPins();syncMarkers(Date.now());requestAnimationFrame(animate);
-setInterval(()=>{syncMarkers(Date.now());refreshLists();},15000);setInterval(()=>updateDetail(Date.now()),1000);
+setInterval(()=>{if(document.hidden)return;syncMarkers(Date.now());refreshLists();},15000);setInterval(()=>updateDetail(Date.now()),1000);
