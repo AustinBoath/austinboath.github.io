@@ -2,22 +2,32 @@
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const root=path.resolve(__dirname,'..');
 const args=process.argv.slice(2),write=args.includes('--write');
-const snapshot=args.find(a=>!a.startsWith('--'))||'data/snapshot-2026-12-13b';
+const snapshot=args.find(a=>!a.startsWith('--'))||'data/latest';
 const routes=JSON.parse(fs.readFileSync(path.join(root,snapshot,'airline_routes.json'),'utf8'));
+const target='aviation-index.js';
 
 const ctx=vm.createContext({console,setTimeout,clearTimeout});
 ctx.window=ctx;ctx.self=ctx;
 const run=f=>vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx,{filename:f});
-run('airports.js');
-const base=vm.runInContext('airports.length',ctx);
-const pts=vm.runInContext('airports.map(a=>a.p)',ctx);
-let codes=vm.runInContext('airports.map(a=>a.c||"")',ctx);
-try{
- run('airport-codes.js');
- codes=vm.runInContext('airports.map((a,i)=>(typeof codeAt==="function"?codeAt(i):a.c)||"")',ctx);
-}catch(e){console.warn('airport-codes.js not evaluated, using codes from airports.js only:',e.message);}
+const get=expr=>JSON.parse(vm.runInContext('JSON.stringify('+expr+')',ctx));
 
-const index=new Map(),extra=[],places={},warnings=[];
+run('airports.js');
+const base=get('airports.length');
+try{run('airport-codes.js');}catch(e){console.warn('airport-codes.js not evaluated:',e.message);}
+let oldPlaces={},oldExtra=[];
+try{
+ run(target);
+ oldPlaces=get('airportPlaces');
+ oldExtra=get('airports.slice('+base+')');
+}catch(e){console.warn(target+' not evaluated, indices will be rebuilt from airports.js only:',e.message);}
+
+const pts=get('airports.map(a=>a.p)');
+let codes;
+try{codes=get('airports.map((a,i)=>(typeof codeAt==="function"?codeAt(i):a.c)||"")');}
+catch(e){console.warn('codeAt failed, using airports.js codes:',e.message);codes=get('airports.map(a=>a.c||"")');}
+
+const index=new Map(),extra=[...oldExtra],places={},warnings=[];
+for(const [i,v] of Object.entries(oldPlaces))if(v&&v[0]&&!index.has(v[0]))index.set(v[0],Number(i));
 codes.forEach((c,i)=>{if(c&&!index.has(c))index.set(c,i);});
 
 function resolve(r,side){
@@ -32,6 +42,7 @@ function resolve(r,side){
    warnings.push('CODE CHANGE index '+i+': '+(codes[i]||'(none)')+' -> '+code+' ('+r[side+'_name']+')');
   }else{
    extra.push({n:r[side+'_name'],c:code,i:'',p:[lat,lon],r:[],city:city});
+   pts.push([lat,lon]);
    i=base+extra.length-1;
    warnings.push('NEW AIRPORT index '+i+': '+code+' '+r[side+'_name']);
   }
@@ -53,7 +64,7 @@ const published=[...airlines].sort(([x],[y])=>x<y?-1:x>y?1:0).map(([code,{name,p
  code,name,[...pairs].map(s=>s.split(',').map(Number)).sort((p,q)=>p[0]-q[0]||p[1]-q[1])
 ]);
 
-const file=path.join(root,'official-routes.js');
+const file=path.join(root,target);
 let src=fs.readFileSync(file,'utf8');
 function replaceLine(re,text){
  const m=src.match(re);
@@ -66,7 +77,7 @@ replaceLine(/^const publishedPairs=.*;[ \t]*$/gm,'const publishedPairs='+JSON.st
 
 console.log('Routes read:',routes.length);
 console.log('Airlines:',published.length,'| pairs:',published.reduce((n,a)=>n+a[2].length,0));
-console.log('Airports with places:',Object.keys(places).length,'| new airports:',extra.length);
+console.log('Airports with places:',Object.keys(places).length,'| extra airports:',extra.length);
 warnings.forEach(w=>console.log(w));
-if(write){fs.writeFileSync(file,src);console.log('official-routes.js updated.');}
-else console.log('Preview only. Run again with --write to update official-routes.js.');
+if(write){fs.writeFileSync(file,src);console.log(target+' updated.');}
+else console.log('Preview only. Run again with --write to update '+target+'.');
