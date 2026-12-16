@@ -46,13 +46,13 @@ jobs:
             cp "/tmp/$f.json" "$TARGET/$f.json"
           done
 
-      - name: Regenerate official-routes.js
+      - name: Regenerate aviation-index.js
         shell: bash
         run: |
           node opengeoflights/tools/build-official-routes.js data/latest --write | tee build.txt
           { echo '### OGF sync'; echo '```'; cat build.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
-           - name: Bump cache version in pages
+      - name: Bump cache version in pages
         shell: bash
         run: |
           if git diff --quiet -- opengeoflights/aviation-index.js; then
@@ -72,9 +72,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes."
           else
-            git commit -m "Sync OGF aviation data"
-            git push
-          fi
             git commit -m "Sync OGF aviation data"
             git push
           fi
