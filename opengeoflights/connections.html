@@ -569,23 +569,36 @@ function selectAirline(key){
 
   if(pts.length)map.fitBounds(L.latLngBounds(pts).pad(0.15));
 
-  const rows=[...pairs.values()]
-    .sort((x,y)=>(x.origin_code+x.dest_code).localeCompare(y.origin_code+y.dest_code))
-    .map(rt=>{
-      const o=refIndex.get(rt.origin_code);
-      const dist=Math.round(rt.distance_km||0);
-      return `<div class="destrow"${o!==undefined?` data-i="${o}"`:''}>
-        <span class="dest-code" style="min-width:80px">${esc(rt.origin_code)} – ${esc(rt.dest_code)}</span>
-        <span class="dest-name" title="${esc(rt.origin_name)} – ${esc(rt.dest_name)}">${esc(rt.origin_name)} – ${esc(rt.dest_name)}</span>
-        <span class="dest-info">${dist} km<br>${flightTime(dist)}</span>
-      </div>`;
-    }).join('');
+    // Split routes into domestic / international (by airport country), each sorted by distance.
+  const info=[...pairs.values()].map(rt=>{
+    const o=refIndex.get(rt.origin_code),d=refIndex.get(rt.dest_code);
+    const dist=Math.round(rt.distance_km||km([rt.origin_lat,rt.origin_lon],[rt.dest_lat,rt.dest_lon]));
+    const domestic=o!==undefined&&d!==undefined&&countryKey(o)===countryKey(d);
+    return {rt,o,dist,domestic};
+  }).sort((x,y)=>x.dist-y.dist);
+
+  const domesticRoutes=info.filter(x=>x.domestic);
+  const internationalRoutes=info.filter(x=>!x.domestic);
+
+  function airlineRow({rt,o,dist}){
+    return `<div class="destrow"${o!==undefined?` data-i="${o}"`:''}>
+      <span class="dest-code" style="min-width:80px">${esc(rt.origin_code)} – ${esc(rt.dest_code)}</span>
+      <span class="dest-name" title="${esc(rt.origin_name)} – ${esc(rt.dest_name)}">${esc(rt.origin_name)} – ${esc(rt.dest_name)}</span>
+      <span class="dest-info">${dist} km<br>${flightTime(dist)}</span>
+    </div>`;
+  }
 
   document.getElementById('info').innerHTML=
     `<h3>✈ ${esc(al.name)} (${esc(al.code)})</h3>
      <p class="muted">${esc(al.country||'')}</p>
      <p><strong>${pairs.size}</strong> route${pairs.size===1?'':'s'} ·
-        <strong>${served.size}</strong> airport${served.size===1?'':'s'}</p>`+rows;
+        <strong>${served.size}</strong> airport${served.size===1?'':'s'}</p>`+
+    (domesticRoutes.length
+      ?`<h4>Domestic · ${domesticRoutes.length}</h4>`+domesticRoutes.map(airlineRow).join('')
+      :'')+
+    (internationalRoutes.length
+      ?`<h4>International · ${internationalRoutes.length}</h4>`+internationalRoutes.map(airlineRow).join('')
+      :'');
 
   document.querySelectorAll('#info .destrow[data-i]').forEach(el=>{
     el.onclick=()=>select(+el.dataset.i);
