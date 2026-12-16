@@ -1,0 +1,77 @@
+name: Sync OGF aviation data
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Download and check only (do not commit)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-ogf-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: https://data.opengeofiction.net/utility
+      TARGET: opengeoflights/data/latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Download and validate JSON
+        shell: bash
+        run: |
+          mkdir -p "$TARGET"
+          for f in airports airlines airline_routes; do
+            curl -fsSL -A "OpenGeoFlights-sync (https://www.austinboath.com/opengeoflights/)" "$BASE_URL/$f.json" -o "/tmp/$f.json"
+            F="/tmp/$f.json" OLD="$TARGET/$f.json" node -e "
+              const fs=require('fs');
+              const n=JSON.parse(fs.readFileSync(process.env.F,'utf8'));
+              let o=[];try{o=JSON.parse(fs.readFileSync(process.env.OLD,'utf8'));}catch{}
+              if(!Array.isArray(n)||n.length<10||n.length<o.length*0.5){console.error('Suspicious file: '+process.env.F);process.exit(1);}
+              console.log(process.env.F+': '+n.length+' entries (was '+o.length+')');
+            "
+            cp "/tmp/$f.json" "$TARGET/$f.json"
+          done
+
+      - name: Regenerate official-routes.js
+        shell: bash
+        run: |
+          node opengeoflights/tools/build-official-routes.js data/latest --write | tee build.txt
+          { echo '### OGF sync'; echo '```'; cat build.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Bump cache version in pages
+        shell: bash
+        run: |
+          if git diff --quiet -- opengeoflights/official-routes.js; then
+            echo "official-routes.js unchanged"
+            exit 0
+          fi
+          STAMP=$(date -u +%Y%m%d%H%M)
+          sed -E -i "s#official-routes\.js(\?v=[A-Za-z0-9._-]*)?#official-routes.js?v=$STAMP#g" opengeoflights/*.html
+
+      - name: Commit changes
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add opengeoflights/data/latest opengeoflights/official-routes.js opengeoflights/*.html
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Sync OGF aviation data"
+            git push
+          fi
