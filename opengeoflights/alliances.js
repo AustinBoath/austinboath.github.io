@@ -1,0 +1,23 @@
+// Airline alliances. Members are the airline codes used in publishedPairs.
+const alliances={
+  GEO:{name:'Geolliance',members:['AF','CS','EG','SG','LD','MT','FM','SM','SN']},
+  WST:{name:'WorldStar',members:['A2','AL','CT','LZ','DD','EL','EI','ES','FH','FS','HU','IA','IC','IZ','LT','NL','NT','OT','OZ','PA','PU','SP','LY','UA']},
+  OSK:{name:'OneSky',members:['A5','AW','CN','DA','DH','DL','FA','FR','GI','KO','LN','PV','TR','UE','UR','VO','YR']},
+  FCN:{name:'Four Corners',members:['NH','RH','SA','YA']}
+};
+
+// Bilateral agreements outside the alliances. type: 'codeshare' or 'interline'.
+const agreements=[
+  // {a:'KH',b:'IZ',type:'codeshare'}
+];
+
+// Lookup: airline code -> alliance id.
+const allianceOf=Object.fromEntries(Object.entries(alliances).flatMap(([id,al])=>al.members.map(c=>[c,id])));
+
+// Relationship between two airlines: 'same', 'alliance', an agreement type, or null.
+function partnership(a,b){
+  if(!a||!b)return null;
+  if(a===b)return 'same';
+  if(allianceOf[a]&&allianceOf[a]===allianceOf[b])return 'alliance';
+  return agreements.find(x=>(x.a===a&&x.b===b)||(x.a===b&&x.b===a))?.type||null;
+}
