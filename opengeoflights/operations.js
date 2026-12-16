@@ -11,20 +11,24 @@ const equipment=Object.fromEntries(Object.entries(fleet).map(([k,p])=>[k,[p.icao
 // Local standard-time offset (minutes) of an airport.
 const localOffset=i=>airportOffsets[i]??Math.floor(airports[i].p[1]/15)*60;
 
-// Long flights (>5 h): choose a UTC start so that no departure or arrival
-// falls between 01:00 and 05:00 local time at the airport concerned.
+// Night rules, local time: voli fino a 5 h niente partenze/arrivi 23:00-05:30; voli più lunghi niente 01:00-05:00.
+const localMinute=x=>((Math.round(x)%1440)+1440)%1440;
+const isQuiet=(x,seconds)=>{const t=localMinute(x);return seconds>18000?(t>=60&&t<300):(t>=1380||t<330);};
+function nightFree(a,b,out,back,turn,m){
+ const oa=localOffset(a),ob=localOffset(b),o=Math.ceil(out/60),r=o+turn;
+ return !(isQuiet(m+oa,out)||isQuiet(m+o+ob,out)||isQuiet(m+r+ob,back)||isQuiet(m+r+Math.ceil(back/60)+oa,back));
+}
 function quietStart(a,b,out,back,turn,seed){
- const base=hash(seed)%1440;
- if(out<=18000&&back<=18000)return base;
- const oa=localOffset(a),ob=localOffset(b),legOut=Math.ceil(out/60),ret=legOut+turn;
- const quiet=x=>{const t=((x%1440)+1440)%1440;return t>=60&&t<300;};
- const good=[];
- for(let m=0;m<1440;m+=5){
-  const bad=(out>18000&&(quiet(m+oa)||quiet(m+out/60+ob)))
-   ||(back>18000&&(quiet(m+ret+ob)||quiet(m+ret+back/60+oa)));
-  if(!bad)good.push(m);
- }
+ const base=hash(seed)%1440,good=[];
+ for(let m=0;m<1440;m+=5)if(nightFree(a,b,out,back,turn,m))good.push(m);
  return good.length?good[base%good.length]:base;
+}
+function feederStart(a,b,out,back,turn,want){
+ for(let k=0;k<=144;k++)for(const sign of k?[1,-1]:[1]){
+  const m=want+sign*k*5;
+  if(nightFree(a,b,out,back,turn,m))return m;
+ }
+ return want;
 }
 
 // Feeder routes: short flights (up to 4 h per leg) that touch the carrier's hub.
@@ -65,7 +69,7 @@ const defaultCarriers=publishedPairs.map(([code,name,pairs],ci)=>{
   for(let s=0;s<slots;s++)for(let d=0;d<days;d++){
    const number=100+2*j+2*pairs.length*s;
    const copy=slots*days>1,tail=copy?tail0+String.fromCharCode(65+s*days+d):tail0;
-   const minute=feeder?360+h%slotLen+s*slotLen-localOffset(a):quietStart(a,b,out,back,turn,id+a+'-'+b);
+      const minute=feeder?feederStart(a,b,out,back,turn,360+h%slotLen+s*slotLen-localOffset(a)):quietStart(a,b,out,back,turn,id+a+'-'+b);
    const start=anchor+(minute+d*1440)*60000;
    for(const [k,ends,seconds,first] of [[0,[a,b],out,start],[1,[b,a],back,start+(Math.ceil(out/60)+turn)*60000]]){
     services.push({key:id+'-'+number+'-'+k+(copy?'-'+tail:''),number:number+k,ends,seconds,first,period,type,tail,runways:['','']});
