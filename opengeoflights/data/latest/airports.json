@@ -2682,9 +2682,18 @@
       "destinations": [
          "ART",
          "ASQ",
+         "BAR",
+         "CAR",
+         "CHA",
+         "CLR",
          "GIL",
+         "HCB",
          "MDH",
+         "MGC",
+         "OMJ",
          "OSI",
+         "QBX",
+         "SAV",
          "VIA"
       ],
       "gates:count": 0,
@@ -4067,6 +4076,7 @@
          "SAV",
          "SOI",
          "SUL",
+         "TAR",
          "VFN",
          "VIA",
          "WHN"
@@ -4465,7 +4475,8 @@
          "OSI",
          "QBX",
          "QTL",
-         "SAV"
+         "SAV",
+         "TAR"
       ],
       "gates:count": 0,
       "id": "way/20442538",
@@ -4546,7 +4557,8 @@
          "NAR",
          "QBX",
          "SAV",
-         "SVG"
+         "SVG",
+         "TAR"
       ],
       "gates:count": 0,
       "id": "way/20510153",
@@ -4838,7 +4850,8 @@
          "MAT",
          "MER",
          "MIM",
-         "QBX"
+         "QBX",
+         "TAR"
       ],
       "gates:count": 74,
       "id": "relation/83494",
@@ -5272,7 +5285,8 @@
       "description": "Primary international gateway to Raqar, also linked to the country's smaller airports.",
       "destinations": [
          "BTQ",
-         "GRD"
+         "GRD",
+         "TAR"
       ],
       "gates:count": 28,
       "id": "way/35884166",
@@ -5485,6 +5499,7 @@
          "DKT",
          "DLA",
          "GER",
+         "GWP",
          "HOL",
          "IOL",
          "JIX",
@@ -5497,6 +5512,7 @@
          "QTL",
          "SIL",
          "SUL",
+         "TAR",
          "TEM",
          "VIA",
          "VIC",
@@ -6160,6 +6176,7 @@
       "description": "",
       "destinations": [
          "ASQ",
+         "GWP",
          "MDH",
          "MGC",
          "OSI",
@@ -9771,6 +9788,7 @@
       "description": "",
       "destinations": [
          "ASA",
+         "GWP",
          "RBJ"
       ],
       "gates:count": 0,
@@ -11123,6 +11141,7 @@
          "ESD",
          "EVA",
          "GDM",
+         "GWP",
          "IOL",
          "KOR",
          "LRC",
@@ -11130,6 +11149,7 @@
          "MON",
          "OSI",
          "SUL",
+         "TAR",
          "TEM"
       ],
       "gates:count": 57,
@@ -11178,6 +11198,7 @@
          "EVA",
          "FTN",
          "GDM",
+         "GWP",
          "IOL",
          "MDH",
          "MON",
@@ -11286,6 +11307,7 @@
       "destinations": [
          "ACL",
          "EVA",
+         "GWP",
          "IOL",
          "KOR",
          "MDH",
@@ -11529,6 +11551,7 @@
          "OSI",
          "PTD",
          "QBX",
+         "TAR",
          "TEM",
          "ULI",
          "ZAR"
@@ -11590,6 +11613,7 @@
          "QBX",
          "RIC",
          "SUL",
+         "TAR",
          "TEM",
          "ULI",
          "ZAR"
@@ -12753,6 +12777,7 @@
       "description": "",
       "destinations": [
          "EVA",
+         "GWP",
          "NAX"
       ],
       "gates:count": 154,
@@ -14313,12 +14338,15 @@
          "ASQ",
          "BAK",
          "BOH",
+         "CLR",
          "DDA",
+         "DHY",
          "ESD",
          "EUF",
          "EVA",
          "FIN",
          "FTN",
+         "GDF",
          "GDM",
          "GIL",
          "GRD",
@@ -14346,10 +14374,15 @@
          "PLG",
          "PSM",
          "QBX",
+         "RAJ",
+         "RIV",
          "RME",
+         "SAV",
          "SLR",
+         "SRN",
          "SUL",
          "TEM",
+         "TKO",
          "ULI",
          "VIA",
          "WRN",
@@ -15453,7 +15486,11 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": {
+         "GO": [
+            "GWP"
+         ]
+      },
       "gates:count": 0,
       "id": "relation/550065",
       "is_in:continent": "East Uletha",
@@ -16307,6 +16344,7 @@
          "DAI",
          "ESD",
          "FIN",
+         "GWP",
          "HRT",
          "JAK",
          "KCT",
@@ -19324,48 +19362,36 @@
       "type": "international"
    },
    {
-      "description": "Main airport for both Wa̤ino̤la̤ and Híenlinna, among with smaller Kaartian cities",
+      "description": "",
       "destinations": {},
-      "gates:count": 12,
-      "id": "way/39383633",
+      "gates:count": 0,
+      "id": "way/46060177",
       "is_in:continent": "East Uletha",
       "is_in:country": "Kaarti",
       "is_in:country:wiki": "Kaarti",
-      "lat": 56.6656473,
-      "lon": 140.0676711,
-      "name": "Wa̤ino̤la̤–Híenlinna Airport",
+      "lat": 56.5221734,
+      "lon": 140.7172766,
+      "name": "Wilppu I Súren lentoasema",
       "ogf:id": "UL23a",
       "ogf:logo": "",
       "ogf:permission": "ask",
-      "ref": "WHL",
-      "runway": "02R/20L (2850m), 08/26 (3000m), 02L/20R (3000m)",
+      "ref": "WAI",
+      "runway": "14/32 (3000m)",
       "runways": [
          {
-            "length": "2850",
-            "runway:ref": "02R/20L",
-            "surface": "asphalt",
-            "width": "60"
-         },
-         {
             "length": "3000",
-            "runway:ref": "08/26",
-            "surface": "asphalt",
-            "width": "60"
-         },
-         {
-            "length": "3000",
-            "runway:ref": "02L/20R",
+            "runway:ref": "14/32",
             "surface": "asphalt",
             "width": "60"
          }
       ],
-      "runways:count": 3,
-      "serves": "Southern Kaarti; almost all Kaartian air passengers",
+      "runways:count": 1,
+      "serves": "Greater Wa̤ino̤la̤",
       "terminals": [
-         "C"
+         "T1"
       ],
       "terminals:count": 1,
-      "type": "global"
+      "type": "international"
    },
    {
       "description": "",
