@@ -150,7 +150,7 @@ function cachedFlight(s,t){
  let f=flightCache.get(key);
  if(!f){
   if(flightCache.size>60000)flightCache.clear();
-  const f=cachedFlight(s,t);flightCache.set(key,f);
+    f=operationalFlight(s,t);flightCache.set(key,f);
  }
  return f;
 }
@@ -183,7 +183,7 @@ function searchTickets(schedule,origins,destinations,date,now,options={}){
   if(!departures.has(airport))departures.set(airport,[]);
   const bucket=departures.get(airport);
   for(const t of occurrences(s,from-4*3600000,until+3*DAY)){
-   const f=operationalFlight(s,t);
+      const f=cachedFlight(s,t);
    if(f.start>=from&&f.start<until+3*DAY)bucket.push(f);
   }
  }
