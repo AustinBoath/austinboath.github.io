@@ -1,5 +1,15 @@
 'use strict';
-const ticketSchedule=timetable().filter(s=>s.period>0&&!/\dF\b|freighter/i.test(fleet[s.type].name));
+const baseSchedule=timetable().filter(s=>s.period>0&&!/\dF\b|freighter/i.test(fleet[s.type].name));
+// Codeshare: partner airlines also sell the operator's flights under their own code (same key, so delays and fares match).
+const carrierName=new Map(baseSchedule.map(s=>[s.code,s.carrier]));
+const codeshares=agreements.filter(x=>x.type==='codeshare').flatMap(x=>[[x.a,x.b],[x.b,x.a]])
+ .flatMap(([operator,marketer])=>carrierName.has(marketer)
+  ?baseSchedule.filter(s=>s.code===operator).map(s=>({...s,code:marketer,carrier:carrierName.get(marketer),operatedBy:s.carrier,ident:marketer+s.number}))
+  :[]);
+const ticketSchedule=[...baseSchedule,...codeshares];
+const allianceLabel=f=>alliances[allianceOf[f.s.code]]?.name||'';
+// Minimum connection time (ms): shorter inside an alliance or agreement, longer for separate tickets.
+const minConnection=(a,b)=>{const p=partnership(a.s.code,b.s.code);return (p==='same'||p==='alliance'?60:p?75:120)*60000;};
 const byAircraft=new Map(),places=new Map(),aliases=new Map();
 const served=new Set(ticketSchedule.flatMap(s=>s.ends));
 function addPlace(map,label,i){
@@ -157,20 +167,23 @@ function searchTickets(schedule,origins,destinations,date,now,options={}){
   if(target.has(airport)){connected.push(path);return;}
   if(path.length===3)return;
   for(const next of departures.get(airport)||[]){
-   if(next.start<land+minLayover)continue;
+   if(next.start<land+minConnection(last,next))continue;
    if(next.start>land+maxLayover)break;
    if(seen.includes(next.s.ends[1]))continue;
    extend([...path,next],[...seen,next.s.ends[1]]);
   }
  }
  for(const f of first)extend([f],f.s.ends);
- return rankTickets(connected,options);
+ // Prefer itineraries where every connection is partnered; keep the others only if none exists.
+ const linked=connected.filter(path=>path.every((f,i)=>!i||partnership(f.s.code,path[i-1].s.code)));
+ return rankTickets(linked.length?linked:connected,options);
 }
 function rankTickets(paths,options={}){
  const wanted=options.cabin||'economy',p=options.pax||{adults:1,children:0,infants:0},factor=paxFactor(p);
  return paths.map(legs=>{
   const long=legs.some(f=>f.s.seconds>businessMinSeconds),cabin=wanted==='business'&&long?'business':'economy';
   return {legs,cabin,cabinNote:wanted==='business'&&!long,pax:paxText(p),
+   separate:legs.some((f,i)=>i&&!partnership(f.s.code,legs[i-1].s.code)),
    minutes:Math.round((arrive(legs.at(-1))-legs[0].start)/60000),
    fare:Math.round(itineraryFare(legs,cabin)*factor)};
  }).sort((a,b)=>a.minutes-b.minutes||a.fare-b.fare||a.legs[0].start-b.legs[0].start);
@@ -230,7 +243,7 @@ function ticketCard(ticket,bookable){
   card.replaceChildren();
   const details=document.createElement('details'),summary=element('summary','','result-row');
   const operator=element('span','','result-operator');
-  operator.append(element('strong',first.s.carrier),element('small',legs.map(f=>f.s.ident).join(' · ')));
+  operator.append(element('strong',first.s.carrier),element('small',legs.map(f=>f.s.ident).join(' · ')+(allianceLabel(first)?' · '+allianceLabel(first):'')));
   const time=element('span','','result-time');
   const depart=airportTime(a,first.start),land=airportTime(b,arrive(last));
   const dayOffset=Math.floor(land/DAY)-Math.floor(depart/DAY);
@@ -246,11 +259,12 @@ function ticketCard(ticket,bookable){
   const [from,to]=f.s.ends;
   if(i)body.append(element('p','Layover in '+airportName(from)+' · '+duration((f.start-arrive(legs[i-1]))/1000),'ticket-layover'));
   const leg=element('div','','ticket-leg');
-  leg.append(element('strong',f.s.ident+' · '+f.s.carrier+' · Flight time '+duration(f.s.seconds)),
+  leg.append(element('strong',f.s.ident+' · '+f.s.carrier+(f.s.operatedBy?' · Operated by '+f.s.operatedBy:'')+' · Flight time '+duration(f.s.seconds)),
     element('p',airportName(from)+' · '+localTime(from,f.start)),
     element('p',airportName(to)+' · '+localTime(to,arrive(f))));
   body.append(leg);
  });
+ if(ticket.separate)body.append(element('p','Separate tickets: these airlines have no agreement. Allow extra time and check in again at the connection.','ticket-note'));
  if(bookable){
   body.append(element('p','Passengers: '+ticket.pax+' · '+(ticket.cabin==='business'?'Business':'Economy')+(ticket.cabinNote?' (business cabin is only offered on flights over 5 h)':''),'ticket-note'));
   const label=search?.round?(outbound?'Select return':'Select outbound'):'Buy fictional ticket';
