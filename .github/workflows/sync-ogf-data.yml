@@ -52,15 +52,15 @@ jobs:
           node opengeoflights/tools/build-official-routes.js data/latest --write | tee build.txt
           { echo '### OGF sync'; echo '```'; cat build.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Bump cache version in pages
+           - name: Bump cache version in pages
         shell: bash
         run: |
-          if git diff --quiet -- opengeoflights/official-routes.js; then
-            echo "official-routes.js unchanged"
+          if git diff --quiet -- opengeoflights/aviation-index.js; then
+            echo "aviation-index.js unchanged"
             exit 0
           fi
           STAMP=$(date -u +%Y%m%d%H%M)
-          sed -E -i "s#official-routes\.js(\?v=[A-Za-z0-9._-]*)?#official-routes.js?v=$STAMP#g" opengeoflights/*.html
+          sed -E -i "s#aviation-index\.js(\?v=[A-Za-z0-9._-]*)?#aviation-index.js?v=$STAMP#g" opengeoflights/*.html
 
       - name: Commit changes
         if: ${{ github.event.inputs.dry_run != 'true' }}
@@ -68,10 +68,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add opengeoflights/data/latest opengeoflights/official-routes.js opengeoflights/*.html
+          git add opengeoflights/data/latest opengeoflights/aviation-index.js opengeoflights/*.html
           if git diff --cached --quiet; then
             echo "No changes."
           else
+            git commit -m "Sync OGF aviation data"
+            git push
+          fi
             git commit -m "Sync OGF aviation data"
             git push
           fi
