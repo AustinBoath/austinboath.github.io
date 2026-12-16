@@ -814,7 +814,10 @@
    },
    {
       "description": "Main airport for Steeletown, flights throughout the country and limited international flights.",
-      "destinations": {},
+      "destinations": [
+         "LRV",
+         "MAF"
+      ],
       "gates:count": 1,
       "id": "way/38715769",
       "is_in:continent": "South Archanta",
@@ -1122,6 +1125,7 @@
          "BNA",
          "DGV",
          "DIA",
+         "DPC",
          "MAF",
          "RBJ",
          "SUL",
@@ -1234,6 +1238,38 @@
       "serves": "Thinis area and County Manning in West Massodeya",
       "terminals": [
          "Airport Building"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "Main airport for Thinis, offers flights to larger cities in the country.",
+      "destinations": {},
+      "gates:count": 1,
+      "id": "way/46055887",
+      "is_in:continent": "South Archanta",
+      "is_in:country": "Federal States of Archanta",
+      "is_in:country:wiki": "Federal States",
+      "lat": -35.5827801,
+      "lon": 147.6895195,
+      "name": "Thinis Regional Airport",
+      "ogf:id": "AR120",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "THN",
+      "runway": "26/08",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "26/08",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Thinis, Des Plaines",
+      "terminals": [
+         "Placeholder terminal area"
       ],
       "terminals:count": 1,
       "type": "regional"
@@ -1472,6 +1508,7 @@
          "CHP",
          "DIA",
          "DKT",
+         "DPC",
          "LRV"
       ],
       "gates:count": 150,
@@ -1743,7 +1780,9 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "BNA"
+      ],
       "gates:count": 150,
       "id": "relation/476748",
       "is_in:continent": "South Archanta",
@@ -1793,6 +1832,7 @@
    {
       "description": "",
       "destinations": [
+         "ASA",
          "EUF",
          "GDM",
          "SUL",
@@ -1958,6 +1998,7 @@
          "DKT",
          "LCX",
          "LRV",
+         "MAD",
          "MAF",
          "STN",
          "SUL",
@@ -7833,6 +7874,285 @@
    },
    {
       "description": "",
+      "destinations": [
+         "ASA"
+      ],
+      "gates:count": 0,
+      "id": "way/30571011",
+      "is_in:continent": "South Archanta",
+      "is_in:country": "Ardence",
+      "is_in:country:wiki": "Ardencia",
+      "lat": -54.3384537,
+      "lon": 139.0977767,
+      "name": "Elaukxyx International Airport",
+      "ogf:id": "AR045",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "EKX",
+      "runway": "2/34, 4/22",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "2/34",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "4/22",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Elauk Chayanak",
+      "terminals": [
+         "Termynal C",
+         "Termynal B"
+      ],
+      "terminals:count": 2,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {
+         "AE": [
+            "ASA",
+            "MAM",
+            "AAN",
+            "AME"
+         ]
+      },
+      "gates:count": 0,
+      "id": "relation/459738",
+      "is_in:continent": "South Archanta",
+      "is_in:country": "Ardence",
+      "is_in:country:wiki": "Ardencia",
+      "lat": -49.7830006,
+      "lon": 128.1750727,
+      "name": "Port St-Herbert International Airport",
+      "ogf:id": "AR045",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "APH",
+      "runway": "3/21",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "3/21",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Port St-Herbert",
+      "terminals": [
+         "Terminal 1"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "AME",
+         "ASA"
+      ],
+      "gates:count": 0,
+      "id": "relation/501675",
+      "is_in:continent": "South Archanta",
+      "is_in:country": "Ardence",
+      "is_in:country:wiki": "Ardencia",
+      "lat": -46.6754446,
+      "lon": 133.2738906,
+      "name": "Aéroport International de La Nouvelle-Andarion",
+      "ogf:id": "AR045",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "ANA",
+      "runway": "2/34, 5/23, 8/26",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "2/34",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "5/23",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "8/26",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 3,
+      "serves": "New Andarion",
+      "terminals": [
+         "Terminal",
+         "Vieille Aérogare"
+      ],
+      "terminals:count": 2,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "ANA",
+         "ASA"
+      ],
+      "gates:count": 0,
+      "id": "relation/492631",
+      "is_in:continent": "South Archanta",
+      "is_in:country": "Ardence",
+      "is_in:country:wiki": "Ardencia",
+      "lat": -44.9436677,
+      "lon": 143.7753071,
+      "name": "Aéroport International de Meehelsa-Hanyala",
+      "ogf:id": "AR045",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "AME",
+      "runway": "5L/23R, 5L/23R, 2/20",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "5L/23R",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "5L/23R",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "2/20",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 3,
+      "serves": "Meehelsa",
+      "terminals": [
+         "Aéroport de Meehelsa"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "AME",
+         "ANA",
+         "EKX",
+         "RAJ",
+         "STI"
+      ],
+      "gates:count": 6,
+      "id": "relation/184268",
+      "is_in:continent": "South Archanta",
+      "is_in:country": "Ardence",
+      "is_in:country:wiki": "Ardencia",
+      "lat": -46.8937875,
+      "lon": 144.6537642,
+      "name": "Aéroport International de Saint-Armand",
+      "ogf:id": "AR045",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "ASA",
+      "runway": "14R/32L, 6/24, 14L/32R",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "14R/32L",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "6/24",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "14L/32R",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 3,
+      "serves": "St-Armand",
+      "terminals": [
+         "Aérogare 2",
+         "Aérogare 1C",
+         "Aérogare 1B",
+         "Aérogare 1A"
+      ],
+      "terminals:count": 4,
+      "type": "global"
+   },
+   {
+      "description": "",
+      "destinations": {
+         "AE": [
+            "STI",
+            "AAN",
+            "MAM",
+            "ASA"
+         ]
+      },
+      "gates:count": 0,
+      "id": "relation/501674",
+      "is_in:continent": "South Archanta",
+      "is_in:country": "Ardence",
+      "is_in:country:wiki": "Ardencia",
+      "lat": -48.6783389,
+      "lon": 153.8951652,
+      "name": "Andreville International airport",
+      "ogf:id": "AR045",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "AAN",
+      "runway": "1/29, 1/31, 8/26",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "1/29",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "1/31",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "8/26",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 3,
+      "serves": "Andréville",
+      "terminals": [
+         "Terminal Międzynarodowy"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
       "destinations": {},
       "gates:count": 0,
       "id": "way/21838687",
@@ -8265,7 +8585,7 @@
          "JCR",
          "XLA"
       ],
-      "gates:count": 12,
+      "gates:count": 31,
       "id": "way/32566106",
       "is_in:continent": "North Archanta",
       "is_in:country": "华夏共和国",
@@ -9450,6 +9770,7 @@
    {
       "description": "",
       "destinations": [
+         "ASA",
          "RBJ"
       ],
       "gates:count": 0,
@@ -9637,39 +9958,6 @@
          "Concourse B"
       ],
       "terminals:count": 8,
-      "type": "regional"
-   },
-   {
-      "description": "",
-      "destinations": {},
-      "gates:count": 0,
-      "id": "way/16502119",
-      "is_in:continent": "North Archanta",
-      "is_in:country": "Cordinia",
-      "is_in:country:wiki": "Cordinia",
-      "lat": -18.9849573,
-      "lon": 130.4610905,
-      "name": "Altura Executive Airport",
-      "ogf:id": "AR018",
-      "ogf:logo": "",
-      "ogf:permission": "ask",
-      "ref": "ASA",
-      "runway": "8/26 (1830m)",
-      "runways": [
-         {
-            "length": "1830",
-            "runway:ref": "8/26",
-            "surface": "paved",
-            "width": "40"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "",
-      "terminals": [
-         "Commercial Terminal",
-         "Executive Terminal"
-      ],
-      "terminals:count": 2,
       "type": "regional"
    },
    {
@@ -15161,6 +15449,52 @@
          "第1旅客ターミナル"
       ],
       "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "relation/550065",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "西城国",
+      "is_in:country:wiki": "Saijōkō",
+      "lat": 32.3590493,
+      "lon": 114.3165234,
+      "name": "宮坂国際空港",
+      "ogf:id": "UL30a",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "MYA",
+      "runway": "33/15, 08R/26L, 08L/26R",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "33/15",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "08R/26L",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "08L/26R",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 3,
+      "serves": "",
+      "terminals": [
+         "第三ターミナル",
+         "第二ターミナル",
+         "第一ターミナル"
+      ],
+      "terminals:count": 3,
       "type": "international"
    },
    {
