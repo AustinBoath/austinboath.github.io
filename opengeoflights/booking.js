@@ -321,6 +321,7 @@ function ticketCard(ticket,bookable){
   summary.append(operator,time,journey,priced('span','',fare,'','result-price'),element('span','⌄','result-chevron'));
   body=element('div','','result-expanded');
   details.append(summary,body);card.append(details);
+  details.addEventListener('toggle',()=>{if(details.open)drawMap(ticket);});
  }else card.append(element('p',stops+' · '+duration(minutes*60)+' total'+(ticket.cabin==='business'?' · Business class':'')+(ticket.pax?' · '+ticket.pax:'')));
  legs.forEach((f,i)=>{
   const [from,to]=f.s.ends;
@@ -387,6 +388,66 @@ const isoDay=time=>new Date(time).toISOString().slice(0,10);
 const valueDay=id=>Date.parse(get(id).value+'T00:00:00Z');
 const dateFormat=new Intl.DateTimeFormat('en',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
 get('returnDate').value=isoDay(valueDay('travelDate')+7*DAY);
+// ---- Route map (Leaflet): selected flight plus alternatives ----
+let flightMap=null,mapLayer=null,visibleTickets=[];
+const routeColors=['#7c3aed','#2e86de','#10ac84','#22d3ee','#ee5253','#ff9f43','#8395a7','#6d214f'];
+function ensureMap(){
+ if(flightMap)return flightMap;
+ flightMap=L.map('flightMap',{worldCopyJump:true}).setView([0,0],2);
+ L.tileLayer('https://tile.opengeofiction.net/ogf-carto/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://opengeofiction.net/copyright">OpenGeofiction</a> contributors'}).addTo(flightMap);
+ mapLayer=L.layerGroup().addTo(flightMap);
+ return flightMap;
+}
+function arcPoints(a,b,n=48){
+ const rad=Math.PI/180,la1=a[0]*rad,lo1=a[1]*rad,la2=b[0]*rad,lo2=b[1]*rad;
+ const d=2*Math.asin(Math.min(1,Math.sqrt(Math.sin((la2-la1)/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin((lo2-lo1)/2)**2)));
+ if(!d)return [a,b];
+ let prev=a[1];
+ return Array.from({length:n+1},(_,i)=>{
+  const f=i/n,k1=Math.sin((1-f)*d)/Math.sin(d),k2=Math.sin(f*d)/Math.sin(d);
+  const x=k1*Math.cos(la1)*Math.cos(lo1)+k2*Math.cos(la2)*Math.cos(lo2);
+  const y=k1*Math.cos(la1)*Math.sin(lo1)+k2*Math.cos(la2)*Math.sin(lo2);
+  const z=k1*Math.sin(la1)+k2*Math.sin(la2);
+  let lon=Math.atan2(y,x)/rad;
+  while(lon-prev>180)lon-=360;
+  while(lon-prev<-180)lon+=360;
+  prev=lon;
+  return [Math.atan2(z,Math.hypot(x,y))/rad,lon];
+ });
+}
+function drawMap(selected,fit=false){
+ const box=document.getElementById('flightMap'),tickets=visibleTickets;
+ if(!box)return;
+ if(!tickets.length||typeof L==='undefined'){box.hidden=true;return;}
+ box.hidden=false;
+ const map=ensureMap();
+ map.invalidateSize();
+ mapLayer.clearLayers();
+ const bounds=[],seen=new Set(),origins=new Set(),dests=new Set(),stops=new Set();
+ const keyOf=t=>t.legs.map(f=>f.s.ends.join('>')).join('|');
+ const selectedKey=selected?keyOf(selected):'';
+ const draw=(t,isSelected,i)=>{
+  const lines=t.legs.map(f=>arcPoints(...f.s.ends.map(k=>airports[k].p)));
+  lines.forEach(l=>bounds.push(...l));
+  L.polyline(lines,isSelected
+   ?{color:'#1a1aff',weight:5,opacity:.95}
+   :{color:routeColors[i%routeColors.length],weight:3,opacity:.75,dashArray:'7 7'}).addTo(mapLayer);
+ };
+ tickets.forEach((t,i)=>{
+  const k=keyOf(t);
+  if(!seen.has(k)&&k!==selectedKey){seen.add(k);draw(t,false,i);}
+  origins.add(t.legs[0].s.ends[0]);
+  dests.add(t.legs.at(-1).s.ends[1]);
+  t.legs.forEach((f,j)=>{if(j)stops.add(f.s.ends[0]);});
+ });
+ if(selected)draw(selected,true,0);
+ const pin=(i,color,permanent,radius)=>L.circleMarker(airports[i].p,{radius,color:'#fff',weight:2,fillColor:color,fillOpacity:1})
+  .bindTooltip(codeAt(i)||airports[i].n,{permanent,direction:'top'}).addTo(mapLayer);
+ stops.forEach(i=>{if(!origins.has(i)&&!dests.has(i))pin(i,'#64748b',false,5);});
+ origins.forEach(i=>pin(i,'#2563eb',true,8));
+ dests.forEach(i=>pin(i,'#dc2626',true,8));
+ if(fit&&bounds.length)map.fitBounds(bounds,{padding:[30,30]});
+}
 function renderResults(){
  const sort=get('ticketSort').value,options=[...displayedTickets];
  if(sort==='cheapest')options.sort((a,b)=>a.fare-b.fare||a.minutes-b.minutes);
@@ -403,6 +464,8 @@ function renderResults(){
   cards.push(button);
  }
  get('itineraries').replaceChildren(...cards);
+  visibleTickets=list;
+ drawMap(list[0]||null,true);
 }
 const returnEarliest=()=>{
  const land=arrive(outbound.legs.at(-1));
