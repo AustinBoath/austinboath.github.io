@@ -52,15 +52,22 @@ jobs:
           node opengeoflights/tools/build-official-routes.js data/latest --write | tee build.txt
           { echo '### OGF sync'; echo '```'; cat build.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Update English airport names in airports.js
+        shell: bash
+        run: |
+          node opengeoflights/tools/update-airport-names.js data/latest --write | tee names.txt
+          { echo '### Airport names'; echo '```'; cat names.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Bump cache version in pages
         shell: bash
         run: |
-          if git diff --quiet -- opengeoflights/aviation-index.js; then
-            echo "aviation-index.js unchanged"
+          if git diff --quiet -- opengeoflights/aviation-index.js opengeoflights/airports.js; then
+            echo "aviation-index.js and airports.js unchanged"
             exit 0
           fi
           STAMP=$(date -u +%Y%m%d%H%M)
           sed -E -i "s#aviation-index\.js(\?v=[A-Za-z0-9._-]*)?#aviation-index.js?v=$STAMP#g" opengeoflights/*.html
+          sed -E -i "s#src=\"airports\.js(\?v=[A-Za-z0-9._-]*)?\"#src=\"airports.js?v=$STAMP\"#g" opengeoflights/*.html
 
       - name: Commit changes
         if: ${{ github.event.inputs.dry_run != 'true' }}
@@ -68,7 +75,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add opengeoflights/data/latest opengeoflights/aviation-index.js opengeoflights/*.html
+          git add opengeoflights/data/latest opengeoflights/aviation-index.js opengeoflights/airports.js opengeoflights/*.html
           if git diff --cached --quiet; then
             echo "No changes."
           else
