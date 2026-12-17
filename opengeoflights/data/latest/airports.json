@@ -734,17 +734,9 @@
    },
    {
       "description": "Main airport serving the western half of Riopoderos",
-      "destinations": {
-         "AX": [
-            "DIA",
-            "WAH"
-         ],
-         "FS": [
-            "DIA",
-            "LCX",
-            "WAH"
-         ]
-      },
+      "destinations": [
+         "LCX"
+      ],
       "gates:count": 32,
       "id": "way/33232915",
       "is_in:continent": "South Archanta",
@@ -816,6 +808,7 @@
    {
       "description": "Main airport for Steeletown, flights throughout the country and limited international flights.",
       "destinations": [
+         "LCX",
          "LRV",
          "MAF"
       ],
@@ -1510,6 +1503,7 @@
          "DIA",
          "DKT",
          "DPC",
+         "LCX",
          "LRV"
       ],
       "gates:count": 150,
@@ -1685,13 +1679,23 @@
    {
       "description": "Primary airport of Lake City. Terminal 1 is reserved for Southern Airlines and other Four Corners Al",
       "destinations": [
+         "ASA",
          "BAK",
          "BNA",
          "CAR",
+         "COL",
          "DIA",
+         "DKT",
+         "DPC",
+         "ESD",
+         "EUF",
+         "GDM",
+         "GWP",
          "HMG",
          "HRT",
+         "MAF",
          "QBX",
+         "STI",
          "SUL"
       ],
       "gates:count": 179,
@@ -1836,6 +1840,7 @@
          "ASA",
          "EUF",
          "GDM",
+         "LCX",
          "SUL",
          "VIA",
          "WRN"
@@ -5047,6 +5052,7 @@
          "HCB",
          "JHA",
          "JIX",
+         "KHA",
          "MAT",
          "MDH",
          "MER",
@@ -5608,6 +5614,7 @@
       "destinations": [
          "CRF",
          "GER",
+         "GWP",
          "KHA",
          "MDH",
          "SAV",
@@ -6377,7 +6384,8 @@
          "SOI",
          "TAR",
          "TEM",
-         "ULI"
+         "ULI",
+         "ZAR"
       ],
       "gates:count": 58,
       "id": "way/9517798",
@@ -6421,12 +6429,21 @@
       "description": "",
       "destinations": [
          "CHA",
+         "COS",
          "CPN",
+         "DTU",
+         "FTN",
+         "GIL",
          "MGC",
          "MON",
+         "OCL",
          "OSI",
          "PBS",
+         "PCL",
+         "PRI",
+         "RIV",
          "TEM",
+         "TRG",
          "ZSP"
       ],
       "gates:count": 26,
@@ -6514,6 +6531,7 @@
          "NAX",
          "OSI",
          "TEM",
+         "ZAR",
          "ZSP"
       ],
       "gates:count": 0,
@@ -6593,7 +6611,8 @@
          "NVG",
          "PBS",
          "PCA",
-         "TEM"
+         "TEM",
+         "ZAR"
       ],
       "gates:count": 23,
       "id": "way/45148772",
@@ -6641,6 +6660,8 @@
          "KOR",
          "LGD",
          "LRC",
+         "OUD",
+         "RIC",
          "RIV",
          "SOI",
          "TEL",
@@ -6865,6 +6886,7 @@
          "NAX",
          "OCL",
          "OSI",
+         "OUD",
          "PBS",
          "PCA",
          "PRI",
@@ -6932,6 +6954,7 @@
          "DKT",
          "DTU",
          "ESD",
+         "EUF",
          "EVA",
          "FTN",
          "GDF",
@@ -6943,6 +6966,7 @@
          "ISN",
          "JIX",
          "KHA",
+         "KOR",
          "LGD",
          "LOP",
          "MGC",
@@ -6951,6 +6975,7 @@
          "NAX",
          "NTC",
          "NVX",
+         "OUD",
          "PBS",
          "PCA",
          "PCL",
@@ -6959,12 +6984,14 @@
          "QBX",
          "RAD",
          "RIC",
+         "RIV",
          "SAV",
          "SOI",
          "SRN",
          "SUL",
          "TAR",
          "TEM",
+         "TKO",
          "TRG",
          "ULI",
          "VAN",
@@ -7577,7 +7604,9 @@
          "DIA",
          "DLA",
          "GDM",
+         "GWP",
          "JKA",
+         "LCX",
          "MAF",
          "OSI",
          "QBX",
@@ -8035,7 +8064,8 @@
       "description": "",
       "destinations": [
          "ANA",
-         "ASA"
+         "ASA",
+         "GWP"
       ],
       "gates:count": 0,
       "id": "relation/492631",
@@ -8084,6 +8114,8 @@
          "AME",
          "ANA",
          "EKX",
+         "GWP",
+         "LCX",
          "RAJ",
          "STI"
       ],
@@ -11286,6 +11318,7 @@
       "destinations": [
          "CLR",
          "COS",
+         "DNH",
          "EVA",
          "KOR",
          "MVA",
@@ -11336,9 +11369,11 @@
          "MON",
          "MVZ",
          "NAX",
+         "OSI",
          "TEL",
          "TEM",
          "ULI",
+         "ZAR",
          "ZSP"
       ],
       "gates:count": 0,
@@ -11567,6 +11602,7 @@
          "CAR",
          "CIR",
          "EVA",
+         "GWP",
          "IOL",
          "MGC",
          "NAX",
@@ -11741,6 +11777,7 @@
          "CIR",
          "EVA",
          "MGC",
+         "MVZ",
          "NAX",
          "OSI",
          "PTD",
@@ -12090,7 +12127,13 @@
    },
    {
       "description": "Main airport of Atresia",
-      "destinations": {},
+      "destinations": [
+         "EVA",
+         "KOR",
+         "MVZ",
+         "OSI",
+         "TEM"
+      ],
       "gates:count": 0,
       "id": "relation/405805",
       "is_in:continent": "West Uletha",
@@ -12125,7 +12168,7 @@
          }
       ],
       "runways:count": 3,
-      "serves": "",
+      "serves": "Oudburg",
       "terminals": [
          "T3",
          "T2",
@@ -12164,7 +12207,7 @@
          }
       ],
       "runways:count": 1,
-      "serves": "",
+      "serves": "Oudburg",
       "terminals": [
          "Main Terminal"
       ],
@@ -12225,11 +12268,13 @@
          "ISN",
          "JWR",
          "KHA",
+         "KOR",
          "LGD",
          "LNW",
          "LOM",
          "LOR",
          "LRC",
+         "LVP",
          "MDH",
          "MGC",
          "MPI",
@@ -12238,6 +12283,7 @@
          "NVX",
          "OMI",
          "OSI",
+         "OUD",
          "OWI",
          "PCL",
          "PJK",
@@ -12332,27 +12378,10 @@
    },
    {
       "description": "",
-      "destinations": {
-         "EL": [
-            "ULI"
-         ],
-         "JA": [
-            "YAK"
-         ],
-         "LI": [
-            "FTN",
-            "TRG"
-         ],
-         "LY": [
-            "ESD"
-         ],
-         "UE": [
-            "SUL"
-         ],
-         "UR": [
-            "GDM"
-         ]
-      },
+      "destinations": [
+         "ESD",
+         "YAK"
+      ],
       "gates:count": 0,
       "id": "way/43221733",
       "is_in:continent": "East Uletha",
@@ -12949,7 +12978,8 @@
       "destinations": [
          "EVA",
          "GWP",
-         "NAX"
+         "NAX",
+         "OSI"
       ],
       "gates:count": 154,
       "id": "way/15938116",
@@ -13316,7 +13346,8 @@
          "CHA",
          "MGC",
          "OSI",
-         "TEM"
+         "TEM",
+         "ZAR"
       ],
       "gates:count": 0,
       "id": "relation/606003",
@@ -13705,6 +13736,7 @@
       "description": "",
       "destinations": [
          "EVA",
+         "LRC",
          "NAX"
       ],
       "gates:count": 12,
@@ -14030,7 +14062,8 @@
          "OSI",
          "SUL",
          "TEM",
-         "ULI"
+         "ULI",
+         "ZAR"
       ],
       "gates:count": 66,
       "id": "way/30234372",
@@ -14581,14 +14614,18 @@
       "description": "",
       "destinations": [
          "ALU",
+         "AME",
          "ART",
+         "ASA",
          "ASQ",
          "BAK",
          "BNA",
          "BOH",
+         "CHA",
          "CLR",
          "DDA",
          "DHY",
+         "DKT",
          "ESD",
          "EUF",
          "EVA",
@@ -14600,13 +14637,16 @@
          "GRD",
          "HAR",
          "HCB",
+         "HOL",
          "HRT",
+         "HRW",
          "IOL",
          "ISN",
          "JIX",
          "JKA",
          "KHA",
          "KOR",
+         "LCX",
          "LLW",
          "LNW",
          "LOR",
@@ -14616,9 +14656,11 @@
          "MNI",
          "MON",
          "MPI",
+         "MYA",
          "NAX",
          "NTC",
          "OSI",
+         "PCL",
          "PLG",
          "PSM",
          "QBX",
@@ -14631,6 +14673,7 @@
          "SUL",
          "TEM",
          "TKO",
+         "TSW",
          "ULI",
          "VIA",
          "WRN",
@@ -14738,6 +14781,7 @@
       "description": "",
       "destinations": [
          "ALU",
+         "ART",
          "ASQ",
          "BAK",
          "DDA",
@@ -14860,10 +14904,13 @@
       "description": "One of the main international airports for the greater Poulvanne-Temisa Megalopolis",
       "destinations": [
          "ACL",
+         "ESD",
          "EVA",
          "GDF",
+         "GWP",
          "NAX",
          "OSI",
+         "ZAR",
          "ZSP"
       ],
       "gates:count": 100,
@@ -14982,7 +15029,12 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": {
+         "ND": [
+            "EVA",
+            "MVZ"
+         ]
+      },
       "gates:count": 0,
       "id": "relation/606084",
       "is_in:continent": "West Uletha",
@@ -15053,7 +15105,9 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "EVA"
+      ],
       "gates:count": 0,
       "id": "relation/606010",
       "is_in:continent": "West Uletha",
@@ -15303,12 +15357,15 @@
       "description": "",
       "destinations": [
          "CLR",
+         "EVA",
          "GWP",
          "LRC",
          "MON",
          "MVA",
          "MVZ",
          "NAX",
+         "OSI",
+         "OUD",
          "RIV",
          "TEM",
          "ZSP"
@@ -15358,6 +15415,7 @@
          "HAR",
          "ISN",
          "JWR",
+         "LCX",
          "LGD",
          "LOR",
          "MGC",
@@ -15631,7 +15689,8 @@
          "TSW",
          "VNA",
          "WRN",
-         "YAK"
+         "YAK",
+         "ZAR"
       ],
       "gates:count": 0,
       "id": "way/536217",
@@ -15759,7 +15818,8 @@
          "SNP",
          "SUL",
          "TEM",
-         "WRN"
+         "WRN",
+         "ZAR"
       ],
       "gates:count": 0,
       "id": "way/646500",
@@ -15951,11 +16011,9 @@
    },
    {
       "description": "",
-      "destinations": {
-         "GO": [
-            "GWP"
-         ]
-      },
+      "destinations": [
+         "GWP"
+      ],
       "gates:count": 0,
       "id": "relation/550065",
       "is_in:continent": "East Uletha",
@@ -16749,17 +16807,9 @@
    },
    {
       "description": "",
-      "destinations": {
-         "LY": [
-            "ESD"
-         ],
-         "NS": [
-            "SNP"
-         ],
-         "UE": [
-            "SUL"
-         ]
-      },
+      "destinations": [
+         "ESD"
+      ],
       "gates:count": 0,
       "id": "way/40665352",
       "is_in:continent": "East Uletha",
@@ -17077,6 +17127,47 @@
    {
       "description": "",
       "destinations": [
+         "KTS",
+         "TSW"
+      ],
+      "gates:count": 0,
+      "id": "way/25701910",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "벽진",
+      "is_in:country:wiki": "벽진",
+      "lat": 36.1882253,
+      "lon": 124.8632991,
+      "name": "Jungpo International Airport",
+      "ogf:id": "UL31c",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "JPO",
+      "runway": "11R/29L (3500m), 11L/29R (3030m)",
+      "runways": [
+         {
+            "length": "3500",
+            "runway:ref": "11R/29L",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "3030",
+            "runway:ref": "11L/29R",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Jungpo",
+      "terminals": [
+         "여객탑승동"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
          "EUF",
          "HRT",
          "KCT",
@@ -17165,6 +17256,7 @@
          "APX",
          "ARC",
          "DKT",
+         "DKU",
          "ESD",
          "EUF",
          "FIN",
@@ -17247,11 +17339,13 @@
       "description": "Main Low Cost Carrier for Warohan Area",
       "destinations": [
          "BKG",
+         "ESD",
          "EUF",
          "FIN",
          "FTN",
          "FYN",
          "HIA",
+         "JPO",
          "KHA",
          "KNU",
          "KWD",
@@ -17259,7 +17353,8 @@
          "REM",
          "SZH",
          "THP",
-         "TSW"
+         "TSW",
+         "YAK"
       ],
       "gates:count": 0,
       "id": "way/17778313",
@@ -18179,7 +18274,9 @@
          "FDA",
          "FTN",
          "FYN",
+         "GWP",
          "IAU",
+         "JPO",
          "KMO",
          "KOS",
          "KTS",
@@ -18439,6 +18536,7 @@
          "FTN",
          "FYN",
          "HRT",
+         "HRW",
          "IAU",
          "JKA",
          "KCT",
@@ -18569,7 +18667,8 @@
          "SNP",
          "SUL",
          "TSW",
-         "WRN"
+         "WRN",
+         "YAK"
       ],
       "gates:count": 0,
       "id": "way/19614423",
@@ -18611,6 +18710,41 @@
       "type": "global"
    },
    {
+      "description": "Airport shared by Izaland and Wendmark Ðenkuku",
+      "destinations": [
+         "EUF",
+         "WRN"
+      ],
+      "gates:count": 0,
+      "id": "way/46057854",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "Wendmark-Ðenkuku ળૃૅપ્ઇદ્ડા崢國",
+      "is_in:country:wiki": "Wendmark-Dzenkuku",
+      "lat": 40.6548513,
+      "lon": 127.583638,
+      "name": "Ðenkuku-Ūtera International Airport",
+      "ogf:id": "UL28h",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "DKU",
+      "runway": "16/33 (2180m)",
+      "runways": [
+         {
+            "length": "2180",
+            "runway:ref": "16/33",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Ðenkuku-Ūtera Special Administrative Zone",
+      "terminals": [
+         "Main Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
       "description": "",
       "destinations": [
          "EUF"
@@ -18650,6 +18784,7 @@
          "AJL",
          "CTF",
          "DAI",
+         "DKU",
          "ESD",
          "FIN",
          "FTN",
@@ -18661,7 +18796,9 @@
          "KLS",
          "KNU",
          "KTS",
+         "LCX",
          "NTC",
+         "OSI",
          "PSM",
          "REM",
          "RME",
@@ -19569,56 +19706,12 @@
    },
    {
       "description": "",
-      "destinations": {
-         "CW": [
-            "SUL",
-            "WRN",
-            "SNP",
-            "MRY",
-            "AJL",
-            "SAG",
-            "DAI",
-            "KLS",
-            "KRA",
-            "TRG",
-            "FTN",
-            "NBL",
-            "NTC",
-            "ULI",
-            "SYS",
-            "PSM",
-            "IDG"
-         ],
-         "GO": [
-            "GWP"
-         ],
-         "KD": [
-            "YAK"
-         ],
-         "LI": [
-            "TRG"
-         ],
-         "LY": [
-            "ESD",
-            "FYN"
-         ],
-         "NS": [
-            "SNP",
-            "EUL",
-            "YAK",
-            "NTC",
-            "NAM"
-         ],
-         "SM": [
-            "RME"
-         ],
-         "TR": [
-            "SRN"
-         ],
-         "UG": [
-            "HRT"
-         ]
-      },
+      "destinations": [
+         "ESD",
+         "GWP",
+         "SNP",
+         "YAK"
+      ],
       "gates:count": 0,
       "id": "relation/605786",
       "is_in:continent": "East Uletha",
@@ -19700,17 +19793,23 @@
          "BAK",
          "CLR",
          "EUF",
+         "FBG",
          "FTN",
          "FYN",
          "GDF",
          "GWP",
          "HRT",
+         "HRW",
+         "JHK",
          "KHA",
          "KRA",
+         "KTS",
+         "LCX",
          "MRY",
          "NBL",
          "NTC",
          "OSI",
+         "PCL",
          "PSM",
          "QBX",
          "RME",
@@ -19921,8 +20020,12 @@
          "EUF",
          "FTN",
          "GYX",
+         "HRW",
          "JCR",
+         "JHK",
+         "KTS",
          "NBL",
+         "SAI",
          "SNP",
          "SUL",
          "XLA"
