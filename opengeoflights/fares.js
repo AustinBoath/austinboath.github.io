@@ -1,17 +1,49 @@
 'use strict';
-// Fare breakdown and booking classes for the "Buy flights" page.
-// Uses globals from booking.js at call time: fareMultiplier, legFare, km, hash, airports, element, priced.
+// Fare breakdown, booking classes and per-class seat availability.
+// Uses globals from booking.js at call time: fareMultiplier, legFare, km, hash, airports, element, priced, DAY,
+// businessMinSeconds, localJSON, walletKey, fleet.
 
-// Fare class letters by demand multiplier (high multiplier = expensive class).
-const economyClasses=[[1.6,'Y'],[1.4,'B'],[1.2,'M'],[1.05,'H'],[.95,'K'],[.85,'L'],[.75,'Q'],[0,'T']];
-const businessClasses=[[1.4,'J'],[1,'C'],[0,'D']];
+// [letter, share of cabin seats sellable up to this class, price anchor, minimum demand multiplier]
+const classLadder={
+ economy:[['T',.20,.70,0],['Q',.32,.80,.75],['L',.44,.90,.85],['K',.56,1.00,.95],['H',.68,1.12,1.05],['M',.80,1.30,1.2],['B',.92,1.50,1.4],['Y',1,1.70,1.6]],
+ business:[['D',.50,.85,0],['C',.80,1.20,1],['J',1,1.60,1.4]]
+};
+const userSeats=new Map();
 
-function bookingClass(f,cabin){
- const m=fareMultiplier(f,Date.now()),table=cabin==='business'?businessClasses:economyClasses;
- return table.find(([min])=>m>=min)[1];
+function seatsFor(s,type){
+ const spec=(typeof fleet!=='undefined'&&fleet[s.type])||{};
+ const total=spec.seats||spec.capacity||spec.pax||(s.seconds>9*3600?300:s.seconds>3.5*3600?200:s.seconds>1.5*3600?150:90);
+ return type==='business'?Math.max(8,Math.round(total*.12)):Math.round(total*.88);
 }
 
-// Split a leg fare into fuel surcharge and taxes. The base fare is the rest, so the parts always sum to the total.
+// Availability of one flight in one cabin: open class, seats left (max 9 shown) and price uplift.
+function classInfo(f,cabin,party=1){
+ const type=cabin==='business'&&f.s.seconds>businessMinSeconds?'business':'economy',ladder=classLadder[type];
+ const total=seatsFor(f.s,type);
+ const days=Math.max(0,(f.start-Date.now())/DAY);
+ const load=.55+(hash('load'+type+f.id)%45)/100;
+ const sold=Math.round(total*load*Math.pow(1-Math.min(1,days/75),1.2))+(userSeats.get(f.id+'|'+type)||0);
+ if(total-sold<party)return {type,cls:ladder.at(-1)[0],left:0,soldOut:true,uplift:1};
+ const m=fareMultiplier(f,Date.now());
+ let target=0;
+ ladder.forEach((c,i)=>{if(m>=c[3])target=i;});
+ let eff=target;
+ while(eff<ladder.length-1&&Math.floor(total*ladder[eff][1]-sold)<=0)eff++;
+ const left=Math.max(1,Math.min(9,Math.floor(total*ladder[eff][1]-sold)));
+ return {type,cls:ladder[eff][0],left,soldOut:false,uplift:ladder[eff][2]/ladder[target][2]};
+}
+
+const bookingClass=(f,cabin)=>classInfo(f,cabin).cls;
+
+// Seats already bought in this browser reduce availability.
+function rebuildUserSeats(){
+ userSeats.clear();
+ for(const t of localJSON(walletKey,[]))for(const part of [t,t.returnTrip])if(part)for(const f of part.legs){
+  const key=f.id+'|'+(part.cabin||'economy');
+  userSeats.set(key,(userSeats.get(key)||0)+(t.party||1));
+ }
+}
+
 function legBreakdown(f,cabin){
  const total=legFare(f,cabin),[a,b]=f.s.ends,distance=km(airports[a].p,airports[b].p);
  const fuel=Math.min(Math.round(total*.18),Math.round(8+distance*.012));
