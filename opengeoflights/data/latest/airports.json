@@ -6623,7 +6623,7 @@
          }
       ],
       "runways:count": 2,
-      "serves": "Osianopoli",
+      "serves": "Greater Osianopoli",
       "terminals": [
          "Terminal 2",
          "Terminal 3 - Cargo",
@@ -6668,7 +6668,7 @@
          }
       ],
       "runways:count": 1,
-      "serves": "Osianopoli's Eastern side",
+      "serves": "Greater Osianopoli",
       "terminals": [
          "Terminale Internazionale",
          "Terminale Domestico"
@@ -6858,6 +6858,7 @@
          "HAR",
          "IOL",
          "KOR",
+         "LOP",
          "MGC",
          "MON",
          "MVA",
@@ -6866,6 +6867,7 @@
          "OSI",
          "PBS",
          "PCA",
+         "PRI",
          "RIC",
          "RIV",
          "SAV",
@@ -6942,6 +6944,7 @@
          "JIX",
          "KHA",
          "LGD",
+         "LOP",
          "MGC",
          "MON",
          "MVA",
@@ -6951,6 +6954,7 @@
          "PBS",
          "PCA",
          "PCL",
+         "PRI",
          "PSM",
          "QBX",
          "RAD",
@@ -7004,7 +7008,7 @@
          }
       ],
       "runways:count": 3,
-      "serves": "Greater Osianopoli Metropolitan Area",
+      "serves": "Greater Osianopoli",
       "terminals": [
          "Terminale Low Cost",
          "Terminal 1"
@@ -11567,6 +11571,7 @@
          "MGC",
          "NAX",
          "OSI",
+         "PRI",
          "PTD",
          "QBX",
          "TAR",
@@ -11627,6 +11632,7 @@
          "NAX",
          "OSI",
          "PEA",
+         "PRI",
          "PTD",
          "QBX",
          "RIC",
@@ -12049,6 +12055,153 @@
       ],
       "terminals:count": 2,
       "type": "international"
+   },
+   {
+      "description": "Regional airport - requires more detailled mapping",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "relation/397239",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Atresia",
+      "is_in:country:wiki": "Atresia",
+      "lat": 56.8666749,
+      "lon": 47.8805603,
+      "name": "Spiedam Airport",
+      "ogf:id": "UL11h",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "SPD",
+      "runway": "11/29 (3556m)",
+      "runways": [
+         {
+            "length": "3556",
+            "runway:ref": "11/29",
+            "surface": "asphalt",
+            "width": "49"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "",
+      "terminals": [
+         "Spiedam terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "Main airport of Atresia",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "relation/405805",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Atresia",
+      "is_in:country:wiki": "Atresia",
+      "lat": 56.945762,
+      "lon": 48.7604858,
+      "name": "Oudburg International Airport",
+      "ogf:id": "UL11h",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "OUD",
+      "runway": "17/35 (3870m), 8R/26L (3870m), 8L/26R (3870m)",
+      "runways": [
+         {
+            "length": "3870",
+            "runway:ref": "17/35",
+            "surface": "asphalt",
+            "width": "60"
+         },
+         {
+            "length": "3870",
+            "runway:ref": "8R/26L",
+            "surface": "asphalt",
+            "width": "60"
+         },
+         {
+            "length": "3870",
+            "runway:ref": "8L/26R",
+            "surface": "asphalt",
+            "width": "60"
+         }
+      ],
+      "runways:count": 3,
+      "serves": "",
+      "terminals": [
+         "T3",
+         "T2",
+         "T1",
+         "T0",
+         "T2",
+         "T3",
+         "T1",
+         "T0"
+      ],
+      "terminals:count": 8,
+      "type": "global"
+   },
+   {
+      "description": "Former main airport, now mainly national and some continental flights; used a lot by private jets",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "relation/485769",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Atresia",
+      "is_in:country:wiki": "Atresia",
+      "lat": 56.9436108,
+      "lon": 49.2844158,
+      "name": "Oudburg Wesel Airport",
+      "ogf:id": "UL11h",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "OUW",
+      "runway": "8/26 (2435m)",
+      "runways": [
+         {
+            "length": "2435",
+            "runway:ref": "8/26",
+            "surface": "asphalt",
+            "width": "51"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "",
+      "terminals": [
+         "Main Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "Regional airport",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "relation/606039",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Atresia",
+      "is_in:country:wiki": "Atresia",
+      "lat": 56.9573159,
+      "lon": 49.9147531,
+      "name": "Baar Airport",
+      "ogf:id": "UL11h",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "BAA",
+      "runway": "14/32 (2925m)",
+      "runways": [
+         {
+            "length": "2925",
+            "runway:ref": "14/32",
+            "surface": "asphalt",
+            "width": "45"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
    },
    {
       "description": "",
@@ -13159,9 +13312,14 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "CHA",
+         "MGC",
+         "OSI",
+         "TEM"
+      ],
       "gates:count": 0,
-      "id": "way/27161031",
+      "id": "relation/606003",
       "is_in:continent": "West Uletha",
       "is_in:country": "Mitras",
       "is_in:country:wiki": "Mitras",
@@ -13170,7 +13328,7 @@
       "name": "Prestina International Airport",
       "ogf:id": "UL04f",
       "ogf:logo": "",
-      "ogf:permission": "ask",
+      "ogf:permission": "yes",
       "ref": "PRI",
       "runway": "04L/22L (3800m), 04R/22R (3800m)",
       "runways": [
@@ -13194,6 +13352,38 @@
          "Terminal 2"
       ],
       "terminals:count": 2,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "relation/606004",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Mitras",
+      "is_in:country:wiki": "Mitras",
+      "lat": 40.715435,
+      "lon": 58.0877685,
+      "name": "Porto-Bæros International Airport",
+      "ogf:id": "UL04f",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "PBM",
+      "runway": "14/32 (3350m)",
+      "runways": [
+         {
+            "length": "3350",
+            "runway:ref": "14/32",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Porto-Bæros Metropolitan Area (Mitras)",
+      "terminals": [
+         "Terminal 1"
+      ],
+      "terminals:count": 1,
       "type": "international"
    },
    {
@@ -14722,6 +14912,152 @@
       ],
       "terminals:count": 7,
       "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "OSI",
+         "TEM"
+      ],
+      "gates:count": 0,
+      "id": "relation/606011",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Pretannia",
+      "is_in:country:wiki": "Pretannia",
+      "lat": 49.5117589,
+      "lon": 65.5473526,
+      "name": "Louçane International Airport",
+      "ogf:id": "UL08k",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "LOP",
+      "runway": "09/21 (2290m)",
+      "runways": [
+         {
+            "length": "2290",
+            "runway:ref": "09/21",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Gralesia-Alt Barge Region",
+      "terminals": [
+         "Terminal 1"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "relation/606013",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Pretannia",
+      "is_in:country:wiki": "Pretannia",
+      "lat": 49.9695123,
+      "lon": 66.9029683,
+      "name": "Dubnig Airport",
+      "ogf:id": "UL08k",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "DNK",
+      "runway": "03/21 (3030m)",
+      "runways": [
+         {
+            "length": "3030",
+            "runway:ref": "03/21",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Dubnig Metropolitan Area",
+      "terminals": [
+         "Terminal 1"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "relation/606010",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Pretannia",
+      "is_in:country:wiki": "Pretannia",
+      "lat": 54.0224115,
+      "lon": 63.8535437,
+      "name": "Lavino International Airport",
+      "ogf:id": "UL08k",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "LVP",
+      "runway": "09R/27R (3950m), 09R/27R (3670m), 09C/27C (3670m)",
+      "runways": [
+         {
+            "length": "3950",
+            "runway:ref": "09R/27R",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "3670",
+            "runway:ref": "09R/27R",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "3670",
+            "runway:ref": "09C/27C",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 3,
+      "serves": "Lavino Metropolitan Area",
+      "terminals": [
+         "Terminal 2",
+         "Terminal 1"
+      ],
+      "terminals:count": 2,
+      "type": "global"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 8,
+      "id": "relation/606015",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Pretannia",
+      "is_in:country:wiki": "Pretannia",
+      "lat": 50.3363875,
+      "lon": 67.9914861,
+      "name": "Taparocagrad-Devarisca Aerodrome",
+      "ogf:id": "UL08k",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "TPG",
+      "runway": "14/21 (3010m)",
+      "runways": [
+         {
+            "length": "3010",
+            "runway:ref": "14/21",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Province of Devarisca",
+      "terminals": [
+         "Terminal 1",
+         "Cargo Terminal",
+         "Postal Terminal"
+      ],
+      "terminals:count": 3,
+      "type": "regional"
    },
    {
       "description": "",
@@ -16827,7 +17163,7 @@
          }
       ],
       "runways:count": 2,
-      "serves": "Great Warohan Area",
+      "serves": "Great Warohan",
       "terminals": [
          "Concourse",
          "T2 (國内線 - Domestic)",
@@ -16876,7 +17212,7 @@
          }
       ],
       "runways:count": 1,
-      "serves": "Warohan & Nankai Prefectire",
+      "serves": "Great Warohan",
       "terminals": [
          "Terminal 2",
          "Terminal 1"
@@ -17812,7 +18148,7 @@
          }
       ],
       "runways:count": 1,
-      "serves": "Greater Sainðaul Area",
+      "serves": "Greater Sainðaul",
       "terminals": [
          "Main Terminal - A",
          "Main Terminal - B",
@@ -17881,7 +18217,7 @@
          }
       ],
       "runways:count": 2,
-      "serves": "Greater Sainðaul Area",
+      "serves": "Greater Sainðaul",
       "terminals": [
          "Kanui Airport T2 嘉枡空港T2",
          "Kanui Airport T1 嘉枡空港T1"
@@ -18008,7 +18344,7 @@
          }
       ],
       "runways:count": 4,
-      "serves": "Greater Sainðaul Area",
+      "serves": "Greater Sainðaul",
       "terminals": [
          "South-East concourse",
          "North-East concourse",
