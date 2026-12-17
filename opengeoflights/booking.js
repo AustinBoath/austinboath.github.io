@@ -1,6 +1,9 @@
 'use strict';
 // Airline code of a flight: s.code when present, otherwise the 2-character prefix of the flight number.
 const flightCode=s=>s.code||String(s.ident||'').match(/^([A-Z0-9]{2})\d+$/)?.[1]||'';
+// Low-cost carriers: lower base fares and steeper dynamic pricing. Later: paid baggage and other extras.
+const lowCostCodes=new Set(['AF','SC','ND','PU','DS','8M','9M','VO','NS']);
+const isLowCost=s=>lowCostCodes.has(flightCode(s));
 const baseSchedule=timetable().map(s=>s.code?s:{...s,code:flightCode(s)}).filter(s=>s.period>0&&!/\dF\b|freighter/i.test(fleet[s.type].name));
 // Codeshare: partner airlines also sell the operator's flights under their own code (same key, so delays and fares match).
 const carrierName=new Map(baseSchedule.map(s=>[s.code,s.carrier]));
@@ -90,20 +93,22 @@ const holidays=[                                                  // [from mmdd,
  [1220,1231,1.35,'all'],[101,105,1.35,'all'],
  [710,831,1.30,'north'],[106,131,1.25,'south']
 ];
-function fareMultiplier(f,now){
+const lowCostBase=.72;
+const lowCostAdvanceTiers=[[2,1.9],[6,1.6],[13,1.3],[20,1.1],[59,.9],[120,.75],[Infinity,.7]];
+function fareMultiplier(f,now,lowCost=false){
  const a=f.s.ends[0],local=new Date(airportTime(a,f.start)),lat=airports[a].p[0];
  const month=local.getUTCMonth(),md=(month+1)*100+local.getUTCDate();
  const days=Math.max(0,(f.start-now)/DAY);
- const advance=advanceTiers.find(([max])=>days<=max)[1];
+ const advance=(lowCost?lowCostAdvanceTiers:advanceTiers).find(([max])=>days<=max)[1];
  const weekday=weekdayFactor[local.getUTCDay()];
  const holiday=holidays.find(([from,to,,zone])=>md>=from&&md<=to&&(zone==='all'||(zone==='north'?lat>=15:lat<=-15)));
  const season=Math.abs(lat)<15?1:seasonFactor[lat>=0?month:(month+6)%12];
- return Math.min(2,Math.max(.7,advance*weekday*(holiday?holiday[2]:season)));
+ return Math.min(lowCost?2.6:2,Math.max(lowCost?.5:.7,advance*weekday*(holiday?holiday[2]:season)));
 }
 function legFare(f,cabin){
- const [a,b]=f.s.ends.map(i=>airports[i].p),distance=km(a,b);
- const factor=.91+(hash(f.id)%22)/100;
- const economy=Math.round((42+distance*(distance>3000?.064:.105))*factor*fareMultiplier(f,Date.now())*classInfo(f,cabin).uplift);
+ const [a,b]=f.s.ends.map(i=>airports[i].p),distance=km(a,b),lowCost=isLowCost(f.s);
+ const factor=lowCost?.85+(hash(f.id)%41)/100:.91+(hash(f.id)%22)/100;
+ const economy=Math.round((42+distance*(distance>3000?.064:.105))*factor*fareMultiplier(f,Date.now(),lowCost)*classInfo(f,cabin).uplift*(lowCost?lowCostBase:1));
  return cabin==='business'&&f.s.seconds>businessMinSeconds?Math.round(economy*businessMultiplier(f.s.seconds)):economy;
 }
 const itineraryFare=(legs,cabin='economy')=>legs.reduce((price,f)=>price+legFare(f,cabin),0);
@@ -305,7 +310,7 @@ function ticketCard(ticket,bookable){
   card.replaceChildren();
   const details=document.createElement('details'),summary=element('summary','','result-row');
   const operator=element('span','','result-operator');
-  operator.append(element('strong',first.s.carrier),element('small',legs.map(f=>f.s.ident).join(' · ')+(allianceLabel(first)?' · '+allianceLabel(first):'')));
+    operator.append(element('strong',first.s.carrier),element('small',legs.map(f=>f.s.ident).join(' · ')+(allianceLabel(first)?' · '+allianceLabel(first):'')+(legs.some(f=>isLowCost(f.s))?' · Low-cost':'')));
   const time=element('span','','result-time');
   const depart=airportTime(a,first.start),land=airportTime(b,arrive(last));
   const dayOffset=Math.floor(land/DAY)-Math.floor(depart/DAY);
