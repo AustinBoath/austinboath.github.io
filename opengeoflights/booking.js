@@ -101,7 +101,7 @@ function fareMultiplier(f,now){
 function legFare(f,cabin){
  const [a,b]=f.s.ends.map(i=>airports[i].p),distance=km(a,b);
  const factor=.91+(hash(f.id)%22)/100;
- const economy=Math.round((42+distance*(distance>3000?.064:.105))*factor*fareMultiplier(f,Date.now()));
+  const economy=Math.round((42+distance*(distance>3000?.064:.105))*factor*fareMultiplier(f,Date.now())*classInfo(f,cabin).uplift);
  return cabin==='business'&&f.s.seconds>businessMinSeconds?Math.round(economy*businessMultiplier(f.s.seconds)):economy;
 }
 const itineraryFare=(legs,cabin='economy')=>legs.reduce((price,f)=>price+legFare(f,cabin),0);
@@ -175,6 +175,7 @@ function legsTo(targets){
 
 function searchTickets(schedule,origins,destinations,date,now,options={}){
  const target=new Set(destinations),offsets=origins.map(i=>offsetAt(i)*60000);
+  const party=options.pax?options.pax.adults+options.pax.children:1;
   const hops=legsTo(target);
  const from=Math.max(now,date-Math.max(...offsets)),until=date+DAY-Math.min(...offsets);
  const departures=new Map();
@@ -185,7 +186,7 @@ function searchTickets(schedule,origins,destinations,date,now,options={}){
   const bucket=departures.get(airport);
   for(const t of occurrences(s,from-4*3600000,until+3*DAY)){
       const f=cachedFlight(s,t);
-   if(f.start>=from&&f.start<until+3*DAY)bucket.push(f);
+  if(f.start>=from&&f.start<until+3*DAY&&!classInfo(f,options.cabin,party).soldOut)bucket.push(f);
   }
  }
  for(const bucket of departures.values())bucket.sort((a,b)=>a.start-b.start);
@@ -226,7 +227,7 @@ function rankTickets(paths,options={}){
    separate:legs.some((f,i)=>i&&!partnership(f.s.code,legs[i-1].s.code)),
    minutes:Math.round((arrive(legs.at(-1))-legs[0].start)/60000),
    fare,breakdown:{base:fare-fuel-airport-security,fuel,airport,security},
-   classes:legs.map(f=>bookingClass(f,cabin))};
+   classes:legs.map(f=>bookingClass(f,cabin)),left:legs.map(f=>classInfo(f,cabin).left),party:p.adults+p.children};
  }).sort((a,b)=>a.minutes-b.minutes||a.fare-b.fare||a.legs[0].start-b.legs[0].start);
 }
 const numberFormat=new Intl.NumberFormat('en',{maximumFractionDigits:0});
@@ -303,7 +304,7 @@ function ticketCard(ticket,bookable){
   leg.append(element('strong',f.s.ident+' · '+f.s.carrier+(f.s.operatedBy?' · Operated by '+f.s.operatedBy:'')+' · Flight time '+duration(f.s.seconds)),
     element('p',airportName(from)+' · '+localTime(from,f.start)),
     element('p',airportName(to)+' · '+localTime(to,arrive(f))));
-   if(ticket.classes?.[i])leg.append(element('p','Fare class '+ticket.classes[i]+' · '+(ticket.cabin==='business'?'Business':'Economy'),'ticket-note')); 
+    if(ticket.classes?.[i])leg.append(element('p','Fare class '+ticket.classes[i]+' · '+(ticket.cabin==='business'?'Business':'Economy')+(ticket.left?.[i]&&ticket.left[i]<=5?' · '+ticket.left[i]+' seat'+(ticket.left[i]===1?'':'s')+' left at this fare':''),'ticket-note'));
   body.append(leg);
  });
   if(ticket.pairing)body.append(element('p',ticket.pairing,'ticket-note'));
@@ -320,6 +321,7 @@ function ticketCard(ticket,bookable){
 }
 const walletKey='ogf-tickets-v1';
 function renderWallet(){
+ rebuildUserSeats();
  const tickets=localJSON(walletKey,[]);
  get('ticketWallet').hidden=!tickets.length;
  get('savedTickets').replaceChildren(...tickets.map(ticket=>{
