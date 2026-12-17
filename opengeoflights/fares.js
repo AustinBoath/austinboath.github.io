@@ -67,3 +67,13 @@ function breakdownNode(ticket){
  box.append(total);
  return box;
 }
+// Stay rules by fare class: [minimum days, maximum days] between outbound arrival and return departure.
+const stayRules={T:[3,60],Q:[3,60],L:[2,90],K:[0,180],H:[0,180]};
+function stayLimits(ticket){
+ let min=0,max=Infinity;
+ for(const c of ticket.classes||[]){
+  const r=stayRules[c];
+  if(r){min=Math.max(min,r[0]);max=Math.min(max,r[1]);}
+ }
+ return {min,max};
+}
