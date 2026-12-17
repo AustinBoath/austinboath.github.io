@@ -197,7 +197,8 @@ function searchTickets(schedule,origins,destinations,date,now,options={}){
  const first=origins.flatMap(i=>(departures.get(i)||[]).filter(f=>f.start<date+DAY-offsetAt(i)*60000&&f.start>=date-offsetAt(i)*60000))
   .filter(f=>inSlot(f,options.slot));
  const direct=first.filter(f=>target.has(f.s.ends[1])).map(f=>[f]);
- if(direct.length)return rankTickets(direct,options);
+ const directTickets=direct.length?rankTickets(direct,options):[];
+ if(options.directOnly)return directTickets;
  const connected=[];
  function extend(path,seen){
   if(connected.length>=500)return;
@@ -214,10 +215,24 @@ function searchTickets(schedule,origins,destinations,date,now,options={}){
    extend([...path,next],[...seen,next.s.ends[1]]);
   }
  }
- for(const f of first){const r=hops.get(f.s.ends[1]);if(r!==undefined&&r<=2)extend([f],f.s.ends);}
+ for(const f of first){
+  if(target.has(f.s.ends[1]))continue;
+  const r=hops.get(f.s.ends[1]);
+  if(r!==undefined&&r<=2)extend([f],f.s.ends);
+ }
  // Prefer itineraries where every connection is partnered; keep the others only if none exists.
  const linked=connected.filter(path=>path.every((f,i)=>!i||partnership(flightCode(f.s),flightCode(path[i-1].s))));
- return rankTickets(linked.length?linked:connected,options);
+ const stops=rankTickets(linked.length?linked:connected,options);
+ if(!directTickets.length)return stops;
+ // Nonstop flights exist: connections are shown up front only when cheaper than every nonstop.
+ const cheapest=Math.min(...directTickets.map(t=>t.fare)),fastest=Math.min(...directTickets.map(t=>t.minutes));
+ const cheaper=[],others=[];
+ for(const t of stops)(t.fare<cheapest&&t.minutes<=fastest*3+120?cheaper:others).push(t);
+ return [
+  ...directTickets,
+  ...cheaper.map(t=>({...t,cheaper:true})),
+  ...others.sort((a,b)=>a.fare-b.fare).slice(0,20).map(t=>({...t,extra:true}))
+ ].sort((a,b)=>a.minutes-b.minutes||a.fare-b.fare||a.legs[0].start-b.legs[0].start);
 }
 function rankTickets(paths,options={}){
  const wanted=options.cabin||'economy',p=options.pax||{adults:1,children:0,infants:0},factor=paxFactor(p);
@@ -296,7 +311,7 @@ function ticketCard(ticket,bookable){
   time.append(element('strong',clock(depart)+' → '+clock(land)+(dayOffset?' ('+(dayOffset>0?'+':'')+dayOffset+')':'')),
     element('small',(codeAt(a)||airports[a].n)+' → '+(codeAt(b)||airports[b].n)));
   const journey=element('span','','result-journey');
-  journey.append(element('strong',duration(minutes*60)),element('small',stops+(ticket.cabin==='business'?' · Business':'')));
+  journey.append(element('strong',duration(minutes*60)),element('small',stops+(ticket.cheaper?' · cheaper than nonstop':'')+(ticket.cabin==='business'?' · Business':'')));
   summary.append(operator,time,journey,priced('span','',fare,'','result-price'),element('span','⌄','result-chevron'));
   body=element('div','','result-expanded');
   details.append(summary,body);card.append(details);
@@ -361,7 +376,7 @@ function purchase(ticket,button){
  get('ticketStatus').textContent='Fictional ticket saved in this browser. No payment was taken.';
  offerHotels({...ticket,reference});
 }
-let displayedTickets=[],search=null,outbound=null,calendarStart=0;
+let displayedTickets=[],search=null,outbound=null,calendarStart=0,showAll=false;
 const isoDay=time=>new Date(time).toISOString().slice(0,10);
 const valueDay=id=>Date.parse(get(id).value+'T00:00:00Z');
 const dateFormat=new Intl.DateTimeFormat('en',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
@@ -372,7 +387,16 @@ function renderResults(){
  if(sort==='earliest')options.sort((a,b)=>a.legs[0].start-b.legs[0].start||a.minutes-b.minutes);
  get('resultsBar').hidden=!options.length;
  get('resultsTitle').textContent=(outbound?'Returning flights':'Departing flights')+(options.length?' ('+options.length+')':'');
- get('itineraries').replaceChildren(...options.slice(0,12).map(ticket=>ticketCard(ticket,true)));
+ const list=(showAll?options:options.filter(t=>!t.extra)).slice(0,showAll?60:12);
+ const cards=list.map(ticket=>ticketCard(ticket,true));
+ const more=Math.min(options.length,60)-list.length;
+ if(!showAll&&more>0){
+  const button=element('button','Show more flights ('+more+')','show-more');
+  button.type='button';button.style.cssText='display:block;margin:1rem auto';
+  button.onclick=()=>{showAll=true;renderResults();};
+  cards.push(button);
+ }
+ get('itineraries').replaceChildren(...cards);
 }
 const returnEarliest=()=>{
  const land=arrive(outbound.legs.at(-1));
@@ -434,6 +458,7 @@ function renderCalendar(){
  get('fareDays').replaceChildren(...days);
 }
 function showDirection(){
+ showAll=false;
  const date=valueDay(outbound?'returnDate':'travelDate');
  displayedTickets=quotes(date);renderResults();renderCalendar();
  get('ticketStatus').textContent=displayedTickets.length?
@@ -499,14 +524,14 @@ get('swap').onclick=()=>{
 })();
 get('ticketSearch').onsubmit=e=>{
  e.preventDefault();
- flightCache.clear();
+ flightCache.clear();showAll=false;
  const origins=resolvePlace(get('from').value),destinations=resolvePlace(get('to').value).filter(i=>!origins.includes(i));
  const date=valueDay('travelDate'),now=Date.now(),round=get('tripType').value==='round';
  get('fareCalendar').hidden=true;get('tripSelection').hidden=true;outbound=null;
  displayedTickets=[];renderResults();
  if(!origins.length||!destinations.length){get('ticketStatus').textContent='Choose two different listed cities or airports.';return;}
  if(round&&valueDay('returnDate')<date){get('ticketStatus').textContent='The return date must be on or after departure.';return;}
- search={origins,destinations,now,round,cache:new Map(),options:{slot:get('timeSlot').value,cabin:get('cabinClass').value,pax:{...pax}}};
+ search={origins,destinations,now,round,cache:new Map(),options:{slot:get('timeSlot').value,cabin:get('cabinClass').value,pax:{...pax},directOnly:get('directOnly')?.checked||false}};
  calendarStart=Math.max(date,minimumDate());showDirection();
 };
 get('clearTickets').onclick=()=>{
@@ -515,4 +540,10 @@ get('clearTickets').onclick=()=>{
  try{localStorage.removeItem(walletKey);}catch{}
  renderWallet();
 };
+get('directOnly')?.addEventListener('change',()=>{
+ if(!search)return;
+ search.options={...search.options,directOnly:get('directOnly').checked};
+ search.cache.clear();
+ showDirection();
+});
 renderWallet();
