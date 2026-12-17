@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buy flights · OpenGeoFlights</title><link rel="stylesheet" href="ops.css?v=booking28"><link rel="stylesheet" href="booking.css?v=hotels34"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buy flights · OpenGeoFlights</title><link rel="stylesheet" href="ops.css?v=booking28"><link rel="stylesheet" href="booking.css?v=hotels35"></head>
 <body><header><a class="brand" href="./">✈ OpenGeoFlights <small class="brand-version">1.0</small></a><time id="utcClock"></time><nav><a href="./">Live viewer</a></nav></header>
 <main class="booking">
 <div class="booking-intro"><h1>Find flights</h1></div>
@@ -42,41 +42,5 @@
 <section id="hotelWallet" hidden><h2>Your hotel stays</h2><button type="button" id="clearHotels">Delete all hotel stays</button><div id="savedHotels"></div></section>
 <section id="ticketWallet" hidden><h2>Your tickets</h2><button type="button" id="clearTickets">Delete all tickets</button><div id="savedTickets"></div></section>
 </main>
-<script src="geo.js"></script><script src="airports.js"></script><script src="airport-codes.js"></script><script src="aviation-index.js?v=202612170828"></script><script src="weather.js?v=flow30"></script><script src="flight-engine.js?v=wind25"></script><script src="winds.js?v=flow30"></script><script src="simulation.js?v=wind17"></script><script src="rotation-times.js?v=fleet3"></script><script src="airport-offsets.js"></script><script src="operations.js?v=wiki35"></script><script src="airport-time.js"></script><script src="ground.js?v=delays27"></script><script src="disruptions.js?v=flow30"></script>'use strict';
-// Fare breakdown and booking classes for the "Buy flights" page.
-// Uses globals from booking.js at call time: fareMultiplier, legFare, km, hash, airports, element, priced.
-
-// Fare class letters by demand multiplier (high multiplier = expensive class).
-const economyClasses=[[1.6,'Y'],[1.4,'B'],[1.2,'M'],[1.05,'H'],[.95,'K'],[.85,'L'],[.75,'Q'],[0,'T']];
-const businessClasses=[[1.4,'J'],[1,'C'],[0,'D']];
-
-function bookingClass(f,cabin){
- const m=fareMultiplier(f,Date.now()),table=cabin==='business'?businessClasses:economyClasses;
- return table.find(([min])=>m>=min)[1];
-}
-
-// Split a leg fare into fuel surcharge and taxes. The base fare is the rest, so the parts always sum to the total.
-function legBreakdown(f,cabin){
- const total=legFare(f,cabin),[a,b]=f.s.ends,distance=km(airports[a].p,airports[b].p);
- const fuel=Math.min(Math.round(total*.18),Math.round(8+distance*.012));
- const security=Math.min(Math.round(total*.05),4+hash('sec'+a)%5);
- const airport=Math.min(Math.round(total*.10),6+hash('apt'+a)%10+hash('apt'+b)%6);
- return {fuel,security,airport};
-}
-
-function breakdownNode(ticket){
- const b=ticket.breakdown;
- if(!b)return null;
- const box=element('div','','fare-breakdown');
- box.append(element('strong','Fare breakdown · '+ticket.pax));
- for(const [label,value] of [['Base fare',b.base],['Fuel surcharge',b.fuel],['Airport fees',b.airport],['Security charge',b.security]]){
-  const row=element('div','','fare-line');
-  row.append(element('span',label),priced('span','',value,''));
-  box.append(row);
- }
- const total=element('div','','fare-line fare-total');
- total.append(element('strong','Total'),priced('strong','',b.base+b.fuel+b.airport+b.security,''));
- box.append(total);
- return box;
-}<script src="alliances.js"></script><script src="official-routes.js"></script><script>startWithOfficialRoutes("booking.js?v=hotels34","hotels.js?v=1");</script>
+<script src="geo.js"></script><script src="airports.js"></script><script src="airport-codes.js"></script><script src="aviation-index.js?v=202612170828"></script><script src="weather.js?v=flow30"></script><script src="flight-engine.js?v=wind25"></script><script src="winds.js?v=flow30"></script><script src="simulation.js?v=wind17"></script><script src="rotation-times.js?v=fleet3"></script><script src="airport-offsets.js"></script><script src="operations.js?v=wiki35"></script><script src="airport-time.js"></script><script src="ground.js?v=delays27"></script><script src="disruptions.js?v=flow30"></script><script src="fares.js?v=1"></script><script src="alliances.js"></script><script src="official-routes.js"></script><script>startWithOfficialRoutes("booking.js?v=hotels35","hotels.js?v=1");</script>
 </body></html>
