@@ -263,7 +263,7 @@ const currencies=[
  ['NAD','Navennese Ducat','∂',.877],
  ['MAN','Maureti Numa','Ɲ',.291],
  ['OKD','Ohemian Kod','Ӄ',.612],
- ['KZB','Zubi','Z',.0435]
+ ['KZB','Zubi','Z',.0435],
  ['SEL','Lare','Ꝉ',.0856]
 ];
 const currencyKey='ogf-currency-v1',currencyByCode=new Map(currencies.map(c=>[c[0],c]));
