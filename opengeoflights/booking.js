@@ -179,6 +179,7 @@ function searchTickets(schedule,origins,destinations,date,now,options={}){
  const from=Math.max(now,date-Math.max(...offsets)),until=date+DAY-Math.min(...offsets);
  const departures=new Map();
  for(const s of schedule){
+   if(options.allow&&!options.allow(s))continue;
   const airport=s.ends[0];
   if(!departures.has(airport))departures.set(airport,[]);
   const bucket=departures.get(airport);
@@ -305,6 +306,7 @@ function ticketCard(ticket,bookable){
    if(ticket.classes?.[i])leg.append(element('p','Fare class '+ticket.classes[i]+' · '+(ticket.cabin==='business'?'Business':'Economy'),'ticket-note')); 
   body.append(leg);
  });
+  if(ticket.pairing)body.append(element('p',ticket.pairing,'ticket-note'));
   const fares=breakdownNode(ticket);if(fares)body.append(fares);
  if(ticket.separate)body.append(element('p','Separate tickets: these airlines have no agreement. Allow extra time and check in again at the connection.','ticket-note'));
  if(bookable){
@@ -365,13 +367,29 @@ function minimumDate(){
  const airports=outbound?search.destinations:search.origins;
  return Math.min(...airports.map(i=>Date.parse(localDate(i,earliest)+'T00:00:00Z')));
 }
+function discountReturn(out,t){
+ const outCodes=new Set(out.legs.map(f=>f.s.code));
+ const same=t.legs.every(f=>outCodes.has(f.s.code));
+ const rate=same?.10:.05,cut=v=>Math.round(v*(1-rate));
+ const pairing=same?'Same-airline round trip: 10% off this flight':'Alliance round trip: 5% off this flight';
+ const b=t.breakdown,fare=cut(t.fare);
+ if(!b)return {...t,fare,pairing};
+ const fuel=cut(b.fuel),airport=cut(b.airport),security=cut(b.security);
+ return {...t,fare,breakdown:{base:fare-fuel-airport-security,fuel,airport,security},pairing};
+}
 function quotes(day){
  const direction=outbound?'return':'outbound';
  const key=direction+':'+day;
  if(search.cache.has(key))return search.cache.get(key);
- const results=searchTickets(ticketSchedule,
+ let options=search.options;
+ if(outbound){
+  const codes=[...new Set(outbound.legs.map(f=>f.s.code))];
+  options={...options,allow:s=>codes.every(c=>partnership(s.code,c))};
+ }
+ let results=searchTickets(ticketSchedule,
   outbound?search.destinations:search.origins,outbound?search.origins:search.destinations,day,
-  outbound?Math.max(search.now,arrive(outbound.legs.at(-1))+minLayover):search.now,search.options);
+  outbound?Math.max(search.now,arrive(outbound.legs.at(-1))+minLayover):search.now,options);
+ if(outbound)results=results.map(t=>discountReturn(outbound,t));
  search.cache.set(key,results);
  return results;
 }
