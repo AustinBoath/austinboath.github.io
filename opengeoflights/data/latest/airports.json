@@ -14952,6 +14952,77 @@
       "description": "",
       "destinations": {},
       "gates:count": 0,
+      "id": "relation/606082",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Pretannia",
+      "is_in:country:wiki": "Pretannia",
+      "lat": 51.0057917,
+      "lon": 63.0876554,
+      "name": "Agnola International Airport",
+      "ogf:id": "UL08k",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "ANL",
+      "runway": "07/24",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "07/24",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Region of Mistria",
+      "terminals": [
+         "Terminal A"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "relation/606084",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Pretannia",
+      "is_in:country:wiki": "Pretannia",
+      "lat": 50.9567515,
+      "lon": 65.4685913,
+      "name": "Craona International Airport",
+      "ogf:id": "UL08k",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "CRA",
+      "runway": "06L/24R (3830m), 06R/24L (3830m)",
+      "runways": [
+         {
+            "length": "3830",
+            "runway:ref": "06L/24R",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "3830",
+            "runway:ref": "06R/24L",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Craona Metropolitan Area",
+      "terminals": [
+         "Terminal 1",
+         "Terminal 2"
+      ],
+      "terminals:count": 2,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
       "id": "relation/606013",
       "is_in:continent": "West Uletha",
       "is_in:country": "Pretannia",
