@@ -1996,6 +1996,8 @@
          "BBY",
          "DIA",
          "DKT",
+         "GWP",
+         "GYX",
          "LCX",
          "LRV",
          "MAD",
@@ -5035,6 +5037,7 @@
          "BAK",
          "BAR",
          "CAR",
+         "CLR",
          "GDF",
          "GIL",
          "GRD",
@@ -5048,6 +5051,7 @@
          "NAX",
          "NTC",
          "NVX",
+         "OMJ",
          "OSI",
          "QBX",
          "QTL",
@@ -5284,6 +5288,7 @@
    {
       "description": "Primary international gateway to Raqar, also linked to the country's smaller airports.",
       "destinations": [
+         "ART",
          "BTQ",
          "GRD",
          "TAR"
@@ -7153,7 +7158,9 @@
       "destinations": [
          "DSS",
          "GWP",
+         "GYX",
          "KHA",
+         "LNW",
          "SLR",
          "SUL",
          "TYN",
@@ -7199,6 +7206,7 @@
          "ISN",
          "KHA",
          "LLW",
+         "MAK",
          "MPI",
          "PEA"
       ],
@@ -8265,6 +8273,7 @@
       "description": "Gateway to Southern CCA",
       "destinations": [
          "GWP",
+         "GYX",
          "RBJ"
       ],
       "gates:count": 28,
@@ -8529,6 +8538,7 @@
    {
       "description": "",
       "destinations": [
+         "BNA",
          "DFN",
          "DZN",
          "EUF",
@@ -8540,12 +8550,16 @@
          "KHA",
          "KKM",
          "LGH",
+         "MAK",
          "MBD",
          "MMO",
+         "PLG",
          "RBJ",
          "SJM",
          "SKV",
+         "SMT",
          "SUL",
+         "SYS",
          "SYY",
          "TBC",
          "WRN",
@@ -9868,6 +9882,7 @@
    {
       "description": "",
       "destinations": [
+         "GYX",
          "RBJ"
       ],
       "gates:count": 0,
@@ -11138,6 +11153,7 @@
    {
       "description": "Primary airport of Claedon",
       "destinations": [
+         "ART",
          "ESD",
          "EVA",
          "GDM",
@@ -14337,6 +14353,7 @@
          "ART",
          "ASQ",
          "BAK",
+         "BNA",
          "BOH",
          "CLR",
          "DDA",
@@ -16786,6 +16803,7 @@
          "FIN",
          "FTN",
          "FYN",
+         "HIA",
          "KHA",
          "KNU",
          "KWD",
@@ -17668,6 +17686,7 @@
    {
       "description": "",
       "destinations": [
+         "KTS",
          "NTC"
       ],
       "gates:count": 0,
@@ -18578,6 +18597,7 @@
    {
       "description": "",
       "destinations": [
+         "GYX",
          "HRT",
          "KLS",
          "SUL",
