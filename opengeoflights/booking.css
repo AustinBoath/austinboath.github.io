@@ -135,6 +135,9 @@ details[open] .result-chevron{transform:rotate(180deg)}
  #ticketSearch .f-dep,#ticketSearch .f-ret,#ticketSearch .f-pax,#ticketSearch .f-cabin,#ticketSearch .f-time,#ticketSearch .search-button{grid-column:1/-1}
  #ticketSearch .pax-panel{width:100%}
 }
+.fare-breakdown{margin:10px 0;padding:8px 10px;border:1px solid #ddd;border-radius:6px;background:#fafafa;font-size:13px}
+.fare-line{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.fare-total{border-top:1px solid #ccc;margin-top:4px;padding-top:4px}
  #ticketSearch .trip-toggle button{flex:1}
  #ticketSearch .f-dep,#ticketSearch .f-ret,#ticketSearch .search-button{grid-column:1/-1}
 }
