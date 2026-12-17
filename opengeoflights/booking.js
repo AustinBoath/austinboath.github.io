@@ -145,12 +145,16 @@ renderPax();
 
 // Cache operational flights so the 7-day fare calendar does not recompute the same flights.
 const flightCache=new Map();
+// Airline code of a flight: s.code when present, otherwise the 2-character prefix of the flight number.
+const flightCode=s=>s.code||String(s.ident||'').match(/^([A-Z0-9]{2})\d+$/)?.[1]||'';
 function cachedFlight(s,t){
  const key=s.key+'|'+t;
  let f=flightCache.get(key);
  if(!f){
   if(flightCache.size>60000)flightCache.clear();
-    f=operationalFlight(s,t);flightCache.set(key,f);
+  f=operationalFlight(s,t);
+  if(!f.s.code)f.s={...f.s,code:flightCode(f.s)};
+  flightCache.set(key,f);
  }
  return f;
 }
@@ -395,8 +399,8 @@ function quotes(day){
  if(search.cache.has(key))return search.cache.get(key);
  let options=search.options;
  if(outbound){
-  const codes=[...new Set(outbound.legs.map(f=>f.s.code))];
-  options={...options,allow:s=>codes.every(c=>partnership(s.code,c))};
+    const codes=[...new Set(outbound.legs.map(f=>flightCode(f.s)))];
+  options={...options,allow:s=>codes.every(c=>partnership(flightCode(s),c))};
  }
  let results=searchTickets(ticketSchedule,
   outbound?search.destinations:search.origins,outbound?search.origins:search.destinations,day,
