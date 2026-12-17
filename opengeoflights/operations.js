@@ -76,26 +76,206 @@ function pairRotation(a,b,saved,seed){
  return ok?saved:guess;
 }
 
-const defaultCarriers=publishedPairs.map(([code,name,pairs],ci)=>{
- const id='wiki-'+code,services=[],hub=carrierHub(pairs);
- pairs.forEach(([a,b],j)=>{
-  const [type,out,back]=pairRotation(a,b,rotationTimes[ci]?.[j],id),tail0='OG-'+code+String(j+1).padStart(3,'0');
+// ---- Frequency model: daily totals are computed per market and shared between carriers ----
+const feederMaxKm=1500,strongDegree=12;
+const countryOf=i=>String(airportPlaces[i]?.[1]||'').split(',').pop().trim();
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z]/g,'');
+const sameCountry=(x,y)=>{const p=norm(x),q=norm(y);return !!p&&!!q&&(p===q||p.startsWith(q)||q.startsWith(p));};
+const corridors=[
+ ['Izaland','Kojo'],['Izaland','Taira'],['Izaland','Ugawa'],['Plevia','Castellan'],['Valonne','Plevia'],
+ ['Huaxia','Cinasia'],['Federal States','Deodeca'],['Vodeo','Freedemia'],['Freedemia','Barzona'],
+ ['Geklinia-Dregolesia','Suria'],['Kojo','Taira'],['Terolask','Wyster']
+];
+// Ground alternatives by airport code: 'hsr' (high-speed rail, fewer flights), 'road', 'island' (more flights, at least 2).
+const groundAccess={
+ // 'XXX':'hsr',
+};
+const accessFactors={hsr:.5,road:.8,island:1.4};
+const accessOf=i=>groundAccess[codeAt(i)]||'';
+function accessFactor(a,b){
+ const f=[a,b].map(i=>accessFactors[accessOf(i)]||1),low=Math.min(...f);
+ return low<1?low:Math.max(...f);
+}
+const distanceFactor=d=>d<150?.4:d<400?.8:d<900?1:d<2000?.9:.6;
+function scopeFactor(a,b,minDegree,dist){
+ const x=countryOf(a),y=countryOf(b);
+ if(sameCountry(x,y))return 1;
+ if(corridors.some(([p,q])=>(sameCountry(x,p)&&sameCountry(y,q))||(sameCountry(x,q)&&sameCountry(y,p))))return 1.2;
+ return minDegree>=strongDegree&&dist<=feederMaxKm?1:.5;
+}
+function marketSlots(a,b,hubTouch){
+ const dist=km(airports[a].p,airports[b].p),minDegree=Math.min(networkDegree.get(a)||1,networkDegree.get(b)||1);
+ const eligible=(hubTouch||minDegree>=strongDegree)&&dist<=feederMaxKm;
+ if(!eligible)return {eligible:false,slots:1};
+ const island=[a,b].some(i=>accessOf(i)==='island');
+ const n=Math.round(feederFrequency(minDegree)*scopeFactor(a,b,minDegree,dist)*distanceFactor(dist)*accessFactor(a,b));
+ return {eligible:true,slots:Math.min(8,Math.max(island?2:1,n))};
+}
+
+// Tiered city-pair markets: total daily flights per direction across all carriers and airport pairs.
+const tierFlights={S:40,A:16,B:7,C:5,D:4};
+const marketSpec=`
+S SUL/KNU/TSW-SNP
+S GWP-KHA
+S SJM-GYX/GYD
+A FTN/FTC-TRG
+A DKT-LCX
+A LCX-STI/STN
+A LCX-BNA
+A LRV-MAF
+A DSS-WHA
+A DSS-DKT
+A ANA-ASA
+A GYX/GYD-ZBA
+A SUL/TSW-HRT
+A SUL/TSW-EUF
+A SUL/TSW-SRN
+A SUL/TSW/KNU-PSM
+A PSM-SRN
+A SUL/TSW/KNU-NAM
+A ESD-EUF
+A DTU-TEL
+A CIR-MGC
+A MGC-OSI/OCL/MVA
+A OSI/OCL/MVA-GDF/NVG/NVX
+A OSI/OCL/MVA-MON
+A OSI/OCL/MVA-CRA
+A IOL-MGC
+A SAV-QBX
+A HCB-QBX
+A KNU/TSW-SAG
+A KNU/TSW-AJL
+B SOI-GWP
+B KNU-SZH
+B SUL/KNU-REM
+B SUL/KNU/TSW-WRN/KTS
+B PSM-NAM
+B PSM-FIN
+B EUF-NTC
+B ESD-NTC
+B OSI-TEM
+B GDF/NVX/NVG-MON
+B NAX-MGC
+B EVA-OSI
+B EVA-MGC
+B EVA-GDF/NVX/NVG
+B EVA-RIV
+B CIR-CHA
+B OSI-TEL
+B MGC-TEL
+B CLR-KKB
+B SOI-DHY
+B SAV-SOI
+B QBX-VIA
+B LCX-MAF
+B DIA-MAF
+B DIA-STI
+B MKX-STI
+B MKX-LCX
+B DKT-ASA
+B ASA-STI
+B PLG-RBJ
+B HDU-GYD
+B SYS-HDU
+B ARC-MAF
+B GWP-DDA
+B ASQ-QBX
+B BAR-SAV
+`;
+const codeIndex=new Map();
+airports.forEach((_,i)=>{const c=codeAt(i);if(c&&!codeIndex.has(c))codeIndex.set(c,i);});
+const tierMarkets=marketSpec.trim().split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+ const tier=l[0],sides=l.slice(1).trim().split('-').map(g=>g.split('/').map(c=>c.trim()).filter(Boolean));
+ const missing=sides.flat().filter(c=>!codeIndex.has(c));
+ if(missing.length)console.warn('Market '+l+': airport code not found: '+missing.join(', '));
+ return {tier,sides,sets:sides.map(s=>new Set(s.map(c=>codeIndex.get(c)).filter(i=>i!==undefined)))};
+});
+const tierFor=(a,b)=>tierMarkets.find(m=>(m.sets[0].has(a)&&m.sets[1].has(b))||(m.sets[0].has(b)&&m.sets[1].has(a)))||null;
+
+// Split a market total between edges (each edge gets at least one flight), then interleave them evenly.
+function allocate(weights,total){
+ const sum=weights.reduce((x,y)=>x+y,0)||1,out=weights.map(()=>1),left=total-weights.length;
+ if(left<=0)return out;
+ const raw=weights.map(w=>left*w/sum),floor=raw.map(Math.floor);
+ floor.forEach((f,i)=>{out[i]+=f;});
+ const rest=left-floor.reduce((x,y)=>x+y,0);
+ raw.map((r,i)=>[r-floor[i],i]).sort((x,y)=>y[0]-x[0]||x[1]-y[1]).slice(0,rest).forEach(([,i])=>{out[i]++;});
+ return out;
+}
+function interleave(counts){
+ const total=counts.reduce((x,y)=>x+y,0),credit=counts.map(()=>0),used=counts.map(()=>0),seq=[];
+ for(let n=0;n<total;n++){
+  counts.forEach((c,i)=>{credit[i]+=c;});
+  let best=-1;
+  counts.forEach((c,i)=>{if(used[i]<c&&(best<0||credit[i]>credit[best]))best=i;});
+  credit[best]-=total;used[best]++;seq.push(best);
+ }
+ return seq;
+}
+// Local departure minutes: even spread across the day; two flights = morning and evening feeders.
+function departureMinutes(n,tiered){
+ if(n===2&&!tiered)return [450,1110];
+ const [from,to]=tiered?[360,1290]:[360,1200];
+ return Array.from({length:n},(_,p)=>Math.round((from+(p+.5)*(to-from)/n)/5)*5);
+}
+const suffix=n=>n<26?String.fromCharCode(65+n):String.fromCharCode(64+Math.floor(n/26))+String.fromCharCode(65+n%26);
+
+const planned=publishedPairs.map(([code,name,pairs],ci)=>{
+ const id='wiki-'+code,hub=carrierHub(pairs);
+ const edges=pairs.map(([a,b],j)=>{
+  const [type,out,back]=pairRotation(a,b,rotationTimes[ci]?.[j],id);
   const turn=['wide','heavy'].includes(fleet[type].family)?95:['prop','utility','light'].includes(fleet[type].family)?40:60;
-  const period=DAY*Math.ceil((out+back+120*turn)/86400),cycleDays=period/DAY;
-  const feeder=(a===hub||b===hub)&&Math.max(out,back)<=feederMaxSeconds;
-  const other=a===hub?b:a;
-  const slots=feeder?feederFrequency(networkDegree.get(other)||1):1,days=feeder?cycleDays:1;
-  const h=hash(id+a+'-'+b),slotLen=Math.floor(840/slots);
-  for(let s=0;s<slots;s++)for(let d=0;d<days;d++){
-   const number=100+2*j+2*pairs.length*s;
-   const copy=slots*days>1,tail=copy?tail0+String.fromCharCode(65+s*days+d):tail0;
-      const minute=feeder?feederStart(a,b,out,back,turn,360+h%slotLen+s*slotLen-localOffset(a)):quietStart(a,b,out,back,turn,id+a+'-'+b);
-   const start=anchor+(minute+d*1440)*60000;
-   for(const [k,ends,seconds,first] of [[0,[a,b],out,start],[1,[b,a],back,start+(Math.ceil(out/60)+turn)*60000]]){
-    services.push({key:id+'-'+number+'-'+k+(copy?'-'+tail:''),number:number+k,ends,seconds,first,period,type,tail,runways:['','']});
-   }
-  }
+  const period=DAY*Math.ceil((out+back+120*turn)/86400);
+  const tier=tierFor(a,b),hubTouch=a===hub||b===hub;
+  const key=tier?'T'+tierMarkets.indexOf(tier):'P'+Math.min(a,b)+'-'+Math.max(a,b);
+  const weight=((networkDegree.get(a)||1)+(networkDegree.get(b)||1))*(hubTouch?2:1);
+  return {j,a,b,type,out,back,turn,period,cycleDays:period/DAY,tier,key,hubTouch,weight,positions:[]};
  });
+ return {code,name,id,hub,edges};
+});
+const markets=new Map();
+for(const c of planned)for(const e of c.edges){
+ if(!markets.has(e.key))markets.set(e.key,{key:e.key,tier:e.tier,edges:[]});
+ markets.get(e.key).edges.push(e);
+}
+for(const m of markets.values()){
+ const first=m.edges[0];
+ const info=m.tier?{eligible:true,slots:tierFlights[m.tier.tier]}:marketSlots(first.a,first.b,m.edges.some(e=>e.hubTouch));
+ m.eligible=info.eligible;
+ m.total=Math.max(info.slots,m.edges.length);
+ m.spread=m.eligible&&m.total>1;
+ if(m.spread){
+  const seq=interleave(allocate(m.edges.map(e=>e.weight),m.total));
+  seq.forEach((k,p)=>m.edges[k].positions.push(p));
+  m.minutes=departureMinutes(m.total,!!m.tier);
+  m.jitter=hash(m.key)%20;
+ }else m.edges.forEach(e=>e.positions.push(null));
+}
+
+const defaultCarriers=planned.map(({code,name,id,hub,edges})=>{
+ const services=[];
+ let counter=0;
+ for(const e of edges){
+  const m=markets.get(e.key);
+  const flip=m.spread&&(m.tier?m.tier.sets[1].has(e.a)&&!m.tier.sets[0].has(e.a):e.a>e.b);
+  const [a,b,out,back]=flip?[e.b,e.a,e.back,e.out]:[e.a,e.b,e.out,e.back];
+  const {type,turn,period,cycleDays}=e,tail0='OG-'+code+String(e.j+1).padStart(3,'0');
+  const days=m.eligible?cycleDays:1,copy=e.positions.length*days>1,h=hash(id+a+'-'+b);
+  e.positions.forEach((pos,s)=>{
+   const number=100+2*counter++;
+   const minute=m.spread
+    ?feederStart(a,b,out,back,turn,m.minutes[pos]+m.jitter-localOffset(a))
+    :m.eligible?feederStart(a,b,out,back,turn,360+h%840-localOffset(a))
+    :quietStart(a,b,out,back,turn,id+a+'-'+b);
+   for(let d=0;d<days;d++){
+    const tail=copy?tail0+suffix(s*days+d):tail0;
+    const start=anchor+(minute+d*1440)*60000;
+    for(const [k,ends,seconds,first] of [[0,[a,b],out,start],[1,[b,a],back,start+(Math.ceil(out/60)+turn)*60000]]){
+     services.push({key:id+'-'+number+'-'+k+(copy?'-'+tail:''),number:number+k,ends,seconds,first,period,type,tail,runways:['','']});
+    }
+   }
+  });
+ }
  return {id,name,code,call:name.toUpperCase(),hubs:hub===undefined?[]:[hub],services};
 });
 
