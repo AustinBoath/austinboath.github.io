@@ -307,6 +307,12 @@ function ticketCard(ticket,bookable){
     if(ticket.classes?.[i])leg.append(element('p','Fare class '+ticket.classes[i]+' · '+(ticket.cabin==='business'?'Business':'Economy')+(ticket.left?.[i]&&ticket.left[i]<=5?' · '+ticket.left[i]+' seat'+(ticket.left[i]===1?'':'s')+' left at this fare':''),'ticket-note'));
   body.append(leg);
  });
+  if(bookable&&search?.round&&!outbound){
+  const r=stayLimits(ticket),parts=[];
+  if(r.min)parts.push('return at least '+r.min+' day'+(r.min===1?'':'s')+' after arrival');
+  if(r.max<Infinity)parts.push('return within '+r.max+' days of arrival');
+  if(parts.length)body.append(element('p','Fare conditions: '+parts.join(', ')+'.','ticket-note'));
+ }
   if(ticket.pairing)body.append(element('p',ticket.pairing,'ticket-note'));
   const fares=breakdownNode(ticket);if(fares)body.append(fares);
  if(ticket.separate)body.append(element('p','Separate tickets: these airlines have no agreement. Allow extra time and check in again at the connection.','ticket-note'));
@@ -364,8 +370,12 @@ function renderResults(){
  get('resultsTitle').textContent=(outbound?'Returning flights':'Departing flights')+(options.length?' ('+options.length+')':'');
  get('itineraries').replaceChildren(...options.slice(0,12).map(ticket=>ticketCard(ticket,true)));
 }
+const returnEarliest=()=>{
+ const land=arrive(outbound.legs.at(-1));
+ return Math.max(land+minLayover,land+stayLimits(outbound).min*DAY);
+};
 function minimumDate(){
- const now=search.now,earliest=outbound?Math.max(now,arrive(outbound.legs.at(-1))+minLayover):now;
+  const now=search.now,earliest=outbound?Math.max(now,returnEarliest()):now;
  const airports=outbound?search.destinations:search.origins;
  return Math.min(...airports.map(i=>Date.parse(localDate(i,earliest)+'T00:00:00Z')));
 }
@@ -390,8 +400,12 @@ function quotes(day){
  }
  let results=searchTickets(ticketSchedule,
   outbound?search.destinations:search.origins,outbound?search.origins:search.destinations,day,
-  outbound?Math.max(search.now,arrive(outbound.legs.at(-1))+minLayover):search.now,options);
+    outbound?Math.max(search.now,returnEarliest()):search.now,options);
  if(outbound)results=results.map(t=>discountReturn(outbound,t));
+  if(outbound){
+  const latest=arrive(outbound.legs.at(-1))+stayLimits(outbound).max*DAY;
+  results=results.filter(t=>t.legs[0].start<=latest);
+ }
  search.cache.set(key,results);
  return results;
 }
