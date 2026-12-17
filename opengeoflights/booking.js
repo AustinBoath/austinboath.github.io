@@ -217,10 +217,15 @@ function rankTickets(paths,options={}){
  const wanted=options.cabin||'economy',p=options.pax||{adults:1,children:0,infants:0},factor=paxFactor(p);
  return paths.map(legs=>{
   const long=legs.some(f=>f.s.seconds>businessMinSeconds),cabin=wanted==='business'&&long?'business':'economy';
+  const fare=Math.round(itineraryFare(legs,cabin)*factor);
+  const parts=legs.map(f=>legBreakdown(f,cabin));
+  const sum=k=>Math.round(parts.reduce((s,x)=>s+x[k],0)*factor);
+  const fuel=sum('fuel'),airport=sum('airport'),security=sum('security');
   return {legs,cabin,cabinNote:wanted==='business'&&!long,pax:paxText(p),
-   separate:legs.some((f,i)=>i&&f.s.carrier!==legs[i-1].s.carrier&&!partnership(f.s.code,legs[i-1].s.code)),
+   separate:legs.some((f,i)=>i&&!partnership(f.s.code,legs[i-1].s.code)),
    minutes:Math.round((arrive(legs.at(-1))-legs[0].start)/60000),
-   fare:Math.round(itineraryFare(legs,cabin)*factor)};
+   fare,breakdown:{base:fare-fuel-airport-security,fuel,airport,security},
+   classes:legs.map(f=>bookingClass(f,cabin))};
  }).sort((a,b)=>a.minutes-b.minutes||a.fare-b.fare||a.legs[0].start-b.legs[0].start);
 }
 const numberFormat=new Intl.NumberFormat('en',{maximumFractionDigits:0});
@@ -297,8 +302,10 @@ function ticketCard(ticket,bookable){
   leg.append(element('strong',f.s.ident+' · '+f.s.carrier+(f.s.operatedBy?' · Operated by '+f.s.operatedBy:'')+' · Flight time '+duration(f.s.seconds)),
     element('p',airportName(from)+' · '+localTime(from,f.start)),
     element('p',airportName(to)+' · '+localTime(to,arrive(f))));
+   if(ticket.classes?.[i])leg.append(element('p','Fare class '+ticket.classes[i]+' · '+(ticket.cabin==='business'?'Business':'Economy'),'ticket-note')); 
   body.append(leg);
  });
+  const fares=breakdownNode(ticket);if(fares)body.append(fares);
  if(ticket.separate)body.append(element('p','Separate tickets: these airlines have no agreement. Allow extra time and check in again at the connection.','ticket-note'));
  if(bookable){
   body.append(element('p','Passengers: '+ticket.pax+' · '+(ticket.cabin==='business'?'Business':'Economy')+(ticket.cabinNote?' (business cabin is only offered on flights over 5 h)':''),'ticket-note'));
