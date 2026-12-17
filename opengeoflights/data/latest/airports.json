@@ -285,6 +285,7 @@
    {
       "description": "Major international airport in the middle of the FSA",
       "destinations": [
+         "BNA",
          "WHN"
       ],
       "gates:count": 0,
@@ -2002,6 +2003,7 @@
          "LRV",
          "MAD",
          "MAF",
+         "MKX",
          "STN",
          "SUL",
          "WHN",
@@ -13156,6 +13158,45 @@
       "type": "global"
    },
    {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "way/27161031",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Mitras",
+      "is_in:country:wiki": "Mitras",
+      "lat": 40.2346039,
+      "lon": 56.9727346,
+      "name": "Prestina International Airport",
+      "ogf:id": "UL04f",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "PRI",
+      "runway": "04L/22L (3800m), 04R/22R (3800m)",
+      "runways": [
+         {
+            "length": "3800",
+            "runway:ref": "04L/22L",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "3800",
+            "runway:ref": "04R/22R",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Mitras",
+      "terminals": [
+         "Terminal 1",
+         "Terminal 2"
+      ],
+      "terminals:count": 2,
+      "type": "international"
+   },
+   {
       "description": "Main international airport of Navenna, accepting commercial flights from anywhere in the world",
       "destinations": [
          "ARR",
@@ -15466,7 +15507,7 @@
          "TSW",
          "WRN"
       ],
-      "gates:count": 0,
+      "gates:count": 45,
       "id": "way/38763628",
       "is_in:continent": "East Uletha",
       "is_in:country": "鵜河国",
@@ -15494,7 +15535,7 @@
          }
       ],
       "runways:count": 2,
-      "serves": "Kammuro, Ugawa",
+      "serves": "Kammuroshi Island, Ugawa",
       "terminals": [
          "第1旅客ターミナル"
       ],
