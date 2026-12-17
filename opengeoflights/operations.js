@@ -72,7 +72,7 @@ function estimateRotation(a,b,seed){
 }
 function pairRotation(a,b,saved,seed){
  const guess=estimateRotation(a,b,seed+a+'-'+b);
- const ok=saved&&fleet[saved[0]]&&[saved[1],saved[2]].every(s=>s>guess[1]*.5&&s<guess[1]*2);
+ const ok=saved&&fleet[saved[0]]&&[saved[1],saved[2]].every(s=>s>guess[1]*.8&&s<guess[1]*1.3);
  return ok?saved:guess;
 }
 
