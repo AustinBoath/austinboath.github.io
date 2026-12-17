@@ -1,5 +1,7 @@
 'use strict';
-const baseSchedule=timetable().filter(s=>s.period>0&&!/\dF\b|freighter/i.test(fleet[s.type].name));
+// Airline code of a flight: s.code when present, otherwise the 2-character prefix of the flight number.
+const flightCode=s=>s.code||String(s.ident||'').match(/^([A-Z0-9]{2})\d+$/)?.[1]||'';
+const baseSchedule=timetable().map(s=>s.code?s:{...s,code:flightCode(s)}).filter(s=>s.period>0&&!/\dF\b|freighter/i.test(fleet[s.type].name));
 // Codeshare: partner airlines also sell the operator's flights under their own code (same key, so delays and fares match).
 const carrierName=new Map(baseSchedule.map(s=>[s.code,s.carrier]));
 const codeshares=agreements.filter(x=>x.type==='codeshare').flatMap(x=>[[x.a,x.b],[x.b,x.a]])
@@ -7,9 +9,9 @@ const codeshares=agreements.filter(x=>x.type==='codeshare').flatMap(x=>[[x.a,x.b
   ?baseSchedule.filter(s=>s.code===operator).map(s=>({...s,code:marketer,carrier:carrierName.get(marketer),operatedBy:s.carrier,ident:marketer+s.number}))
   :[]);
 const ticketSchedule=[...baseSchedule,...codeshares];
-const allianceLabel=f=>alliances[allianceOf[f.s.code]]?.name||'';
+const allianceLabel=f=>alliances[allianceOf[flightCode(f.s)]]?.name||'';
 // Minimum connection time (ms): shorter inside an alliance or agreement, longer for separate tickets.
-const minConnection=(a,b)=>{const p=partnership(a.s.code,b.s.code);return (p==='same'||p==='alliance'?60:p?75:120)*60000;};
+const minConnection=(a,b)=>{const p=partnership(flightCode(a.s),flightCode(b.s));return (p==='same'||p==='alliance'?60:p?75:120)*60000;};
 const byAircraft=new Map(),places=new Map(),aliases=new Map();
 const served=new Set(ticketSchedule.flatMap(s=>s.ends));
 function addPlace(map,label,i){
@@ -101,7 +103,7 @@ function fareMultiplier(f,now){
 function legFare(f,cabin){
  const [a,b]=f.s.ends.map(i=>airports[i].p),distance=km(a,b);
  const factor=.91+(hash(f.id)%22)/100;
-  const economy=Math.round((42+distance*(distance>3000?.064:.105))*factor*fareMultiplier(f,Date.now())*classInfo(f,cabin).uplift);
+ const economy=Math.round((42+distance*(distance>3000?.064:.105))*factor*fareMultiplier(f,Date.now())*classInfo(f,cabin).uplift);
  return cabin==='business'&&f.s.seconds>businessMinSeconds?Math.round(economy*businessMultiplier(f.s.seconds)):economy;
 }
 const itineraryFare=(legs,cabin='economy')=>legs.reduce((price,f)=>price+legFare(f,cabin),0);
@@ -145,8 +147,6 @@ renderPax();
 
 // Cache operational flights so the 7-day fare calendar does not recompute the same flights.
 const flightCache=new Map();
-// Airline code of a flight: s.code when present, otherwise the 2-character prefix of the flight number.
-const flightCode=s=>s.code||String(s.ident||'').match(/^([A-Z0-9]{2})\d+$/)?.[1]||'';
 function cachedFlight(s,t){
  const key=s.key+'|'+t;
  let f=flightCache.get(key);
@@ -179,18 +179,18 @@ function legsTo(targets){
 
 function searchTickets(schedule,origins,destinations,date,now,options={}){
  const target=new Set(destinations),offsets=origins.map(i=>offsetAt(i)*60000);
-  const party=options.pax?options.pax.adults+options.pax.children:1;
-  const hops=legsTo(target);
+ const party=options.pax?options.pax.adults+options.pax.children:1;
+ const hops=legsTo(target);
  const from=Math.max(now,date-Math.max(...offsets)),until=date+DAY-Math.min(...offsets);
  const departures=new Map();
  for(const s of schedule){
-   if(options.allow&&!options.allow(s))continue;
+  if(options.allow&&!options.allow(s))continue;
   const airport=s.ends[0];
   if(!departures.has(airport))departures.set(airport,[]);
   const bucket=departures.get(airport);
   for(const t of occurrences(s,from-4*3600000,until+3*DAY)){
-      const f=cachedFlight(s,t);
-  if(f.start>=from&&f.start<until+3*DAY&&!classInfo(f,options.cabin,party).soldOut)bucket.push(f);
+   const f=cachedFlight(s,t);
+   if(f.start>=from&&f.start<until+3*DAY&&!classInfo(f,options.cabin,party).soldOut)bucket.push(f);
   }
  }
  for(const bucket of departures.values())bucket.sort((a,b)=>a.start-b.start);
@@ -199,7 +199,7 @@ function searchTickets(schedule,origins,destinations,date,now,options={}){
  const direct=first.filter(f=>target.has(f.s.ends[1])).map(f=>[f]);
  if(direct.length)return rankTickets(direct,options);
  const connected=[];
-  function extend(path,seen){
+ function extend(path,seen){
   if(connected.length>=500)return;
   const last=path.at(-1),airport=last.s.ends[1],land=arrive(last);
   if(target.has(airport)){connected.push(path);return;}
@@ -214,9 +214,9 @@ function searchTickets(schedule,origins,destinations,date,now,options={}){
    extend([...path,next],[...seen,next.s.ends[1]]);
   }
  }
-  for(const f of first){const r=hops.get(f.s.ends[1]);if(r!==undefined&&r<=2)extend([f],f.s.ends);}
+ for(const f of first){const r=hops.get(f.s.ends[1]);if(r!==undefined&&r<=2)extend([f],f.s.ends);}
  // Prefer itineraries where every connection is partnered; keep the others only if none exists.
- const linked=connected.filter(path=>path.every((f,i)=>!i||partnership(f.s.code,path[i-1].s.code)));
+ const linked=connected.filter(path=>path.every((f,i)=>!i||partnership(flightCode(f.s),flightCode(path[i-1].s))));
  return rankTickets(linked.length?linked:connected,options);
 }
 function rankTickets(paths,options={}){
@@ -228,7 +228,7 @@ function rankTickets(paths,options={}){
   const sum=k=>Math.round(parts.reduce((s,x)=>s+x[k],0)*factor);
   const fuel=sum('fuel'),airport=sum('airport'),security=sum('security');
   return {legs,cabin,cabinNote:wanted==='business'&&!long,pax:paxText(p),
-   separate:legs.some((f,i)=>i&&!partnership(f.s.code,legs[i-1].s.code)),
+   separate:legs.some((f,i)=>i&&!partnership(flightCode(f.s),flightCode(legs[i-1].s))),
    minutes:Math.round((arrive(legs.at(-1))-legs[0].start)/60000),
    fare,breakdown:{base:fare-fuel-airport-security,fuel,airport,security},
    classes:legs.map(f=>bookingClass(f,cabin)),left:legs.map(f=>classInfo(f,cabin).left),party:p.adults+p.children};
@@ -308,17 +308,17 @@ function ticketCard(ticket,bookable){
   leg.append(element('strong',f.s.ident+' · '+f.s.carrier+(f.s.operatedBy?' · Operated by '+f.s.operatedBy:'')+' · Flight time '+duration(f.s.seconds)),
     element('p',airportName(from)+' · '+localTime(from,f.start)),
     element('p',airportName(to)+' · '+localTime(to,arrive(f))));
-    if(ticket.classes?.[i])leg.append(element('p','Fare class '+ticket.classes[i]+' · '+(ticket.cabin==='business'?'Business':'Economy')+(ticket.left?.[i]&&ticket.left[i]<=5?' · '+ticket.left[i]+' seat'+(ticket.left[i]===1?'':'s')+' left at this fare':''),'ticket-note'));
+  if(ticket.classes?.[i])leg.append(element('p','Fare class '+ticket.classes[i]+' · '+(ticket.cabin==='business'?'Business':'Economy')+(ticket.left?.[i]&&ticket.left[i]<=5?' · '+ticket.left[i]+' seat'+(ticket.left[i]===1?'':'s')+' left at this fare':''),'ticket-note'));
   body.append(leg);
  });
-  if(bookable&&search?.round&&!outbound){
+ if(bookable&&search?.round&&!outbound){
   const r=stayLimits(ticket),parts=[];
   if(r.min)parts.push('return at least '+r.min+' day'+(r.min===1?'':'s')+' after arrival');
   if(r.max<Infinity)parts.push('return within '+r.max+' days of arrival');
   if(parts.length)body.append(element('p','Fare conditions: '+parts.join(', ')+'.','ticket-note'));
  }
-  if(ticket.pairing)body.append(element('p',ticket.pairing,'ticket-note'));
-  const fares=breakdownNode(ticket);if(fares)body.append(fares);
+ if(ticket.pairing)body.append(element('p',ticket.pairing,'ticket-note'));
+ const fares=breakdownNode(ticket);if(fares)body.append(fares);
  if(ticket.separate)body.append(element('p','Separate tickets: these airlines have no agreement. Allow extra time and check in again at the connection.','ticket-note'));
  if(bookable){
   body.append(element('p','Passengers: '+ticket.pax+' · '+(ticket.cabin==='business'?'Business':'Economy')+(ticket.cabinNote?' (business cabin is only offered on flights over 5 h)':''),'ticket-note'));
@@ -379,13 +379,13 @@ const returnEarliest=()=>{
  return Math.max(land+minLayover,land+stayLimits(outbound).min*DAY);
 };
 function minimumDate(){
-  const now=search.now,earliest=outbound?Math.max(now,returnEarliest()):now;
+ const now=search.now,earliest=outbound?Math.max(now,returnEarliest()):now;
  const airports=outbound?search.destinations:search.origins;
  return Math.min(...airports.map(i=>Date.parse(localDate(i,earliest)+'T00:00:00Z')));
 }
 function discountReturn(out,t){
- const outCodes=new Set(out.legs.map(f=>f.s.code));
- const same=t.legs.every(f=>outCodes.has(f.s.code));
+ const outCodes=new Set(out.legs.map(f=>flightCode(f.s)));
+ const same=t.legs.every(f=>outCodes.has(flightCode(f.s)));
  const rate=same?.10:.05,cut=v=>Math.round(v*(1-rate));
  const pairing=same?'Same-airline round trip: 10% off this flight':'Alliance round trip: 5% off this flight';
  const b=t.breakdown,fare=cut(t.fare);
@@ -396,123 +396,4 @@ function discountReturn(out,t){
 function quotes(day){
  const direction=outbound?'return':'outbound';
  const key=direction+':'+day;
- if(search.cache.has(key))return search.cache.get(key);
- let options=search.options;
- if(outbound){
-    const codes=[...new Set(outbound.legs.map(f=>flightCode(f.s)))];
-  options={...options,allow:s=>codes.every(c=>partnership(flightCode(s),c))};
- }
- let results=searchTickets(ticketSchedule,
-  outbound?search.destinations:search.origins,outbound?search.origins:search.destinations,day,
-    outbound?Math.max(search.now,returnEarliest()):search.now,options);
- if(outbound)results=results.map(t=>discountReturn(outbound,t));
-  if(outbound){
-  const latest=arrive(outbound.legs.at(-1))+stayLimits(outbound).max*DAY;
-  results=results.filter(t=>t.legs[0].start<=latest);
- }
- search.cache.set(key,results);
- return results;
-}
-function renderCalendar(){
- const selected=valueDay(outbound?'returnDate':'travelDate'),min=minimumDate();
- get('fareCalendar').hidden=false;
- get('calendarTitle').textContent=outbound?'Return fare calendar':'Departure fare calendar';
- get('priorWeek').disabled=calendarStart<=min;
- const days=Array.from({length:7},(_,i)=>{
-  const date=calendarStart+i*DAY,available=date>=min?quotes(date):[];
-  const best=available.reduce((fare,option)=>Math.min(fare,option.fare),Infinity);
-  const button=element('button','','fare-day');
-  button.type='button';button.disabled=!available.length;button.setAttribute('aria-pressed',date===selected);
-  button.append(element('strong',dateFormat.format(date)),available.length?priced('small','From ',best,''):element('small','No flights'));
-  button.onclick=()=>{
-   get(outbound?'returnDate':'travelDate').value=isoDay(date);
-   if(!outbound&&valueDay('returnDate')<date)get('returnDate').value=isoDay(date+DAY);
-   showDirection();
-  };
-  return button;
- });
- get('fareDays').replaceChildren(...days);
-}
-function showDirection(){
- const date=valueDay(outbound?'returnDate':'travelDate');
- displayedTickets=quotes(date);renderResults();renderCalendar();
- get('ticketStatus').textContent=displayedTickets.length?
-  (outbound?'Choose your return flight.':search.round?'Choose your outbound flight.':'Choose a flight to book.'):'No flights match this date and filters. Try another day in the fare calendar or change the time of day.';
-}
-function roundReceipt(ticket){
- const container=element('div','','round-receipt');
- container.append(priced('h3','Round trip · ',ticket.fare,' total'));
- for(const [label,part] of [['Outbound',ticket],['Return',ticket.returnTrip]]){
-  container.append(element('strong',label),ticketCard({...part,fare:part.directionFare??part.fare,reference:ticket.reference},false));
- }
- return container;
-}
-function selectDirection(ticket){
- if(!outbound){
-  outbound=ticket;
-  const selection=get('tripSelection'),change=element('button','Change outbound');
-  change.type='button';change.onclick=()=>{outbound=null;selection.hidden=true;selection.replaceChildren();calendarStart=valueDay('travelDate');showDirection();};
-  const first=ticket.legs[0],last=ticket.legs.at(-1);
-  selection.replaceChildren(priced('strong','Outbound selected · '+airportName(first.s.ends[0])+' → '+airportName(last.s.ends[1])+' · ',ticket.fare,''),change);
-  selection.hidden=false;
-  for(const key of search.cache.keys())if(key.startsWith('return:'))search.cache.delete(key);
-  calendarStart=Math.max(valueDay('returnDate'),minimumDate());
-  get('returnDate').value=isoDay(calendarStart);
-  showDirection();
-  return;
- }
- displayedTickets=[];renderResults();
- get('fareCalendar').hidden=true;
- const combined={...outbound,directionFare:outbound.fare,returnTrip:ticket,fare:outbound.fare+ticket.fare};
- const review=roundReceipt(combined),buy=element('button','Buy fictional round trip','primary'),change=element('button','Change return');
- buy.type=change.type='button';buy.onclick=()=>purchase(combined,buy);change.onclick=showDirection;
- review.append(buy,change);get('itineraries').replaceChildren(review);get('ticketStatus').textContent='Review your outbound and return before booking.';
-}
-get('ticketSort').onchange=renderResults;
-get('priorWeek').onclick=()=>{calendarStart=Math.max(minimumDate(),calendarStart-7*DAY);renderCalendar();};
-get('nextWeek').onclick=()=>{calendarStart+=7*DAY;renderCalendar();};
-get('swap').onclick=()=>{
- const from=get('from'),to=get('to');
- [from.value,to.value]=[to.value,from.value];
-};
-(()=>{
- const input=document.getElementById('tripType'),box=document.querySelector('.trip-toggle');
- if(!input||!box)return;
- const apply=value=>{
-  input.value=value;
-  box.querySelectorAll('button[data-trip]').forEach(b=>{
-   const on=b.dataset.trip===value;
-   b.classList.toggle('active',on);
-   b.setAttribute('aria-pressed',String(on));
-  });
-  const one=value==='one',ret=document.getElementById('returnField'),retDate=document.getElementById('returnDate');
-  if(ret){ret.hidden=one;ret.style.display=one?'none':'';}
-  if(retDate)retDate.required=!one;
- };
- box.addEventListener('click',e=>{
-  const b=e.target.closest('button[data-trip]');
-  if(!b)return;
-  e.preventDefault();
-  apply(b.dataset.trip);
- });
- apply(input.value||'round');
-})();
-get('ticketSearch').onsubmit=e=>{
- e.preventDefault();
-  flightCache.clear();
- const origins=resolvePlace(get('from').value),destinations=resolvePlace(get('to').value).filter(i=>!origins.includes(i));
- const date=valueDay('travelDate'),now=Date.now(),round=get('tripType').value==='round';
- get('fareCalendar').hidden=true;get('tripSelection').hidden=true;outbound=null;
- displayedTickets=[];renderResults();
- if(!origins.length||!destinations.length){get('ticketStatus').textContent='Choose two different listed cities or airports.';return;}
- if(round&&valueDay('returnDate')<date){get('ticketStatus').textContent='The return date must be on or after departure.';return;}
- search={origins,destinations,now,round,cache:new Map(),options:{slot:get('timeSlot').value,cabin:get('cabinClass').value,pax:{...pax}}};
- calendarStart=Math.max(date,minimumDate());showDirection();
-};
-get('clearTickets').onclick=()=>{
- const count=localJSON(walletKey,[]).length;
- if(!count||!confirm('Delete all '+count+' saved ticket'+(count===1?'':'s')+'? This cannot be undone.'))return;
- try{localStorage.removeItem(walletKey);}catch{}
- renderWallet();
-};
-renderWallet();
+ if(search.cache.has(key))return
