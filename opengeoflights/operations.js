@@ -88,7 +88,13 @@ const corridors=[
 ];
 // Ground alternatives by airport code: 'hsr' (high-speed rail, fewer flights), 'road', 'island' (more flights, at least 2).
 const groundAccess={
- // 'XXX':'hsr',
+  // 'XXX':'hsr',
+  'WRN'='hsr',
+  'SNP'='hsr'
+  'MRY'='hsr'
+  'RIV'='hsr'
+  'SAG'='island'
+  'AJL'='island'
 };
 const accessFactors={hsr:.5,road:.8,island:1.4};
 const accessOf=i=>groundAccess[codeAt(i)]||'';
