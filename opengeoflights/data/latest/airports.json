@@ -18710,41 +18710,6 @@
       "type": "global"
    },
    {
-      "description": "Airport shared by Izaland and Wendmark Ðenkuku",
-      "destinations": [
-         "EUF",
-         "WRN"
-      ],
-      "gates:count": 0,
-      "id": "way/46057854",
-      "is_in:continent": "East Uletha",
-      "is_in:country": "Wendmark-Ðenkuku ળૃૅપ્ઇદ્ડા崢國",
-      "is_in:country:wiki": "Wendmark-Dzenkuku",
-      "lat": 40.6548513,
-      "lon": 127.583638,
-      "name": "Ðenkuku-Ūtera International Airport",
-      "ogf:id": "UL28h",
-      "ogf:logo": "",
-      "ogf:permission": "ask",
-      "ref": "DKU",
-      "runway": "16/33 (2180m)",
-      "runways": [
-         {
-            "length": "2180",
-            "runway:ref": "16/33",
-            "surface": "concrete",
-            "width": 45
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Ðenkuku-Ūtera Special Administrative Zone",
-      "terminals": [
-         "Main Terminal"
-      ],
-      "terminals:count": 1,
-      "type": "international"
-   },
-   {
       "description": "",
       "destinations": [
          "EUF"
@@ -18777,6 +18742,41 @@
       ],
       "terminals:count": 1,
       "type": "regional"
+   },
+   {
+      "description": "Airport shared by Izaland and Wendmark Ðenkuku",
+      "destinations": [
+         "EUF",
+         "WRN"
+      ],
+      "gates:count": 0,
+      "id": "relation/606112",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "Wendmark-Ðenkuku ળૃૅપ્ઇદ્ડા崢國",
+      "is_in:country:wiki": "Wendmark-Dzenkuku",
+      "lat": 40.6555127,
+      "lon": 127.5843588,
+      "name": "Ðenkuku-Ūtera International Airport",
+      "ogf:id": "UL28h",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "DKU",
+      "runway": "16/33 (2180m)",
+      "runways": [
+         {
+            "length": "2180",
+            "runway:ref": "16/33",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Ðenkuku-Ūtera Special Administrative Zone",
+      "terminals": [
+         "Main Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
    },
    {
       "description": "Houses Wantanabe manufacturing and maintenance facilities.Terminal 1 reserved for Wantanabe only.",

@@ -1,6 +1,6 @@
 [
    {
-      "color": "#E5E538",
+      "color": "#0FEFEF",
       "description": "",
       "id": "way/14979231",
       "is_in:city": "Stanton",
@@ -32,7 +32,7 @@
       "ref": "AX"
    },
    {
-      "color": "#01F8F8",
+      "color": "#0C0CF7",
       "description": "",
       "id": "way/38766034",
       "is_in:city": "Lake City",
@@ -64,7 +64,7 @@
       "ref": "FS"
    },
    {
-      "color": "#25EDED",
+      "color": "#F0F014",
       "description": "",
       "id": "way/38777216",
       "is_in:city": "Peterson Ridge",
@@ -96,7 +96,7 @@
       "ref": "AY"
    },
    {
-      "color": "#F3F306",
+      "color": "#29F3F3",
       "description": "",
       "id": "way/31912348",
       "is_in:city": "Tarjón",
@@ -112,7 +112,7 @@
       "ref": "LZ"
    },
    {
-      "color": "#32DCDC",
+      "color": "#E82AE8",
       "description": "AirXYZ is one of the primary global companies specialising in airships, V/STOL aircraft, rotocraft a",
       "id": "relation/605248",
       "is_in:city": "Samshadar",
@@ -160,7 +160,7 @@
       "ref": "AK"
    },
    {
-      "color": "#26FBFB",
+      "color": "#E20D0D",
       "description": "Cheap airlines. Operates mainly in Uletha & Antarephia",
       "id": "relation/482498",
       "is_in:city": "Bako-Huz",
@@ -224,7 +224,7 @@
       "ref": "RK"
    },
    {
-      "color": "#FCFC0C",
+      "color": "#DE1B1B",
       "description": "Flag-carrier airline for Mauretia",
       "id": "node/404131249",
       "is_in:city": "Qambiurra",
@@ -240,7 +240,7 @@
       "ref": "TM"
    },
    {
-      "color": "#22D6D6",
+      "color": "#E43EE4",
       "description": "Flag carrier of Free Reedemia",
       "id": "way/30960415",
       "is_in:city": "Quentinsburgh",
@@ -256,7 +256,7 @@
       "ref": "FR"
    },
    {
-      "color": "#E4E40A",
+      "color": "#DF3EDF",
       "description": "Budget airline, domestic and limited regional flights",
       "id": "way/38755249",
       "is_in:city": "Jhuandan",
@@ -272,7 +272,7 @@
       "ref": "AF"
    },
    {
-      "color": "#18CDCD",
+      "color": "#E02828",
       "description": "Flag carrier of Paroy",
       "id": "way/42704122",
       "is_in:city": "Coleraine",
@@ -288,7 +288,7 @@
       "ref": "PA"
    },
    {
-      "color": "#F9F905",
+      "color": "#4646E5",
       "description": "",
       "id": "way/38763764",
       "is_in:city": "Barzona",
@@ -304,7 +304,7 @@
       "ref": "LT"
    },
    {
-      "color": "#E53C3C",
+      "color": "#23C7C7",
       "description": "",
       "id": "way/38769868",
       "is_in:city": "Barzona",
@@ -320,7 +320,7 @@
       "ref": "VO"
    },
    {
-      "color": "#E14BE1",
+      "color": "#23E5E5",
       "description": "",
       "id": "way/38811555",
       "is_in:city": "Bassam",
@@ -336,7 +336,7 @@
       "ref": "NH"
    },
    {
-      "color": "#FB0DFB",
+      "color": "#3030DD",
       "description": "",
       "id": "node/413024759",
       "is_in:city": "Saint Margaret",
@@ -368,7 +368,7 @@
       "ref": "AS"
    },
    {
-      "color": "#25E4E4",
+      "color": "#0A0AE4",
       "description": "Flag carrier of Artenia (Akodjoman)",
       "id": "way/38902211",
       "is_in:city": "Arténie-Ville",
@@ -416,7 +416,7 @@
       "ref": "RQ"
    },
    {
-      "color": "#1FDFDF",
+      "color": "#C822C8",
       "description": "",
       "id": "way/45995750",
       "is_in:city": "Dursagoun",
@@ -432,7 +432,7 @@
       "ref": "WT"
    },
    {
-      "color": "#4343E4",
+      "color": "#DC13DC",
       "description": "Flag carrier of Vodeo",
       "id": "way/39256259",
       "is_in:city": "Saviso",
@@ -448,7 +448,7 @@
       "ref": "DV"
    },
    {
-      "color": "#1717D7",
+      "color": "#FAFA19",
       "description": "",
       "id": "way/24020161",
       "is_in:city": "Port Ristley",
@@ -464,7 +464,7 @@
       "ref": "GI"
    },
    {
-      "color": "#E443E4",
+      "color": "#07E3E3",
       "description": "",
       "id": "way/38797819",
       "is_in:city": "Arbac",
@@ -480,7 +480,7 @@
       "ref": "ML"
    },
    {
-      "color": "#25F825",
+      "color": "#FD2E2E",
       "description": "Budget airline, regional flights",
       "id": "way/38797820",
       "is_in:city": "Arbac",
@@ -496,7 +496,7 @@
       "ref": "SC"
    },
    {
-      "color": "#0DF60D",
+      "color": "#D02424",
       "description": "",
       "id": "node/403884647",
       "is_in:city": "Giliarca",
@@ -512,7 +512,7 @@
       "ref": "GA"
    },
    {
-      "color": "#EEEE38",
+      "color": "#48E448",
       "description": "",
       "id": "way/31387099",
       "is_in:city": "Osianopoli",
@@ -528,7 +528,7 @@
       "ref": "PV"
    },
    {
-      "color": "#F13636",
+      "color": "#12D312",
       "description": "",
       "id": "way/38760536",
       "is_in:city": "Oponseh",
@@ -544,7 +544,7 @@
       "ref": "MK"
    },
    {
-      "color": "#0B0BE9",
+      "color": "#F9F91A",
       "description": "",
       "id": "node/403454944",
       "is_in:city": "unknown",
@@ -608,7 +608,7 @@
       "ref": "AG"
    },
    {
-      "color": "#FC25FC",
+      "color": "#E54646",
       "description": "",
       "id": "node/414668470",
       "is_in:city": "高阳",
@@ -656,7 +656,7 @@
       "ref": "FH"
    },
    {
-      "color": "#0A0AF4",
+      "color": "#DA0BDA",
       "description": "",
       "id": "way/39696050",
       "is_in:city": "Ribochanja",
@@ -672,7 +672,7 @@
       "ref": "EQ"
    },
    {
-      "color": "#DEDE44",
+      "color": "#CBCB1A",
       "description": "",
       "id": "way/38763614",
       "is_in:city": "Paget",
@@ -688,7 +688,7 @@
       "ref": "IA"
    },
    {
-      "color": "#21D3D3",
+      "color": "#E21C1C",
       "description": "",
       "id": "way/46029870",
       "is_in:city": "Megucar",
@@ -720,7 +720,7 @@
       "ref": "FM"
    },
    {
-      "color": "#F91515",
+      "color": "#F806F8",
       "description": "Main airline of Atresia",
       "id": "node/457718693",
       "is_in:city": "Oudburg",
@@ -736,7 +736,7 @@
       "ref": "AT"
    },
    {
-      "color": "#DD3ADD",
+      "color": "#18E0E0",
       "description": "Continental scale airline",
       "id": "node/457718698",
       "is_in:city": "Oudburg",
@@ -752,7 +752,7 @@
       "ref": "SB"
    },
    {
-      "color": "#FD1FFD",
+      "color": "#22DCDC",
       "description": "Continental scale airline",
       "id": "node/457718699",
       "is_in:city": "Oudburg",
@@ -800,7 +800,7 @@
       "ref": "ND"
    },
    {
-      "color": "#F8F825",
+      "color": "#19E5E5",
       "description": "",
       "id": "node/403409498",
       "is_in:city": "Radogost",
@@ -848,7 +848,7 @@
       "ref": "GO"
    },
    {
-      "color": "#03F6F6",
+      "color": "#37EB37",
       "description": "",
       "id": "way/319801",
       "is_in:city": "Khaiwoon",
@@ -912,7 +912,7 @@
       "ref": "UR"
    },
    {
-      "color": "#E54646",
+      "color": "#FB2CFB",
       "description": "",
       "id": "node/338050035",
       "is_in:city": "Šarengrad",
@@ -944,7 +944,7 @@
       "ref": "LI"
    },
    {
-      "color": "#0404E0",
+      "color": "#3A3AE7",
       "description": "",
       "id": "node/403397524",
       "is_in:city": "Kichiwa",
@@ -960,7 +960,7 @@
       "ref": "UG"
    },
    {
-      "color": "#3FED3F",
+      "color": "#49E3E3",
       "description": "National carrier of Kojo",
       "id": "way/29712450",
       "is_in:city": "Pyingshum Mijizággai A'éropō - Dōdaeki Uénki",
@@ -1008,7 +1008,7 @@
       "ref": "SM"
    },
    {
-      "color": "#2E2EDA",
+      "color": "#1414FA",
       "description": "",
       "id": "node/405785300",
       "is_in:city": "Seirun",
@@ -1040,7 +1040,7 @@
       "ref": "UE"
    },
    {
-      "color": "#EEEE06",
+      "color": "#EB19EB",
       "description": "",
       "id": "way/18920868",
       "is_in:city": "Riimibaiken",
@@ -1088,7 +1088,7 @@
       "ref": "NS"
    },
    {
-      "color": "#35E3E3",
+      "color": "#1AD5D5",
       "description": "",
       "id": "way/23021636",
       "is_in:city": "Nevensad",
@@ -1104,7 +1104,7 @@
       "ref": "SN"
    },
    {
-      "color": "#EDED39",
+      "color": "#DE0606",
       "description": "",
       "id": "node/457351465",
       "is_in:city": "Eulerhafen",
@@ -1120,7 +1120,7 @@
       "ref": "WD"
    },
    {
-      "color": "#34F3F3",
+      "color": "#DD08DD",
       "description": "National carrier of Kanglapo",
       "id": "way/38862674",
       "is_in:city": "Nandacheongfu",
@@ -1136,7 +1136,7 @@
       "ref": "KT"
    },
    {
-      "color": "#E9E943",
+      "color": "#1ADF1A",
       "description": "",
       "id": "way/37206659",
       "is_in:city": "Nautekouv",
@@ -1152,7 +1152,7 @@
       "ref": "EI"
    },
    {
-      "color": "#31EBEB",
+      "color": "#EB22EB",
       "description": "",
       "id": "way/38764244",
       "is_in:city": "Nautekouv",
@@ -1168,7 +1168,7 @@
       "ref": "AW"
    },
    {
-      "color": "#19E5E5",
+      "color": "#14FAFA",
       "description": "",
       "id": "way/38764245",
       "is_in:city": "Nautekouv",
@@ -1232,7 +1232,7 @@
       "ref": "UA"
    },
    {
-      "color": "#1E1EE6",
+      "color": "#EF2EEF",
       "description": "",
       "id": "way/46057620",
       "is_in:city": "Yaladam",
