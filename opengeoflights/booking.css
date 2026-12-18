@@ -176,4 +176,7 @@ main.booking.booking-layout{width:min(1400px,100%);display:grid;grid-template-co
 .sum-line{font-size:.85rem;color:#4a6468;margin-top:.15rem}
 .sum-total{display:flex;justify-content:space-between;margin-top:.7rem;padding-top:.6rem;border-top:2px solid #dce7e3;font-size:1.05rem}
 .sum-booked{background:#dcfce7;color:#166534;border-radius:8px;padding:.45rem .6rem;margin-bottom:.6rem;font-weight:600}
+.alliance-icons{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-top:.3rem}
+.alliance-logo{height:18px;max-width:64px;object-fit:contain}
+.alliance-ph{padding:0 .4rem;border:1px dashed #999;border-radius:4px;font-size:.7rem;color:#666}
 @media(max-width:1000px){main.booking.booking-layout{grid-template-columns:1fr}.trip-summary{position:static}}
