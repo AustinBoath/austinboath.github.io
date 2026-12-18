@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buy flights · OpenGeoFlights</title><link rel="stylesheet" href="ops.css?v=booking28"><link rel="stylesheet" href="booking.css?v=hotels39"></head><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buy flights · OpenGeoFlights</title><link rel="stylesheet" href="ops.css?v=booking28"><link rel="stylesheet" href="booking.css?v=hotels39"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head>
 <body><header><a class="brand" href="./">✈ OpenGeoFlights <small class="brand-version">1.0</small></a><time id="utcClock"></time><nav><a href="./">Live viewer</a></nav></header>
-<main class="booking">
+<main class="booking booking-layout">
+<div class="booking-main">
 <div class="booking-intro"><h1>Find flights</h1></div>
 <p class="muted">Fictional tickets in Federal States Dollars and other OGF fictional currencies. 1 FSD has roughly the purchasing value of 1 USD.</p>
 <label class="currency-picker">Currency <select id="currency"></select></label>
@@ -41,6 +42,8 @@
 </section>
 <section id="hotelWallet" hidden><h2>Your hotel stays</h2><button type="button" id="clearHotels">Delete all hotel stays</button><div id="savedHotels"></div></section>
 <section id="ticketWallet" hidden><h2>Your tickets</h2><button type="button" id="clearTickets">Delete all tickets</button><div id="savedTickets"></div></section>
+</div>
+<aside id="tripSummary" class="trip-summary" aria-label="Booking summary"><h2>Your trip</h2><div id="summaryBody"></div></aside>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="geo.js"></script><script src="airports.js?v=202612180637"></script><script src="airport-codes.js"></script><script src="aviation-index.js?v=202612180637"></script><script src="weather.js?v=flow30"></script><script src="flight-engine.js?v=wind25"></script><script src="winds.js?v=flow30"></script><script src="simulation.js?v=wind17"></script><script src="rotation-times.js?v=fleet3"></script><script src="airport-offsets.js"></script><script src="operations.js?v=wiki36"></script><script src="airport-time.js"></script><script src="ground.js?v=delays27"></script><script src="disruptions.js?v=flow30"></script><script src="fares.js?v=1"></script><script src="alliances.js"></script><script src="official-routes.js"></script><script>startWithOfficialRoutes("booking.js?v=hotels45","hotels.js?v=1");</script>
