@@ -9,7 +9,7 @@ const alliances={
 // Bilateral agreements outside the alliances. type: 'codeshare' or 'interline'.
 const agreements=[
   // {a:'KH',b:'IZ',type:'codeshare'}
-  {a:'NS',b:'UE',type:'codeshare'},
+  {operator:'NS',marketer:'UE',type:'codeshare'},
   {a:'KH',b:'IZ',type:'codeshare'},
   {a:'PV',b:'CS',type:'interline'}
 ];
@@ -22,5 +22,5 @@ function partnership(a,b){
   if(!a||!b)return null;
   if(a===b)return 'same';
   if(allianceOf[a]&&allianceOf[a]===allianceOf[b])return 'alliance';
-  return agreements.find(x=>(x.a===a&&x.b===b)||(x.a===b&&x.b===a))?.type||null;
+  return agreements.find(x=>{const p=x.operator||x.a,q=x.marketer||x.b;return (p===a&&q===b)||(p===b&&q===a);})?.type||null;
 }
