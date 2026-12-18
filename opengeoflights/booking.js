@@ -350,7 +350,23 @@ get('travelDate').value=localDate(801,Date.now());
 function element(tag,value,cls){
  const node=document.createElement(tag);node.textContent=value;if(cls)node.className=cls;return node;
 }
-function ticketCard(ticket,bookable){
+const badgeIcons={
+ direct:'<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ cheapest:'<svg viewBox="0 0 16 16"><path d="M2 2h6l6 6-6 6-6-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="5.5" cy="5.5" r="1.2" fill="currentColor"/></svg>',
+ fastest:'<svg viewBox="0 0 16 16"><path d="M9.5 1L3 9h4.2L6 15l7-8.5H8.8z" fill="currentColor"/></svg>'
+};
+function badgeRow(badges){
+ const row=element('span','','result-badges');
+ badges.forEach(([text,kind])=>{
+  const badge=element('span','','badge badge-'+kind),icon=element('span','','badge-icon');
+  icon.innerHTML=badgeIcons[kind]||'';
+  icon.setAttribute('aria-hidden','true');
+  badge.append(icon,document.createTextNode(text));
+  row.append(badge);
+ });
+ return row;
+}
+function ticketCard(ticket,bookable,badges=[]){
  const {legs,minutes,fare}=ticket,first=legs[0],last=legs.at(-1),a=first.s.ends[0],b=last.s.ends[1];
  const card=element('article','','sheet ticket-card'),top=element('div','','ticket-head');
  top.append(element('h2',airportName(a)+' → '+airportName(b)),priced('strong','',fare,'','ticket-fare'));card.append(top);
@@ -360,7 +376,7 @@ function ticketCard(ticket,bookable){
   card.replaceChildren();
   const details=document.createElement('details'),summary=element('summary','','result-row');
   const operator=element('span','','result-operator');
-    operator.append(element('strong',first.s.carrier),element('small',legs.map(f=>f.s.ident).join(' · ')+(allianceLabel(first)?' · '+allianceLabel(first):'')+(legs.some(f=>isLowCost(f.s))?' · Low-cost':'')));
+      operator.append(element('strong',first.s.carrier),element('small',legs.map(f=>f.s.ident).join(' · ')+(allianceLabel(first)?' · '+allianceLabel(first):'')+(legs.some(f=>isLowCost(f.s))?' · Low-cost':'')),badgeRow(badges));
   const time=element('span','','result-time');
   const depart=airportTime(a,first.start),land=airportTime(b,arrive(last));
   const dayOffset=Math.floor(land/DAY)-Math.floor(depart/DAY);
@@ -504,8 +520,14 @@ function renderResults(){
  if(sort==='earliest')options.sort((a,b)=>a.legs[0].start-b.legs[0].start||a.minutes-b.minutes);
  get('resultsBar').hidden=!options.length;
  get('resultsTitle').textContent=(outbound?'Returning flights':'Departing flights')+(options.length?' ('+options.length+')':'');
+  const cheapestFare=Math.min(...options.map(t=>t.fare)),fastestMinutes=Math.min(...options.map(t=>t.minutes));
+ const badgesOf=t=>[
+  ...(t.legs.length===1?[['Direct','direct']]:[]),
+  ...(t.fare===cheapestFare?[['Cheapest','cheapest']]:[]),
+  ...(t.minutes===fastestMinutes?[['Fastest','fastest']]:[])
+ ];
  const list=(showAll?options:options.filter(t=>!t.extra)).slice(0,showAll?60:12);
- const cards=list.map(ticket=>ticketCard(ticket,true));
+ const cards=list.map(ticket=>ticketCard(ticket,true,badgesOf(ticket)));
  const more=Math.min(options.length,60)-list.length;
  if(!showAll&&more>0){
   const button=element('button','Show more flights ('+more+')','show-more');
