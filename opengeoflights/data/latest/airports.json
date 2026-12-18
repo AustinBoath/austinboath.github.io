@@ -6430,13 +6430,16 @@
    {
       "description": "",
       "destinations": [
+         "ANL",
          "CHA",
          "COS",
          "CPN",
+         "CRA",
          "DTU",
          "FTN",
          "GDM",
          "GIL",
+         "LVP",
          "MGC",
          "MON",
          "OCL",
@@ -6873,10 +6876,12 @@
       "destinations": [
          "AAL",
          "ACL",
+         "ANL",
          "CHA",
          "CLR",
          "COS",
          "CPN",
+         "CRA",
          "DTU",
          "ESD",
          "EVA",
@@ -15101,7 +15106,9 @@
    {
       "description": "",
       "destinations": [
-         "LVP"
+         "LVP",
+         "TEM",
+         "ZAR"
       ],
       "gates:count": 0,
       "id": "relation/606082",
@@ -15144,7 +15151,9 @@
          "OSI",
          "PBM",
          "PRI",
-         "SUL"
+         "SUL",
+         "TEM",
+         "ZAR"
       ],
       "gates:count": 0,
       "id": "relation/606084",
@@ -15233,7 +15242,8 @@
          "PBM",
          "PRI",
          "SUL",
-         "TPG"
+         "TPG",
+         "ZAR"
       ],
       "gates:count": 0,
       "id": "relation/606010",
