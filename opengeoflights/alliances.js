@@ -1,9 +1,9 @@
 // Airline alliances. Members are the airline codes used in publishedPairs.
 const alliances={
-  GEO:{name:'Geolliance',members:['AF','CS','EG','SG','LD','MT','FM','SM','SN']},
-  WST:{name:'WorldStar',members:['A2','AL','CT','LZ','DD','EL','EI','ES','FH','FS','HU','IA','IC','IZ','LT','NL','NT','OT','OZ','PA','PU','SP','LY','UA']},
-  OSK:{name:'OneSky',members:['A5','AW','CN','DA','DH','DL','FA','FR','GI','KO','LN','PV','TR','UE','UR','VO','YR']},
-  FCN:{name:'Four Corners',members:['NH','RH','SA','YA']}
+  GEO:{name:'Geolliance',logo:'',members:['AF','CS','EG','SG','LD','MT','FM','SM','SN']},
+  WST:{name:'WorldStar',logo:'data/images/alliances/wrorldstar.png',members:['A2','AL','CT','LZ','DD','EL','EI','ES','FH','FS','HU','IA','IC','IZ','LT','NL','NT','OT','OZ','PA','PU','SP','LY','UA']},
+  OSK:{name:'OneSky',logo:'data/images/alliances/onesky.png',members:['A5','AW','CN','DA','DH','DL','FA','FR','GI','KO','LN','PV','TR','UE','UR','VO','YR']},
+  FCN:{name:'Four Corners',logo:'data/images/alliances/fourcorners.png',members:['NH','RH','SA','YA']}
 };
 
 // Bilateral agreements outside the alliances. type: 'codeshare' or 'interline'.
