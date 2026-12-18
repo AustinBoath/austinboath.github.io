@@ -220,6 +220,25 @@ for(const s of ticketSchedule){
  if(!reverseLinks.has(to))reverseLinks.set(to,new Set());
  reverseLinks.get(to).add(from);
 }
+// Airport size = number of distinct destinations served; the safe layover depends on it.
+const routeCount=new Map();
+for(const s of ticketSchedule){
+ const [a,b]=s.ends;
+ for(const [x,y] of [[a,b],[b,a]]){
+  if(!routeCount.has(x))routeCount.set(x,new Set());
+  routeCount.get(x).add(y);
+ }
+}
+const airportRoutes=i=>routeCount.get(i)?.size||0;
+// [min routes, size, recommended layover in minutes]; 45 extra minutes on separate tickets.
+const sizeTiers=[[40,'large',105],[15,'medium',85],[0,'small',70]];
+function connectionInfo(prev,next){
+ const routes=airportRoutes(next.s.ends[0]),[,size,base]=sizeTiers.find(([min])=>routes>=min);
+ const separate=!partnership(flightCode(next.s),flightCode(prev.s)),need=base+(separate?45:0);
+ const gap=Math.round((next.start-arrive(prev))/60000);
+ return {gap,need,size,routes,short:gap<need};
+}
+const hasShortConnection=t=>t.legs.some((f,i)=>i&&connectionInfo(t.legs[i-1],f).short);
 // Minimum number of legs from each airport to the targets (0, 1 or 2).
 function legsTo(targets){
  const hops=new Map([...targets].map(i=>[i,0]));
@@ -353,7 +372,8 @@ function element(tag,value,cls){
 const badgeIcons={
  direct:'<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  cheapest:'<svg viewBox="0 0 16 16"><path d="M2 2h6l6 6-6 6-6-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="5.5" cy="5.5" r="1.2" fill="currentColor"/></svg>',
- fastest:'<svg viewBox="0 0 16 16"><path d="M9.5 1L3 9h4.2L6 15l7-8.5H8.8z" fill="currentColor"/></svg>'
+ fastest:'<svg viewBox="0 0 16 16"><path d="M9.5 1L3 9h4.2L6 15l7-8.5H8.8z" fill="currentColor"/></svg>',
+ warn:'<svg viewBox="0 0 16 16"><path d="M8 1.5L15 14H1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 6v4M8 12v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
 };
 function badgeRow(badges){
  const row=element('span','','result-badges');
@@ -391,7 +411,7 @@ function ticketCard(ticket,bookable,badges=[]){
  }else card.append(element('p',stops+' · '+duration(minutes*60)+' total'+(ticket.cabin==='business'?' · Business class':'')+(ticket.pax?' · '+ticket.pax:'')));
  legs.forEach((f,i)=>{
   const [from,to]=f.s.ends;
-  if(i)body.append(element('p','Layover in '+airportName(from)+' · '+duration((f.start-arrive(legs[i-1]))/1000),'ticket-layover'));
+  if(i){    const c=connectionInfo(legs[i-1],f);    body.append(element('p','Layover in '+airportName(from)+' · '+duration((f.start-arrive(legs[i-1]))/1000)+(c.short?' · ⚠ Short connection':''),'ticket-layover'+(c.short?' short':'')));    if(c.short)body.append(element('p','Only '+c.gap+' min to change planes at a '+c.size+' airport ('+c.routes+' routes); at least '+c.need+' min recommended.','ticket-note'));   }
   const leg=element('div','','ticket-leg');
   leg.append(element('strong',f.s.ident+' · '+f.s.carrier+(f.s.operatedBy?' · Operated by '+f.s.operatedBy:'')+' · Flight time '+duration(f.s.seconds)),
     element('p',airportName(from)+' · '+localTime(from,f.start)),
@@ -570,6 +590,7 @@ function renderResults(){
   ...(t.legs.length===1?[['Direct','direct']]:[]),
   ...(t.fare===cheapestFare?[['Cheapest','cheapest']]:[]),
   ...(t.minutes===fastestMinutes?[['Fastest','fastest']]:[])
+  ...(hasShortConnection(t)?[['Short connection','warn']]:[]),
  ];
  const list=(showAll?options:options.filter(t=>!t.extra)).slice(0,showAll?60:12);
  const cards=list.map(ticket=>ticketCard(ticket,true,badgesOf(ticket)));
