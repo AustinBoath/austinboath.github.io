@@ -29,7 +29,7 @@ for(const s of ticketSchedule){
  if(!byAircraft.has(key))byAircraft.set(key,[]);
  byAircraft.get(key).push(s);
 }
-const iataPattern=/^[A-Za-z0-9]{3}$/,placeEntries=[],cityNames=new Set();
+const iataPattern=/^[A-Za-z0-9]{3}$/,placeEntries=[],cityNames=new Set(),cityCountry=new Map();
 for(const i of served){
  const airport=airports[i];
  if(!airport)continue;
@@ -39,17 +39,21 @@ for(const i of served){
  const short=plain.replace(/\s+(?:International\s+)?(?:Airport|Aerodrome).*$/i,'');
  const city=cities[0]||short;
  const hasCode=iataPattern.test(code);
+  const country=typeof airportPlaces!=='undefined'?String(airportPlaces[i]?.[1]||'').split(',').pop().trim():'';
  placeEntries.push({
   code:hasCode?code:'',
   label:hasCode?code+' · '+plain+(city&&!plain.includes(city)?', '+city:''):plain,
+  title:plain,
+  country,
   name:plain.toLowerCase(),
   city:city.toLowerCase()
  });
  cityNames.add(city);
+ if(!cityCountry.has(city))cityCountry.set(city,country);
  addPlace(places,full,i);addPlace(places,code,i);addPlace(places,airport.n,i);
  for(const label of [short,...cities,short.split(' ')[0]])addPlace(aliases,label,i);
 }
-for(const city of cityNames)placeEntries.push({code:'',label:city,name:city.toLowerCase(),city:'',cityOnly:true});
+for(const city of cityNames)placeEntries.push({code:'',label:city,title:city,country:cityCountry.get(city)||'',name:city.toLowerCase(),city:'',cityOnly:true});
 placeEntries.sort((x,y)=>(x.code?0:1)-(y.code?0:1)||(x.code||x.label).localeCompare(y.code||y.label));
 
 function placeRank(e,q){
@@ -63,18 +67,64 @@ function placeRank(e,q){
  if(e.city.includes(q))return 3.5;
  return -1;
 }
-function refreshPlaces(value){
+function matchPlaces(value){
  const q=String(value||'').trim().toLowerCase();
- const list=q
+ return q
   ?placeEntries.map(e=>[placeRank(e,q),e]).filter(([r])=>r>=0)
     .sort((x,y)=>x[0]-y[0]||(x[1].code||x[1].label).localeCompare(y[1].code||y[1].label))
     .slice(0,30).map(([,e])=>e)
   :placeEntries.slice(0,30);
- get('ticketPlaces').replaceChildren(...list.map(e=>new Option(e.label)));
 }
-get('from').addEventListener('input',e=>refreshPlaces(e.target.value));
-get('to').addEventListener('input',e=>refreshPlaces(e.target.value));
-refreshPlaces('');
+function attachPlacePicker(input){
+ input.removeAttribute('list');
+ input.setAttribute('autocomplete','off');
+ input.setAttribute('role','combobox');
+ input.setAttribute('aria-autocomplete','list');
+ const box=document.createElement('div');
+ box.className='ac-list';box.setAttribute('role','listbox');box.hidden=true;
+ input.parentElement.append(box);
+ let items=[],active=-1;
+ const close=()=>{box.hidden=true;active=-1;};
+ const mark=n=>{
+  active=n;
+  [...box.children].forEach((c,i)=>c.classList.toggle('active',i===n));
+  box.children[n]?.scrollIntoView({block:'nearest'});
+ };
+ const pick=e=>{input.value=e.label;close();input.dispatchEvent(new Event('change',{bubbles:true}));};
+ const open=()=>{
+  items=matchPlaces(input.value);
+  if(!items.length){close();return;}
+  box.replaceChildren(...items.map((e,n)=>{
+   const row=element('div','','ac-item'+(e.cityOnly?' ac-city':''));
+   row.setAttribute('role','option');
+   row.append(
+    element('span',e.code||'City','ac-code'),
+    element('span',e.cityOnly?e.title+' · all airports':e.title,'ac-name'),
+    element('span',e.country||'','ac-country')
+   );
+   row.onmousedown=ev=>{ev.preventDefault();pick(e);};
+   row.onmouseenter=()=>mark(n);
+   return row;
+  }));
+  box.hidden=false;active=-1;
+ };
+ input.addEventListener('input',open);
+ input.addEventListener('focus',open);
+ input.addEventListener('blur',close);
+ input.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'){close();return;}
+  if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){
+   ev.preventDefault();
+   if(box.hidden)open();
+   if(!items.length)return;
+   const step=ev.key==='ArrowDown'?1:-1;
+   mark((active+step+items.length)%items.length);
+  }
+  if(ev.key==='Enter'&&!box.hidden&&active>=0){ev.preventDefault();pick(items[active]);}
+ });
+}
+attachPlacePicker(get('from'));
+attachPlacePicker(get('to'));
 function resolvePlace(value){
  const text=String(value||'').trim(),key=text.toLowerCase();
  const code=text.match(/^([A-Za-z0-9]{3})(?:\s*·|$)/)?.[1].toLowerCase();
