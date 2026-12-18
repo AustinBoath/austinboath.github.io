@@ -141,3 +141,12 @@ details[open] .result-chevron{transform:rotate(180deg)}
  #ticketSearch .trip-toggle button{flex:1}
  #ticketSearch .f-dep,#ticketSearch .f-ret,#ticketSearch .search-button{grid-column:1/-1}
 }
+.f-from,.f-to{position:relative}
+.ac-list{position:absolute;left:0;top:100%;z-index:50;min-width:100%;width:max-content;max-width:min(520px,92vw);max-height:320px;overflow-y:auto;margin-top:4px;padding:4px 0;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);text-transform:none;letter-spacing:normal;font-size:.95rem;font-weight:400;color:#0f172a}
+.ac-list[hidden]{display:none}
+.ac-item{display:grid;grid-template-columns:3.4rem minmax(0,1fr) auto;gap:.75rem;align-items:baseline;padding:.45rem .75rem;cursor:pointer}
+.ac-item.active{background:#e8f0fe}
+.ac-code{font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.ac-city .ac-code{font-weight:500;color:#64748b;font-size:.8em;text-transform:uppercase}
+.ac-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac-country{color:#64748b;font-size:.85em;white-space:nowrap}
