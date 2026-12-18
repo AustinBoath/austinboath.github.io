@@ -40,6 +40,10 @@ input#q{flex:1;min-width:0;padding:6px;box-sizing:border-box}
 #results .res b{min-width:34px}
 #results .res span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #results .res .alcode{color:#fff;border-radius:3px;padding:1px 4px;font-size:12px;min-width:26px;text-align:center}
+  .alliance-line{display:flex;align-items:center;gap:8px;margin:6px 0}
+.alliance-logo{height:30px;max-width:96px;object-fit:contain}
+.alliance-ph{display:inline-block;padding:3px 8px;border:1px dashed #999;border-radius:4px;color:#666;font-size:12px}
+#results .res .alliance-mini{height:18px;max-width:40px;object-fit:contain;flex:0 0 auto}
 @media (max-width:720px){
   body{display:flex;flex-direction:column;height:100vh;height:100dvh}
   header{flex-wrap:wrap;gap:4px 12px;padding:6px 10px}
@@ -98,7 +102,8 @@ input#q{flex:1;min-width:0;padding:6px;box-sizing:border-box}
 
 <script src="vendor/leaflet.min.js"></script>
 <script src="geo.js"></script>
-
+<script src="alliances.js"></script>
+  
 <script>
 (function(){
 
@@ -174,6 +179,23 @@ function esc(s){
     .replace(/</g,'&lt;')
     .replace(/>/g,'&gt;')
     .replace(/"/g,'&quot;');
+}
+
+  function allianceInfo(airlineCode){
+  if(typeof alliances==='undefined'||typeof allianceOf==='undefined')return null;
+  const al=alliances[allianceOf[airlineCode]];
+  return al?{name:al.name,src:al.logo||''}:null;
+}
+function allianceLine(airlineCode){
+  const a=allianceInfo(airlineCode);
+  if(!a)return '';
+  return `<p class="alliance-line">`+(a.src
+    ?`<img class="alliance-logo" src="${esc(a.src)}" alt="${esc(a.name)}"><span class="muted">${esc(a.name)}</span>`
+    :`<span class="alliance-ph" title="Logo coming soon">${esc(a.name)}</span>`)+`</p>`;
+}
+function allianceMini(airlineCode){
+  const a=allianceInfo(airlineCode);
+  return a&&a.src?`<img class="alliance-mini" src="${esc(a.src)}" alt="${esc(a.name)}" title="${esc(a.name)}">`:'';
 }
 
 function categoryOf(a){
@@ -591,6 +613,7 @@ function selectAirline(key){
   document.getElementById('info').innerHTML=
     `<h3>✈ ${esc(al.name)} (${esc(al.code)})</h3>
      <p class="muted">${esc(al.country||'')}</p>
+          ${allianceLine(al.code)}
      <p><strong>${pairs.size}</strong> route${pairs.size===1?'':'s'} ·
         <strong>${served.size}</strong> airport${served.size===1?'':'s'}</p>`+
     (domesticRoutes.length
@@ -689,6 +712,7 @@ function renderResults(list){
       const al=airlineRoutes.get(r.key);
       return `<div class="res airline${top}" data-airline="${esc(r.key)}">
         <b class="alcode" style="background:${esc(al.color||'#555')}">${esc(al.code)}</b>
+                ${allianceMini(al.code)}
         <span>✈ ${esc(al.name)} · ${esc(al.country||'')} · ${al.routes.length} routes</span>
       </div>`;
     }
