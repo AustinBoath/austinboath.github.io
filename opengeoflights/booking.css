@@ -147,6 +147,12 @@ details[open] .result-chevron{transform:rotate(180deg)}
 .ac-item{display:grid;grid-template-columns:3.4rem minmax(0,1fr) auto;gap:.75rem;align-items:baseline;padding:.45rem .75rem;cursor:pointer}
 .ac-item.active{background:#e8f0fe}
 .ac-code{font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.result-badges{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.25rem}
+.badge{display:inline-flex;align-items:center;gap:.25rem;padding:.1rem .5rem;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.badge-icon svg{display:block;width:.8rem;height:.8rem}
+.badge-direct{background:#dcfce7;color:#166534}
+.badge-cheapest{background:#fef3c7;color:#92400e}
+.badge-fastest{background:#dbeafe;color:#1e40af}
 .ac-city .ac-code{font-weight:500;color:#64748b;font-size:.8em;text-transform:uppercase}
 .ac-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ac-country{color:#64748b;font-size:.85em;white-space:nowrap}
