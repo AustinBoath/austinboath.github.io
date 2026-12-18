@@ -390,6 +390,20 @@ function badgeRow(badges){
  });
  return row;
 }
+function allianceBadges(legs){
+ const ids=[...new Set(legs.map(f=>allianceOf[flightCode(f.s)]).filter(Boolean))];
+ if(!ids.length)return null;
+ const wrap=element('span','','alliance-icons');
+ ids.forEach(id=>{
+  const al=alliances[id];
+  if(al.logo){
+   const img=document.createElement('img');
+   img.src=al.logo;img.alt=al.name;img.title=al.name;img.className='alliance-logo';
+   wrap.append(img);
+  }else wrap.append(element('span',al.name,'alliance-ph'));
+ });
+ return wrap;
+}
 function ticketCard(ticket,bookable,badges=[]){
  const {legs,minutes,fare}=ticket,first=legs[0],last=legs.at(-1),a=first.s.ends[0],b=last.s.ends[1];
  const card=element('article','','sheet ticket-card'),top=element('div','','ticket-head');
@@ -400,7 +414,8 @@ function ticketCard(ticket,bookable,badges=[]){
   card.replaceChildren();
   const details=document.createElement('details'),summary=element('summary','','result-row');
   const operator=element('span','','result-operator');
-      operator.append(element('strong',first.s.carrier),element('small',legs.map(f=>f.s.ident).join(' · ')+(allianceLabel(first)?' · '+allianceLabel(first):'')+(legs.some(f=>isLowCost(f.s))?' · Low-cost':'')),badgeRow(badges));
+  const alliance=allianceBadges(legs);
+  operator.append(element('strong',first.s.carrier),element('small',legs.map(f=>f.s.ident).join(' · ')+(legs.some(f=>isLowCost(f.s))?' · Low-cost':'')),...(alliance?[alliance]:[]),badgeRow(badges));
   const time=element('span','','result-time');
   const depart=airportTime(a,first.start),land=airportTime(b,arrive(last));
   const dayOffset=Math.floor(land/DAY)-Math.floor(depart/DAY);
