@@ -1710,7 +1710,7 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "LCX",
-      "runway": "10R/28L (4250m), 9R/27L (4250m), 10L/28R (4000m), 3/21 (4000m), 9L/27R (3500m), 12L/30R (2500m), 9R/27L (3000m), 12R/30L (3000m)",
+      "runway": "10R/28L (4250m), 9R/27L (4250m), 10L/28R (4000m), 3/21 (4000m), 9L/27R (3500m), 12/30 (2500m), 9R/27L (3000m)",
       "runways": [
          {
             "length": "4250",
@@ -1744,7 +1744,7 @@
          },
          {
             "length": "2500",
-            "runway:ref": "12L/30R",
+            "runway:ref": "12/30",
             "surface": "concrete",
             "width": "45"
          },
@@ -1753,15 +1753,9 @@
             "runway:ref": "9R/27L",
             "surface": "concrete",
             "width": "70"
-         },
-         {
-            "length": "3000",
-            "runway:ref": "12R/30L",
-            "surface": "asphalt",
-            "width": "50"
          }
       ],
-      "runways:count": 8,
+      "runways:count": 7,
       "serves": "Lake City, Minnonigan",
       "terminals": [
          "Helipad Terminal",
@@ -1999,6 +1993,7 @@
    {
       "description": "",
       "destinations": [
+         "ASA",
          "BBY",
          "DIA",
          "DKT",
@@ -3104,6 +3099,7 @@
       "destinations": [
          "ALU",
          "ART",
+         "ASA",
          "ASQ",
          "BAR",
          "CAR",
@@ -6198,6 +6194,7 @@
          "MDH",
          "MGC",
          "OSI",
+         "OUD",
          "QBX"
       ],
       "gates:count": 34,
@@ -6963,6 +6960,7 @@
          "CLR",
          "COS",
          "CPN",
+         "CRA",
          "DHY",
          "DKT",
          "DTU",
@@ -6982,6 +6980,7 @@
          "KOR",
          "LGD",
          "LOP",
+         "LVP",
          "MGC",
          "MON",
          "MVA",
@@ -7989,14 +7988,9 @@
    },
    {
       "description": "",
-      "destinations": {
-         "AE": [
-            "ASA",
-            "MAM",
-            "AAN",
-            "AME"
-         ]
-      },
+      "destinations": [
+         "ASA"
+      ],
       "gates:count": 0,
       "id": "relation/459738",
       "is_in:continent": "South Archanta",
@@ -8128,6 +8122,9 @@
       "destinations": [
          "AME",
          "ANA",
+         "APH",
+         "BAK",
+         "BNA",
          "EKX",
          "GWP",
          "LCX",
@@ -11211,6 +11208,7 @@
       "description": "Primary airport of Claedon",
       "destinations": [
          "ART",
+         "CRA",
          "ESD",
          "EVA",
          "GDM",
@@ -11218,6 +11216,7 @@
          "IOL",
          "KOR",
          "LRC",
+         "LVP",
          "MDH",
          "MON",
          "OSI",
@@ -11274,6 +11273,7 @@
          "GDM",
          "GWP",
          "IOL",
+         "KOO",
          "MDH",
          "MON",
          "NTC",
@@ -11344,6 +11344,7 @@
          "KOR",
          "MVA",
          "MVZ",
+         "OUD",
          "PEA",
          "PTD",
          "SOI",
@@ -11451,9 +11452,11 @@
       "destinations": [
          "ART",
          "CAR",
+         "CRA",
          "EVA",
          "GDM",
          "IOL",
+         "LVP",
          "NAX",
          "OSI",
          "QBX",
@@ -11679,6 +11682,7 @@
          "CAR",
          "CHA",
          "CIR",
+         "CRA",
          "DDA",
          "DHY",
          "EVA",
@@ -11688,6 +11692,7 @@
          "ISN",
          "JSC",
          "LGD",
+         "LVP",
          "MON",
          "NAX",
          "OSI",
@@ -12126,6 +12131,7 @@
    {
       "description": "Koom is a major tourist destination",
       "destinations": [
+         "GDF",
          "OUW"
       ],
       "gates:count": 0,
@@ -12193,13 +12199,18 @@
       "description": "Main airport of Atresia",
       "destinations": [
          "CLR",
+         "DDM",
+         "DHY",
          "EVA",
          "GDF",
          "GDM",
+         "GWP",
          "KOR",
+         "LRC",
          "MVA",
          "MVZ",
          "OSI",
+         "PSM",
          "TAR",
          "TEM"
       ],
@@ -13416,7 +13427,9 @@
       "description": "",
       "destinations": [
          "CHA",
+         "CRA",
          "GDM",
+         "LVP",
          "MGC",
          "OSI",
          "RIC",
@@ -13461,7 +13474,11 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "CRA",
+         "LOP",
+         "LVP"
+      ],
       "gates:count": 0,
       "id": "relation/606004",
       "is_in:continent": "West Uletha",
@@ -13501,6 +13518,7 @@
          "CIR",
          "COS",
          "CPN",
+         "CRA",
          "DDA",
          "DDT",
          "DNH",
@@ -13517,6 +13535,7 @@
          "KOR",
          "LGD",
          "LOR",
+         "LVP",
          "MAC",
          "MGC",
          "MON",
@@ -13635,7 +13654,9 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "OUD"
+      ],
       "gates:count": 34,
       "id": "way/41733640",
       "is_in:continent": "West Uletha",
@@ -14698,6 +14719,7 @@
          "BOH",
          "CHA",
          "CLR",
+         "CRA",
          "DDA",
          "DHY",
          "DKT",
@@ -14725,6 +14747,7 @@
          "LLW",
          "LNW",
          "LOR",
+         "LVP",
          "MAK",
          "MDH",
          "MGC",
@@ -14736,6 +14759,7 @@
          "NAX",
          "NTC",
          "OSI",
+         "OUD",
          "PCL",
          "PLG",
          "PSM",
@@ -15040,7 +15064,9 @@
    {
       "description": "",
       "destinations": [
+         "LVP",
          "OSI",
+         "PBM",
          "TEM"
       ],
       "gates:count": 0,
@@ -15074,7 +15100,9 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "LVP"
+      ],
       "gates:count": 0,
       "id": "relation/606082",
       "is_in:continent": "West Uletha",
@@ -15106,12 +15134,18 @@
    },
    {
       "description": "",
-      "destinations": {
-         "ND": [
-            "EVA",
-            "MVZ"
-         ]
-      },
+      "destinations": [
+         "CLR",
+         "GWP",
+         "LVP",
+         "MGC",
+         "NAX",
+         "NVX",
+         "OSI",
+         "PBM",
+         "PRI",
+         "SUL"
+      ],
       "gates:count": 0,
       "id": "relation/606084",
       "is_in:continent": "West Uletha",
@@ -15150,7 +15184,9 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "LVP"
+      ],
       "gates:count": 0,
       "id": "relation/606013",
       "is_in:continent": "West Uletha",
@@ -15183,7 +15219,21 @@
    {
       "description": "",
       "destinations": [
-         "EVA"
+         "ANL",
+         "CLR",
+         "CRA",
+         "DNK",
+         "EVA",
+         "GWP",
+         "LOP",
+         "MGC",
+         "NAX",
+         "NVX",
+         "OSI",
+         "PBM",
+         "PRI",
+         "SUL",
+         "TPG"
       ],
       "gates:count": 0,
       "id": "relation/606010",
@@ -15229,7 +15279,9 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "LVP"
+      ],
       "gates:count": 8,
       "id": "relation/606015",
       "is_in:continent": "West Uletha",
@@ -16450,6 +16502,7 @@
          "ESD",
          "EUF",
          "EVA",
+         "FCI",
          "FIN",
          "FTN",
          "GDM",
@@ -16470,6 +16523,7 @@
          "NAM",
          "NTC",
          "OSI",
+         "OUD",
          "RLS",
          "RME",
          "SAG",
@@ -16807,6 +16861,7 @@
          "EUF",
          "KOS",
          "LHV",
+         "NTC",
          "PSM",
          "RME",
          "SNP",
@@ -16834,7 +16889,7 @@
          }
       ],
       "runways:count": 1,
-      "serves": "Eastern Semanya",
+      "serves": "Įautala",
       "terminals": [
          "Terminal"
       ],
@@ -16902,7 +16957,7 @@
          "temporary terminal"
       ],
       "terminals:count": 1,
-      "type": "regional"
+      "type": "international"
    },
    {
       "description": "",
@@ -17346,6 +17401,41 @@
       "serves": "Bikuore Island",
       "terminals": [
          "Terminal 1"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "Mainly low cost",
+      "destinations": [
+         "SZH",
+         "TSW"
+      ],
+      "gates:count": 0,
+      "id": "way/16659835",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "華邦 Izaland",
+      "is_in:country:wiki": "Izaland",
+      "lat": 33.0196942,
+      "lon": 124.7475559,
+      "name": "Kikknās Int'l Airport",
+      "ogf:id": "UL31e",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "KKS",
+      "runway": "27/2 (2300m)",
+      "runways": [
+         {
+            "length": "2300",
+            "runway:ref": "27/2",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Kikknās and Eastern Kahadu Island",
+      "terminals": [
+         "Kikknās Int'l Airport"
       ],
       "terminals:count": 1,
       "type": "international"
@@ -18211,6 +18301,45 @@
    },
    {
       "description": "",
+      "destinations": {
+         "UE": [
+            "TSW",
+            "WRN",
+            "SNP",
+            "SZH"
+         ]
+      },
+      "gates:count": 0,
+      "id": "way/13228507",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "華邦 Izaland",
+      "is_in:country:wiki": "Izaland",
+      "lat": 37.4527935,
+      "lon": 129.6355921,
+      "name": "Eharau Regional Airport",
+      "ogf:id": "UL31e",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "EHU",
+      "runway": "3/20",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "3/20",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Eharau",
+      "terminals": [
+         "Eharau Regional Airporet"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
       "destinations": [
          "KNU",
          "NTC",
@@ -18360,6 +18489,7 @@
          "AJL",
          "EUF",
          "KCT",
+         "KKS",
          "KLS",
          "KNU",
          "KTS",
@@ -18563,6 +18693,7 @@
          "GWP",
          "IAU",
          "JPO",
+         "KKS",
          "KMO",
          "KOS",
          "KTS",
@@ -18691,6 +18822,7 @@
          "BAK",
          "BNA",
          "CLR",
+         "CRA",
          "DAI",
          "DDA",
          "DIA",
@@ -18721,6 +18853,7 @@
          "LCX",
          "LGD",
          "LRV",
+         "LVP",
          "MAK",
          "MGC",
          "MLI",
@@ -19564,6 +19697,78 @@
    },
    {
       "description": "",
+      "destinations": [
+         "PSM"
+      ],
+      "gates:count": 0,
+      "id": "relation/243798",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "Fayaan",
+      "is_in:country:wiki": "Fayaan",
+      "lat": 31.5203356,
+      "lon": 160.9087873,
+      "name": "Fayaan City International Airport FCI",
+      "ogf:id": "AR905",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "FCI",
+      "runway": "8R/26L, 16L/34R, 16R/34L, 8L/26R, 9L/27R, 9R/27L",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "8R/26L",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "16L/34R",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "16R/34L",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "8L/26R",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "9L/27R",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "9R/27L",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 6,
+      "serves": "Fayaan City",
+      "terminals": [
+         "Terminal T0",
+         "Terminal T1",
+         "T2 - E gates",
+         "T2 - C gates",
+         "T2 - D gates",
+         "T2 - F gates",
+         "T2 - G gates",
+         "T2 - A gates",
+         "T2 - B gates"
+      ],
+      "terminals:count": 9,
+      "type": "global"
+   },
+   {
+      "description": "",
       "destinations": {},
       "gates:count": 0,
       "id": "way/41544694",
@@ -19795,6 +20000,7 @@
          "GWP",
          "HIA",
          "HRT",
+         "IAU",
          "JAK",
          "KCT",
          "KHA",
@@ -20230,7 +20436,7 @@
    {
       "description": "",
       "destinations": {},
-      "gates:count": 0,
+      "gates:count": 15,
       "id": "way/46060177",
       "is_in:continent": "East Uletha",
       "is_in:country": "Kaarti",
@@ -20254,9 +20460,10 @@
       "runways:count": 1,
       "serves": "Greater Wa̤ino̤la̤",
       "terminals": [
+         "T2",
          "T1"
       ],
-      "terminals:count": 1,
+      "terminals:count": 2,
       "type": "international"
    },
    {
