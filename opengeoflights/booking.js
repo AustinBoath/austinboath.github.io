@@ -486,23 +486,7 @@ function ensureMap(){
  mapLayer=L.layerGroup().addTo(flightMap);
  return flightMap;
 }
-function arcPoints(a,b,n=48){
- const rad=Math.PI/180,la1=a[0]*rad,lo1=a[1]*rad,la2=b[0]*rad,lo2=b[1]*rad;
- const d=2*Math.asin(Math.min(1,Math.sqrt(Math.sin((la2-la1)/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin((lo2-lo1)/2)**2)));
- if(!d)return [a,b];
- let prev=a[1];
- return Array.from({length:n+1},(_,i)=>{
-  const f=i/n,k1=Math.sin((1-f)*d)/Math.sin(d),k2=Math.sin(f*d)/Math.sin(d);
-  const x=k1*Math.cos(la1)*Math.cos(lo1)+k2*Math.cos(la2)*Math.cos(lo2);
-  const y=k1*Math.cos(la1)*Math.sin(lo1)+k2*Math.cos(la2)*Math.sin(lo2);
-  const z=k1*Math.sin(la1)+k2*Math.sin(la2);
-  let lon=Math.atan2(y,x)/rad;
-  while(lon-prev>180)lon-=360;
-  while(lon-prev<-180)lon+=360;
-  prev=lon;
-  return [Math.atan2(z,Math.hypot(x,y))/rad,lon];
- });
-}
+
 function drawMap(selected,fit=false){
  const box=document.getElementById('flightMap'),tickets=visibleTickets;
  if(!box)return;
@@ -515,7 +499,7 @@ function drawMap(selected,fit=false){
  const keyOf=t=>t.legs.map(f=>f.s.ends.join('>')).join('|');
  const selectedKey=selected?keyOf(selected):'';
  const draw=(t,isSelected,i)=>{
-  const lines=t.legs.map(f=>arcPoints(...f.s.ends.map(k=>airports[k].p)));
+  const lines=t.legs.map(f=>greatCircle(...f.s.ends.map(k=>airports[k].p)).points);
   lines.forEach(l=>bounds.push(...l));
   L.polyline(lines,isSelected
    ?{color:'#1a1aff',weight:5,opacity:.95}
