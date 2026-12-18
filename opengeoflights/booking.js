@@ -3,13 +3,17 @@
 const flightCode=s=>s.code||String(s.ident||'').match(/^([A-Z0-9]{2})\d+$/)?.[1]||'';
 // Low-cost carriers: lower base fares and steeper dynamic pricing. Later: paid baggage and other extras.
 const lowCostCodes=new Set(['AF','SC','ND','PU','DS','8M','9M','VO','NS']);
-const isLowCost=s=>lowCostCodes.has(flightCode(s));
+const isLowCost=s=>lowCostCodes.has(s.operatorCode||flightCode(s));
+const hybridCodes=new Set(['NS']);   // low-cost with softer pricing
+const hybridBase=.85;                // 0.72 for pure low-cost carriers
+const codeshareMarkup=1.10;          // low-cost flight sold by a full-service partner: +10%
 const baseSchedule=timetable().map(s=>s.code?s:{...s,code:flightCode(s)}).filter(s=>s.period>0&&!/\dF\b|freighter/i.test(fleet[s.type].name));
 // Codeshare: partner airlines also sell the operator's flights under their own code (same key, so delays and fares match).
 const carrierName=new Map(baseSchedule.map(s=>[s.code,s.carrier]));
-const codeshares=agreements.filter(x=>x.type==='codeshare').flatMap(x=>[[x.a,x.b],[x.b,x.a]])
+const codeshares=agreements.filter(x=>x.type==='codeshare')
+ .flatMap(x=>x.operator?[[x.operator,x.marketer]]:[[x.a,x.b],[x.b,x.a]])
  .flatMap(([operator,marketer])=>carrierName.has(marketer)
-  ?baseSchedule.filter(s=>s.code===operator).map(s=>({...s,code:marketer,carrier:carrierName.get(marketer),operatedBy:s.carrier,ident:marketer+s.number}))
+  ?baseSchedule.filter(s=>s.code===operator).map(s=>({...s,code:marketer,carrier:carrierName.get(marketer),operatedBy:s.carrier,operatorCode:operator,ident:marketer+s.number}))
   :[]);
 const ticketSchedule=[...baseSchedule,...codeshares];
 const allianceLabel=f=>alliances[allianceOf[flightCode(f.s)]]?.name||'';
@@ -158,7 +162,7 @@ function fareMultiplier(f,now,lowCost=false){
 function legFare(f,cabin){
  const [a,b]=f.s.ends.map(i=>airports[i].p),distance=km(a,b),lowCost=isLowCost(f.s);
  const factor=lowCost?.85+(hash(f.id)%41)/100:.91+(hash(f.id)%22)/100;
- const economy=Math.round((42+distance*(distance>3000?.064:.105))*factor*fareMultiplier(f,Date.now(),lowCost)*classInfo(f,cabin).uplift*(lowCost?lowCostBase:1));
+ const economy=Math.round((42+distance*(distance>3000?.064:.105))*factor*fareMultiplier(f,Date.now(),lowCost)*classInfo(f,cabin).uplift*(lowCost?(hybridCodes.has(f.s.operatorCode||flightCode(f.s))?hybridBase:lowCostBase):1)*(f.s.operatorCode&&lowCost?codeshareMarkup:1));
  return cabin==='business'&&f.s.seconds>businessMinSeconds?Math.round(economy*businessMultiplier(f.s.seconds)):economy;
 }
 const itineraryFare=(legs,cabin='economy')=>legs.reduce((price,f)=>price+legFare(f,cabin),0);
