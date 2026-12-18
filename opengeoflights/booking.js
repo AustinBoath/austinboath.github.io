@@ -387,7 +387,7 @@ function ticketCard(ticket,bookable,badges=[]){
   summary.append(operator,time,journey,priced('span','',fare,'','result-price'),element('span','⌄','result-chevron'));
   body=element('div','','result-expanded');
   details.append(summary,body);card.append(details);
-  details.addEventListener('toggle',()=>{if(details.open)drawMap(ticket);});
+  details.addEventListener('toggle',()=>{if(details.open){drawMap(ticket);previewTicket=ticket;renderSummary();}});
  }else card.append(element('p',stops+' · '+duration(minutes*60)+' total'+(ticket.cabin==='business'?' · Business class':'')+(ticket.pax?' · '+ticket.pax:'')));
  legs.forEach((f,i)=>{
   const [from,to]=f.s.ends;
@@ -446,10 +446,12 @@ function purchase(ticket,button){
  try{localStorage.setItem(walletKey,JSON.stringify([...tickets,{...ticket,key,reference}]));}
  catch{get('ticketStatus').textContent='This browser could not save the fictional ticket.';return;}
  button.textContent='Booked · '+reference;button.disabled=true;renderWallet();
+  bookedRef=reference;renderSummary();
  get('ticketStatus').textContent='Fictional ticket saved in this browser. No payment was taken.';
  offerHotels({...ticket,reference});
 }
 let displayedTickets=[],search=null,outbound=null,calendarStart=0,showAll=false;
+let previewTicket=null,bookedRef='';
 const isoDay=time=>new Date(time).toISOString().slice(0,10);
 const valueDay=id=>Date.parse(get(id).value+'T00:00:00Z');
 const dateFormat=new Intl.DateTimeFormat('en',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
@@ -513,6 +515,49 @@ function drawMap(selected,fit=false){
  origins.forEach(i=>pin(i,'#2563eb',true,8));
  dests.forEach(i=>pin(i,'#dc2626',true,8));
  if(fit&&bounds.length)map.fitBounds(bounds,{padding:[30,30]});
+}
+// ---- Live booking summary ----
+const shortPlace=v=>{const t=String(v||'').trim();return t?(t.match(/^([A-Za-z0-9]{3})\s*·/)?.[1]||t):'—';};
+function summaryRow(label,value){
+ const row=element('div','','sum-row');
+ row.append(element('span',label,'sum-label'),typeof value==='string'?element('strong',value):value);
+ return row;
+}
+function summaryFlight(title,t,preview){
+ const first=t.legs[0],last=t.legs.at(-1),a=first.s.ends[0],b=last.s.ends[1];
+ const box=element('div','','sum-flight'+(preview?' preview':'')),head=element('div','','sum-flight-head');
+ head.append(element('strong',title),priced('strong','',t.fare,''));
+ box.append(head,
+  element('div',(codeAt(a)||airports[a].n)+' → '+(codeAt(b)||airports[b].n)+' · '+t.legs.map(f=>f.s.ident).join(' + '),'sum-line'),
+  element('div',localDate(a,first.start)+' · '+clock(airportTime(a,first.start))+' → '+clock(airportTime(b,arrive(last)))+' · '+duration(t.minutes*60)+' · '+(t.legs.length===1?'Nonstop':(t.legs.length-1)+' stop'+(t.legs.length>2?'s':'')),'sum-line'));
+ return box;
+}
+function renderSummary(){
+ const body=document.getElementById('summaryBody');
+ if(!body)return;
+ const round=get('tripType').value==='round',nodes=[];
+ if(bookedRef)nodes.push(element('div','Booked · '+bookedRef,'sum-booked'));
+ nodes.push(summaryRow('Trip',round?'Round trip':'One way'),
+  summaryRow('Route',shortPlace(get('from').value)+' → '+shortPlace(get('to').value)),
+  summaryRow('Departure',get('travelDate').value||'—'));
+ if(round)nodes.push(summaryRow('Return',get('returnDate').value||'—'));
+ nodes.push(summaryRow('Passengers',paxText()),summaryRow('Class',get('cabinClass').selectedOptions[0]?.text||'Economy'));
+ if(get('directOnly')?.checked)nodes.push(summaryRow('Filter','Direct only'));
+ const current=previewTicket&&previewTicket!==outbound?previewTicket:null,tickets=[outbound,current].filter(Boolean);
+ if(outbound)nodes.push(summaryFlight('Outbound',outbound,false));
+ if(current)nodes.push(summaryFlight(outbound?'Return':round?'Outbound':'Flight',current,!bookedRef));
+ if(!tickets.length)nodes.push(element('p',search?'Open a flight in the list to see its price here.':'Search for flights to build your trip.','sum-hint'));
+ else{
+  const sum=k=>tickets.reduce((s,t)=>s+(t.breakdown?.[k]||0),0);
+  nodes.push(summaryRow('Base fare',priced('strong','',sum('base'),'')),
+   summaryRow('Fuel surcharge',priced('strong','',sum('fuel'),'')),
+   summaryRow('Airport charges',priced('strong','',sum('airport'),'')),
+   summaryRow('Security',priced('strong','',sum('security'),'')));
+  const total=element('div','','sum-total');
+  total.append(element('span',round&&tickets.length<2?'Total so far':'Total'),priced('strong','',tickets.reduce((s,t)=>s+t.fare,0),''));
+  nodes.push(total);
+ }
+ body.replaceChildren(...nodes);
 }
 function renderResults(){
  const sort=get('ticketSort').value,options=[...displayedTickets];
@@ -600,10 +645,12 @@ function renderCalendar(){
 }
 function showDirection(){
  showAll=false;
+  previewTicket=null;
  const date=valueDay(outbound?'returnDate':'travelDate');
  displayedTickets=quotes(date);renderResults();renderCalendar();
  get('ticketStatus').textContent=displayedTickets.length?
   (outbound?'Choose your return flight.':search.round?'Choose your outbound flight.':'Choose a flight to book.'):'No flights match this date and filters. Try another day in the fare calendar or change the time of day.';
+  renderSummary();
 }
 function roundReceipt(ticket){
  const container=element('div','','round-receipt');
@@ -627,6 +674,7 @@ function selectDirection(ticket){
   showDirection();
   return;
  }
+  previewTicket=ticket;renderSummary();
  displayedTickets=[];renderResults();
  get('fareCalendar').hidden=true;
  const combined={...outbound,directionFare:outbound.fare,returnTrip:ticket,fare:outbound.fare+ticket.fare};
@@ -669,6 +717,7 @@ get('ticketSearch').onsubmit=e=>{
  const origins=resolvePlace(get('from').value),destinations=resolvePlace(get('to').value).filter(i=>!origins.includes(i));
  const date=valueDay('travelDate'),now=Date.now(),round=get('tripType').value==='round';
  get('fareCalendar').hidden=true;get('tripSelection').hidden=true;outbound=null;
+  previewTicket=null;bookedRef='';renderSummary();
  displayedTickets=[];renderResults();
  if(!origins.length||!destinations.length){get('ticketStatus').textContent='Choose two different listed cities or airports.';return;}
  if(round&&valueDay('returnDate')<date){get('ticketStatus').textContent='The return date must be on or after departure.';return;}
