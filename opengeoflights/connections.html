@@ -253,52 +253,6 @@ function flightTime(distKm){
   return `${h}h ${String(m).padStart(2,'0')}m`;
 }
 
-function greatCircle(p1,p2,n=48){
-
-  const rad=Math.PI/180;
-
-  const lat1=p1[0]*rad;
-  const lon1=p1[1]*rad;
-  const lat2=p2[0]*rad;
-  const lon2=p2[1]*rad;
-
-  const d=2*Math.asin(
-    Math.sqrt(
-      Math.sin((lat2-lat1)/2)**2+
-      Math.cos(lat1)*Math.cos(lat2)*
-      Math.sin((lon2-lon1)/2)**2
-    )
-  );
-
-  if(d<1e-9)return [p1,p2];
-
-  const pts=[];
-
-  for(let k=0;k<=n;k++){
-
-    const f=k/n;
-
-    const A=Math.sin((1-f)*d)/Math.sin(d);
-    const B=Math.sin(f*d)/Math.sin(d);
-
-    const x=A*Math.cos(lat1)*Math.cos(lon1)+
-            B*Math.cos(lat2)*Math.cos(lon2);
-
-    const y=A*Math.cos(lat1)*Math.sin(lon1)+
-            B*Math.cos(lat2)*Math.sin(lon2);
-
-    const z=A*Math.sin(lat1)+B*Math.sin(lat2);
-
-    pts.push([
-      Math.atan2(z,Math.sqrt(x*x+y*y))/rad,
-      Math.atan2(y,x)/rad
-    ]);
-
-  }
-
-  return pts;
-}
-
 function airlinesFor(fromRef,toRef){
   return routeAirlines.get(fromRef+'>'+toRef)||routeAirlines.get(toRef+'>'+fromRef)||[];
 }
@@ -472,7 +426,7 @@ function select(i){
   for(const d of ordered){
 
     L.polyline(
-      greatCircle(source,posOf(d)),
+      greatCircle(source,posOf(d)).points,
       {
         color:countryKey(d)===home?'#2980b9':'#c0392b',
         weight:1.4,
@@ -568,7 +522,7 @@ function selectAirline(key){
     const p1=[rt.origin_lat,rt.origin_lon];
     const p2=[rt.dest_lat,rt.dest_lon];
 
-    L.polyline(greatCircle(p1,p2),{color,weight:2,opacity:.8}).addTo(arcs);
+    L.polyline(greatCircle(p1,p2).points,{color,weight:2,opacity:.8}).addTo(arcs);
     pts.push(p1,p2);
 
     for(const [code,p] of [[rt.origin_code,p1],[rt.dest_code,p2]]){
