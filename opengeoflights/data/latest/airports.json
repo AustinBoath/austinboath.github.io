@@ -10491,6 +10491,7 @@
    {
       "description": "Lankanikta International Airport, largest airport of Tay'yanar.",
       "destinations": [
+         "GWP",
          "MAK",
          "RBJ"
       ],
@@ -14730,6 +14731,7 @@
          "MNI",
          "MON",
          "MPI",
+         "MRY",
          "MYA",
          "NAX",
          "NTC",
@@ -14748,6 +14750,7 @@
          "TEM",
          "TKO",
          "TSW",
+         "TYN",
          "ULI",
          "VIA",
          "WRN",
@@ -15194,23 +15197,23 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "LVP",
-      "runway": "09R/27R (3950m), 09R/27R (3670m), 09C/27C (3670m)",
+      "runway": "09R/27L (3950m), 09R/27L (3670m), 09R/27L (3670m)",
       "runways": [
          {
             "length": "3950",
-            "runway:ref": "09R/27R",
+            "runway:ref": "09R/27L",
             "surface": "concrete",
             "width": 45
          },
          {
             "length": "3670",
-            "runway:ref": "09R/27R",
+            "runway:ref": "09R/27L",
             "surface": "concrete",
             "width": 45
          },
          {
             "length": "3670",
-            "runway:ref": "09C/27C",
+            "runway:ref": "09R/27L",
             "surface": "concrete",
             "width": 45
          }
@@ -16113,7 +16116,10 @@
    {
       "description": "",
       "destinations": [
-         "GWP"
+         "GWP",
+         "KCT",
+         "SUL",
+         "WRN"
       ],
       "gates:count": 0,
       "id": "relation/550065",
@@ -17021,6 +17027,40 @@
    },
    {
       "description": "",
+      "destinations": [
+         "REM"
+      ],
+      "gates:count": 0,
+      "id": "way/5543087",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "Belphenia",
+      "is_in:country:wiki": "Belphenia",
+      "lat": 33.9149929,
+      "lon": 133.4369599,
+      "name": "Hisako Satake County Airport",
+      "ogf:id": "UL32d",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "HST",
+      "runway": "9/28",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "9/28",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Marigahama - Momoka area",
+      "terminals": [
+         "Main Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
       "destinations": {},
       "gates:count": 0,
       "id": "way/2247797",
@@ -17056,6 +17096,7 @@
       "destinations": [
          "EUF",
          "FTN",
+         "HST",
          "KTS",
          "NBL",
          "NTC",
@@ -17348,6 +17389,7 @@
       "description": "",
       "destinations": [
          "KNU",
+         "MDG",
          "MRY"
       ],
       "gates:count": 0,
@@ -17442,6 +17484,7 @@
          "MAK",
          "MNI",
          "MRY",
+         "MYA",
          "NAM",
          "NTC",
          "PDK",
@@ -17559,6 +17602,7 @@
          "EUF",
          "HRT",
          "KNU",
+         "MDG",
          "MRY",
          "NTC",
          "PSM",
@@ -17648,6 +17692,7 @@
          "ISA",
          "KNU",
          "MRY",
+         "MYA",
          "NTC",
          "PSM",
          "RLS",
@@ -17694,6 +17739,44 @@
    {
       "description": "",
       "destinations": [
+         "DAI",
+         "IKK",
+         "KLS",
+         "NTS"
+      ],
+      "gates:count": 3,
+      "id": "way/37035971",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "華邦 Izaland",
+      "is_in:country:wiki": "Izaland",
+      "lat": 32.7592439,
+      "lon": 128.3358673,
+      "name": "Madagu Airport",
+      "ogf:id": "UL31e",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "MDG",
+      "runway": "4/22",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "4/22",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Madagu Island",
+      "terminals": [
+         "Main terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "MDG",
          "NTC"
       ],
       "gates:count": 0,
@@ -17733,6 +17816,7 @@
          "EUF",
          "ISA",
          "KNU",
+         "MDG",
          "MRY",
          "NTC",
          "PSM",
@@ -17771,6 +17855,38 @@
       ],
       "terminals:count": 1,
       "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "way/13239700",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "華邦 Izaland",
+      "is_in:country:wiki": "Izaland",
+      "lat": 35.7177788,
+      "lon": 129.2823218,
+      "name": "Sumasai Airport",
+      "ogf:id": "UL31e",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "SMQ",
+      "runway": "3/22",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "3/22",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Sumasai Island",
+      "terminals": [
+         "Sumasai International Airport"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
    },
    {
       "description": "",
@@ -18143,6 +18259,7 @@
          "DAI",
          "ESD",
          "FTN",
+         "GWP",
          "HRT",
          "IKK",
          "JKA",
@@ -18610,6 +18727,7 @@
          "MNI",
          "MON",
          "MRY",
+         "MYA",
          "NAM",
          "NAX",
          "NBL",
