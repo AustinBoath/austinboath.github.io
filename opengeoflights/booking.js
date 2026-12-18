@@ -589,7 +589,7 @@ function renderResults(){
  const badgesOf=t=>[
   ...(t.legs.length===1?[['Direct','direct']]:[]),
   ...(t.fare===cheapestFare?[['Cheapest','cheapest']]:[]),
-  ...(t.minutes===fastestMinutes?[['Fastest','fastest']]:[])
+  ...(t.minutes===fastestMinutes?[['Fastest','fastest']]:[]),
   ...(hasShortConnection(t)?[['Short connection','warn']]:[]),
  ];
  const list=(showAll?options:options.filter(t=>!t.extra)).slice(0,showAll?60:12);
