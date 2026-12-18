@@ -11,7 +11,7 @@ const equipment=Object.fromEntries(Object.entries(fleet).map(([k,p])=>[k,[p.icao
 // Local standard-time offset (minutes) of an airport.
 const localOffset=i=>airportOffsets[i]??Math.floor(airports[i].p[1]/15)*60;
 
-// Night rules, local time: voli fino a 5 h niente partenze/arrivi 23:00-05:30; voli più lunghi niente 01:00-05:00.
+// Night rules, local time:For flights up to 5 hours, no departures/arrivals between 23:00 and 05:30; for longer flights, none between 01:00 and 05:00.
 const localMinute=x=>((Math.round(x)%1440)+1440)%1440;
 const isQuiet=(x,seconds)=>{const t=localMinute(x);return seconds>18000?(t>=60&&t<300):(t>=1380||t<330);};
 function nightFree(a,b,out,back,turn,m){
@@ -84,7 +84,7 @@ const sameCountry=(x,y)=>{const p=norm(x),q=norm(y);return !!p&&!!q&&(p===q||p.s
 const corridors=[
  ['Izaland','Kojo'],['Izaland','Taira'],['Izaland','Ugawa'],['Plevia','Castellan'],['Valonne','Plevia'],
  ['Huaxia','Cinasia'],['Federal States','Deodeca'],['Vodeo','Freedemia'],['Freedemia','Barzona'],
- ['Geklinia-Dregolesia','Suria'],['Kojo','Taira'],['Terolask','Wyster']
+ ['Geklinia-Dregolesia','Suria'],['Kojo','Taira'],['Terolask','Wyster'],['Izaland','Khaiwoon'],['Izaland','Gobrassanya']
 ];
 // Ground alternatives by airport code: 'hsr' (high-speed rail, fewer flights), 'road', 'island' (more flights, at least 2).
 const groundAccess={
