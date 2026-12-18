@@ -489,7 +489,7 @@ function purchase(ticket,button){
  get('ticketStatus').textContent='Fictional ticket saved in this browser. No payment was taken.';
  offerHotels({...ticket,reference});
 }
-let displayedTickets=[],search=null,outbound=null,calendarStart=0,showAll=false;
+let displayedTickets=[],search=null,outbound=null,calendarStart=0,showAll=false,airlineFilter='all';
 let previewTicket=null,bookedRef='';
 const isoDay=time=>new Date(time).toISOString().slice(0,10);
 const valueDay=id=>Date.parse(get(id).value+'T00:00:00Z');
@@ -588,16 +588,34 @@ function renderResults(){
  if(sort==='earliest')options.sort((a,b)=>a.legs[0].start-b.legs[0].start||a.minutes-b.minutes);
  get('resultsBar').hidden=!options.length;
  get('resultsTitle').textContent=(outbound?'Returning flights':'Departing flights')+(options.length?' ('+options.length+')':'');
-  const cheapestFare=Math.min(...options.map(t=>t.fare)),fastestMinutes=Math.min(...options.map(t=>t.minutes));
+ const cheapestFare=Math.min(...options.map(t=>t.fare)),fastestMinutes=Math.min(...options.map(t=>t.minutes));
  const badgesOf=t=>[
   ...(t.legs.length===1?[['Direct','direct']]:[]),
   ...(t.fare===cheapestFare?[['Cheapest','cheapest']]:[]),
   ...(t.minutes===fastestMinutes?[['Fastest','fastest']]:[]),
-  ...(hasShortConnection(t)?[['Short connection','warn']]:[]),
+  ...(hasShortConnection(t)?[['Short connection','warn']]:[])
  ];
- const list=(showAll?options:options.filter(t=>!t.extra)).slice(0,showAll?60:12);
+ const pool=showAll?options:options.filter(t=>!t.extra);
+ const carrierOf=t=>{const names=[...new Set(t.legs.map(f=>f.s.carrier))];return names.length===1?names[0]:null;};
+ const counts=new Map();
+ pool.forEach(t=>{const c=carrierOf(t);if(c)counts.set(c,(counts.get(c)||0)+1);});
+ const named=[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,4).map(([n])=>n);
+ const groupOf=t=>{const c=carrierOf(t);return named.includes(c)?c:'__other';};
+ const otherCount=pool.filter(t=>groupOf(t)==='__other').length;
+ const entries=[['all','All results',pool.length],...named.map(n=>[n,n,counts.get(n)]),...(otherCount?[['__other','Other',otherCount]]:[])];
+ if(!entries.some(([k])=>k===airlineFilter))airlineFilter='all';
+ const tabs=get('airlineTabs');
+ tabs.hidden=entries.length<3;
+ tabs.replaceChildren(...entries.map(([key,label,n])=>{
+  const b=element('button',label+' ('+n+')','airline-tab'+(key===airlineFilter?' active':''));
+  b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(key===airlineFilter));
+  b.onclick=()=>{airlineFilter=key;showAll=false;renderResults();};
+  return b;
+ }));
+ const inGroup=t=>airlineFilter==='all'||groupOf(t)===airlineFilter;
+ const list=pool.filter(inGroup).slice(0,showAll?60:12);
  const cards=list.map(ticket=>ticketCard(ticket,true,badgesOf(ticket)));
- const more=Math.min(options.length,60)-list.length;
+ const more=Math.min(options.filter(inGroup).length,60)-list.length;
  if(!showAll&&more>0){
   const button=element('button','Show more flights ('+more+')','show-more');
   button.type='button';button.style.cssText='display:block;margin:1rem auto';
@@ -605,7 +623,7 @@ function renderResults(){
   cards.push(button);
  }
  get('itineraries').replaceChildren(...cards);
-  visibleTickets=list;
+ visibleTickets=list;
  drawMap(list[0]||null,true);
 }
 const returnEarliest=()=>{
@@ -669,6 +687,7 @@ function renderCalendar(){
 }
 function showDirection(){
  showAll=false;
+ airlineFilter='all';
   previewTicket=null;
  const date=valueDay(outbound?'returnDate':'travelDate');
  displayedTickets=quotes(date);renderResults();renderCalendar();
