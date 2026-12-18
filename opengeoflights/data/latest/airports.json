@@ -4080,6 +4080,7 @@
          "MON",
          "MQN",
          "NVX",
+         "OMJ",
          "OSI",
          "QTL",
          "SAV",
@@ -5299,6 +5300,7 @@
          "ART",
          "BTQ",
          "GRD",
+         "QBX",
          "TAR"
       ],
       "gates:count": 28,
