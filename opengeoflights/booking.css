@@ -179,4 +179,8 @@ main.booking.booking-layout{width:min(1400px,100%);display:grid;grid-template-co
 .alliance-icons{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-top:.3rem}
 .alliance-logo{height:18px;max-width:64px;object-fit:contain}
 .alliance-ph{padding:0 .4rem;border:1px dashed #999;border-radius:4px;font-size:.7rem;color:#666}
+.airline-tabs{display:flex;gap:.4rem;overflow-x:auto;margin:.75rem 0;padding-bottom:.25rem;-webkit-overflow-scrolling:touch}
+.airline-tabs[hidden]{display:none}
+.airline-tabs .airline-tab{flex:0 0 auto;height:36px;padding:0 14px;border:1px solid #c5dad2;border-radius:999px;background:#f6fbf9;color:#215c50;font-weight:650;white-space:nowrap}
+.airline-tabs .airline-tab.active{background:#125c4d;border-color:#125c4d;color:#fff}
 @media(max-width:1000px){main.booking.booking-layout{grid-template-columns:1fr}.trip-summary{position:static}}
