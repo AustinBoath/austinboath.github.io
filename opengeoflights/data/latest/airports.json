@@ -6363,6 +6363,7 @@
    {
       "description": "",
       "destinations": [
+         "ACL",
          "ALU",
          "ART",
          "BAK",
@@ -6379,8 +6380,11 @@
          "LNW",
          "MAK",
          "MDH",
+         "MGC",
          "MON",
+         "OCL",
          "OSI",
+         "PCL",
          "PPT",
          "QBX",
          "SOI",
@@ -6436,6 +6440,7 @@
          "CPN",
          "CRP",
          "DTU",
+         "EVA",
          "FTN",
          "GDM",
          "GIL",
@@ -6532,11 +6537,14 @@
    {
       "description": "",
       "destinations": [
+         "ACL",
          "FTN",
          "GIL",
          "LRC",
          "NAX",
+         "OCL",
          "OSI",
+         "PCL",
          "TEM",
          "ZAR",
          "ZSP"
@@ -6612,7 +6620,9 @@
       "description": "",
       "destinations": [
          "AAL",
+         "COS",
          "CPN",
+         "GIL",
          "MON",
          "NAX",
          "NVG",
@@ -6712,6 +6722,8 @@
          "GDF",
          "GIL",
          "IOL",
+         "LIR",
+         "LOP",
          "MVA",
          "NAX",
          "OCL",
@@ -6798,6 +6810,7 @@
       "description": "",
       "destinations": [
          "AAL",
+         "EVA",
          "GDM",
          "NAX",
          "OCL",
@@ -7159,6 +7172,46 @@
       ],
       "terminals:count": 8,
       "type": "global"
+   },
+   {
+      "description": "Principal aéroport international de la Libérie Valonnaise et hub de LV Airlines.",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "way/21177578",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Libérie Valonnaise",
+      "is_in:country:wiki": "Liberie Valonnaise",
+      "lat": 17.1275997,
+      "lon": 60.4523021,
+      "name": "Aéroport international de Fort-Valonnais",
+      "ogf:id": "UL03i",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "FVA",
+      "runway": "8L/26R (2130m), 8R/26L (3570m)",
+      "runways": [
+         {
+            "length": "2130",
+            "runway:ref": "8L/26R",
+            "surface": "concrete",
+            "width": "43"
+         },
+         {
+            "length": "3570",
+            "runway:ref": "8R/26L",
+            "surface": "concrete",
+            "width": "43"
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Fort-Valonnais",
+      "terminals": [
+         "Hall B",
+         "Hall A",
+         "Vols privés"
+      ],
+      "terminals:count": 3,
+      "type": "international"
    },
    {
       "description": "Onnutu International gateway airport",
@@ -7623,6 +7676,7 @@
          "DLA",
          "GDM",
          "GWP",
+         "GYX",
          "JKA",
          "LCX",
          "MAF",
@@ -8596,8 +8650,11 @@
       "destinations": [
          "BNA",
          "DFN",
+         "DKT",
          "DZN",
+         "ESD",
          "EUF",
+         "FTN",
          "GGG",
          "JCR",
          "JKA",
@@ -8606,6 +8663,7 @@
          "KHA",
          "KKM",
          "LGH",
+         "LYX",
          "MAK",
          "MBD",
          "MMO",
@@ -8621,6 +8679,7 @@
          "WRN",
          "XLA",
          "YAK",
+         "YHX",
          "ZBA",
          "ZRR"
       ],
@@ -8984,11 +9043,9 @@
    },
    {
       "description": "",
-      "destinations": {
-         "Y7": [
-            "GYX"
-         ]
-      },
+      "destinations": [
+         "GYX"
+      ],
       "gates:count": 0,
       "id": "way/39797345",
       "is_in:continent": "North Archanta",
@@ -9712,6 +9769,7 @@
    {
       "description": "",
       "destinations": [
+         "GYX",
          "JCR",
          "SUL"
       ],
@@ -11692,6 +11750,7 @@
          "DHY",
          "EVA",
          "GDM",
+         "GIL",
          "GWP",
          "IOL",
          "ISN",
@@ -12134,6 +12193,45 @@
       "type": "international"
    },
    {
+      "description": "serves most of southern Atresia",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "way/46119687",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Atresia",
+      "is_in:country:wiki": "Atresia",
+      "lat": 54.4774929,
+      "lon": 49.206215,
+      "name": "Clairfenne Aine Airport",
+      "ogf:id": "UL11h",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "ACF",
+      "runway": "09/27 (3351m), 16/34 (3110m)",
+      "runways": [
+         {
+            "length": "3351",
+            "runway:ref": "09/27",
+            "surface": "asphalt",
+            "width": "49"
+         },
+         {
+            "length": "3110",
+            "runway:ref": "16/34",
+            "surface": "asphalt",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "",
+      "terminals": [
+         "National",
+         "International"
+      ],
+      "terminals:count": 2,
+      "type": "global"
+   },
+   {
       "description": "Koom is a major tourist destination",
       "destinations": [
          "GDF",
@@ -12208,6 +12306,7 @@
          "DDM",
          "DHY",
          "EVA",
+         "FCI",
          "GDF",
          "GDM",
          "GWP",
@@ -12340,6 +12439,7 @@
          "CHA",
          "CIR",
          "CLR",
+         "CRP",
          "DNH",
          "DTU",
          "FTN",
@@ -12372,8 +12472,10 @@
          "OSI",
          "OUD",
          "OWI",
+         "PBS",
          "PCL",
          "PJK",
+         "PRI",
          "PSM",
          "PTD",
          "RAD",
@@ -12391,6 +12493,7 @@
          "ULI",
          "VAN",
          "YKO",
+         "ZAR",
          "ZAV",
          "ZRN",
          "ZSP"
@@ -13435,6 +13538,7 @@
       "destinations": [
          "CHA",
          "CRP",
+         "EVA",
          "GDM",
          "LVP",
          "MGC",
@@ -14918,6 +15022,7 @@
          "RBJ",
          "SAV",
          "SLR",
+         "SRN",
          "SUL",
          "VIA",
          "WRN"
@@ -15012,9 +15117,11 @@
       "description": "One of the main international airports for the greater Poulvanne-Temisa Megalopolis",
       "destinations": [
          "ACL",
+         "COS",
          "ESD",
          "EVA",
          "GDF",
+         "GIL",
          "GWP",
          "NAX",
          "OSI",
@@ -15071,6 +15178,7 @@
    {
       "description": "",
       "destinations": [
+         "CPN",
          "LVP",
          "OSI",
          "PBM",
@@ -15145,6 +15253,7 @@
       "description": "",
       "destinations": [
          "CLR",
+         "EVA",
          "GDM",
          "GWP",
          "LVP",
@@ -15332,6 +15441,8 @@
    {
       "description": "",
       "destinations": [
+         "COS",
+         "GIL",
          "NVG",
          "OSI",
          "PCL",
@@ -15370,15 +15481,9 @@
    },
    {
       "description": "",
-      "destinations": {
-         "AT": [
-            "KOR",
-            "CPN",
-            "OSI",
-            "TEM",
-            "NVX"
-         ]
-      },
+      "destinations": [
+         "CPN"
+      ],
       "gates:count": 0,
       "id": "way/39789119",
       "is_in:continent": "West Uletha",
@@ -15843,6 +15948,7 @@
          "EVA",
          "GDF",
          "GWP",
+         "GYX",
          "HRT",
          "KHA",
          "KTS",
@@ -16147,6 +16253,7 @@
          "HRT",
          "NTC",
          "SAG",
+         "SRN",
          "TSW",
          "WRN"
       ],
@@ -16713,7 +16820,8 @@
          "MNL",
          "NTC",
          "ORE",
-         "PSM"
+         "PSM",
+         "SRN"
       ],
       "gates:count": 10,
       "id": "way/5030816",
@@ -16932,6 +17040,7 @@
          "PSM",
          "SAI",
          "SNP",
+         "SRN",
          "SUL",
          "SZH",
          "TEL",
@@ -17037,17 +17146,27 @@
          "FIN",
          "GWP",
          "HRT",
+         "HRW",
          "JAK",
          "KCT",
+         "KHA",
+         "KKS",
+         "KMO",
          "KNU",
+         "KWD",
          "MRY",
          "NTC",
+         "OIO",
          "OSI",
          "PSM",
+         "REM",
          "RLS",
+         "RME",
          "SAG",
+         "SAI",
          "SNP",
          "SUL",
+         "TSW",
          "WRN",
          "YYM"
       ],
@@ -17177,6 +17296,7 @@
          "NBL",
          "NTC",
          "SNP",
+         "SRN",
          "SUL",
          "SZH",
          "TMA",
@@ -17429,6 +17549,7 @@
    {
       "description": "Mainly low cost",
       "destinations": [
+         "SRN",
          "SZH",
          "TSW"
       ],
@@ -17465,7 +17586,8 @@
       "description": "",
       "destinations": [
          "LUE",
-         "NTC"
+         "NTC",
+         "SRN"
       ],
       "gates:count": 0,
       "id": "way/17720124",
@@ -17670,11 +17792,14 @@
          "KHA",
          "KNU",
          "KWD",
+         "PDK",
          "PSM",
+         "RDA",
          "REM",
          "SZH",
          "THP",
          "TSW",
+         "TYS",
          "YAK"
       ],
       "gates:count": 0,
@@ -18049,6 +18174,7 @@
       "destinations": [
          "EUF",
          "KNU",
+         "KTS",
          "SNP",
          "SZH",
          "TSW",
@@ -18103,7 +18229,7 @@
       "is_in:country": "華邦 Izaland",
       "is_in:country:wiki": "Izaland",
       "lat": 38.3531484,
-      "lon": 125.390012,
+      "lon": 125.3901161,
       "name": "Pāntson International Airport",
       "ogf:id": "UL31e",
       "ogf:logo": "",
@@ -18207,6 +18333,7 @@
       "description": "",
       "destinations": [
          "KNU",
+         "KTS",
          "SNP",
          "SZH",
          "TSW",
@@ -18561,6 +18688,7 @@
       "description": "",
       "destinations": [
          "KNU",
+         "KTS",
          "NTC",
          "SZH",
          "TSW",
@@ -18727,6 +18855,7 @@
          "SAG",
          "SAI",
          "SNP",
+         "SRN",
          "SZH",
          "TEL",
          "THP",
@@ -18985,7 +19114,9 @@
       "description": "",
       "destinations": [
          "AJL",
+         "CTF",
          "DAI",
+         "DKU",
          "ESD",
          "FDA",
          "FTN",
@@ -19120,6 +19251,7 @@
          "PSM",
          "RME",
          "SNP",
+         "SRN",
          "SUL",
          "TSW",
          "WRN",
@@ -19167,7 +19299,8 @@
    {
       "description": "",
       "destinations": [
-         "EUF"
+         "EUF",
+         "SNP"
       ],
       "gates:count": 8,
       "id": "way/38449283",
@@ -19202,6 +19335,7 @@
       "description": "Airport shared by Izaland and Wendmark Ðenkuku",
       "destinations": [
          "EUF",
+         "SNP",
          "WRN"
       ],
       "gates:count": 0,
@@ -19918,6 +20052,7 @@
    {
       "description": "",
       "destinations": [
+         "OUD",
          "PSM",
          "SUL"
       ],
@@ -20558,6 +20693,7 @@
          "GWP",
          "RME",
          "SNP",
+         "SRN",
          "SUL",
          "YAK"
       ],
@@ -20647,6 +20783,7 @@
          "FYN",
          "GDF",
          "GWP",
+         "GYX",
          "HRT",
          "HRW",
          "JHK",
