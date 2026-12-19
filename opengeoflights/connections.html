@@ -60,6 +60,7 @@ input#q{flex:1;min-width:0;padding:6px;box-sizing:border-box}
   #results .res{padding:9px 6px}
   .legend{bottom:8px;right:6px;padding:4px 8px;font-size:11px}
 }
+  .flag-img{height:14px;width:auto;max-width:24px;margin-right:6px;vertical-align:-2px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.18);object-fit:contain}
 </style>
 </head>
 
@@ -227,7 +228,7 @@ function nameOf(i){
 }
 
 function flagOf(i){
-  return `<span class="flag placeholder" title="${esc(countryOf(i))}"></span>`;
+  return flagHtml(countryOf(i))||`<span class="flag placeholder" title="${esc(countryOf(i))}"></span>`;
 }
 
 function km(p1,p2){
@@ -567,7 +568,7 @@ function selectAirline(key){
 
   document.getElementById('info').innerHTML=
     `<h3>✈ ${esc(al.name)} (${esc(al.code)})</h3>
-     <p class="muted">${esc(al.country||'')}</p>
+     <p class="muted">${flagHtml(al.country)}${esc(al.country||'')}</p>
           ${allianceLine(al.code)}
      <p><strong>${pairs.size}</strong> route${pairs.size===1?'':'s'} ·
         <strong>${served.size}</strong> airport${served.size===1?'':'s'}</p>`+
@@ -668,12 +669,12 @@ function renderResults(list){
       return `<div class="res airline${top}" data-airline="${esc(r.key)}">
         <b class="alcode" style="background:${esc(al.color||'#555')}">${esc(al.code)}</b>
                 ${allianceMini(al.code)}
-        <span>✈ ${esc(al.name)} · ${esc(al.country||'')} · ${al.routes.length} routes</span>
+      <span>✈ ${esc(al.name)} · ${flagHtml(al.country)}${esc(al.country||'')} · ${al.routes.length} routes</span>
       </div>`;
     }
 
     return `<div class="res${top}" data-i="${r.i}">
-      <b>${esc(codeOf(r.i))}</b>
+      ${flagOf(r.i)}<b>${esc(codeOf(r.i))}</b>
       <span>${esc(nameOf(r.i))}</span>
     </div>`;
 
