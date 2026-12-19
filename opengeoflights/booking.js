@@ -10,11 +10,14 @@ const codeshareMarkup=1.10;          // low-cost flight sold by a full-service p
 const baseSchedule=timetable().map(s=>s.code?s:{...s,code:flightCode(s)}).filter(s=>s.period>0&&!/\dF\b|freighter/i.test(fleet[s.type].name));
 // Codeshare: partner airlines also sell the operator's flights under their own code (same key, so delays and fares match).
 const carrierName=new Map(baseSchedule.map(s=>[s.code,s.carrier]));
-const codeshares=agreements.filter(x=>x.type==='codeshare')
+const codeshares=[...new Map(
+ agreements.filter(x=>x.type==='codeshare')
  .flatMap(x=>x.operator?[[x.operator,x.marketer]]:[[x.a,x.b],[x.b,x.a]])
  .flatMap(([operator,marketer])=>carrierName.has(marketer)
   ?baseSchedule.filter(s=>s.code===operator).map(s=>({...s,code:marketer,carrier:carrierName.get(marketer),operatedBy:s.carrier,operatorCode:operator,ident:marketer+s.number}))
-  :[]);
+  :[])
+ .map(s=>[s.code+'|'+s.key,s])
+).values()];
 const ticketSchedule=[...baseSchedule,...codeshares];
 const allianceLabel=f=>alliances[allianceOf[flightCode(f.s)]]?.name||'';
 // Minimum connection time (ms): shorter inside an alliance or agreement, longer for separate tickets.
