@@ -10,6 +10,7 @@ const flagFiles={
   alora:'Alora.svg',
   alormen:'Alormen.jpg',
   ambrosia:'Ambrosia.jpg',
+  angerscheföderation:'Angeria.png',
   anrovia:'Anrovia.png',
   antharia:'Antharia.png',
   apawiland:'Apawiland.png',
@@ -39,7 +40,7 @@ const flagFiles={
   clamash:'Clamash.png',
   corsadies:'Corsadies.png',
   cosperica:'Cosperica.png',
-  DemirhanEmpire:'DemirhanEmpire.png',
+  demirhanempire:'DemirhanEmpire.png',
   deodeca:'Deodeca.svg',
   desplaines:'DesPlaines.png',
   dihalox:'Dihalox.png',
@@ -190,12 +191,14 @@ const flagFiles={
   zakahigan:'Zakahigan.png',
   zalivnia:'Zalivnia.png'
 };
+for(const k of Object.keys(flagFiles)){const n=k.toLowerCase().replace(/[^a-z0-9]/g,'');if(n!==k){flagFiles[n]=flagFiles[k];delete flagFiles[k];}}
 const flagKeys=Object.keys(flagFiles).sort((a,b)=>b.length-a.length);
 const flagCache=new Map();
 const flagNorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
-// Exact match first, then a country name that starts with a known flag name (e.g. "Izaland (mainland)").
+// Uses only the last part after the final comma ("Tempache, Federal States" -> "Federal States").
 function flagFor(country){
-  const n=flagNorm(country);
+  const parts=String(country||'').split(',');
+  const n=flagNorm(parts[parts.length-1]);
   if(!n)return '';
   if(flagCache.has(n))return flagCache.get(n);
   let file=flagFiles[n]||'';
