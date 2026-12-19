@@ -11,7 +11,9 @@ const agreements=[
   // {a:'KH',b:'IZ',type:'codeshare'}
   {operator:'NS',marketer:'UE',type:'codeshare'},
   {a:'KH',b:'IZ',type:'codeshare'},
-  {a:'PV',b:'CS',type:'interline'}
+  {a:'IZ',b:'EQ',type:'codeshare'},
+  {a:'PV',b:'CS',type:'interline'},
+  {a:'PV',b:'LZ',type:'interline'}
 ];
 
 // Lookup: airline code -> alliance id.
