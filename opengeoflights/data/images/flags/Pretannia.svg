@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.0"
+   x="0"
+   y="0"
+   width="362.87411"
+   height="240.5137"
+   id="svg4"
+   sodipodi:docname="flag of Pretannia.svg"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs4" />
+  <sodipodi:namedview
+     id="namedview4"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:lockguides="true"
+     inkscape:zoom="2.3776466"
+     inkscape:cx="196.623"
+     inkscape:cy="140.68533"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g5" />
+  <g
+     id="g5"
+     transform="translate(1.9634224,0.75588898)">
+    <rect
+       style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.755906;stroke-dasharray:none;stroke-opacity:1"
+       id="rect5"
+       width="359.17871"
+       height="238.47112"
+       x="0"
+       y="0.015157042" />
+    <path
+       id="path16"
+       style="fill:#d51200;fill-opacity:1;fill-rule:nonzero;stroke:#ffffff;stroke-width:1.51181;stroke-dasharray:none;stroke-opacity:1"
+       d="M 61.484815,0 1.9613848,0.3871609 154.86899,120.02089 0.26743483,238.99488 60.865355,238.80391 193.8006,136.50503 359.91499,136.86168 360.14942,103.8409 193.75053,103.48364 61.484815,0" />
+  </g>
+</svg>
