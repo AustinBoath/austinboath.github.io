@@ -484,11 +484,10 @@
    },
    {
       "description": "",
-      "destinations": {
-         "AA": [
-            "BRD"
-         ]
-      },
+      "destinations": [
+         "BNA",
+         "LRV"
+      ],
       "gates:count": 0,
       "id": "way/18756696",
       "is_in:continent": "South Archanta",
@@ -1116,12 +1115,20 @@
    {
       "description": "",
       "destinations": [
+         "ASA",
+         "ASS",
          "BNA",
          "DGV",
          "DIA",
+         "DKT",
          "DPC",
+         "GWP",
+         "IAH",
+         "LCX",
          "MAF",
+         "MYC",
          "RBJ",
+         "SLS",
          "SUL",
          "TSO"
       ],
@@ -1162,6 +1169,53 @@
       "serves": "Los Reyes metropolitan area, Tempache",
       "terminals": [
          "LRV Terminal 1"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "LRV",
+         "MAF"
+      ],
+      "gates:count": 0,
+      "id": "way/27191346",
+      "is_in:continent": "South Archanta",
+      "is_in:country": "Federal States of Archanta",
+      "is_in:country:wiki": "Federal States",
+      "lat": -26.4233176,
+      "lon": 138.2017052,
+      "name": "Asperic Beach-Scottsboro-Stanford County International Airport",
+      "ogf:id": "AR120",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "ASS",
+      "runway": "18/36 (2414m), 09R/27L (3862m), 09L/27R (2124m)",
+      "runways": [
+         {
+            "length": "2414",
+            "runway:ref": "18/36",
+            "surface": "asphalt",
+            "width": "45"
+         },
+         {
+            "length": "3862",
+            "runway:ref": "09R/27L",
+            "surface": "concrete",
+            "width": "45"
+         },
+         {
+            "length": "2124",
+            "runway:ref": "09L/27R",
+            "surface": "asphalt",
+            "width": "45"
+         }
+      ],
+      "runways:count": 3,
+      "serves": "Asperic Beach/Scottsboro/Stanford County, Tempache",
+      "terminals": [
+         "Main Terminal"
       ],
       "terminals:count": 1,
       "type": "international"
@@ -1425,7 +1479,9 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "LRV"
+      ],
       "gates:count": 25,
       "id": "way/25357561",
       "is_in:continent": "South Archanta",
@@ -1498,6 +1554,7 @@
       "description": "",
       "destinations": [
          "ARC",
+         "ASS",
          "BNA",
          "CHP",
          "DIA",
@@ -1693,6 +1750,7 @@
          "GWP",
          "HMG",
          "HRT",
+         "LRV",
          "MAF",
          "QBX",
          "STI",
@@ -1997,13 +2055,16 @@
          "BBY",
          "DIA",
          "DKT",
+         "FCI",
          "GWP",
          "GYX",
+         "IAH",
          "LCX",
          "LRV",
          "MAD",
          "MAF",
          "MKX",
+         "PLG",
          "STN",
          "SUL",
          "WHN",
@@ -5210,7 +5271,7 @@
          }
       ],
       "runways:count": 6,
-      "serves": "Metropolitan Quitla",
+      "serves": "Quitla",
       "terminals": [
          "Terminal 1",
          "Terminal 2",
@@ -5220,7 +5281,7 @@
       "type": "global"
    },
    {
-      "description": "A smaller international airport serving Quitla primarily catering to domestic and regional flights.",
+      "description": "A smaller airport serving Quitla primarily catering to domestic and regional flights.",
       "destinations": [
          "ART",
          "CAR",
@@ -5235,7 +5296,7 @@
       "is_in:country:wiki": "Torola",
       "lat": -14.8629547,
       "lon": 34.6145235,
-      "name": "Quitla Cristofe Romąn International Airport",
+      "name": "Quitla Cristofe Romąn Airport",
       "ogf:id": "TA311",
       "ogf:logo": "",
       "ogf:permission": "ask",
@@ -5250,7 +5311,7 @@
          }
       ],
       "runways:count": 1,
-      "serves": "Metropolitan Quitla",
+      "serves": "Quitla",
       "terminals": [
          "Terminal A",
          "Terminal C",
@@ -7679,6 +7740,7 @@
          "GYX",
          "JKA",
          "LCX",
+         "LRV",
          "MAF",
          "OSI",
          "QBX",
@@ -8187,6 +8249,7 @@
          "EKX",
          "GWP",
          "LCX",
+         "LRV",
          "RAJ",
          "STI",
          "SUL"
@@ -8382,6 +8445,7 @@
    {
       "description": "Gateway to Southern CCA",
       "destinations": [
+         "BNA",
          "GWP",
          "GYX",
          "RBJ"
@@ -10113,6 +10177,7 @@
       "destinations": [
          "ASQ",
          "ESD",
+         "LRV",
          "RBJ",
          "SUL"
       ],
@@ -12304,6 +12369,7 @@
       "destinations": [
          "ASQ",
          "CLR",
+         "CRP",
          "DDM",
          "DHY",
          "EVA",
@@ -12313,6 +12379,7 @@
          "GWP",
          "KOR",
          "LRC",
+         "LVP",
          "MVA",
          "MVZ",
          "OSI",
@@ -14838,6 +14905,7 @@
          "ESD",
          "EUF",
          "EVA",
+         "FCI",
          "FIN",
          "FTN",
          "GDF",
@@ -14859,6 +14927,7 @@
          "LLW",
          "LNW",
          "LOR",
+         "LRV",
          "LVP",
          "MAK",
          "MDH",
@@ -15263,6 +15332,7 @@
          "NAX",
          "NVX",
          "OSI",
+         "OUD",
          "PBM",
          "PRI",
          "SUL",
@@ -15355,6 +15425,7 @@
          "NAX",
          "NVX",
          "OSI",
+         "OUD",
          "PBM",
          "PRI",
          "SUL",
@@ -20053,6 +20124,8 @@
    {
       "description": "",
       "destinations": [
+         "BNA",
+         "GWP",
          "OUD",
          "PSM",
          "SUL"
