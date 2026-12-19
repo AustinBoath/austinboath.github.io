@@ -12137,7 +12137,8 @@
       "description": "Koom is a major tourist destination",
       "destinations": [
          "GDF",
-         "OUW"
+         "OUW",
+         "SUL"
       ],
       "gates:count": 0,
       "id": "relation/453379",
@@ -12216,6 +12217,7 @@
          "MVZ",
          "OSI",
          "PSM",
+         "SUL",
          "TAR",
          "TEM"
       ],
@@ -15143,9 +15145,11 @@
       "description": "",
       "destinations": [
          "CLR",
+         "GDM",
          "GWP",
          "LVP",
          "MGC",
+         "MON",
          "NAX",
          "NVX",
          "OSI",
@@ -15233,9 +15237,11 @@
          "CRP",
          "DNK",
          "EVA",
+         "GDM",
          "GWP",
          "LOP",
          "MGC",
+         "MON",
          "NAX",
          "NVX",
          "OSI",
@@ -15438,6 +15444,7 @@
       "description": "",
       "destinations": [
          "CLR",
+         "CRP",
          "DDA",
          "EVA",
          "GDF",
@@ -15446,6 +15453,7 @@
          "GWP",
          "KHA",
          "KOR",
+         "LVP",
          "MGC",
          "MVA",
          "MVZ",
@@ -15556,6 +15564,7 @@
       "destinations": [
          "CIR",
          "CLR",
+         "CRP",
          "DDA",
          "DKT",
          "DRA",
@@ -15571,6 +15580,7 @@
          "LCX",
          "LGD",
          "LOR",
+         "LVP",
          "MGC",
          "MON",
          "NAX",
@@ -18087,7 +18097,7 @@
          "SNP",
          "WRN"
       ],
-      "gates:count": 0,
+      "gates:count": 6,
       "id": "way/36162651",
       "is_in:continent": "East Uletha",
       "is_in:country": "華邦 Izaland",
@@ -18109,7 +18119,7 @@
          }
       ],
       "runways:count": 1,
-      "serves": "Pāntsōn",
+      "serves": "Pāntsōn, Nokewani",
       "terminals": [
          "Main Terminal 本Tāminal"
       ],
@@ -18844,9 +18854,11 @@
          "EUF",
          "EVA",
          "FBG",
+         "FCI",
          "FIN",
          "FTN",
          "FYN",
+         "FYS",
          "GDF",
          "GDM",
          "GWP",
@@ -18859,6 +18871,7 @@
          "JKA",
          "KHA",
          "KKM",
+         "KOO",
          "KRA",
          "KTK",
          "LCX",
@@ -18878,6 +18891,7 @@
          "NTC",
          "NVX",
          "OSI",
+         "OUD",
          "PSM",
          "QBX",
          "RAD",
@@ -18904,6 +18918,7 @@
          "TRG",
          "WAH",
          "WRN",
+         "WZM",
          "XLA",
          "YAK",
          "YHX",
@@ -19708,8 +19723,203 @@
    },
    {
       "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "way/31218031",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "Fayaan",
+      "is_in:country:wiki": "Fayaan",
+      "lat": 30.8648316,
+      "lon": 160.9847004,
+      "name": "Boschkust Airport",
+      "ogf:id": "AR905",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "FYB",
+      "runway": "14/32 (2983m)",
+      "runways": [
+         {
+            "length": "2983",
+            "runway:ref": "14/32",
+            "surface": "asphalt",
+            "width": "50"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "",
+      "terminals": [
+         "T1"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "way/25525914",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "Fayaan",
+      "is_in:country:wiki": "Fayaan",
+      "lat": 31.0728997,
+      "lon": 161.0686318,
+      "name": "Huysburg International",
+      "ogf:id": "AR905",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "HUY",
+      "runway": "06/24 (2715m)",
+      "runways": [
+         {
+            "length": "2715",
+            "runway:ref": "06/24",
+            "surface": "asphalt",
+            "width": "54"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Huysburg",
+      "terminals": [
+         "T1"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "Tourist airport",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "way/29661575",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "Fayaan",
+      "is_in:country:wiki": "Fayaan",
+      "lat": 30.1414105,
+      "lon": 161.9934607,
+      "name": "Cocos Coast Airport",
+      "ogf:id": "AR905",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "FYC",
+      "runway": "01/19 (2347m)",
+      "runways": [
+         {
+            "length": "2347",
+            "runway:ref": "01/19",
+            "surface": "asphalt",
+            "width": "47"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "",
+      "terminals": [
+         "T1"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "way/27264664",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "Fayaan",
+      "is_in:country:wiki": "Fayaan",
+      "lat": 30.7609844,
+      "lon": 161.1075229,
+      "name": "Los Molinos",
+      "ogf:id": "AR905",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "FYL",
+      "runway": "08/26 (1659m)",
+      "runways": [
+         {
+            "length": "1659",
+            "runway:ref": "08/26",
+            "surface": "concrete",
+            "width": "44"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "",
+      "terminals": [
+         "T1"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "Mainly tourist flights",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "way/29595483",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "Fayaan",
+      "is_in:country:wiki": "Fayaan",
+      "lat": 30.656149,
+      "lon": 162.1590801,
+      "name": "Arva Airport",
+      "ogf:id": "AR905",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "FYA",
+      "runway": "11/29 (3192m)",
+      "runways": [
+         {
+            "length": "3192",
+            "runway:ref": "11/29",
+            "surface": "asphalt",
+            "width": "49"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Arva",
+      "terminals": [
+         "T1"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "Mainly for tourist flights",
       "destinations": [
-         "PSM"
+         "SUL"
+      ],
+      "gates:count": 0,
+      "id": "way/29040466",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "Fayaan",
+      "is_in:country:wiki": "Fayaan",
+      "lat": 31.2553725,
+      "lon": 162.2625163,
+      "name": "Struiskust Airport",
+      "ogf:id": "AR905",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "FYS",
+      "runway": "18/36 (3220m)",
+      "runways": [
+         {
+            "length": "3220",
+            "runway:ref": "18/36",
+            "surface": "concrete",
+            "width": "49"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "",
+      "terminals": [
+         "T1"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "PSM",
+         "SUL"
       ],
       "gates:count": 0,
       "id": "relation/243798",
@@ -19776,6 +19986,128 @@
          "T2 - B gates"
       ],
       "terminals:count": 9,
+      "type": "global"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "relation/363406",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "Fayaan",
+      "is_in:country:wiki": "Fayaan",
+      "lat": 30.0229349,
+      "lon": 161.5660226,
+      "name": "Hoogop Airport",
+      "ogf:id": "AR905",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "FYH",
+      "runway": "15/33 (3163m), 4/22 (2413m)",
+      "runways": [
+         {
+            "length": "3163",
+            "runway:ref": "15/33",
+            "surface": "asphalt",
+            "width": "49"
+         },
+         {
+            "length": "2413",
+            "runway:ref": "4/22",
+            "surface": "concrete",
+            "width": "49"
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Hoogop",
+      "terminals": [
+         "T1"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "relation/359407",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "Fayaan",
+      "is_in:country:wiki": "Fayaan",
+      "lat": 31.8267401,
+      "lon": 162.2529593,
+      "name": "Gloriosa International",
+      "ogf:id": "AR905",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "FYG",
+      "runway": "09/27 (2824m), 13/31 (3210m)",
+      "runways": [
+         {
+            "length": "2824",
+            "runway:ref": "09/27",
+            "surface": "asphalt",
+            "width": "55"
+         },
+         {
+            "length": "3210",
+            "runway:ref": "13/31",
+            "surface": "asphalt",
+            "width": "55"
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Gloriosa",
+      "terminals": [
+         "Main Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "major transfer airport",
+      "destinations": [
+         "SUL"
+      ],
+      "gates:count": 0,
+      "id": "relation/163089",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "Fayaan",
+      "is_in:country:wiki": "Fayaan",
+      "lat": 32.4791325,
+      "lon": 161.8660193,
+      "name": "Witzandmond International Airport",
+      "ogf:id": "AR905",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "WZM",
+      "runway": "10/28, 16/34 (3085m), 8/26 (3085m)",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "10/28",
+            "surface": "asphalt",
+            "width": "45"
+         },
+         {
+            "length": "3085",
+            "runway:ref": "16/34",
+            "surface": "asphalt",
+            "width": "45"
+         },
+         {
+            "length": "3085",
+            "runway:ref": "8/26",
+            "surface": "asphalt",
+            "width": "45"
+         }
+      ],
+      "runways:count": 3,
+      "serves": "Witzandmond",
+      "terminals": [
+         "Main Terminal"
+      ],
+      "terminals:count": 1,
       "type": "global"
    },
    {
