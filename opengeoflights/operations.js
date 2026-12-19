@@ -182,6 +182,7 @@ B ARC-MAF
 B GWP-DDA
 B ASQ-QBX
 B BAR-SAV
+D LCX-GWP
 `;
 const codeIndex=new Map();
 airports.forEach((_,i)=>{const c=codeAt(i);if(c&&!codeIndex.has(c))codeIndex.set(c,i);});
