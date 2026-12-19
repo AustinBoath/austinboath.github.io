@@ -183,4 +183,5 @@ main.booking.booking-layout{width:min(1400px,100%);display:grid;grid-template-co
 .airline-tabs[hidden]{display:none}
 .airline-tabs .airline-tab{flex:0 0 auto;height:36px;padding:0 14px;border:1px solid #c5dad2;border-radius:999px;background:#f6fbf9;color:#215c50;font-weight:650;white-space:nowrap}
 .airline-tabs .airline-tab.active{background:#125c4d;border-color:#125c4d;color:#fff}
+.flag-img{height:14px;width:auto;max-width:24px;margin-right:6px;vertical-align:-2px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.18);object-fit:contain}
 @media(max-width:1000px){main.booking.booking-layout{grid-template-columns:1fr}.trip-summary{position:static}}
