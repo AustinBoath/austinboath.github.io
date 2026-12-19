@@ -5150,6 +5150,7 @@
          "JIX",
          "KHA",
          "NAX",
+         "OUD",
          "QBX",
          "SLS",
          "SUL",
@@ -7188,29 +7189,28 @@
       "ogf:logo": "",
       "ogf:permission": "ask",
       "ref": "FVA",
-      "runway": "8L/26R (2130m), 8R/26L (3570m)",
+      "runway": "08L/26R (2130m), 08R/26L (3570m)",
       "runways": [
          {
             "length": "2130",
-            "runway:ref": "8L/26R",
-            "surface": "concrete",
+            "runway:ref": "08L/26R",
+            "surface": "asphalt",
             "width": "43"
          },
          {
             "length": "3570",
-            "runway:ref": "8R/26L",
-            "surface": "concrete",
+            "runway:ref": "08R/26L",
+            "surface": "asphalt",
             "width": "43"
          }
       ],
       "runways:count": 2,
       "serves": "Fort-Valonnais",
       "terminals": [
-         "Hall B",
-         "Hall A",
-         "Vols privés"
+         "Vols privés",
+         "Terminal principal"
       ],
-      "terminals:count": 3,
+      "terminals:count": 2,
       "type": "international"
    },
    {
@@ -12302,6 +12302,7 @@
    {
       "description": "Main airport of Atresia",
       "destinations": [
+         "ASQ",
          "CLR",
          "DDM",
          "DHY",
