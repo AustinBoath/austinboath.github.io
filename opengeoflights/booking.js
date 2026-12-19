@@ -104,7 +104,7 @@ function attachPlacePicker(input){
    row.append(
     element('span',e.code||'City','ac-code'),
     element('span',e.cityOnly?e.title+' · all airports':e.title,'ac-name'),
-    element('span',e.country||'','ac-country')
+    (()=>{const c=element('span','','ac-country'),f=flagNode(e.country);if(f.nodeType===1)c.append(f);c.append(document.createTextNode(e.country||''));return c;})()
    );
    row.onmousedown=ev=>{ev.preventDefault();pick(e);};
    row.onmouseenter=()=>mark(n);
