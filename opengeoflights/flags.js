@@ -39,7 +39,7 @@ const flagFiles={
   clamash:'Clamash.png',
   corsadies:'Corsadies.png',
   cosperica:'Cosperica.png',
-  demirhanempire:'DemirhanEmpire.png',
+  DemirhanEmpire:'DemirhanEmpire.png',
   deodeca:'Deodeca.svg',
   desplaines:'DesPlaines.png',
   dihalox:'Dihalox.png',
