@@ -54,7 +54,7 @@ Stats.register({
       const a=r.ap;
       return `<tr>
         <td class="rank">${n+1}</td>
-        <td class="ap">${ctx.flag(a.country)}<b>${esc(a.ref)}</b>${esc(a.name)}<div class="muted">${esc(a.serves)}</div></td>
+        <td class="ap"><div class="ap-box">${ctx.flag(a.country)}<b>${esc(a.ref)}</b>${esc(a.name)}<div class="muted">${esc(a.serves)}</div></div></td>
         <td>${esc(a.country)}</td>
         <td><span class="cat" style="background:${ctx.Stats.typeColor(a.type)}"></span>${esc(ctx.Stats.typeLabel(a.type))}</td>
         <td class="num bar-cell"><span class="bar" style="width:${Math.round(r.dest/max*110)}px"></span>${r.dest}</td>
