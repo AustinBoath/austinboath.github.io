@@ -35,7 +35,9 @@ table.stats th.num,table.stats td.num{text-align:right}
 table.stats th.sorted{color:#123840}
 table.stats tbody tr:hover{background:#f0f6f8}
 td.rank{color:#889;width:36px}
-td.ap{white-space:normal;min-width:240px} .ap-box{max-width:670px;overflow-wrap:anywhere}
+td.ap{white-space:normal;min-width:240px}
+.ap-box{max-width:670px;overflow-wrap:anywhere}
+.al-logo{height:22px;max-width:64px;object-fit:contain;vertical-align:middle;margin-right:8px}
 td.ap b{margin-right:6px}
 .bar-cell{min-width:170px}
 .bar{display:inline-block;height:10px;border-radius:3px;background:#2980b9;vertical-align:middle;margin-right:8px}
