@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenGeoFlights · Stats</title>
+<link rel="stylesheet" href="stats.css?v=1">
+</head>
+<body>
+
+<header>
+<a class="brand" href="./">✈ OpenGeoFlights</a>
+<strong>Stats</strong>
+<a href="./">Live viewer</a>
+<a href="connections.html">Route connections</a>
+<a href="booking.html">Booking</a>
+<a href="editor.html">Airline studio</a>
+</header>
+
+<main id="statsApp">
+  <section id="filters" class="filters" aria-label="Filters"></section>
+  <nav id="tabs" class="tabs" aria-label="Statistics"></nav>
+  <section id="view"><p class="muted">Loading data…</p></section>
+</main>
+
+<!-- Order matters: shared helpers first, then the core, then one file per statistic. -->
+<script src="alliances.js"></script>
+<script src="flags.js"></script>
+<script src="stats.js?v=1"></script>
+<script src="stats-airports.js?v=1"></script>
+<!-- Future statistics: add <script src="stats-xxx.js"></script> here. -->
+
+</body>
+</html>
