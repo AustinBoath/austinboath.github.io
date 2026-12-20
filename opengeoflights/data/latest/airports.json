@@ -2435,6 +2435,7 @@
       "description": "",
       "destinations": [
          "ABX",
+         "ART",
          "ASQ",
          "BBY",
          "BNA",
@@ -5125,7 +5126,8 @@
          "ROK",
          "SUL",
          "TAR",
-         "VIA"
+         "VIA",
+         "WHN"
       ],
       "gates:count": 17,
       "id": "way/29897686",
@@ -16250,6 +16252,48 @@
    {
       "description": "",
       "destinations": [
+         "HRT",
+         "KMO"
+      ],
+      "gates:count": 0,
+      "id": "way/46129094",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "鵜河国",
+      "is_in:country:wiki": "Ugawa",
+      "lat": 28.602375,
+      "lon": 119.0545458,
+      "name": "和殷国際空港",
+      "ogf:id": "UL30b",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "YWS",
+      "runway": "17/35, 4/22",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "17/35",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "4/22",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "",
+      "terminals": [
+         "第1旅客ターミナル",
+         "第2旅客ターミナル"
+      ],
+      "terminals:count": 2,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
          "AJL",
          "DAI",
          "ESD",
@@ -16274,6 +16318,7 @@
          "SUL",
          "SYS",
          "WRN",
+         "YWS",
          "YYM"
       ],
       "gates:count": 76,
@@ -16327,7 +16372,8 @@
          "SAG",
          "SRN",
          "TSW",
-         "WRN"
+         "WRN",
+         "YWS"
       ],
       "gates:count": 45,
       "id": "way/38763628",
