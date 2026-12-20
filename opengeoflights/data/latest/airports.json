@@ -1889,6 +1889,7 @@
    {
       "description": "",
       "destinations": [
+         "ART",
          "ASA",
          "EUF",
          "GDM",
@@ -5124,6 +5125,7 @@
          "QBX",
          "QTL",
          "ROK",
+         "STI",
          "SUL",
          "TAR",
          "VIA",
