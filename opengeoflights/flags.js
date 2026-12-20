@@ -174,7 +174,7 @@ const flagFiles={
   torola:'Torola.png',
   ugawa:'Ugawa.png',
   urksivo:'Urksivo.png',
-  valonianliberia:'ValonianLiberia.png',
+  liberievalonnaise:'ValonianLiberia.png',
   valony:'Valony.png',
   velticia:'Velticia.PNG',
   venary:'Venary.png',
