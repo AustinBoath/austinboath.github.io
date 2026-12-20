@@ -3,7 +3,7 @@ body{margin:0;font:14px system-ui,sans-serif;background:#f4f6f7;color:#1c2a30}
 header{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;padding:8px 14px;background:#123840;color:#fff}
 header a{color:#cfe6ee;text-decoration:none}
 header a.brand{color:#fff;font-weight:600}
-#statsApp{max-width:1200px;margin:0 auto;padding:14px}
+#statsApp{max-width:1600px;margin:0 auto;padding:14px}
 .muted{color:#667;font-size:12px}
 
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:#fff;border:1px solid #dde3e6;border-radius:8px;padding:10px 12px}
@@ -35,7 +35,7 @@ table.stats th.num,table.stats td.num{text-align:right}
 table.stats th.sorted{color:#123840}
 table.stats tbody tr:hover{background:#f0f6f8}
 td.rank{color:#889;width:36px}
-td.ap{white-space:normal;min-width:240px}
+td.ap{white-space:normal;min-width:240px} .ap-box{max-width:670px;overflow-wrap:anywhere}
 td.ap b{margin-right:6px}
 .bar-cell{min-width:170px}
 .bar{display:inline-block;height:10px;border-radius:3px;background:#2980b9;vertical-align:middle;margin-right:8px}
