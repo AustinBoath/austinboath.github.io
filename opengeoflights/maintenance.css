@@ -1,0 +1,12 @@
+/* Maintenance page: reuses stats.css for layout, tables and cards. */
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.chip{border:1px solid #dde3e6;background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;font:14px system-ui,sans-serif;text-align:left}
+.chip.on{outline:2px solid #123840}
+.chip b{font-size:18px;display:block}
+.chip span{font-size:11px;color:#667}
+td.msg{white-space:normal;min-width:260px;max-width:520px;overflow-wrap:anywhere}
+td.fix{white-space:normal;min-width:220px;max-width:420px;color:#445}
+tr.group{cursor:pointer}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.pill{display:inline-block;padding:1px 6px;border-radius:4px;background:#eef1f2;margin-right:4px;font-size:11px}
