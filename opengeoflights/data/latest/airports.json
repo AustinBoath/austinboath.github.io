@@ -3686,6 +3686,7 @@
       "description": "",
       "destinations": [
          "ALU",
+         "JIX",
          "QBX",
          "VIA"
       ],
@@ -3997,12 +3998,15 @@
          "BAR",
          "CAR",
          "DLC",
+         "FJA",
          "FJR",
          "GRD",
          "GWP",
          "HCB",
+         "HOL",
          "KHA",
          "MDH",
+         "MQN",
          "OSI",
          "QBX",
          "SAV",
@@ -4123,6 +4127,7 @@
          "DKT",
          "DLC",
          "ESD",
+         "FJA",
          "FJR",
          "GDM",
          "GIL",
@@ -4488,7 +4493,10 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "JIX",
+         "QBX"
+      ],
       "gates:count": 19,
       "id": "way/24267762",
       "is_in:continent": "Tarephia",
@@ -5689,6 +5697,7 @@
          "CRF",
          "GER",
          "GWP",
+         "JIX",
          "KHA",
          "MDH",
          "QBX",
@@ -6523,6 +6532,7 @@
          "LVP",
          "MGC",
          "MON",
+         "MVZ",
          "OCL",
          "OSI",
          "PBS",
@@ -6748,6 +6758,7 @@
    {
       "description": "Mostly used for Low Cost Carriers",
       "destinations": [
+         "CRP",
          "EVA",
          "KKB",
          "KOR",
@@ -6755,10 +6766,14 @@
          "LRC",
          "MON",
          "OUD",
+         "PBS",
+         "PRI",
+         "PTD",
          "RIC",
          "RIV",
          "SOI",
          "TEL",
+         "ZAR",
          "ZSP"
       ],
       "gates:count": 16,
@@ -6888,6 +6903,7 @@
          "AAL",
          "EVA",
          "GDM",
+         "MVZ",
          "NAX",
          "OCL",
          "OSI",
@@ -7152,14 +7168,9 @@
    },
    {
       "description": "",
-      "destinations": {
-         "FR": [
-            "QBX"
-         ],
-         "GO": [
-            "GWP"
-         ]
-      },
+      "destinations": [
+         "GWP"
+      ],
       "gates:count": 3,
       "id": "way/33481969",
       "is_in:continent": "West Uletha",
@@ -7293,6 +7304,7 @@
    {
       "description": "Principal aéroport international de la Libérie Valonnaise et hub de LV Airlines.",
       "destinations": [
+         "ESO",
          "GIL",
          "GWP",
          "ISN",
@@ -7339,7 +7351,9 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "FVA"
+      ],
       "gates:count": 0,
       "id": "way/21119957",
       "is_in:continent": "West Uletha",
@@ -8819,6 +8833,8 @@
          "EUF",
          "FTN",
          "GGG",
+         "GWP",
+         "HDU",
          "JCR",
          "JKA",
          "JWW",
@@ -9511,6 +9527,7 @@
          "GYX",
          "SNP",
          "SUL",
+         "WRN",
          "YAK"
       ],
       "gates:count": 0,
@@ -10081,7 +10098,8 @@
          "ASA",
          "GWP",
          "RBJ",
-         "SUL"
+         "SUL",
+         "WRN"
       ],
       "gates:count": 0,
       "id": "way/46040677",
@@ -10792,6 +10810,44 @@
       ],
       "terminals:count": 1,
       "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "way/34455289",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "Kapasigan",
+      "is_in:country:wiki": "Kapasigan",
+      "lat": 1.4211424,
+      "lon": 121.8456398,
+      "name": "Sampagita International Airport",
+      "ogf:id": "AR002",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "SAM",
+      "runway": "03R/21L, 03L/21R",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "03R/21L",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "03L/21R",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "",
+      "terminals": [
+         "Terminal 1"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
    },
    {
       "description": "New Solidago Airport",
@@ -12003,6 +12059,7 @@
          "GDM",
          "LRC",
          "MGC",
+         "MVZ",
          "NAX",
          "RIC",
          "TEM",
@@ -13784,6 +13841,7 @@
          "GDM",
          "LVP",
          "MGC",
+         "MVZ",
          "NAX",
          "OSI",
          "RIC",
@@ -14516,6 +14574,7 @@
       "destinations": [
          "EVA",
          "GDM",
+         "GWP",
          "IOL",
          "MDH",
          "OSI",
@@ -14644,6 +14703,7 @@
          "EVA",
          "FIN",
          "GDM",
+         "GWP",
          "IOL",
          "MVZ",
          "NAX",
@@ -14850,6 +14910,7 @@
       "description": "",
       "destinations": [
          "CIO",
+         "GWP",
          "LNW",
          "MGC",
          "MPI"
@@ -15131,6 +15192,7 @@
          "DDA",
          "DHY",
          "DKT",
+         "DTU",
          "ESD",
          "EUF",
          "EVA",
@@ -15142,6 +15204,7 @@
          "GDM",
          "GIL",
          "GRD",
+         "GYX",
          "HAR",
          "HCB",
          "HOL",
@@ -15176,6 +15239,7 @@
          "PLG",
          "PSM",
          "QBX",
+         "QIA",
          "RAJ",
          "RIV",
          "RME",
@@ -15183,6 +15247,8 @@
          "SLR",
          "SRN",
          "SUL",
+         "SWT",
+         "TEL",
          "TEM",
          "TKO",
          "TSW",
@@ -15565,6 +15631,7 @@
          "MDH",
          "MGC",
          "MON",
+         "MVZ",
          "NAX",
          "NVX",
          "OSI",
@@ -17776,7 +17843,8 @@
    {
       "description": "",
       "destinations": [
-         "SUL"
+         "SUL",
+         "WRN"
       ],
       "gates:count": 0,
       "id": "way/9804346",
@@ -18001,7 +18069,8 @@
       "destinations": [
          "LUE",
          "NTC",
-         "SRN"
+         "SRN",
+         "WRN"
       ],
       "gates:count": 0,
       "id": "way/17720124",
@@ -18074,7 +18143,8 @@
          "AJL",
          "KNU",
          "OIO",
-         "SAG"
+         "SAG",
+         "WRN"
       ],
       "gates:count": 4,
       "id": "way/19680250",
@@ -18113,8 +18183,10 @@
          "ARC",
          "DKT",
          "DKU",
+         "EHU",
          "ESD",
          "EUF",
+         "FCI",
          "FIN",
          "FTN",
          "GWP",
@@ -18128,7 +18200,9 @@
          "KLS",
          "KMO",
          "KNU",
+         "KTK",
          "KWD",
+         "LUE",
          "MAK",
          "MNI",
          "MRY",
@@ -18136,10 +18210,12 @@
          "NAM",
          "NBL",
          "NTC",
+         "OIO",
          "PDK",
          "PSM",
          "PTX",
          "RAD",
+         "RAJ",
          "RBJ",
          "RDA",
          "REM",
@@ -18154,8 +18230,11 @@
          "SUL",
          "SYS",
          "SZH",
+         "TMA",
+         "TPR",
          "TRG",
          "TYS",
+         "XLA",
          "YYM"
       ],
       "gates:count": 28,
@@ -18866,14 +18945,9 @@
    },
    {
       "description": "",
-      "destinations": {
-         "UE": [
-            "TSW",
-            "WRN",
-            "SNP",
-            "SZH"
-         ]
-      },
+      "destinations": [
+         "WRN"
+      ],
       "gates:count": 0,
       "id": "way/13228507",
       "is_in:continent": "East Uletha",
@@ -18908,7 +18982,8 @@
       "destinations": [
          "KNU",
          "NTC",
-         "SUL"
+         "SUL",
+         "WRN"
       ],
       "gates:count": 0,
       "id": "way/12855574",
@@ -19017,7 +19092,8 @@
          "MRY",
          "REM",
          "SNP",
-         "SUL"
+         "SUL",
+         "WRN"
       ],
       "gates:count": 5,
       "id": "way/25576539",
@@ -19879,6 +19955,7 @@
    {
       "description": "Hionggian Global Gateway",
       "destinations": [
+         "GYX",
          "JKA"
       ],
       "gates:count": 56,
@@ -20479,7 +20556,8 @@
          "GWP",
          "OUD",
          "PSM",
-         "SUL"
+         "SUL",
+         "WRN"
       ],
       "gates:count": 0,
       "id": "relation/243798",
