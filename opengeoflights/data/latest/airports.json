@@ -7391,6 +7391,42 @@
    },
    {
       "description": "",
+      "destinations": {
+         "LA": [
+            "FVA"
+         ]
+      },
+      "gates:count": 0,
+      "id": "way/42372090",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Libérie Valonnaise",
+      "is_in:country:wiki": "Liberie Valonnaise",
+      "lat": 17.6537278,
+      "lon": 60.6961577,
+      "name": "Aérodrome de Sainte-Michelle",
+      "ogf:id": "UL03i",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "SMI",
+      "runway": "10/28",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "10/28",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "",
+      "terminals": [
+         "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
       "destinations": [
          "FVA"
       ],
