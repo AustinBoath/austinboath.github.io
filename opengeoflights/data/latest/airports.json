@@ -6447,7 +6447,6 @@
    {
       "description": "",
       "destinations": [
-         "ACL",
          "ALU",
          "ART",
          "BAK",
@@ -6663,6 +6662,45 @@
       ],
       "terminals:count": 1,
       "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {
+         "PV": [
+            "OSI",
+            "ZAR",
+            "TEM",
+            "PCA"
+         ]
+      },
+      "gates:count": 12,
+      "id": "way/24811261",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Plevia",
+      "is_in:country:wiki": "Plevia",
+      "lat": 48.6100583,
+      "lon": 58.9606114,
+      "name": "Lavarino Airport",
+      "ogf:id": "UL08f",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "LVQ",
+      "runway": "1/32",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "1/32",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Lavarinato region",
+      "terminals": [
+         "Terminale Unificato"
+      ],
+      "terminals:count": 1,
+      "type": "global"
    },
    {
       "description": "",
@@ -6998,7 +7036,9 @@
          "HAR",
          "IOL",
          "KOR",
+         "LIR",
          "LOP",
+         "LVP",
          "MGC",
          "MON",
          "MVA",
@@ -10813,7 +10853,11 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": {
+         "SL": [
+            "MNT"
+         ]
+      },
       "gates:count": 0,
       "id": "way/34455289",
       "is_in:continent": "North Archanta",
@@ -10824,7 +10868,7 @@
       "name": "Sampagita International Airport",
       "ogf:id": "AR002",
       "ogf:logo": "",
-      "ogf:permission": "ask",
+      "ogf:permission": "yes",
       "ref": "SAM",
       "runway": "03R/21L, 03L/21R",
       "runways": [
@@ -10842,7 +10886,7 @@
          }
       ],
       "runways:count": 2,
-      "serves": "",
+      "serves": "Sampagita",
       "terminals": [
          "Terminal 1"
       ],
@@ -15737,6 +15781,7 @@
          "PRI",
          "RAD",
          "SUL",
+         "TEM",
          "TPG",
          "ZAR"
       ],
@@ -15822,7 +15867,6 @@
       "description": "",
       "destinations": [
          "COS",
-         "GIL",
          "NVG",
          "OSI",
          "PCL",
@@ -15864,7 +15908,8 @@
       "destinations": [
          "CPN",
          "KOO",
-         "OUD"
+         "OUD",
+         "TEM"
       ],
       "gates:count": 0,
       "id": "way/39789119",
