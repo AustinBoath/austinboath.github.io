@@ -131,7 +131,7 @@ const flagFiles={
   paroy:'Paroy.png',
   passamaqueets:'Passamaqueets.png',
   passitania:'Passitania.png',
-  peichew:'Peichew.png',
+  百州:'Peichew.png',
   penquisset:'Penquisset.jpg',
   peralia:'Peralia.png',
   piscipula:'Piscipula.png',
