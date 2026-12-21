@@ -4129,6 +4129,7 @@
          "GRD",
          "GWP",
          "HCB",
+         "HRT",
          "IOL",
          "ISN",
          "JIX",
@@ -6440,6 +6441,7 @@
          "COS",
          "CPN",
          "EVA",
+         "FVA",
          "GDM",
          "GWP",
          "HAR",
@@ -7181,6 +7183,7 @@
       "description": "",
       "destinations": [
          "EVA",
+         "FVA",
          "GIL",
          "IOL",
          "JIX",
@@ -7244,7 +7247,15 @@
    },
    {
       "description": "Principal aéroport international de la Libérie Valonnaise et hub de LV Airlines.",
-      "destinations": {},
+      "destinations": [
+         "GIL",
+         "GWP",
+         "ISN",
+         "LLW",
+         "LNW",
+         "NVX",
+         "SOI"
+      ],
       "gates:count": 0,
       "id": "way/21177578",
       "is_in:continent": "West Uletha",
@@ -7284,6 +7295,7 @@
    {
       "description": "Onnutu International gateway airport",
       "destinations": [
+         "FVA",
          "GIL",
          "GWP",
          "LNW"
@@ -7373,6 +7385,7 @@
          "BOH",
          "CIO",
          "EVA",
+         "FVA",
          "GIL",
          "GWP",
          "ISN",
@@ -11592,6 +11605,7 @@
          "CAR",
          "CRP",
          "EVA",
+         "FVA",
          "GDM",
          "IOL",
          "LVP",
@@ -13492,6 +13506,7 @@
       "description": "",
       "destinations": [
          "EVA",
+         "FVA",
          "GDM",
          "GIL",
          "GWP",
@@ -14988,6 +15003,7 @@
          "FCI",
          "FIN",
          "FTN",
+         "FVA",
          "GDF",
          "GDM",
          "GIL",
@@ -15224,7 +15240,7 @@
          "Terminal C"
       ],
       "terminals:count": 3,
-      "type": "regional"
+      "type": "global"
    },
    {
       "description": "",
@@ -16342,7 +16358,8 @@
       "description": "",
       "destinations": [
          "HRT",
-         "KMO"
+         "KMO",
+         "SUL"
       ],
       "gates:count": 0,
       "id": "way/46129094",
@@ -16400,6 +16417,7 @@
          "MRY",
          "NTC",
          "PSM",
+         "QBX",
          "RLS",
          "RME",
          "SAG",
@@ -19260,6 +19278,7 @@
          "YAK",
          "YHX",
          "YKO",
+         "YWS",
          "YYM",
          "ZBA",
          "ZRR"
