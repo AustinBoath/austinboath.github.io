@@ -46,6 +46,23 @@ jobs:
             cp "/tmp/$f.json" "$TARGET/$f.json"
           done
 
+      - name: Download error report (non-blocking)
+        shell: bash
+        run: |
+          if curl -fsSL -A "OpenGeoFlights-sync (https://www.austinboath.com/opengeoflights/)" "$BASE_URL/airline_routes_errors.json" -o /tmp/airline_routes_errors.json; then
+            if F=/tmp/airline_routes_errors.json node -e "
+              const n=JSON.parse(require('fs').readFileSync(process.env.F,'utf8'));
+              if(!Array.isArray(n)){console.error('Not an array');process.exit(1);}
+              console.log('airline_routes_errors.json: '+n.length+' entries');
+            "; then
+              cp /tmp/airline_routes_errors.json "$TARGET/airline_routes_errors.json"
+            else
+              echo "::warning::airline_routes_errors.json is not valid, keeping the previous copy"
+            fi
+          else
+            echo "::warning::airline_routes_errors.json could not be downloaded, keeping the previous copy"
+          fi
+
       - name: Regenerate aviation-index.js
         shell: bash
         run: |
