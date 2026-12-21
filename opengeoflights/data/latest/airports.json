@@ -11533,6 +11533,7 @@
    {
       "description": "",
       "destinations": [
+         "ACF",
          "ACL",
          "EVA",
          "GWP",
@@ -11543,6 +11544,7 @@
          "MVZ",
          "NAX",
          "OSI",
+         "OUD",
          "TEL",
          "TEM",
          "ULI",
@@ -12307,6 +12309,7 @@
          "MON",
          "OUD",
          "OUW",
+         "RIV",
          "SNB"
       ],
       "gates:count": 0,
@@ -12451,6 +12454,7 @@
          "OMJ",
          "OSI",
          "PSM",
+         "RIV",
          "SAV",
          "SNB",
          "SPD",
@@ -13225,6 +13229,7 @@
          "PEA",
          "SUL",
          "ULI",
+         "WRN",
          "ZSP"
       ],
       "gates:count": 85,
@@ -15868,6 +15873,7 @@
          "MGC",
          "MON",
          "NAX",
+         "NKC",
          "NTC",
          "NVX",
          "OSI",
@@ -16112,6 +16118,46 @@
       "serves": "Ulinje",
       "terminals": [
          "1"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "GDM"
+      ],
+      "gates:count": 0,
+      "id": "way/22274814",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Maliorska",
+      "is_in:country:wiki": "Mallyore",
+      "lat": 52.8036912,
+      "lon": 87.7495869,
+      "name": "Zračna luka Dmitar Krešimir IV. Nikolovac",
+      "ogf:id": "UL15d",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "NKC",
+      "runway": "2R/32L, 2L/32R",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "2R/32L",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "2L/32R",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Nikolovac",
+      "terminals": [
+         "Main Terminal"
       ],
       "terminals:count": 1,
       "type": "international"
@@ -17047,7 +17093,8 @@
          "NTC",
          "ORE",
          "PSM",
-         "SRN"
+         "SRN",
+         "WRN"
       ],
       "gates:count": 10,
       "id": "way/5030816",
@@ -17940,15 +17987,18 @@
          "KLS",
          "KMO",
          "KNU",
+         "KWD",
          "MAK",
          "MNI",
          "MRY",
          "MYA",
          "NAM",
+         "NBL",
          "NTC",
          "PDK",
          "PSM",
          "PTX",
+         "RAD",
          "RBJ",
          "RDA",
          "REM",
@@ -19686,7 +19736,9 @@
    },
    {
       "description": "Hionggian Global Gateway",
-      "destinations": {},
+      "destinations": [
+         "JKA"
+      ],
       "gates:count": 56,
       "id": "way/22783457",
       "is_in:continent": "North Archanta",
@@ -19885,6 +19937,7 @@
          "GUM",
          "GWP",
          "GYX",
+         "HDU",
          "KHA",
          "MRY",
          "RAD",
@@ -21185,6 +21238,7 @@
          "REM",
          "SNP",
          "SUL",
+         "WRN",
          "YAK"
       ],
       "gates:count": 58,
