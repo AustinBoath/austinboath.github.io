@@ -11473,6 +11473,8 @@
          "CRP",
          "EVA",
          "GDM",
+         "GWP",
+         "JHK",
          "LVP",
          "MGC",
          "MVZ",
@@ -12945,6 +12947,8 @@
       "destinations": [
          "ESD",
          "GDM",
+         "GWP",
+         "LGD",
          "SUL",
          "YAK"
       ],
@@ -15292,11 +15296,13 @@
          "HRW",
          "IOL",
          "ISN",
+         "JHK",
          "JIX",
          "JKA",
          "KHA",
          "KOR",
          "LCX",
+         "LGD",
          "LLW",
          "LNW",
          "LOR",
@@ -15323,6 +15329,7 @@
          "RAJ",
          "RIV",
          "RME",
+         "SAI",
          "SAV",
          "SLR",
          "SRN",
@@ -15336,6 +15343,7 @@
          "ULI",
          "VIA",
          "WRN",
+         "YWS",
          "ZSP"
       ],
       "gates:count": 171,
@@ -16692,6 +16700,7 @@
    {
       "description": "",
       "destinations": [
+         "GWP",
          "HRT",
          "KMO",
          "SUL"
@@ -18062,6 +18071,46 @@
    {
       "description": "",
       "destinations": [
+         "SUL"
+      ],
+      "gates:count": 11,
+      "id": "way/24810359",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "벽진",
+      "is_in:country:wiki": "벽진",
+      "lat": 37.5819426,
+      "lon": 123.7546532,
+      "name": "백석국제공항",
+      "ogf:id": "UL31c",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "BSK",
+      "runway": "27R/1L, 27L/1R",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "27R/1L",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "27L/1R",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Baekseok",
+      "terminals": [
+         "백석국제공항 터미널"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
          "EUF",
          "HRT",
          "KCT",
@@ -18181,6 +18230,41 @@
       ],
       "terminals:count": 1,
       "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "MDG",
+         "NTS"
+      ],
+      "gates:count": 2,
+      "id": "way/19436032",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "華邦 Izaland",
+      "is_in:country:wiki": "Izaland",
+      "lat": 32.5037566,
+      "lon": 126.8002131,
+      "name": "Basotachi Airport",
+      "ogf:id": "UL31e",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "BTC",
+      "runway": "5/24",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "5/24",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Basotachi Island",
+      "terminals": [
+         "Main Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
    },
    {
       "description": "",
@@ -18552,6 +18636,7 @@
    {
       "description": "",
       "destinations": [
+         "BTC",
          "DAI",
          "IKK",
          "KLS",
@@ -18589,6 +18674,7 @@
    {
       "description": "",
       "destinations": [
+         "BTC",
          "MDG",
          "NTC"
       ],
@@ -19545,6 +19631,7 @@
          "ASQ",
          "BAK",
          "BNA",
+         "BSK",
          "CLR",
          "CRP",
          "DAI",
@@ -19821,6 +19908,7 @@
          "ESD",
          "EUF",
          "FTN",
+         "GWP",
          "KNU",
          "KRA",
          "NAM",
