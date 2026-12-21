@@ -4129,6 +4129,7 @@
          "GRD",
          "GWP",
          "HCB",
+         "HOL",
          "HRT",
          "IOL",
          "ISN",
@@ -4138,12 +4139,14 @@
          "MAC",
          "MDH",
          "MGC",
+         "MIM",
          "MON",
          "MQN",
          "NVX",
          "OMJ",
          "OSI",
          "QTL",
+         "RAD",
          "SAV",
          "SOI",
          "SUL",
@@ -4968,7 +4971,8 @@
       "destinations": [
          "GRD",
          "HCB",
-         "MER"
+         "MER",
+         "QBX"
       ],
       "gates:count": 4,
       "id": "way/14672854",
@@ -5687,6 +5691,7 @@
          "GWP",
          "KHA",
          "MDH",
+         "QBX",
          "SAV",
          "SIL",
          "WEL"
@@ -7074,6 +7079,7 @@
          "MON",
          "MVA",
          "NAX",
+         "NKC",
          "NTC",
          "NVX",
          "OUD",
@@ -7143,6 +7149,45 @@
       ],
       "terminals:count": 2,
       "type": "global"
+   },
+   {
+      "description": "",
+      "destinations": {
+         "FR": [
+            "QBX"
+         ],
+         "GO": [
+            "GWP"
+         ]
+      },
+      "gates:count": 3,
+      "id": "way/33481969",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Cariocas (Kary'okas)",
+      "is_in:country:wiki": "Cariocas (Kary'okas)",
+      "lat": -8.0353448,
+      "lon": 62.8451318,
+      "name": "Santos Wright International Airport",
+      "ogf:id": "UL03s",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "SWT",
+      "runway": "18/36",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "18/36",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Cariocas",
+      "terminals": [
+         "(cargo)"
+      ],
+      "terminals:count": 1,
+      "type": "international"
    },
    {
       "description": "",
@@ -7293,6 +7338,38 @@
       "type": "international"
    },
    {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "way/21119957",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Libérie Valonnaise",
+      "is_in:country:wiki": "Liberie Valonnaise",
+      "lat": 17.0751355,
+      "lon": 62.3691054,
+      "name": "Aérodrome d'Essoya",
+      "ogf:id": "UL03i",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "ESO",
+      "runway": "03/21 (1040m)",
+      "runways": [
+         {
+            "length": "1040",
+            "runway:ref": "03/21",
+            "surface": "asphalt",
+            "width": "30"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "",
+      "terminals": [
+         "Terminal aérodrome d'Essoya"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
       "description": "Onnutu International gateway airport",
       "destinations": [
          "FVA",
@@ -7393,7 +7470,8 @@
          "LLW",
          "MAK",
          "MPI",
-         "PEA"
+         "PEA",
+         "QIA"
       ],
       "gates:count": 0,
       "id": "way/19746748",
@@ -7427,7 +7505,8 @@
    {
       "description": "",
       "destinations": [
-         "LNW"
+         "LNW",
+         "QIA"
       ],
       "gates:count": 39,
       "id": "way/1493358",
@@ -11859,6 +11938,7 @@
          "PRI",
          "PTD",
          "QBX",
+         "QIA",
          "RIC",
          "SAV",
          "SUL",
@@ -12309,6 +12389,7 @@
          "MON",
          "OUD",
          "OUW",
+         "PCL",
          "RIV",
          "SNB"
       ],
@@ -12453,6 +12534,8 @@
          "MVZ",
          "OMJ",
          "OSI",
+         "PBM",
+         "PCL",
          "PSM",
          "RIV",
          "SAV",
@@ -13227,6 +13310,7 @@
          "NAX",
          "OSI",
          "PEA",
+         "QBX",
          "SUL",
          "ULI",
          "WRN",
@@ -13751,6 +13835,7 @@
          "LOP",
          "LVP",
          "MGC",
+         "OUD",
          "RIC",
          "ZSP"
       ],
@@ -14562,6 +14647,7 @@
          "IOL",
          "MVZ",
          "NAX",
+         "NKC",
          "OMI",
          "RIV",
          "RME",
@@ -14759,6 +14845,49 @@
       ],
       "terminals:count": 4,
       "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "CIO",
+         "LNW",
+         "MGC",
+         "MPI"
+      ],
+      "gates:count": 15,
+      "id": "way/11778343",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Gobrassanya",
+      "is_in:country:wiki": "Gobrassanya",
+      "lat": 21.9050275,
+      "lon": 83.4299931,
+      "name": "Queensboro International Airport",
+      "ogf:id": "UL05a",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "QIA",
+      "runway": "2/20, 1/22",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "2/20",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "1/22",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Queensboro",
+      "terminals": [
+         "Terminal A"
+      ],
+      "terminals:count": 1,
+      "type": "international"
    },
    {
       "description": "",
@@ -15039,6 +15168,7 @@
          "MRY",
          "MYA",
          "NAX",
+         "NKC",
          "NTC",
          "OSI",
          "OUD",
@@ -15123,7 +15253,8 @@
       "destinations": [
          "EVA",
          "GWP",
-         "LNW"
+         "LNW",
+         "QIA"
       ],
       "gates:count": 50,
       "id": "relation/144914",
@@ -15287,6 +15418,7 @@
    {
       "description": "One of the main international airports for the greater Poulvanne-Temisa Megalopolis",
       "destinations": [
+         "ACF",
          "ACL",
          "COS",
          "ESD",
@@ -15296,6 +15428,7 @@
          "GWP",
          "NAX",
          "OSI",
+         "OUD",
          "ZAR",
          "ZSP"
       ],
@@ -16074,6 +16207,7 @@
          "MGC",
          "MON",
          "NAX",
+         "NKC",
          "OSI",
          "PEA",
          "PTD",
@@ -16125,7 +16259,13 @@
    {
       "description": "",
       "destinations": [
-         "GDM"
+         "GDM",
+         "GWP",
+         "OSI",
+         "SUL",
+         "TEL",
+         "TRG",
+         "ULI"
       ],
       "gates:count": 0,
       "id": "way/22274814",
@@ -16318,6 +16458,7 @@
          "FTC",
          "FTN",
          "MRY",
+         "NKC",
          "OSI",
          "RME",
          "SNP",
@@ -19293,6 +19434,7 @@
          "NAM",
          "NAX",
          "NBL",
+         "NKC",
          "NTC",
          "NVX",
          "OSI",
