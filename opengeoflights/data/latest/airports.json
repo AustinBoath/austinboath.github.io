@@ -4120,6 +4120,7 @@
          "ASQ",
          "BAK",
          "BAR",
+         "BON",
          "CAR",
          "CHA",
          "DDA",
@@ -5845,6 +5846,7 @@
    {
       "description": "",
       "destinations": [
+         "QBX",
          "SAV",
          "SFE",
          "VIC",
@@ -10924,7 +10926,7 @@
       "runways:count": 2,
       "serves": "Sampagita",
       "terminals": [
-         "Terminal 1"
+         "Pondwan 1"
       ],
       "terminals:count": 1,
       "type": "regional"
