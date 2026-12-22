@@ -657,6 +657,7 @@
          "LRV",
          "MAF",
          "RBJ",
+         "STI",
          "SUL"
       ],
       "gates:count": 50,
@@ -1484,6 +1485,7 @@
    {
       "description": "",
       "destinations": [
+         "BNA",
          "LRV",
          "MAX"
       ],
@@ -1742,6 +1744,7 @@
    {
       "description": "Primary airport of Lake City. Terminal 1 is reserved for Southern Airlines and other Four Corners Al",
       "destinations": [
+         "AME",
          "ASA",
          "BAK",
          "BNA",
@@ -1752,6 +1755,7 @@
          "DPC",
          "ESD",
          "EUF",
+         "FCI",
          "GDM",
          "GWP",
          "HMG",
@@ -1759,6 +1763,7 @@
          "LRV",
          "MAF",
          "MAX",
+         "OUD",
          "QBX",
          "STI",
          "SUL"
@@ -1899,6 +1904,7 @@
       "destinations": [
          "ART",
          "ASA",
+         "DIA",
          "EUF",
          "GDM",
          "LCX",
@@ -2068,6 +2074,7 @@
          "FCI",
          "GWP",
          "GYX",
+         "HDU",
          "IAH",
          "LCX",
          "LRV",
@@ -2075,6 +2082,7 @@
          "MAF",
          "MAX",
          "MKX",
+         "MYC",
          "PLG",
          "STN",
          "SUL",
@@ -2829,6 +2837,7 @@
          "CLR",
          "GIL",
          "HCB",
+         "JLW",
          "MDH",
          "MGC",
          "OMJ",
@@ -4225,6 +4234,7 @@
          "NVX",
          "OMJ",
          "OSI",
+         "OUD",
          "QTL",
          "RAD",
          "SAV",
@@ -5452,6 +5462,7 @@
          "ART",
          "BTQ",
          "GRD",
+         "JLW",
          "OUD",
          "QBX",
          "TAR"
@@ -5524,6 +5535,111 @@
       "serves": "",
       "terminals": [
          "Dok 1"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "JLW"
+      ],
+      "gates:count": 0,
+      "id": "way/46163793",
+      "is_in:continent": "Tarephia",
+      "is_in:country": "Apuremeë Repubulikite",
+      "is_in:country:wiki": "Apuremeë Repubulikite",
+      "lat": 5.4289697,
+      "lon": 12.8695232,
+      "name": "Onèxaan Airfield",
+      "ogf:id": "TA252",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "ONX",
+      "runway": "08/26 (3100m)",
+      "runways": [
+         {
+            "length": "3100",
+            "runway:ref": "08/26",
+            "surface": "concrete",
+            "width": "40"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Onèxaan",
+      "terminals": [
+         "Terminal 1"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "JTW",
+         "OMJ",
+         "ONX",
+         "TAR"
+      ],
+      "gates:count": 0,
+      "id": "relation/606678",
+      "is_in:continent": "Tarephia",
+      "is_in:country": "Apuremeë Repubulikite",
+      "is_in:country:wiki": "Apuremeë Repubulikite",
+      "lat": 2.615132,
+      "lon": 11.8797298,
+      "name": "Julius L. Warugumògati International Airport",
+      "ogf:id": "TA252",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "JLW",
+      "runway": "12/30 (3950m)",
+      "runways": [
+         {
+            "length": "3950",
+            "runway:ref": "12/30",
+            "surface": "asphalt",
+            "width": "45"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Dursagoün",
+      "terminals": [
+         "Terminal 1"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "JLW"
+      ],
+      "gates:count": 0,
+      "id": "relation/543838",
+      "is_in:continent": "Tarephia",
+      "is_in:country": "Apuremeë Repubulikite",
+      "is_in:country:wiki": "Apuremeë Repubulikite",
+      "lat": 4.105315,
+      "lon": 11.50373,
+      "name": "Jakatenwa Airfield",
+      "ogf:id": "TA252",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "JTW",
+      "runway": "02/20 (2290m)",
+      "runways": [
+         {
+            "length": "2290",
+            "runway:ref": "02/20",
+            "surface": "concrete",
+            "width": "13"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "",
+      "terminals": [
+         "Jakatenwa Airfield Terminal"
       ],
       "terminals:count": 1,
       "type": "regional"
@@ -5666,6 +5782,7 @@
          "DDA",
          "DKT",
          "DLA",
+         "DTU",
          "GER",
          "GWP",
          "HOL",
@@ -5675,6 +5792,7 @@
          "MDH",
          "MGC",
          "MON",
+         "NAX",
          "OSI",
          "OUD",
          "PSM",
@@ -5775,6 +5893,7 @@
          "JIX",
          "KHA",
          "MDH",
+         "OUD",
          "QBX",
          "SAV",
          "SIL",
@@ -6602,13 +6721,16 @@
          "DTU",
          "EVA",
          "FTN",
+         "GDF",
          "GDM",
          "GIL",
+         "LRC",
          "LVP",
          "LVQ",
          "MGC",
          "MON",
          "MVZ",
+         "NAX",
          "OCL",
          "OSI",
          "PBS",
@@ -6701,8 +6823,12 @@
       "destinations": [
          "ACL",
          "FTN",
+         "GDF",
+         "GDM",
          "GIL",
+         "LIR",
          "LRC",
+         "MON",
          "NAX",
          "OCL",
          "OSI",
@@ -7421,6 +7547,7 @@
       "description": "Principal aéroport international de la Libérie Valonnaise et hub de LV Airlines.",
       "destinations": [
          "ESO",
+         "EVA",
          "GIL",
          "GWP",
          "ISN",
@@ -8383,6 +8510,7 @@
    {
       "description": "",
       "destinations": [
+         "AME",
          "ASA"
       ],
       "gates:count": 0,
@@ -8466,8 +8594,10 @@
       "description": "",
       "destinations": [
          "ANA",
+         "APH",
          "ASA",
          "GWP",
+         "LCX",
          "SUL"
       ],
       "gates:count": 0,
@@ -8514,6 +8644,7 @@
    {
       "description": "",
       "destinations": [
+         "AAN",
          "AME",
          "ANA",
          "APH",
@@ -8521,6 +8652,7 @@
          "BNA",
          "EKX",
          "GWP",
+         "GYX",
          "LCX",
          "LRV",
          "MAX",
@@ -8575,14 +8707,9 @@
    },
    {
       "description": "",
-      "destinations": {
-         "AE": [
-            "STI",
-            "AAN",
-            "MAM",
-            "ASA"
-         ]
-      },
+      "destinations": [
+         "ASA"
+      ],
       "gates:count": 0,
       "id": "relation/501674",
       "is_in:continent": "South Archanta",
@@ -8989,6 +9116,7 @@
    {
       "description": "",
       "destinations": [
+         "ASA",
          "BNA",
          "DFN",
          "DKT",
@@ -11726,6 +11854,7 @@
       "destinations": [
          "ACF",
          "ART",
+         "COS",
          "CPN",
          "ESD",
          "EVA",
@@ -11735,14 +11864,17 @@
          "IOL",
          "KOO",
          "MDH",
+         "MGC",
          "MON",
          "NTC",
          "OSI",
          "OUD",
          "PCL",
+         "SRN",
          "SUL",
          "TEM",
-         "ULI"
+         "ULI",
+         "ZAR"
       ],
       "gates:count": 30,
       "id": "way/38810188",
@@ -11801,14 +11933,17 @@
          "COS",
          "DNH",
          "EVA",
+         "GDM",
          "KOR",
          "MVA",
          "MVZ",
          "OUD",
          "PEA",
          "PTD",
+         "RIC",
          "SOI",
-         "ULI"
+         "ULI",
+         "ZAR"
       ],
       "gates:count": 0,
       "id": "way/38810211",
@@ -11854,6 +11989,7 @@
          "NAX",
          "OSI",
          "OUD",
+         "RIC",
          "TEL",
          "TEM",
          "ULI",
@@ -12034,6 +12170,7 @@
          "KHA",
          "LVP",
          "MAC",
+         "NAX",
          "QBX",
          "RIV",
          "SAV",
@@ -12152,6 +12289,7 @@
          "DDA",
          "DHY",
          "EVA",
+         "GDF",
          "GDM",
          "GIL",
          "GWP",
@@ -12280,6 +12418,9 @@
          "CHA",
          "CIR",
          "EVA",
+         "GDM",
+         "LRC",
+         "LVP",
          "MGC",
          "MVZ",
          "NAX",
@@ -12287,7 +12428,9 @@
          "PBM",
          "PRI",
          "PTD",
-         "TEM"
+         "RIV",
+         "TEM",
+         "ZSP"
       ],
       "gates:count": 0,
       "id": "way/38022223",
@@ -12614,6 +12757,7 @@
    {
       "description": "serves most of southern Atresia",
       "destinations": [
+         "ANL",
          "BAA",
          "EKE",
          "GDF",
@@ -12741,6 +12885,7 @@
       "description": "Main airport of Atresia",
       "destinations": [
          "ACF",
+         "ANL",
          "ASQ",
          "CLR",
          "CRP",
@@ -12754,9 +12899,11 @@
          "GDM",
          "GWP",
          "HCB",
+         "HOL",
          "KKB",
          "KOO",
          "KOR",
+         "LCX",
          "LIR",
          "LRC",
          "LVP",
@@ -12768,13 +12915,15 @@
          "PBM",
          "PCL",
          "PSM",
+         "QBX",
          "RIV",
          "SAV",
          "SNB",
          "SPD",
          "SUL",
          "TAR",
-         "TEM"
+         "TEM",
+         "ULI"
       ],
       "gates:count": 0,
       "id": "relation/405805",
@@ -12905,6 +13054,7 @@
          "DNH",
          "DTU",
          "FTN",
+         "FVA",
          "GDF",
          "GDM",
          "GEO",
@@ -13042,6 +13192,7 @@
          "GWP",
          "LGD",
          "SUL",
+         "ULI",
          "YAK"
       ],
       "gates:count": 0,
@@ -14037,17 +14188,17 @@
       "ogf:logo": "",
       "ogf:permission": "yes",
       "ref": "PRI",
-      "runway": "04L/22L (3800m), 04R/22R (3800m)",
+      "runway": "04R/22L (3800m), 04R/22L (3800m)",
       "runways": [
          {
             "length": "3800",
-            "runway:ref": "04L/22L",
+            "runway:ref": "04R/22L",
             "surface": "concrete",
             "width": 45
          },
          {
             "length": "3800",
-            "runway:ref": "04R/22R",
+            "runway:ref": "04R/22L",
             "surface": "concrete",
             "width": 45
          }
@@ -14069,6 +14220,7 @@
          "LOP",
          "LVP",
          "MGC",
+         "NAX",
          "OUD",
          "RIC",
          "ZSP"
@@ -14131,12 +14283,15 @@
          "LOR",
          "LVP",
          "MAC",
+         "MDH",
          "MGC",
+         "MLI",
          "MON",
          "NVG",
          "NVX",
          "OCL",
          "OSI",
+         "PBM",
          "PBS",
          "PCA",
          "PCL",
@@ -14146,14 +14301,18 @@
          "RAD",
          "RIC",
          "RIV",
+         "RME",
+         "SAV",
          "SKY",
          "SOI",
          "SUL",
          "TEL",
          "TEM",
          "TKO",
+         "TRG",
          "ULI",
          "VAN",
+         "ZAR",
          "ZSP"
       ],
       "gates:count": 40,
@@ -14212,6 +14371,7 @@
          "PCL",
          "PRI",
          "RAD",
+         "RIC",
          "RIV",
          "TEL",
          "TEM",
@@ -14754,8 +14914,10 @@
          "IOL",
          "MDH",
          "OSI",
+         "SAV",
          "SUL",
          "TEM",
+         "TSW",
          "ULI",
          "ZAR"
       ],
@@ -15553,6 +15715,7 @@
          "GIL",
          "GWP",
          "GYX",
+         "HDU",
          "HOL",
          "JIX",
          "JKA",
@@ -15574,6 +15737,7 @@
          "SLR",
          "SRN",
          "SUL",
+         "TSW",
          "VIA",
          "WRN"
       ],
@@ -15768,7 +15932,9 @@
    {
       "description": "",
       "destinations": [
+         "ACF",
          "LVP",
+         "OUD",
          "TEM",
          "ZAR"
       ],
@@ -15918,6 +16084,8 @@
          "PBM",
          "PRI",
          "RAD",
+         "RIC",
+         "RME",
          "SUL",
          "TEM",
          "TPG",
@@ -16044,8 +16212,10 @@
    {
       "description": "",
       "destinations": [
+         "COS",
          "CPN",
          "KOO",
+         "KOR",
          "OUD",
          "TEM"
       ],
@@ -16115,6 +16285,7 @@
       "destinations": [
          "ACF",
          "CLR",
+         "COS",
          "CRP",
          "DDA",
          "EVA",
@@ -16189,7 +16360,9 @@
       "destinations": [
          "CLR",
          "EVA",
+         "GDM",
          "GWP",
+         "LIR",
          "LRC",
          "MON",
          "MVA",
@@ -16236,6 +16409,7 @@
       "destinations": [
          "CIR",
          "CLR",
+         "COS",
          "CRP",
          "DDA",
          "DKT",
@@ -16249,9 +16423,11 @@
          "ISN",
          "JHK",
          "JWR",
+         "KOR",
          "LCX",
          "LGD",
          "LOR",
+         "LRC",
          "LVP",
          "MGC",
          "MON",
@@ -16269,6 +16445,7 @@
          "QBX",
          "QWI",
          "RAD",
+         "RIC",
          "STI",
          "SUL",
          "TEL",
@@ -16452,6 +16629,7 @@
          "GIL",
          "GWP",
          "IOL",
+         "JHK",
          "LGD",
          "LRC",
          "MGC",
@@ -16459,6 +16637,7 @@
          "NAX",
          "NKC",
          "OSI",
+         "OUD",
          "PEA",
          "PTD",
          "RAD",
@@ -16708,6 +16887,7 @@
          "FTC",
          "FTN",
          "MRY",
+         "NAX",
          "NKC",
          "OSI",
          "RME",
@@ -17061,6 +17241,7 @@
          "SRN",
          "SUL",
          "TEL",
+         "TSW",
          "WEN",
          "WRN",
          "YYM"
@@ -17487,6 +17668,7 @@
          "ORE",
          "PSM",
          "SRN",
+         "TSW",
          "WRN"
       ],
       "gates:count": 10,
@@ -17521,6 +17703,7 @@
    {
       "description": "",
       "destinations": [
+         "NAX",
          "SUL"
       ],
       "gates:count": 0,
@@ -17702,6 +17885,8 @@
          "HRW",
          "IAU",
          "KOS",
+         "LVP",
+         "NAX",
          "NTC",
          "PSM",
          "SAI",
@@ -17810,6 +17995,7 @@
          "DAI",
          "ESD",
          "FIN",
+         "GDF",
          "GWP",
          "HRT",
          "HRW",
@@ -18597,6 +18783,7 @@
       "description": "",
       "destinations": [
          "EUF",
+         "HDU",
          "HRT",
          "KNU",
          "MDG",
@@ -19296,6 +19483,7 @@
          "ESD",
          "FTN",
          "GWP",
+         "HDU",
          "HRT",
          "IKK",
          "JKA",
@@ -19555,7 +19743,8 @@
       "description": "",
       "destinations": [
          "KTS",
-         "NTC"
+         "NTC",
+         "TSW"
       ],
       "gates:count": 0,
       "id": "relation/301231",
@@ -19594,18 +19783,23 @@
          "BKG",
          "DAI",
          "DDA",
+         "DTU",
          "EUF",
          "EVA",
          "FDA",
+         "FIN",
          "FTN",
          "FYN",
          "GWP",
+         "HIA",
          "IAU",
          "JPO",
+         "KHA",
          "KKS",
          "KMO",
          "KOS",
          "KTS",
+         "KWD",
          "NAM",
          "PDK",
          "PSM",
@@ -19753,6 +19947,7 @@
          "GDM",
          "GWP",
          "GYX",
+         "HDU",
          "HRT",
          "HRW",
          "IOL",
@@ -20225,8 +20420,15 @@
    {
       "description": "Hionggian Global Gateway",
       "destinations": [
+         "BNA",
+         "DAI",
+         "FCI",
          "GYX",
-         "JKA"
+         "JKA",
+         "KHA",
+         "MRY",
+         "QZA",
+         "SUL"
       ],
       "gates:count": 56,
       "id": "way/22783457",
@@ -20303,7 +20505,9 @@
    },
    {
       "description": "Gateway to Hengdu",
-      "destinations": {},
+      "destinations": [
+         "HDU"
+      ],
       "gates:count": 28,
       "id": "way/23173179",
       "is_in:continent": "North Archanta",
@@ -20824,6 +21028,8 @@
       "destinations": [
          "BNA",
          "GWP",
+         "HDU",
+         "LCX",
          "OUD",
          "PSM",
          "SUL",
