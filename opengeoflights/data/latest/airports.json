@@ -286,6 +286,7 @@
       "description": "Major international airport in the middle of the FSA",
       "destinations": [
          "BNA",
+         "MAX",
          "WHN"
       ],
       "gates:count": 0,
@@ -486,7 +487,8 @@
       "description": "",
       "destinations": [
          "BNA",
-         "LRV"
+         "LRV",
+         "MAX"
       ],
       "gates:count": 0,
       "id": "way/18756696",
@@ -573,6 +575,7 @@
    {
       "description": "",
       "destinations": [
+         "MAX",
          "SUL"
       ],
       "gates:count": 0,
@@ -1126,6 +1129,7 @@
          "IAH",
          "LCX",
          "MAF",
+         "MAX",
          "MYC",
          "RBJ",
          "SLS",
@@ -1480,7 +1484,8 @@
    {
       "description": "",
       "destinations": [
-         "LRV"
+         "LRV",
+         "MAX"
       ],
       "gates:count": 25,
       "id": "way/25357561",
@@ -1561,7 +1566,8 @@
          "DKT",
          "DPC",
          "LCX",
-         "LRV"
+         "LRV",
+         "MAX"
       ],
       "gates:count": 150,
       "id": "way/19104763",
@@ -1752,6 +1758,7 @@
          "HRT",
          "LRV",
          "MAF",
+         "MAX",
          "QBX",
          "STI",
          "SUL"
@@ -1838,7 +1845,8 @@
    {
       "description": "",
       "destinations": [
-         "BNA"
+         "BNA",
+         "MAX"
       ],
       "gates:count": 150,
       "id": "relation/476748",
@@ -1894,6 +1902,7 @@
          "EUF",
          "GDM",
          "LCX",
+         "MAX",
          "SUL",
          "VIA",
          "WRN"
@@ -2064,6 +2073,7 @@
          "LRV",
          "MAD",
          "MAF",
+         "MAX",
          "MKX",
          "PLG",
          "STN",
@@ -2113,6 +2123,70 @@
          "Terminal C"
       ],
       "terminals:count": 4,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "ASA",
+         "BNA",
+         "DCB",
+         "DKT",
+         "DSS",
+         "DSW",
+         "GWP",
+         "HMG",
+         "IAH",
+         "LCX",
+         "LRV",
+         "MAD",
+         "MAF",
+         "MKX",
+         "MYC",
+         "RBJ",
+         "STI",
+         "SUL",
+         "WAH"
+      ],
+      "gates:count": 0,
+      "id": "relation/606628",
+      "is_in:continent": "South Archanta",
+      "is_in:country": "Federal States of Archanta",
+      "is_in:country:wiki": "Federal States",
+      "lat": -33.6659523,
+      "lon": 144.7304848,
+      "name": "Mastissac Valley International Airport",
+      "ogf:id": "AR120",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "MAX",
+      "runway": "10R/28L, 10L/28R, 06/24",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "10R/28L",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "10L/28R",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "06/24",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 3,
+      "serves": "Mastissac Valley",
+      "terminals": [
+         "Terminal Building"
+      ],
+      "terminals:count": 1,
       "type": "international"
    },
    {
@@ -7817,7 +7891,9 @@
    },
    {
       "description": "Gateway to Newcambry",
-      "destinations": {},
+      "destinations": [
+         "MAX"
+      ],
       "gates:count": 22,
       "id": "way/32352366",
       "is_in:continent": "South Archanta",
@@ -7933,6 +8009,7 @@
          "LCX",
          "LRV",
          "MAF",
+         "MAX",
          "OSI",
          "QBX",
          "SAV",
@@ -8098,6 +8175,7 @@
       "destinations": [
          "BAK",
          "MAK",
+         "MAX",
          "RBJ",
          "SUL"
       ],
@@ -8178,7 +8256,9 @@
    },
    {
       "description": "Main airport for Stradworth and Capital Region",
-      "destinations": {},
+      "destinations": [
+         "MAX"
+      ],
       "gates:count": 52,
       "id": "relation/457079",
       "is_in:continent": "South Archanta",
@@ -8441,6 +8521,7 @@
          "GWP",
          "LCX",
          "LRV",
+         "MAX",
          "RAJ",
          "STI",
          "SUL"
@@ -10696,7 +10777,8 @@
    {
       "description": "",
       "destinations": [
-         "LCX"
+         "LCX",
+         "MAX"
       ],
       "gates:count": 15,
       "id": "way/27470488",
@@ -10986,6 +11068,7 @@
          "KNU",
          "KUP",
          "LRV",
+         "MAX",
          "PLG",
          "RAJ",
          "RMB",
@@ -15311,6 +15394,7 @@
          "LRV",
          "LVP",
          "MAK",
+         "MAX",
          "MDH",
          "MGC",
          "MNI",
@@ -19671,6 +19755,7 @@
          "LRV",
          "LVP",
          "MAK",
+         "MAX",
          "MGC",
          "MLI",
          "MNI",
