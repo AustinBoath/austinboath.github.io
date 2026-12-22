@@ -10950,6 +10950,50 @@
       "type": "regional"
    },
    {
+      "description": "Randalia's main Airport",
+      "destinations": {},
+      "gates:count": 31,
+      "id": "way/30191268",
+      "is_in:continent": "South Archanta",
+      "is_in:country": "Randalia",
+      "is_in:country:wiki": "Randalia",
+      "lat": -30.3177973,
+      "lon": 155.7454897,
+      "name": "Roscovina International Airport (RCV)",
+      "ogf:id": "AR044",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "RCV",
+      "runway": "13L/31R (2449m), 04R/22L (2794m), 01R/19L (2646m)",
+      "runways": [
+         {
+            "length": "2449",
+            "runway:ref": "13L/31R",
+            "surface": "asphalt",
+            "width": "55"
+         },
+         {
+            "length": "2794",
+            "runway:ref": "04R/22L",
+            "surface": "asphalt",
+            "width": "55"
+         },
+         {
+            "length": "2646",
+            "runway:ref": "01R/19L",
+            "surface": "asphalt",
+            "width": "55"
+         }
+      ],
+      "runways:count": 3,
+      "serves": "Roscovina",
+      "terminals": [
+         "RCV Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
       "description": "",
       "destinations": {},
       "gates:count": 0,
@@ -17007,7 +17051,7 @@
          }
       ],
       "runways:count": 2,
-      "serves": "",
+      "serves": "Yawasaka",
       "terminals": [
          "第1旅客ターミナル",
          "第2旅客ターミナル"
