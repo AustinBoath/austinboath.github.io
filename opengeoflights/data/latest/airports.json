@@ -6605,6 +6605,7 @@
          "GDM",
          "GIL",
          "LVP",
+         "LVQ",
          "MGC",
          "MON",
          "MVZ",
@@ -6741,14 +6742,11 @@
    },
    {
       "description": "",
-      "destinations": {
-         "PV": [
-            "OSI",
-            "ZAR",
-            "TEM",
-            "PCA"
-         ]
-      },
+      "destinations": [
+         "OSI",
+         "TEM",
+         "ZAR"
+      ],
       "gates:count": 12,
       "id": "way/24811261",
       "is_in:continent": "West Uletha",
@@ -7115,6 +7113,7 @@
          "LIR",
          "LOP",
          "LVP",
+         "LVQ",
          "MGC",
          "MON",
          "MVA",
@@ -7207,6 +7206,7 @@
          "LGD",
          "LOP",
          "LVP",
+         "LVQ",
          "MGC",
          "MON",
          "MVA",
@@ -7819,7 +7819,8 @@
          "GWP",
          "KHA",
          "MAK",
-         "NUA"
+         "NUA",
+         "RBJ"
       ],
       "gates:count": 3,
       "id": "relation/605484",
@@ -8012,6 +8013,7 @@
          "MAX",
          "OSI",
          "QBX",
+         "RMB",
          "SAV",
          "SUL",
          "WRN"
@@ -8523,6 +8525,7 @@
          "LRV",
          "MAX",
          "RAJ",
+         "RBJ",
          "STI",
          "SUL"
       ],
@@ -8762,6 +8765,8 @@
    {
       "description": "",
       "destinations": [
+         "DKT",
+         "KHA",
          "RBJ"
       ],
       "gates:count": 70,
@@ -11059,6 +11064,7 @@
    {
       "description": "",
       "destinations": [
+         "ASA",
          "DIA",
          "DSS",
          "GYX",
@@ -11073,6 +11079,7 @@
          "RAJ",
          "RMB",
          "SDG",
+         "SLR",
          "SLS",
          "SMT",
          "SUL",
@@ -15562,6 +15569,7 @@
          "PEA",
          "QBX",
          "RBJ",
+         "RMB",
          "SAV",
          "SLR",
          "SRN",
@@ -17210,7 +17218,8 @@
    {
       "description": "",
       "destinations": [
-         "KWD"
+         "KWD",
+         "WRN"
       ],
       "gates:count": 16,
       "id": "way/15284077",
@@ -17880,7 +17889,8 @@
    {
       "description": "",
       "destinations": [
-         "REM"
+         "REM",
+         "WRN"
       ],
       "gates:count": 0,
       "id": "way/5543087",
@@ -18117,7 +18127,8 @@
       "description": "",
       "destinations": [
          "KTS",
-         "TSW"
+         "TSW",
+         "WRN"
       ],
       "gates:count": 0,
       "id": "way/25701910",
@@ -18443,10 +18454,13 @@
          "GWP",
          "GYX",
          "HRT",
+         "HST",
          "ISA",
          "JAK",
          "JKA",
+         "JPO",
          "KHA",
+         "KIM",
          "KKX",
          "KLS",
          "KMO",
