@@ -1,0 +1,50 @@
+/* OpenGeoFlights · shared navbar. Colours are CSS variables: change them here. */
+.ogf-nav{
+  --nav-bg:#123840;--nav-fg:#fff;--nav-muted:#b9cdd1;--nav-hover:rgba(255,255,255,.12);--nav-accent:#7fd1c0;
+  position:relative;z-index:2000;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  background:var(--nav-bg);color:var(--nav-fg);padding:0 14px;min-height:48px;
+  font:14px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25);
+}
+.ogf-nav *{box-sizing:border-box}
+.ogf-nav a{color:inherit;text-decoration:none}
+.ogf-i{flex:none}
+.ogf-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;padding:12px 10px 12px 0;margin-right:8px}
+.ogf-brand .ogf-i{color:var(--nav-accent)}
+.ogf-menu{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.ogf-group{position:relative}
+.ogf-top{display:flex;align-items:center;gap:7px;border:0;background:none;color:var(--nav-fg);font:inherit;
+  padding:13px 12px;cursor:pointer;border-radius:6px}
+.ogf-top:hover,.ogf-group.open>.ogf-top{background:var(--nav-hover)}
+.ogf-group.is-active>.ogf-top{box-shadow:inset 0 -3px 0 var(--nav-accent);border-radius:6px 6px 0 0}
+.ogf-chev{width:14px;height:14px;transition:transform .15s}
+.ogf-group.open .ogf-chev{transform:rotate(180deg)}
+.ogf-sub{display:none;position:absolute;left:0;top:100%;min-width:260px;list-style:none;margin:0;padding:6px;
+  background:#fff;color:#1d2b2f;border-radius:0 8px 8px 8px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.ogf-group.open>.ogf-sub{display:block}
+@media (hover:hover) and (min-width:761px){
+  .ogf-group:hover>.ogf-sub{display:block}
+  .ogf-group:hover>.ogf-top{background:var(--nav-hover)}
+  .ogf-group:hover .ogf-chev{transform:rotate(180deg)}
+}
+.ogf-sub a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:6px}
+.ogf-sub a:hover{background:#eef4f5}
+.ogf-sub a.is-current{background:#e1f0ee}
+.ogf-sub .ogf-i{width:20px;height:20px;color:#2a7d78}
+.ogf-sub b{display:block;font-weight:600}
+.ogf-sub small{display:block;color:#667;font-size:12px}
+.ogf-burger{display:none;margin-left:auto;border:0;background:none;color:var(--nav-fg);padding:10px;cursor:pointer;border-radius:6px}
+.ogf-burger:hover{background:var(--nav-hover)}
+.ogf-top:focus-visible,.ogf-burger:focus-visible,.ogf-sub a:focus-visible,.ogf-brand:focus-visible{outline:2px solid var(--nav-accent);outline-offset:2px}
+
+@media (max-width:760px){
+  .ogf-burger{display:block}
+  .ogf-menu{display:none;flex-direction:column;width:100%;padding-bottom:8px}
+  .ogf-nav.menu-open .ogf-menu{display:flex}
+  .ogf-top{width:100%}
+  .ogf-chev{margin-left:auto}
+  .ogf-sub{position:static;box-shadow:none;background:rgba(255,255,255,.07);color:var(--nav-fg);border-radius:6px;margin:2px 0 6px}
+  .ogf-sub a:hover{background:var(--nav-hover)}
+  .ogf-sub a.is-current{background:rgba(127,209,192,.2)}
+  .ogf-sub small{color:var(--nav-muted)}
+  .ogf-sub .ogf-i{color:var(--nav-accent)}
+}
