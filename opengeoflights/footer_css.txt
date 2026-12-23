@@ -1,0 +1,11 @@
+
+
+/* ---- Footer ---- */
+.ogf-footer{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;
+  background:#123840;color:#b9cdd1;padding:14px 16px;margin-top:24px;
+  font:12.5px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;text-align:center;
+}
+.ogf-footer a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.ogf-footer a:hover{color:#7fd1c0}
+@media (max-width:760px){.ogf-sep{display:none}.ogf-footer{flex-direction:column;gap:2px}}
