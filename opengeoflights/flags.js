@@ -24,7 +24,7 @@ const flagFiles={
   astria:'Astria.png',
   ateria:'Ateria.png',
   atresia:'Atreisia.png',
-  azurecoast:'AzureCoast.png',
+  costaazul:'AzureCoast.png',
   banuvia:'Banuvia.png',
   barzona:'Barzona.png',
   beldrio:'Beldrio.png',
@@ -68,10 +68,12 @@ const flagFiles={
   inxigne:'Inxigne.png',
   iroquesia:'Iroquesia.png',
   iscu:'Iscu.png',
+  ispelia:'Ispelia.png',
   iviron:'Iviron.png',
   izaland:'Izaland.png',
   joriskjo:'Joriskjo.svg',
   kaarti:'Kaarti.png',
+  kadah:'Kadah.png',
   kalisanjo:'Kalisanjo.png',
   kalkara:'Kalkara.png',
   kalm:'Kalm.svg',
@@ -149,7 +151,7 @@ const flagFiles={
   saiol:'Saiol.svg',
   sanainrepublic:'SanainRepublic.png',
   sangriaislands:'SangriaIslands.png',
-  sapvuodma:'Sapvuodma.png',
+  ostland:'Sapvuodma.png',
   semanya:'Semanya.png',
   sierra:'Sierra.png',
   silland:'Silland.png',
@@ -176,6 +178,7 @@ const flagFiles={
   urksivo:'Urksivo.png',
   liberievalonnaise:'ValonianLiberia.png',
   valony:'Valony.png',
+  vartasimalia:'Vartasimalia.png',
   velticia:'Velticia.PNG',
   venary:'Venary.png',
   vodeo:'Vodeo.png',
@@ -189,7 +192,8 @@ const flagFiles={
   wyster:'Wyster.png',
   yosen:'Yosen.png',
   zakahigan:'Zakahigan.png',
-  zalivnia:'Zalivnia.png'
+  zalivnia:'Zalivnia.png',
+  벽진:'pyeokchin.png'
 };
 for(const k of Object.keys(flagFiles)){const n=k.toLowerCase().replace(/[^a-z0-9]/g,'');if(n!==k){flagFiles[n]=flagFiles[k];delete flagFiles[k];}}
 const flagKeys=Object.keys(flagFiles).sort((a,b)=>b.length-a.length);
