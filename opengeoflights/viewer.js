@@ -95,7 +95,8 @@ function setMode(m){
 function metrics(rows){return '<dl class="metrics">'+rows.map(([k,v])=>'<div><dt>'+E(k)+'</dt><dd>'+E(v)+'</dd></div>').join('')+'</dl>';}
 function endpoint(f,idx){
  const i=f.s.ends[idx],h=handling(f.s,idx),timing=timingLabel(f,idx),plan=idx?f.plannedEnd:f.plannedStart;
- return '<div><small>'+['Departure','Arrival'][idx]+'</small><button type="button" class="airport-link" data-airport="'+i+'" aria-label="Show '+E(airports[i].n)+' on map"><b>'+E(codeAt(i)||'—')+'</b><span>'+E(airports[i].n)+'</span></button><small>'+E(airportPlaces[i]?.[1]||airports[i].city)+'</small><p>'+times(idx?arrival(f):f.start)+' UTC</p><small>'+times(airportTime(i,idx?arrival(f):f.start))+' local · '+zoneLabel(i)+'</small>'+(timing?'<small><strong>'+timing+'</strong> · Scheduled '+clock(airportTime(i,plan))+' local</small>':'')+'<small>Terminal '+h.terminal+' · Gate '+h.gate+(idx?' · Belt '+h.belt:'')+'</small></div>';
+ const place=airportPlaces[i]?.[1]||airports[i].city;
+ return '<div><small>'+['Departure','Arrival'][idx]+'</small><button type="button" class="airport-link" data-airport="'+i+'" aria-label="Show '+E(airports[i].n)+' on map"><b>'+E(codeAt(i)||'—')+'</b><span>'+E(airports[i].n)+'</span></button><small>'+flagHtml(place)+E(place)+'</small><p>'+times(idx?arrival(f):f.start)+' UTC</p><small>'+times(airportTime(i,idx?arrival(f):f.start))+' local · '+zoneLabel(i)+'</small>'+(timing?'<small><strong>'+timing+'</strong> · Scheduled '+clock(airportTime(i,plan))+' local</small>':'')+'<small>Terminal '+h.terminal+' · Gate '+h.gate+(idx?' · Belt '+h.belt:'')+'</small></div>';
 }
 get('card').addEventListener('click',event=>{
  const button=event.target.closest('button[data-airport]');
