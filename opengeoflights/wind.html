@@ -9,6 +9,10 @@
 <style>
 body.wind-page{display:flex!important;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
 body.wind-page>main.wind-workspace{flex:1 1 auto;height:auto!important;min-height:0}
+/* equator, tropics and graticule */
+.grat-toggle{display:flex;align-items:center;gap:6px;margin:8px 0 2px;font-size:13px;cursor:pointer}
+.grat-label{white-space:nowrap;font:600 11px system-ui,sans-serif;color:#123840;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none}
+.grat-label.special{font-size:12px;color:#8e3a14}
 </style>
 </head>
 <body class="wind-page">
@@ -25,6 +29,7 @@ body.wind-page>main.wind-workspace{flex:1 1 auto;height:auto!important;min-heigh
 <label for="windUnit">Speed unit</label>
 <select id="windUnit"><option value="km/h">km/h</option><option value="kt">Knots</option><option value="mph">mph</option></select>
 </div><div class="wind-scale" id="weatherScale"></div><div id="windScaleLabels"></div>
+<label class="grat-toggle"><input type="checkbox" id="showGrid"> Equator, tropics &amp; grid</label>
 <small>Click or tap the map for a reading.</small>
 </div>
 </section>
@@ -39,7 +44,51 @@ body.wind-page>main.wind-workspace{flex:1 1 auto;height:auto!important;min-heigh
 </section>
 </main>
 <script src="footer.js?v=2" data-compact></script>
-<script src="vendor/leaflet.min.js"></script><script src="weather.js?v=flow30"></script>
+<script src="vendor/leaflet.min.js"></script>
+<script>L.Map.addInitHook(function(){window.__ogfMap=this;});</script>
+<script src="weather.js?v=flow30"></script>
 <script src="wind-page-map.js"></script><script src="wind-layer.js?v=heat38"></script><script src="ocean-temperature.js"></script><script src="wind-page.js?v=heat38"></script>
+<script>
+(function(){
+ const box=document.getElementById('showGrid'),map=window.__ogfMap;
+ if(!box||!map)return;
+ const TROPIC=23.4366,group=L.layerGroup();
+ const stepFor=z=>z<=3?30:z<=5?10:z<=7?5:1;
+ const fmtLat=v=>Math.abs(v)+'°'+(v>0?'N':'S');
+ const fmtLon=v=>{let w=((v+180)%360+360)%360-180;if(w===-180)w=180;return w===0||w===180?w+'°':Math.abs(w)+'°'+(w>0?'E':'W');};
+ const label=(pos,text,cls)=>L.marker(pos,{interactive:false,keyboard:false,icon:L.divIcon({className:'grat-label '+(cls||''),html:text,iconSize:null})}).addTo(group);
+ function draw(){
+  group.clearLayers();
+  const view=map.getBounds(),b=view.pad(.5),step=stepFor(map.getZoom());
+  const south=Math.max(-85,b.getSouth()),north=Math.min(85,b.getNorth()),west=b.getWest(),east=b.getEast();
+  const w=view.getWest(),span=view.getEast()-w,latX=w+span*.01,specialX=w+span*.14;
+  const vNorth=Math.min(85,view.getNorth()),vSouth=Math.max(-85,view.getSouth()),lonY=vNorth-(vNorth-vSouth)*.03;
+  const thin={color:'#37474f',weight:1,opacity:.4,interactive:false};
+  for(let lat=Math.ceil(south/step)*step;lat<=north;lat+=step){
+   if(lat===0||Math.abs(Math.abs(lat)-TROPIC)<.01)continue;
+   L.polyline([[lat,west],[lat,east]],thin).addTo(group);
+   label([lat,latX],fmtLat(lat));
+  }
+  for(let lon=Math.ceil(west/step)*step;lon<=east;lon+=step){
+   L.polyline([[south,lon],[north,lon]],thin).addTo(group);
+   label([lonY,lon],fmtLon(lon));
+  }
+  L.polyline([[0,west],[0,east]],{color:'#c0392b',weight:2,opacity:.85,interactive:false}).addTo(group);
+  label([0,specialX],'Equator','special');
+  for(const [lat,name] of [[TROPIC,'Tropic of Cancer'],[-TROPIC,'Tropic of Capricorn']]){
+   L.polyline([[lat,west],[lat,east]],{color:'#e67e22',weight:1.8,opacity:.85,dashArray:'8 6',interactive:false}).addTo(group);
+   label([lat,specialX],name,'special');
+  }
+ }
+ function apply(){
+  try{localStorage.setItem('ogf-wind-grid',box.checked?'1':'0');}catch(e){}
+  if(box.checked){draw();group.addTo(map);}else map.removeLayer(group);
+ }
+ box.onchange=apply;
+ map.on('moveend',()=>{if(box.checked)draw();});
+ try{box.checked=localStorage.getItem('ogf-wind-grid')==='1';}catch(e){}
+ if(box.checked)apply();
+})();
+</script>
 </body>
 </html>
