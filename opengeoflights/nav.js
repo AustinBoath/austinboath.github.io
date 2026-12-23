@@ -16,6 +16,8 @@ const ICONS={
   pencil:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
   wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
   ruler:'<path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+  mountain:'<path d="m3 20 6-11 4 7 3-5 5 9z"/>',
+  wind:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/>',
   chevron:'<path d="m6 9 6 6 6-6"/>',
   menu:'<path d="M4 6h16M4 12h16M4 18h16"/>'
 };
@@ -24,6 +26,8 @@ const ICONS={
 const MENU=[
   {label:'Explore',icon:'compass',items:[
     {label:'Live viewer',file:'',href:'./',icon:'map',desc:'Flights on the map'},
+    {label:'Topo map',file:'topo.html',icon:'mountain',desc:'Terrain and elevation'},
+    {label:'Wind map',file:'wind.html',icon:'wind',desc:'Simulated surface wind'},
     {label:'Route connections',file:'connections.html',icon:'network',desc:'Who connects where'},
     {label:'Stats',file:'stats.html',icon:'chart',desc:'Rankings and numbers'}]},
   {label:'Travel',icon:'ticket',items:[
@@ -52,8 +56,10 @@ const groups=MENU.map((g,i)=>{
   </li>`;
 }).join('');
 
+const ds=document.currentScript.dataset;
 const html=`<nav class="ogf-nav" id="siteNav" aria-label="Main">
-  <a class="ogf-brand" href="./">${svg('plane')}<span>OpenGeoFlights</span></a>
+  <a class="ogf-brand" href="./">${svg('plane')}<span>OpenGeoFlights</span>${ds.version?`<small class="ogf-ver">${esc(ds.version)}</small>`:''}</a>
+  ${ds.clock!==undefined?'<time id="utcClock" class="ogf-clock" aria-label="Current UTC time"></time>':''}
   <button type="button" class="ogf-burger" aria-label="Menu" aria-expanded="false" aria-controls="ogf-menu">${svg('menu')}</button>
   <ul class="ogf-menu" id="ogf-menu">${groups}</ul>
 </nav>`;
