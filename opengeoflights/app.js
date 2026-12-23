@@ -6,8 +6,26 @@ const tiles=L.tileLayer('https://tiles05.opengeofiction.net/ogf-carto/{z}/{x}/{y
 tiles.on('tileerror',()=>el('notice').hidden=false);
 tiles.on('tileload',()=>el('notice').hidden=true);
 const overlay=L.layerGroup().addTo(map), stops=[null,null],names=['A','B'];
-let active=0, route;
+const NEAR_KM=50, MAX_SHOWN=8;
+let active=0, route, airports=[];
 const history=[];
+
+fetch('data/latest/airports.json').then(r=>r.json()).then(list=>{
+  airports=list.map(a=>({ref:a.ref,name:a.name||'',lat:Number(a.lat),lon:Number(a.lon)}))
+    .filter(a=>a.ref&&Number.isFinite(a.lat)&&Number.isFinite(a.lon));
+  refresh();
+}).catch(err=>console.warn('airports.json unavailable',err));
+
+function km(a,b){
+  const r=Math.PI/180,dLat=(b[0]-a[0])*r,dLon=(b[1]-a[1])*r;
+  const h=Math.sin(dLat/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dLon/2)**2;
+  return 2*6371*Math.asin(Math.min(1,Math.sqrt(h)));
+}
+function nearby(p){
+  if(!p)return[];
+  return airports.map(a=>({a,d:km(p,[a.lat,a.lon])})).filter(x=>x.d<=NEAR_KM).sort((x,y)=>x.d-y.d);
+}
+
 function draw(){
   overlay.clearLayers();
   const bounds=map.getBounds(),west=bounds.getWest(),east=bounds.getEast();
@@ -22,13 +40,27 @@ function draw(){
       L.polyline(pts,{color:'#a9472d',weight:3.5,interactive:false}).addTo(overlay);
     });
   }
-  stops.forEach((p,i)=>{if(p) copies(p[1],p[1],shift=>L.marker([p[0],p[1]+shift],{interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15,15],html:'<span class="pin '+(i?'end':'')+'">'+names[i]+'</span>'})}).addTo(overlay));});
+  stops.forEach((p,i)=>{if(p) copies(p[1],p[1],shift=>{
+    L.circle([p[0],p[1]+shift],{radius:NEAR_KM*1000,color:'#a9472d',weight:1.5,dashArray:'5 5',fillOpacity:.05,interactive:false}).addTo(overlay);
+    L.marker([p[0],p[1]+shift],{interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15,15],html:'<span class="pin '+(i?'end':'')+'">'+names[i]+'</span>'})}).addTo(overlay);
+  });});
+}
+function showNearby(btn,p){
+  let s=btn.querySelector('.near');
+  if(!s){s=document.createElement('small');s.className='near';s.style.display='block';btn.querySelector('span').appendChild(s);}
+  if(!p||!airports.length){s.textContent='';s.title='';return;}
+  const list=nearby(p);
+  s.textContent=list.length
+    ?'Airports within '+NEAR_KM+' km: '+list.slice(0,MAX_SHOWN).map(x=>x.a.ref+' ('+Math.round(x.d)+' km)').join(', ')+(list.length>MAX_SHOWN?' +'+(list.length-MAX_SHOWN)+' more':'')
+    :'No airports within '+NEAR_KM+' km';
+  s.title=list.map(x=>x.a.ref+' · '+x.a.name+' · '+x.d.toFixed(1)+' km').join('\n');
 }
 function refresh(){
   route=stops.every(Boolean)?greatCircle(...stops):null;
   names.forEach((name,i)=>{
     const btn=el(name.toLowerCase()),p=stops[i];
     btn.querySelector('small').textContent=p?p.map(v=>v.toFixed(4)).join(', '):'Unselected';
+    showNearby(btn,p);
     btn.setAttribute('aria-pressed',active===i);
   });
   el('letter').textContent=names[active];el('clear').disabled=!stops.some(Boolean);
