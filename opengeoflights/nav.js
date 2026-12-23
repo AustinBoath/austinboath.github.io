@@ -15,6 +15,7 @@ const ICONS={
   route:'<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5.5"/>',
   pencil:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
   wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+  ruler:'<path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
   chevron:'<path d="m6 9 6 6 6-6"/>',
   menu:'<path d="M4 6h16M4 12h16M4 18h16"/>'
 };
@@ -30,6 +31,7 @@ const MENU=[
     {label:'Flight planner',file:'planner.html',icon:'route',desc:'Single-flight planner'}]},
   {label:'Tools',icon:'wrench',items:[
     {label:'Airline studio',file:'editor.html',icon:'pencil',desc:'Create and edit airlines'},
+    {label:'Distance tool',file:'measure.html',icon:'ruler',desc:'Great-circle distance A to B'},
     {label:'Maintenance',file:'maintenance.html',icon:'wrench',desc:'Database errors to fix'}]}
 ];
 
