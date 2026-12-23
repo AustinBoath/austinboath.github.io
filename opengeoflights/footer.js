@@ -3,13 +3,13 @@
 (function(){
 'use strict';
 const year=2026;
-const html=`<footer class="ogf-footer">
+const html=`<div class="ogf-footer" role="contentinfo">
   <span>© ${year} OpenGeoFlights, by <a href="https://opengeofiction.net/user/AustinBoath" target="_blank" rel="noopener">AustinBoath</a> with <a href="https://opengeofiction.net/user/Izaland%20Terramorphing%20Committee" target="_blank" rel="noopener">Izaland TC</a></span>
   <span class="ogf-sep" aria-hidden="true">·</span>
   <span>Data from <a href="https://opengeofiction.net/" target="_blank" rel="noopener">OpenGeofiction</a></span>
   <span class="ogf-sep" aria-hidden="true">·</span>
   <span>Not affiliated with any real-world airline or airport</span>
-</footer>`;
+</div>`;
 const old=document.querySelector('.ogf-footer');
 if(old)old.remove();
 document.currentScript.insertAdjacentHTML('beforebegin',html);
