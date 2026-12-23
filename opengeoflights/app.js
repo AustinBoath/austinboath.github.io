@@ -7,6 +7,7 @@ tiles.on('tileerror',()=>el('notice').hidden=false);
 tiles.on('tileload',()=>el('notice').hidden=true);
 const overlay=L.layerGroup().addTo(map), stops=[null,null],names=['A','B'];
 let active=0, route;
+const history=[];
 function draw(){
   overlay.clearLayers();
   const bounds=map.getBounds(),west=bounds.getWest(),east=bounds.getEast();
@@ -31,14 +32,19 @@ function refresh(){
     btn.setAttribute('aria-pressed',active===i);
   });
   el('letter').textContent=names[active];el('clear').disabled=!stops.some(Boolean);
-  el('instruction').textContent=route?'Select either point to reposition it on the map.':'Select '+(active?'an end':'a start')+' point on the map, or enter its coordinates.';
+  el('instruction').textContent=(route?'Select either point to reposition it on the map.':'Select '+(active?'an end':'a start')+' point on the map, or enter its coordinates.')+(history.length?' Right-click (or long-press) to undo.':'');
   el('distance').textContent=route?(route.km<1?Math.round(route.km*1000):route.km.toLocaleString('en-AU',{maximumFractionDigits:2})):'—';
   el('unit').textContent=route&&route.km<1?' m':' km';draw();
 }
-function place(lat,lon){stops[active]=[lat,wrap(lon)];if(!stops[1-active])active=1-active;el('position').value='';refresh();}
+function place(lat,lon){history.push({i:active,prev:stops[active]});stops[active]=[lat,wrap(lon)];if(!stops[1-active])active=1-active;el('position').value='';refresh();}
+function undo(){const h=history.pop();if(!h)return;stops[h.i]=h.prev;active=h.i;el('position').value='';refresh();}
 map.on('click',e=>place(e.latlng.lat,e.latlng.lng));map.on('moveend',draw);
+map.on('contextmenu',e=>{L.DomEvent.preventDefault(e.originalEvent);undo();});
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)){e.preventDefault();undo();}
+});
 names.forEach((n,i)=>el(n.toLowerCase()).onclick=()=>{active=i;el('position').value='';refresh();});
-el('clear').onclick=()=>{stops.fill(null);active=0;el('position').value='';refresh();};
+el('clear').onclick=()=>{stops.fill(null);active=0;history.length=0;el('position').value='';refresh();};
 el('position').oninput=e=>e.target.setCustomValidity('');
 el('coords').onsubmit=e=>{
   e.preventDefault();const field=el('position'),parts=field.value.split(',').map(s=>s.trim());
