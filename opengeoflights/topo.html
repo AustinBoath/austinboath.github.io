@@ -1,9 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Global topographic map · OpenGeoFlights</title>
-<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="ops.css?v=flow31"><link rel="stylesheet" href="topo.css">
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="ops.css?v=flow31"><link rel="stylesheet" href="topo.css"><link rel="stylesheet" href="nav.css?v=3">
+<style>
+body.topo-page{display:flex!important;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+body.topo-page>main.topo-workspace{flex:1 1 auto;height:auto!important;min-height:0}
+</style>
 </head><body class="topo-page">
-<header><a class="brand" href="./">✈ OpenGeoFlights</a><nav><a href="./">Live flights</a><a href="wind.html">Weather map</a></nav></header>
+<script src="nav.js?v=3"></script>
 <main class="topo-workspace">
 <div id="topoMap" aria-label="Global topographic map"></div>
 <section class="topo-key" aria-label="Terrain controls">
@@ -14,5 +18,6 @@
 <small>Colours show estimated elevation outside mapped contour squares. Click for source details.</small>
 </section>
 </main>
+<script src="footer.js?v=2" data-compact></script>
 <script src="vendor/leaflet.min.js"></script><script src="ocean-temperature.js"></script><script src="topo-coverage.js"></script><script src="topo.js"></script>
 </body></html>
