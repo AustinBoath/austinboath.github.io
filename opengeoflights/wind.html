@@ -5,10 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#123840">
 <title>Weather map · OpenGeoFlights</title>
-<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="ops.css?v=flow31"><link rel="stylesheet" href="wind-page.css?v=heat38">
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="ops.css?v=flow31"><link rel="stylesheet" href="wind-page.css?v=heat38"><link rel="stylesheet" href="nav.css?v=3">
+<style>
+body.wind-page{display:flex!important;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+body.wind-page>main.wind-workspace{flex:1 1 auto;height:auto!important;min-height:0}
+</style>
 </head>
 <body class="wind-page">
-<header><a class="brand" href="./">✈ OpenGeoFlights</a><nav><a href="./">Live flights</a></nav></header>
+<script src="nav.js?v=3"></script>
 <main class="wind-workspace">
 <section class="wind-map-wrap">
 <div id="map" aria-label="Simulated surface wind map"></div>
@@ -34,6 +38,7 @@
 <small>Past and future conditions come from the OpenGeoFlights weather simulation.</small>
 </section>
 </main>
+<script src="footer.js?v=2" data-compact></script>
 <script src="vendor/leaflet.min.js"></script><script src="weather.js?v=flow30"></script>
 <script src="wind-page-map.js"></script><script src="wind-layer.js?v=heat38"></script><script src="ocean-temperature.js"></script><script src="wind-page.js?v=heat38"></script>
 </body>
