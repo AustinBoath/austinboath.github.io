@@ -5598,7 +5598,7 @@
          {
             "length": "3950",
             "runway:ref": "12/30",
-            "surface": "asphalt",
+            "surface": "concrete",
             "width": "45"
          }
       ],
@@ -11150,19 +11150,51 @@
    },
    {
       "description": "",
-      "destinations": {
-         "SL": [
-            "MNT"
-         ]
-      },
+      "destinations": [
+         "SAM"
+      ],
+      "gates:count": 0,
+      "id": "way/19643981",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "Capasigan",
+      "is_in:country:wiki": "Capasigan",
+      "lat": 2.7542655,
+      "lon": 118.5581904,
+      "name": "Pangbaleng Sulauapan ning Manustu",
+      "ogf:id": "AR002",
+      "ogf:logo": "",
+      "ogf:permission": "no",
+      "ref": "MNT",
+      "runway": "02/20",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "02/20",
+            "surface": "asphalt",
+            "width": "57"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "",
+      "terminals": [
+         "Ponduan 1"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "MNT"
+      ],
       "gates:count": 0,
       "id": "way/34455289",
       "is_in:continent": "North Archanta",
-      "is_in:country": "Kapasigan",
-      "is_in:country:wiki": "Kapasigan",
+      "is_in:country": "Capasigan",
+      "is_in:country:wiki": "Capasigan",
       "lat": 1.4211424,
       "lon": 121.8456398,
-      "name": "Sampagita International Airport",
+      "name": "Sampaguita International Airport",
       "ogf:id": "AR002",
       "ogf:logo": "",
       "ogf:permission": "yes",
@@ -11183,7 +11215,7 @@
          }
       ],
       "runways:count": 2,
-      "serves": "Sampagita",
+      "serves": "Sampaguita",
       "terminals": [
          "Pondwan 1"
       ],
@@ -15208,6 +15240,84 @@
    },
    {
       "description": "",
+      "destinations": [
+         "GWP",
+         "IGO",
+         "KHA",
+         "SUL"
+      ],
+      "gates:count": 0,
+      "id": "way/46173113",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "Bululen",
+      "is_in:country:wiki": "Bululen",
+      "lat": 28.609284,
+      "lon": 95.4482745,
+      "name": "Mauro B. Bongquimu International Airport",
+      "ogf:id": "UL26f",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "MBB",
+      "runway": "06/22 (2260m), 08/26 (2260m)",
+      "runways": [
+         {
+            "length": "2260",
+            "runway:ref": "06/22",
+            "surface": "asphalt",
+            "width": "50"
+         },
+         {
+            "length": "2260",
+            "runway:ref": "08/26",
+            "surface": "asphalt",
+            "width": "50"
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Tuduquen",
+      "terminals": [
+         "Mohin-Ulé Terminal 1",
+         "Benwu-Dlem Terminal 2"
+      ],
+      "terminals:count": 2,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "MBB"
+      ],
+      "gates:count": 0,
+      "id": "way/46173131",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "Bululen",
+      "is_in:country:wiki": "Bululen",
+      "lat": 26.9654371,
+      "lon": 98.2198374,
+      "name": "Kamian del Sur Provincial Airport",
+      "ogf:id": "UL26f",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "IGO",
+      "runway": "05/23 (2390m)",
+      "runways": [
+         {
+            "length": "2390",
+            "runway:ref": "05/23",
+            "surface": "concrete",
+            "width": "38"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Igò and Kamian del Sur province",
+      "terminals": [
+         "Main Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
       "destinations": {},
       "gates:count": 96,
       "id": "way/12430826",
@@ -15608,6 +15718,7 @@
          "LVP",
          "MAK",
          "MAX",
+         "MBB",
          "MDH",
          "MGC",
          "MNI",
@@ -15767,6 +15878,7 @@
          "LNW",
          "LOR",
          "MAK",
+         "MBB",
          "MDH",
          "MNI",
          "MON",
@@ -20009,6 +20121,7 @@
          "LVP",
          "MAK",
          "MAX",
+         "MBB",
          "MGC",
          "MLI",
          "MNI",
