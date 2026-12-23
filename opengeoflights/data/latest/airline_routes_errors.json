@@ -1,75 +1,147 @@
 [
    {
-      "airline": "GO",
-      "destination": "SRN",
-      "origin": "MPI",
-      "text": "missing reciprocal: SRN does not list MPI in destination:GO"
-   },
-   {
-      "airline": "AG",
-      "destination": "SJM",
-      "origin": "GYD",
-      "text": "missing reciprocal: SJM does not list GYD in destination:AG"
-   },
-   {
-      "airline": "LI",
-      "destination": "AOI",
-      "origin": "FTC",
-      "text": "destination airport AOI not found in canonical airports"
-   },
-   {
-      "airline": "LI",
-      "destination": "DVT",
-      "origin": "FTC",
-      "text": "destination airport DVT not found in canonical airports"
-   },
-   {
       "airline": "EI",
       "destination": "RNS",
-      "origin": "SRN",
-      "text": "missing reciprocal: RNS does not list SRN in destination:EI"
+      "origin": "PSM",
+      "text": "missing reciprocal: RNS does not list PSM in destination:EI"
    },
    {
-      "airline": "AW",
-      "destination": "RNS",
-      "origin": "SRN",
-      "text": "missing reciprocal: RNS does not list AW routes"
+      "airline": "KO",
+      "destination": "SZH",
+      "origin": "PSM",
+      "text": "missing reciprocal: SZH does not list KO routes"
    },
    {
-      "airline": "TU",
-      "destination": "SAI",
-      "origin": "SRN",
-      "text": "missing reciprocal: SAI does not list TU routes"
+      "airline": "KO",
+      "destination": "NTC",
+      "origin": "PSM",
+      "text": "missing reciprocal: NTC does not list KO routes"
    },
    {
-      "airline": "TU",
-      "destination": "YYM",
-      "origin": "SRN",
-      "text": "missing reciprocal: YYM does not list TU routes"
+      "airline": "KO",
+      "destination": "MIU",
+      "origin": "PSM",
+      "text": "destination airport MIU not found in canonical airports"
    },
    {
-      "airline": "TU",
-      "destination": "REM",
-      "origin": "SRN",
-      "text": "missing reciprocal: REM does not list TU routes"
-   },
-   {
-      "airline": "TU",
-      "destination": "SEH",
-      "origin": "SRN",
-      "text": "destination airport SEH not found in canonical airports"
-   },
-   {
-      "airline": "GO",
-      "destination": "QIA",
-      "origin": "SRN",
-      "text": "missing reciprocal: QIA does not list SRN in destination:GO"
+      "airline": "KO",
+      "destination": "CHP",
+      "origin": "PSM",
+      "text": "missing reciprocal: CHP does not list KO routes"
    },
    {
       "airline": "SP",
       "destination": "SEH",
-      "origin": "SRN",
+      "origin": "PSM",
       "text": "destination airport SEH not found in canonical airports"
+   },
+   {
+      "airline": "UE",
+      "destination": "WRH",
+      "origin": "PSM",
+      "text": "destination airport WRH not found in canonical airports"
+   },
+   {
+      "airline": "AW",
+      "destination": "RNS",
+      "origin": "PSM",
+      "text": "missing reciprocal: RNS does not list AW routes"
+   },
+   {
+      "airline": "AW",
+      "destination": "EBH",
+      "origin": "PSM",
+      "text": "missing reciprocal: EBH does not list AW routes"
+   },
+   {
+      "airline": "AA",
+      "destination": "BRD",
+      "origin": "PSM",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "SNS",
+      "origin": "PSM",
+      "text": "destination airport SNS not found in canonical airports"
+   },
+   {
+      "airline": "LV",
+      "destination": "DHY",
+      "origin": "FVA",
+      "text": "missing reciprocal: DHY does not list LV routes"
+   },
+   {
+      "airline": "LI",
+      "destination": "FTC",
+      "origin": "DVS",
+      "text": "missing reciprocal: FTC does not list DVS in destination:LI"
+   },
+   {
+      "airline": "AW",
+      "destination": "RNS",
+      "origin": "SZH",
+      "text": "missing reciprocal: RNS does not list AW routes"
+   },
+   {
+      "airline": "PV",
+      "destination": "OSI",
+      "origin": "PTD",
+      "text": "missing reciprocal: OSI does not list PTD in destination:PV"
+   },
+   {
+      "airline": "ND",
+      "destination": "CIR",
+      "origin": "PTD",
+      "text": "missing reciprocal: CIR does not list PTD in destination:ND"
+   },
+   {
+      "airline": "JA",
+      "destination": "NBO",
+      "origin": "JCR",
+      "text": "destination airport NBO not found in canonical airports"
+   },
+   {
+      "airline": "JA",
+      "destination": "SJC",
+      "origin": "JCR",
+      "text": "destination airport SJC not found in canonical airports"
+   },
+   {
+      "airline": "Y7",
+      "destination": "LHC",
+      "origin": "JCR",
+      "text": "destination airport LHC not found in canonical airports"
+   },
+   {
+      "airline": "AG",
+      "destination": "XLA",
+      "origin": "JCR",
+      "text": "missing reciprocal: XLA does not list JCR in destination:AG"
+   },
+   {
+      "airline": "IZ",
+      "destination": "ISA",
+      "origin": "KKX",
+      "text": "missing reciprocal: ISA does not list KKX in destination:IZ"
+   },
+   {
+      "airline": "IZ",
+      "destination": "SAG",
+      "origin": "KKX",
+      "text": "missing reciprocal: SAG does not list KKX in destination:IZ"
+   },
+   {
+      "airline": "IZ",
+      "destination": "NTS",
+      "origin": "KKX",
+      "text": "missing reciprocal: NTS does not list IZ routes"
+   },
+   {
+      "airline": "UE",
+      "destination": "MRY",
+      "origin": "KKX",
+      "text": "missing reciprocal: MRY does not list KKX in destination:UE"
    },
    {
       "airline": "SL",
@@ -78,142 +150,70 @@
       "text": "missing reciprocal: TYN does not list SL routes"
    },
    {
-      "airline": "LI",
-      "destination": "TRG",
-      "origin": "HRW",
-      "text": "missing reciprocal: TRG does not list HRW in destination:LI"
+      "airline": "EQ",
+      "destination": "MAW",
+      "origin": "RBJ",
+      "text": "destination airport MAW not found in canonical airports"
    },
    {
-      "airline": "NS",
-      "destination": "EUL",
-      "origin": "HRW",
-      "text": "destination airport EUL not found in canonical airports"
+      "airline": "EQ",
+      "destination": "SAN",
+      "origin": "RBJ",
+      "text": "destination airport SAN not found in canonical airports"
    },
    {
-      "airline": "NS",
-      "destination": "NTC",
-      "origin": "HRW",
-      "text": "missing reciprocal: NTC does not list HRW in destination:NS"
+      "airline": "BH",
+      "destination": "KNU",
+      "origin": "REM",
+      "text": "missing reciprocal: KNU does not list BH routes"
    },
    {
-      "airline": "NS",
+      "airline": "BH",
+      "destination": "ILL",
+      "origin": "REM",
+      "text": "destination airport ILL not found in canonical airports"
+   },
+   {
+      "airline": "BH",
       "destination": "NAM",
-      "origin": "HRW",
-      "text": "missing reciprocal: NAM does not list HRW in destination:NS"
+      "origin": "REM",
+      "text": "missing reciprocal: NAM does not list BH routes"
    },
    {
-      "airline": "UG",
+      "airline": "BH",
       "destination": "HRT",
-      "origin": "HRW",
-      "text": "missing reciprocal: HRT does not list HRW in destination:UG"
+      "origin": "REM",
+      "text": "missing reciprocal: HRT does not list BH routes"
    },
    {
-      "airline": "CW",
-      "destination": "WRN",
-      "origin": "HRW",
-      "text": "missing reciprocal: WRN does not list CW routes"
+      "airline": "BH",
+      "destination": "KTK",
+      "origin": "REM",
+      "text": "missing reciprocal: KTK does not list BH routes"
    },
    {
-      "airline": "CW",
-      "destination": "SNP",
-      "origin": "HRW",
-      "text": "missing reciprocal: SNP does not list CW routes"
+      "airline": "AW",
+      "destination": "RNS",
+      "origin": "APX",
+      "text": "missing reciprocal: RNS does not list AW routes"
    },
    {
-      "airline": "CW",
-      "destination": "MRY",
-      "origin": "HRW",
-      "text": "missing reciprocal: MRY does not list CW routes"
+      "airline": "NS",
+      "destination": "RLS",
+      "origin": "APX",
+      "text": "missing reciprocal: RLS does not list APX in destination:NS"
    },
    {
-      "airline": "CW",
-      "destination": "AJL",
-      "origin": "HRW",
-      "text": "missing reciprocal: AJL does not list CW routes"
+      "airline": "CS",
+      "destination": "MGC",
+      "origin": "OUD",
+      "text": "missing reciprocal: MGC does not list OUD in destination:CS"
    },
    {
-      "airline": "CW",
-      "destination": "SAG",
-      "origin": "HRW",
-      "text": "missing reciprocal: SAG does not list CW routes"
-   },
-   {
-      "airline": "CW",
-      "destination": "DAI",
-      "origin": "HRW",
-      "text": "missing reciprocal: DAI does not list CW routes"
-   },
-   {
-      "airline": "CW",
-      "destination": "KLS",
-      "origin": "HRW",
-      "text": "missing reciprocal: KLS does not list CW routes"
-   },
-   {
-      "airline": "CW",
-      "destination": "KRA",
-      "origin": "HRW",
-      "text": "missing reciprocal: KRA does not list CW routes"
-   },
-   {
-      "airline": "CW",
-      "destination": "TRG",
-      "origin": "HRW",
-      "text": "missing reciprocal: TRG does not list CW routes"
-   },
-   {
-      "airline": "CW",
-      "destination": "FTN",
-      "origin": "HRW",
-      "text": "missing reciprocal: FTN does not list CW routes"
-   },
-   {
-      "airline": "CW",
-      "destination": "NBL",
-      "origin": "HRW",
-      "text": "missing reciprocal: NBL does not list CW routes"
-   },
-   {
-      "airline": "CW",
-      "destination": "NTC",
-      "origin": "HRW",
-      "text": "missing reciprocal: NTC does not list CW routes"
-   },
-   {
-      "airline": "CW",
-      "destination": "ULI",
-      "origin": "HRW",
-      "text": "missing reciprocal: ULI does not list CW routes"
-   },
-   {
-      "airline": "CW",
-      "destination": "SYS",
-      "origin": "HRW",
-      "text": "missing reciprocal: SYS does not list CW routes"
-   },
-   {
-      "airline": "CW",
-      "destination": "PSM",
-      "origin": "HRW",
-      "text": "missing reciprocal: PSM does not list CW routes"
-   },
-   {
-      "airline": "CW",
-      "destination": "IDG",
-      "origin": "HRW",
-      "text": "destination airport IDG not found in canonical airports"
-   },
-   {
-      "airline": "LY",
-      "destination": "FYN",
-      "origin": "HRW",
-      "text": "missing reciprocal: FYN does not list HRW in destination:LY"
-   },
-   {
-      "airline": "SP",
-      "destination": "SEH",
+      "airline": "AA",
+      "destination": "BRD",
       "origin": "VIA",
-      "text": "destination airport SEH not found in canonical airports"
+      "text": "destination airport BRD not found in canonical airports"
    },
    {
       "airline": "SG",
@@ -240,448 +240,58 @@
       "text": "destination airport TCS not found in canonical airports"
    },
    {
-      "airline": "AA",
-      "destination": "BRD",
+      "airline": "SP",
+      "destination": "SEH",
       "origin": "VIA",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "DA",
-      "destination": "DFD",
-      "origin": "DLA",
-      "text": "destination airport DFD not found in canonical airports"
-   },
-   {
-      "airline": "DA",
-      "destination": "DMG",
-      "origin": "DLA",
-      "text": "missing reciprocal: DMG does not list DA routes"
-   },
-   {
-      "airline": "DA",
-      "destination": "DSS",
-      "origin": "DLA",
-      "text": "missing reciprocal: DSS does not list DLA in destination:DA"
-   },
-   {
-      "airline": "DA",
-      "destination": "DSW",
-      "origin": "DLA",
-      "text": "missing reciprocal: DSW does not list DLA in destination:DA"
-   },
-   {
-      "airline": "SP",
-      "destination": "SEH",
-      "origin": "DLA",
       "text": "destination airport SEH not found in canonical airports"
    },
    {
-      "airline": "AE",
-      "destination": "NVX",
-      "origin": "ASA",
-      "text": "missing reciprocal: NVX does not list AE routes"
-   },
-   {
-      "airline": "AE",
-      "destination": "BRD",
-      "origin": "ASA",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "AE",
-      "destination": "MAM",
-      "origin": "ASA",
-      "text": "destination airport MAM not found in canonical airports"
-   },
-   {
-      "airline": "AE",
-      "destination": "PAL",
-      "origin": "ASA",
-      "text": "destination airport PAL not found in canonical airports"
-   },
-   {
-      "airline": "AE",
-      "destination": "DKT",
-      "origin": "ASA",
-      "text": "missing reciprocal: DKT does not list AE routes"
-   },
-   {
-      "airline": "AE",
-      "destination": "GYD",
-      "origin": "ASA",
-      "text": "missing reciprocal: GYD does not list AE routes"
-   },
-   {
-      "airline": "AE",
-      "destination": "ABE",
-      "origin": "ASA",
-      "text": "destination airport ABE not found in canonical airports"
-   },
-   {
-      "airline": "IZ",
-      "destination": "KNU",
-      "origin": "KCT",
-      "text": "missing reciprocal: KNU does not list KCT in destination:IZ"
-   },
-   {
-      "airline": "IZ",
-      "destination": "THP",
-      "origin": "KCT",
-      "text": "missing reciprocal: THP does not list IZ routes"
-   },
-   {
-      "airline": "UE",
-      "destination": "KKX",
-      "origin": "KCT",
-      "text": "missing reciprocal: KKX does not list KCT in destination:UE"
-   },
-   {
-      "airline": "UG",
-      "destination": "HRT",
-      "origin": "OIO",
-      "text": "missing reciprocal: HRT does not list OIO in destination:UG"
-   },
-   {
-      "airline": "AW",
-      "destination": "NTC",
-      "origin": "OIO",
-      "text": "missing reciprocal: NTC does not list OIO in destination:AW"
-   },
-   {
-      "airline": "AW",
-      "destination": "RNS",
-      "origin": "OIO",
-      "text": "missing reciprocal: RNS does not list AW routes"
-   },
-   {
-      "airline": "AW",
-      "destination": "EBH",
-      "origin": "OIO",
-      "text": "missing reciprocal: EBH does not list AW routes"
-   },
-   {
-      "airline": "IZ",
-      "destination": "TSW",
-      "origin": "OIO",
-      "text": "missing reciprocal: TSW does not list OIO in destination:IZ"
-   },
-   {
-      "airline": "IZ",
-      "destination": "KNU",
-      "origin": "OIO",
-      "text": "missing reciprocal: KNU does not list OIO in destination:IZ"
-   },
-   {
-      "airline": "IZ",
-      "destination": "ISA",
-      "origin": "OIO",
-      "text": "missing reciprocal: ISA does not list OIO in destination:IZ"
-   },
-   {
-      "airline": "UE",
-      "destination": "DAI",
-      "origin": "OIO",
-      "text": "missing reciprocal: DAI does not list OIO in destination:UE"
-   },
-   {
-      "airline": "UE",
-      "destination": "HHM",
-      "origin": "KLS",
-      "text": "destination airport HHM not found in canonical airports"
-   },
-   {
-      "airline": "UE",
-      "destination": "MGD",
-      "origin": "KLS",
-      "text": "destination airport MGD not found in canonical airports"
-   },
-   {
-      "airline": "GO",
-      "destination": "GWP",
-      "origin": "HDU",
-      "text": "missing reciprocal: GWP does not list HDU in destination:GO"
-   },
-   {
-      "airline": "HW",
-      "destination": "KNU",
-      "origin": "HDU",
-      "text": "missing reciprocal: KNU does not list HW routes"
-   },
-   {
-      "airline": "HW",
-      "destination": "SYS",
-      "origin": "HDU",
-      "text": "missing reciprocal: SYS does not list HW routes"
-   },
-   {
-      "airline": "HW",
-      "destination": "REM",
-      "origin": "HDU",
-      "text": "missing reciprocal: REM does not list HW routes"
-   },
-   {
-      "airline": "HW",
-      "destination": "WRN",
-      "origin": "HDU",
-      "text": "missing reciprocal: WRN does not list HW routes"
-   },
-   {
-      "airline": "HW",
-      "destination": "KLS",
-      "origin": "HDU",
-      "text": "missing reciprocal: KLS does not list HW routes"
-   },
-   {
-      "airline": "HW",
-      "destination": "SNP",
-      "origin": "HDU",
-      "text": "missing reciprocal: SNP does not list HW routes"
-   },
-   {
-      "airline": "HW",
-      "destination": "NTC",
-      "origin": "HDU",
-      "text": "missing reciprocal: NTC does not list HW routes"
+      "airline": "NS",
+      "destination": "EUF",
+      "origin": "KOS",
+      "text": "missing reciprocal: EUF does not list KOS in destination:NS"
    },
    {
       "airline": "AA",
       "destination": "BRD",
-      "origin": "DDA",
+      "origin": "TEM",
       "text": "destination airport BRD not found in canonical airports"
    },
    {
-      "airline": "AA",
-      "destination": "YDX",
-      "origin": "DDA",
-      "text": "destination airport YDX not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "SNS",
-      "origin": "DDA",
-      "text": "destination airport SNS not found in canonical airports"
-   },
-   {
-      "airline": "RU",
-      "destination": "MQY",
-      "origin": "DDA",
-      "text": "destination airport MQY not found in canonical airports"
-   },
-   {
-      "airline": "RU",
-      "destination": "YDX",
-      "origin": "DDA",
-      "text": "destination airport YDX not found in canonical airports"
+      "airline": "PR",
+      "destination": "LAV",
+      "origin": "TEM",
+      "text": "destination airport LAV not found in canonical airports"
    },
    {
       "airline": "SP",
       "destination": "SEH",
-      "origin": "DDA",
-      "text": "destination airport SEH not found in canonical airports"
-   },
-   {
-      "airline": "FH",
-      "destination": "SJC",
-      "origin": "JWW",
-      "text": "destination airport SJC not found in canonical airports"
-   },
-   {
-      "airline": "TK",
-      "destination": "WRN",
-      "origin": "YWS",
-      "text": "missing reciprocal: WRN does not list YWS in destination:TK"
-   },
-   {
-      "airline": "HG",
-      "destination": "HDU",
-      "origin": "YWS",
-      "text": "missing reciprocal: HDU does not list HG routes"
-   },
-   {
-      "airline": "AA",
-      "destination": "BRD",
-      "origin": "DTU",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "YDX",
-      "origin": "DTU",
-      "text": "destination airport YDX not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "SNS",
-      "origin": "DTU",
-      "text": "destination airport SNS not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "GHY",
-      "origin": "DTU",
-      "text": "destination airport GHY not found in canonical airports"
-   },
-   {
-      "airline": "RU",
-      "destination": "MQY",
-      "origin": "DTU",
-      "text": "destination airport MQY not found in canonical airports"
-   },
-   {
-      "airline": "RU",
-      "destination": "YDX",
-      "origin": "DTU",
-      "text": "destination airport YDX not found in canonical airports"
-   },
-   {
-      "airline": "SP",
-      "destination": "SEH",
-      "origin": "DTU",
+      "origin": "TEM",
       "text": "destination airport SEH not found in canonical airports"
    },
    {
       "airline": "SU",
       "destination": "RAD",
-      "origin": "QBX",
-      "text": "missing reciprocal: RAD does not list QBX in destination:SU"
+      "origin": "TEM",
+      "text": "missing reciprocal: RAD does not list TEM in destination:SU"
    },
    {
-      "airline": "FR",
-      "destination": "TFI",
-      "origin": "QBX",
-      "text": "missing reciprocal: TFI does not list FR routes"
-   },
-   {
-      "airline": "FR",
-      "destination": "PTM",
-      "origin": "QBX",
-      "text": "missing reciprocal: PTM does not list FR routes"
-   },
-   {
-      "airline": "FR",
-      "destination": "RMB",
-      "origin": "QBX",
-      "text": "missing reciprocal: RMB does not list FR routes"
-   },
-   {
-      "airline": "FR",
-      "destination": "CLB",
-      "origin": "QBX",
-      "text": "missing reciprocal: CLB does not list FR routes"
-   },
-   {
-      "airline": "FR",
-      "destination": "KBY",
-      "origin": "QBX",
-      "text": "missing reciprocal: KBY does not list FR routes"
-   },
-   {
-      "airline": "FR",
-      "destination": "MEG",
-      "origin": "QBX",
-      "text": "missing reciprocal: MEG does not list FR routes"
-   },
-   {
-      "airline": "FR",
-      "destination": "GLI",
-      "origin": "QBX",
-      "text": "destination airport GLI not found in canonical airports"
-   },
-   {
-      "airline": "FR",
-      "destination": "TEO",
-      "origin": "QBX",
-      "text": "destination airport TEO not found in canonical airports"
-   },
-   {
-      "airline": "SP",
-      "destination": "SEH",
-      "origin": "QBX",
-      "text": "destination airport SEH not found in canonical airports"
-   },
-   {
-      "airline": "AX",
-      "destination": "IAH",
-      "origin": "MYC",
-      "text": "missing reciprocal: IAH does not list MYC in destination:AX"
-   },
-   {
-      "airline": "FH",
-      "destination": "SJC",
-      "origin": "XLA",
-      "text": "destination airport SJC not found in canonical airports"
-   },
-   {
-      "airline": "AG",
-      "destination": "JCA",
-      "origin": "XLA",
-      "text": "destination airport JCA not found in canonical airports"
-   },
-   {
-      "airline": "LA",
-      "destination": "FVA",
-      "origin": "SMI",
-      "text": "missing reciprocal: FVA does not list SMI in destination:LA"
-   },
-   {
-      "airline": "MQ",
-      "destination": "BTC",
-      "origin": "DAI",
-      "text": "missing reciprocal: BTC does not list DAI in destination:MQ"
+      "airline": "EI",
+      "destination": "RNS",
+      "origin": "KMO",
+      "text": "missing reciprocal: RNS does not list KMO in destination:EI"
    },
    {
       "airline": "AW",
-      "destination": "RNS",
-      "origin": "DAI",
-      "text": "missing reciprocal: RNS does not list AW routes"
-   },
-   {
-      "airline": "IZ",
-      "destination": "MYR",
-      "origin": "DAI",
-      "text": "destination airport MYR not found in canonical airports"
-   },
-   {
-      "airline": "IZ",
-      "destination": "MIU",
-      "origin": "DAI",
-      "text": "destination airport MIU not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "BRD",
-      "origin": "RIV",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "SNS",
-      "origin": "RIV",
-      "text": "destination airport SNS not found in canonical airports"
-   },
-   {
-      "airline": "PV",
-      "destination": "OCL",
-      "origin": "RIV",
-      "text": "missing reciprocal: OCL does not list RIV in destination:PV"
+      "destination": "EBH",
+      "origin": "KMO",
+      "text": "missing reciprocal: EBH does not list AW routes"
    },
    {
       "airline": "AW",
       "destination": "NTC",
       "origin": "HIA",
       "text": "missing reciprocal: NTC does not list HIA in destination:AW"
-   },
-   {
-      "airline": "NS",
-      "destination": "NTC",
-      "origin": "RME",
-      "text": "missing reciprocal: NTC does not list RME in destination:NS"
-   },
-   {
-      "airline": "GO",
-      "destination": "GWP",
-      "origin": "RME",
-      "text": "missing reciprocal: GWP does not list RME in destination:GO"
    },
    {
       "airline": "SM",
@@ -732,580 +342,166 @@
       "text": "missing reciprocal: MGC does not list RME in destination:CS"
    },
    {
-      "airline": "AA",
-      "destination": "BRD",
-      "origin": "IAH",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "IZ",
-      "destination": "WRN",
-      "origin": "YYM",
-      "text": "missing reciprocal: WRN does not list YYM in destination:IZ"
-   },
-   {
-      "airline": "AW",
+      "airline": "NS",
       "destination": "NTC",
-      "origin": "YYM",
-      "text": "missing reciprocal: NTC does not list YYM in destination:AW"
+      "origin": "RME",
+      "text": "missing reciprocal: NTC does not list RME in destination:NS"
    },
    {
-      "airline": "AW",
-      "destination": "RNS",
-      "origin": "YYM",
-      "text": "missing reciprocal: RNS does not list AW routes"
+      "airline": "GO",
+      "destination": "GWP",
+      "origin": "RME",
+      "text": "missing reciprocal: GWP does not list RME in destination:GO"
    },
    {
-      "airline": "AW",
-      "destination": "EBH",
-      "origin": "YYM",
-      "text": "missing reciprocal: EBH does not list AW routes"
-   },
-   {
-      "airline": "AW",
-      "destination": "TOH",
-      "origin": "YYM",
-      "text": "missing reciprocal: TOH does not list AW routes"
-   },
-   {
-      "airline": "EI",
-      "destination": "RNS",
-      "origin": "YYM",
-      "text": "missing reciprocal: RNS does not list YYM in destination:EI"
-   },
-   {
-      "airline": "EI",
-      "destination": "EBH",
-      "origin": "YYM",
-      "text": "missing reciprocal: EBH does not list EI routes"
-   },
-   {
-      "airline": "EI",
-      "destination": "TOH",
-      "origin": "YYM",
-      "text": "missing reciprocal: TOH does not list EI routes"
-   },
-   {
-      "airline": "EI",
-      "destination": "RNS",
-      "origin": "SUL",
-      "text": "missing reciprocal: RNS does not list SUL in destination:EI"
-   },
-   {
-      "airline": "EI",
-      "destination": "EBH",
-      "origin": "SUL",
-      "text": "missing reciprocal: EBH does not list EI routes"
-   },
-   {
-      "airline": "EI",
-      "destination": "TOH",
-      "origin": "SUL",
-      "text": "missing reciprocal: TOH does not list EI routes"
-   },
-   {
-      "airline": "AW",
-      "destination": "RNS",
-      "origin": "SUL",
-      "text": "missing reciprocal: RNS does not list AW routes"
-   },
-   {
-      "airline": "AW",
-      "destination": "TOH",
-      "origin": "SUL",
-      "text": "missing reciprocal: TOH does not list AW routes"
-   },
-   {
-      "airline": "UE",
-      "destination": "RNS",
-      "origin": "SUL",
-      "text": "missing reciprocal: RNS does not list UE routes"
-   },
-   {
-      "airline": "UE",
-      "destination": "CTA",
-      "origin": "SUL",
-      "text": "destination airport CTA not found in canonical airports"
-   },
-   {
-      "airline": "UE",
-      "destination": "HHM",
-      "origin": "SUL",
-      "text": "destination airport HHM not found in canonical airports"
-   },
-   {
-      "airline": "UE",
-      "destination": "RAD",
-      "origin": "SUL",
-      "text": "missing reciprocal: RAD does not list UE routes"
-   },
-   {
-      "airline": "UE",
-      "destination": "TPH",
-      "origin": "SUL",
-      "text": "destination airport TPH not found in canonical airports"
-   },
-   {
-      "airline": "UE",
-      "destination": "AHF",
-      "origin": "SUL",
-      "text": "missing reciprocal: AHF does not list UE routes"
-   },
-   {
-      "airline": "UE",
-      "destination": "GYZ",
-      "origin": "SUL",
-      "text": "destination airport GYZ not found in canonical airports"
-   },
-   {
-      "airline": "UE",
-      "destination": "TAO",
-      "origin": "SUL",
-      "text": "destination airport TAO not found in canonical airports"
-   },
-   {
-      "airline": "UE",
-      "destination": "JPO",
-      "origin": "SUL",
-      "text": "missing reciprocal: JPO does not list UE routes"
-   },
-   {
-      "airline": "PU",
-      "destination": "RXY",
-      "origin": "SUL",
-      "text": "missing reciprocal: RXY does not list PU routes"
+      "airline": "AG",
+      "destination": "SJM",
+      "origin": "GYD",
+      "text": "missing reciprocal: SJM does not list GYD in destination:AG"
    },
    {
       "airline": "SP",
       "destination": "SEH",
-      "origin": "SUL",
+      "origin": "DNH",
       "text": "destination airport SEH not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "BRD",
-      "origin": "SUL",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "SNS",
-      "origin": "SUL",
-      "text": "destination airport SNS not found in canonical airports"
-   },
-   {
-      "airline": "IZ",
-      "destination": "LKG",
-      "origin": "SUL",
-      "text": "missing reciprocal: LKG does not list IZ routes"
-   },
-   {
-      "airline": "IZ",
-      "destination": "WWK",
-      "origin": "SUL",
-      "text": "missing reciprocal: WWK does not list IZ routes"
-   },
-   {
-      "airline": "IZ",
-      "destination": "LAT",
-      "origin": "SUL",
-      "text": "destination airport LAT not found in canonical airports"
-   },
-   {
-      "airline": "IZ",
-      "destination": "HHM",
-      "origin": "SUL",
-      "text": "destination airport HHM not found in canonical airports"
-   },
-   {
-      "airline": "IZ",
-      "destination": "MEG",
-      "origin": "SUL",
-      "text": "missing reciprocal: MEG does not list IZ routes"
-   },
-   {
-      "airline": "IZ",
-      "destination": "CTA",
-      "origin": "SUL",
-      "text": "destination airport CTA not found in canonical airports"
-   },
-   {
-      "airline": "IZ",
-      "destination": "NMA",
-      "origin": "SUL",
-      "text": "destination airport NMA not found in canonical airports"
-   },
-   {
-      "airline": "IZ",
-      "destination": "MIU",
-      "origin": "SUL",
-      "text": "destination airport MIU not found in canonical airports"
-   },
-   {
-      "airline": "IZ",
-      "destination": "SJC",
-      "origin": "SUL",
-      "text": "destination airport SJC not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "BRD",
-      "origin": "KHA",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "SNS",
-      "origin": "KHA",
-      "text": "destination airport SNS not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "YDX",
-      "origin": "KHA",
-      "text": "destination airport YDX not found in canonical airports"
-   },
-   {
-      "airline": "KH",
-      "destination": "HRT",
-      "origin": "KHA",
-      "text": "missing reciprocal: HRT does not list KH routes"
-   },
-   {
-      "airline": "KH",
-      "destination": "BOH",
-      "origin": "KHA",
-      "text": "missing reciprocal: BOH does not list KH routes"
-   },
-   {
-      "airline": "SP",
-      "destination": "SEH",
-      "origin": "KHA",
-      "text": "destination airport SEH not found in canonical airports"
-   },
-   {
-      "airline": "AW",
-      "destination": "EBH",
-      "origin": "KMO",
-      "text": "missing reciprocal: EBH does not list AW routes"
-   },
-   {
-      "airline": "EI",
-      "destination": "RNS",
-      "origin": "KMO",
-      "text": "missing reciprocal: RNS does not list KMO in destination:EI"
-   },
-   {
-      "airline": "PV",
-      "destination": "OSI",
-      "origin": "PTD",
-      "text": "missing reciprocal: OSI does not list PTD in destination:PV"
-   },
-   {
-      "airline": "ND",
-      "destination": "CIR",
-      "origin": "PTD",
-      "text": "missing reciprocal: CIR does not list PTD in destination:ND"
-   },
-   {
-      "airline": "FR",
-      "destination": "QBX",
-      "origin": "SWT",
-      "text": "missing reciprocal: QBX does not list SWT in destination:FR"
-   },
-   {
-      "airline": "UE",
-      "destination": "MYR",
-      "origin": "BSK",
-      "text": "destination airport MYR not found in canonical airports"
-   },
-   {
-      "airline": "UE",
-      "destination": "SNP",
-      "origin": "BSK",
-      "text": "missing reciprocal: SNP does not list BSK in destination:UE"
-   },
-   {
-      "airline": "SP",
-      "destination": "SEH",
-      "origin": "GDF",
-      "text": "destination airport SEH not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "BRD",
-      "origin": "GDF",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "SNS",
-      "origin": "GDF",
-      "text": "destination airport SNS not found in canonical airports"
-   },
-   {
-      "airline": "PU",
-      "destination": "BRD",
-      "origin": "EVA",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "PU",
-      "destination": "EKE",
-      "origin": "EVA",
-      "text": "missing reciprocal: EKE does not list PU routes"
-   },
-   {
-      "airline": "PU",
-      "destination": "MAK",
-      "origin": "EVA",
-      "text": "missing reciprocal: MAK does not list PU routes"
-   },
-   {
-      "airline": "PU",
-      "destination": "MON",
-      "origin": "EVA",
-      "text": "missing reciprocal: MON does not list PU routes"
-   },
-   {
-      "airline": "PU",
-      "destination": "SWF",
-      "origin": "EVA",
-      "text": "destination airport SWF not found in canonical airports"
    },
    {
       "airline": "RU",
       "destination": "MQY",
-      "origin": "EVA",
+      "origin": "DNH",
       "text": "destination airport MQY not found in canonical airports"
    },
    {
-      "airline": "RU",
-      "destination": "YDX",
-      "origin": "EVA",
-      "text": "destination airport YDX not found in canonical airports"
+      "airline": "LI",
+      "destination": "FTN",
+      "origin": "JHK",
+      "text": "missing reciprocal: FTN does not list JHK in destination:LI"
    },
    {
-      "airline": "AA",
-      "destination": "BRD",
-      "origin": "EVA",
-      "text": "destination airport BRD not found in canonical airports"
+      "airline": "LI",
+      "destination": "TRG",
+      "origin": "JHK",
+      "text": "missing reciprocal: TRG does not list JHK in destination:LI"
    },
    {
-      "airline": "AA",
-      "destination": "YDX",
-      "origin": "EVA",
-      "text": "destination airport YDX not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "SNS",
-      "origin": "EVA",
-      "text": "destination airport SNS not found in canonical airports"
-   },
-   {
-      "airline": "TR",
-      "destination": "SEH",
-      "origin": "EVA",
-      "text": "destination airport SEH not found in canonical airports"
-   },
-   {
-      "airline": "DV",
-      "destination": "AVI",
-      "origin": "HOL",
-      "text": "destination airport AVI not found in canonical airports"
-   },
-   {
-      "airline": "DV",
-      "destination": "BON",
-      "origin": "HOL",
-      "text": "missing reciprocal: BON does not list DV routes"
-   },
-   {
-      "airline": "DV",
-      "destination": "BRY",
-      "origin": "HOL",
-      "text": "destination airport BRY not found in canonical airports"
-   },
-   {
-      "airline": "DV",
-      "destination": "END",
-      "origin": "HOL",
-      "text": "destination airport END not found in canonical airports"
-   },
-   {
-      "airline": "DV",
-      "destination": "GRV",
-      "origin": "HOL",
-      "text": "destination airport GRV not found in canonical airports"
-   },
-   {
-      "airline": "DV",
-      "destination": "RDN",
-      "origin": "HOL",
-      "text": "destination airport RDN not found in canonical airports"
-   },
-   {
-      "airline": "LT",
+      "airline": "CI",
       "destination": "TEO",
-      "origin": "BAR",
+      "origin": "ASQ",
       "text": "destination airport TEO not found in canonical airports"
    },
    {
-      "airline": "FH",
-      "destination": "SJC",
-      "origin": "ZRR",
-      "text": "destination airport SJC not found in canonical airports"
+      "airline": "SP",
+      "destination": "SEH",
+      "origin": "SLS",
+      "text": "destination airport SEH not found in canonical airports"
    },
    {
-      "airline": "8M",
-      "destination": "SNP",
-      "origin": "KKS",
-      "text": "missing reciprocal: SNP does not list KKS in destination:8M"
-   },
-   {
-      "airline": "8M",
-      "destination": "HRT",
-      "origin": "KKS",
-      "text": "missing reciprocal: HRT does not list 8M routes"
-   },
-   {
-      "airline": "8M",
-      "destination": "KMO",
-      "origin": "KKS",
-      "text": "missing reciprocal: KMO does not list KKS in destination:8M"
-   },
-   {
-      "airline": "NS",
-      "destination": "RLS",
-      "origin": "APX",
-      "text": "missing reciprocal: RLS does not list APX in destination:NS"
-   },
-   {
-      "airline": "AW",
-      "destination": "RNS",
-      "origin": "APX",
-      "text": "missing reciprocal: RNS does not list AW routes"
-   },
-   {
-      "airline": "GO",
-      "destination": "BOH",
-      "origin": "CIO",
-      "text": "missing reciprocal: BOH does not list CIO in destination:GO"
-   },
-   {
-      "airline": "NS",
-      "destination": "BUR",
-      "origin": "SNP",
-      "text": "destination airport BUR not found in canonical airports"
-   },
-   {
-      "airline": "NS",
-      "destination": "SUU",
-      "origin": "SNP",
-      "text": "destination airport SUU not found in canonical airports"
-   },
-   {
-      "airline": "NS",
-      "destination": "TGV",
-      "origin": "SNP",
-      "text": "destination airport TGV not found in canonical airports"
-   },
-   {
-      "airline": "NS",
-      "destination": "AOI",
-      "origin": "SNP",
-      "text": "destination airport AOI not found in canonical airports"
-   },
-   {
-      "airline": "NS",
-      "destination": "FGB",
-      "origin": "SNP",
-      "text": "destination airport FGB not found in canonical airports"
-   },
-   {
-      "airline": "NS",
-      "destination": "FGB",
-      "origin": "SNP",
-      "text": "destination airport FGB not found in canonical airports"
-   },
-   {
-      "airline": "EI",
-      "destination": "RNS",
-      "origin": "SNP",
-      "text": "missing reciprocal: RNS does not list SNP in destination:EI"
-   },
-   {
-      "airline": "FH",
-      "destination": "YHX",
-      "origin": "SNP",
-      "text": "missing reciprocal: YHX does not list SNP in destination:FH"
-   },
-   {
-      "airline": "AW",
-      "destination": "RNS",
-      "origin": "SNP",
-      "text": "missing reciprocal: RNS does not list AW routes"
-   },
-   {
-      "airline": "IZ",
-      "destination": "SNR",
-      "origin": "SNP",
-      "text": "destination airport SNR not found in canonical airports"
-   },
-   {
-      "airline": "NI",
-      "destination": "STM",
-      "origin": "HCB",
-      "text": "missing reciprocal: STM does not list NI routes"
-   },
-   {
-      "airline": "AA",
-      "destination": "BRD",
-      "origin": "FIN",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "EI",
-      "destination": "RNS",
-      "origin": "FIN",
-      "text": "missing reciprocal: RNS does not list FIN in destination:EI"
-   },
-   {
-      "airline": "KO",
-      "destination": "MIU",
-      "origin": "FIN",
-      "text": "destination airport MIU not found in canonical airports"
-   },
-   {
-      "airline": "AW",
+      "airline": "LI",
       "destination": "NTC",
-      "origin": "FIN",
-      "text": "missing reciprocal: NTC does not list FIN in destination:AW"
+      "origin": "FTN",
+      "text": "missing reciprocal: NTC does not list LI routes"
    },
    {
-      "airline": "AW",
-      "destination": "RNS",
-      "origin": "FIN",
-      "text": "missing reciprocal: RNS does not list AW routes"
-   },
-   {
-      "airline": "AW",
-      "destination": "EBH",
-      "origin": "FIN",
-      "text": "missing reciprocal: EBH does not list AW routes"
+      "airline": "LI",
+      "destination": "NAM",
+      "origin": "FTN",
+      "text": "missing reciprocal: NAM does not list LI routes"
    },
    {
       "airline": "NS",
-      "destination": "TRG",
-      "origin": "MRY",
-      "text": "missing reciprocal: TRG does not list MRY in destination:NS"
+      "destination": "REM",
+      "origin": "FTN",
+      "text": "missing reciprocal: REM does not list FTN in destination:NS"
    },
    {
-      "airline": "AW",
-      "destination": "RNS",
-      "origin": "MRY",
-      "text": "missing reciprocal: RNS does not list AW routes"
+      "airline": "UE",
+      "destination": "MYR",
+      "origin": "FTN",
+      "text": "destination airport MYR not found in canonical airports"
+   },
+   {
+      "airline": "UE",
+      "destination": "DAI",
+      "origin": "BTC",
+      "text": "missing reciprocal: DAI does not list BTC in destination:UE"
+   },
+   {
+      "airline": "UE",
+      "destination": "WRN",
+      "origin": "BTC",
+      "text": "missing reciprocal: WRN does not list BTC in destination:UE"
+   },
+   {
+      "airline": "NS",
+      "destination": "SNP",
+      "origin": "FBG",
+      "text": "missing reciprocal: SNP does not list FBG in destination:NS"
+   },
+   {
+      "airline": "DA",
+      "destination": "DCB",
+      "origin": "DKT",
+      "text": "missing reciprocal: DCB does not list DKT in destination:DA"
+   },
+   {
+      "airline": "DA",
+      "destination": "DMS",
+      "origin": "DKT",
+      "text": "missing reciprocal: DMS does not list DA routes"
+   },
+   {
+      "airline": "DA",
+      "destination": "DSS",
+      "origin": "DKT",
+      "text": "missing reciprocal: DSS does not list DKT in destination:DA"
+   },
+   {
+      "airline": "DA",
+      "destination": "DSW",
+      "origin": "DKT",
+      "text": "missing reciprocal: DSW does not list DKT in destination:DA"
+   },
+   {
+      "airline": "DA",
+      "destination": "LKG",
+      "origin": "DKT",
+      "text": "missing reciprocal: LKG does not list DA routes"
+   },
+   {
+      "airline": "DA",
+      "destination": "STN",
+      "origin": "DKT",
+      "text": "missing reciprocal: STN does not list DA routes"
+   },
+   {
+      "airline": "DA",
+      "destination": "KBY",
+      "origin": "DKT",
+      "text": "missing reciprocal: KBY does not list DA routes"
+   },
+   {
+      "airline": "DA",
+      "destination": "SOI",
+      "origin": "DKT",
+      "text": "missing reciprocal: SOI does not list DA routes"
+   },
+   {
+      "airline": "DA",
+      "destination": "PLG",
+      "origin": "DKT",
+      "text": "missing reciprocal: PLG does not list DA routes"
+   },
+   {
+      "airline": "DA",
+      "destination": "MEG",
+      "origin": "DKT",
+      "text": "missing reciprocal: MEG does not list DA routes"
+   },
+   {
+      "airline": "DA",
+      "destination": "NAX",
+      "origin": "DKT",
+      "text": "missing reciprocal: NAX does not list DA routes"
    },
    {
       "airline": "RK",
@@ -1362,184 +558,712 @@
       "text": "destination airport KOG not found in canonical airports"
    },
    {
-      "airline": "NS",
-      "destination": "REM",
-      "origin": "FTN",
-      "text": "missing reciprocal: REM does not list FTN in destination:NS"
+      "airline": "ND",
+      "destination": "MGC",
+      "origin": "ZAR",
+      "text": "missing reciprocal: MGC does not list ZAR in destination:ND"
    },
    {
-      "airline": "UE",
-      "destination": "MYR",
-      "origin": "FTN",
-      "text": "destination airport MYR not found in canonical airports"
+      "airline": "ND",
+      "destination": "RIC",
+      "origin": "ZAR",
+      "text": "missing reciprocal: RIC does not list ZAR in destination:ND"
    },
    {
-      "airline": "LI",
-      "destination": "NTC",
-      "origin": "FTN",
-      "text": "missing reciprocal: NTC does not list LI routes"
+      "airline": "ND",
+      "destination": "LOP",
+      "origin": "ZAR",
+      "text": "missing reciprocal: LOP does not list ND routes"
    },
    {
-      "airline": "LI",
-      "destination": "NAM",
-      "origin": "FTN",
-      "text": "missing reciprocal: NAM does not list LI routes"
+      "airline": "ND",
+      "destination": "CIR",
+      "origin": "ZAR",
+      "text": "missing reciprocal: CIR does not list ZAR in destination:ND"
    },
    {
-      "airline": "FH",
-      "destination": "SJC",
-      "origin": "TCH",
-      "text": "destination airport SJC not found in canonical airports"
-   },
-   {
-      "airline": "AE",
-      "destination": "NVX",
-      "origin": "AME",
-      "text": "missing reciprocal: NVX does not list AE routes"
-   },
-   {
-      "airline": "AE",
-      "destination": "STI",
-      "origin": "AME",
-      "text": "missing reciprocal: STI does not list AME in destination:AE"
-   },
-   {
-      "airline": "AE",
-      "destination": "DKT",
-      "origin": "AME",
-      "text": "missing reciprocal: DKT does not list AE routes"
-   },
-   {
-      "airline": "AE",
-      "destination": "BRD",
-      "origin": "AME",
-      "text": "destination airport BRD not found in canonical airports"
+      "airline": "PV",
+      "destination": "PFS",
+      "origin": "ZAR",
+      "text": "destination airport PFS not found in canonical airports"
    },
    {
       "airline": "AE",
       "destination": "MAM",
-      "origin": "AME",
+      "origin": "APH",
       "text": "destination airport MAM not found in canonical airports"
    },
    {
       "airline": "AE",
-      "destination": "PAL",
-      "origin": "AME",
-      "text": "destination airport PAL not found in canonical airports"
+      "destination": "AAN",
+      "origin": "APH",
+      "text": "missing reciprocal: AAN does not list APH in destination:AE"
+   },
+   {
+      "airline": "EQ",
+      "destination": "RBJ",
+      "origin": "MAK",
+      "text": "missing reciprocal: RBJ does not list MAK in destination:EQ"
+   },
+   {
+      "airline": "LT",
+      "destination": "CAR",
+      "origin": "SOI",
+      "text": "missing reciprocal: CAR does not list SOI in destination:LT"
+   },
+   {
+      "airline": "GO",
+      "destination": "GWP",
+      "origin": "HDU",
+      "text": "missing reciprocal: GWP does not list HDU in destination:GO"
+   },
+   {
+      "airline": "HW",
+      "destination": "KNU",
+      "origin": "HDU",
+      "text": "missing reciprocal: KNU does not list HW routes"
+   },
+   {
+      "airline": "HW",
+      "destination": "SYS",
+      "origin": "HDU",
+      "text": "missing reciprocal: SYS does not list HW routes"
+   },
+   {
+      "airline": "HW",
+      "destination": "REM",
+      "origin": "HDU",
+      "text": "missing reciprocal: REM does not list HW routes"
+   },
+   {
+      "airline": "HW",
+      "destination": "WRN",
+      "origin": "HDU",
+      "text": "missing reciprocal: WRN does not list HW routes"
+   },
+   {
+      "airline": "HW",
+      "destination": "KLS",
+      "origin": "HDU",
+      "text": "missing reciprocal: KLS does not list HW routes"
+   },
+   {
+      "airline": "HW",
+      "destination": "SNP",
+      "origin": "HDU",
+      "text": "missing reciprocal: SNP does not list HW routes"
+   },
+   {
+      "airline": "HW",
+      "destination": "NTC",
+      "origin": "HDU",
+      "text": "missing reciprocal: NTC does not list HW routes"
+   },
+   {
+      "airline": "TU",
+      "destination": "SAI",
+      "origin": "SRN",
+      "text": "missing reciprocal: SAI does not list TU routes"
+   },
+   {
+      "airline": "TU",
+      "destination": "YYM",
+      "origin": "SRN",
+      "text": "missing reciprocal: YYM does not list TU routes"
+   },
+   {
+      "airline": "TU",
+      "destination": "REM",
+      "origin": "SRN",
+      "text": "missing reciprocal: REM does not list TU routes"
+   },
+   {
+      "airline": "TU",
+      "destination": "SEH",
+      "origin": "SRN",
+      "text": "destination airport SEH not found in canonical airports"
+   },
+   {
+      "airline": "AW",
+      "destination": "RNS",
+      "origin": "SRN",
+      "text": "missing reciprocal: RNS does not list AW routes"
+   },
+   {
+      "airline": "GO",
+      "destination": "QIA",
+      "origin": "SRN",
+      "text": "missing reciprocal: QIA does not list SRN in destination:GO"
+   },
+   {
+      "airline": "SP",
+      "destination": "SEH",
+      "origin": "SRN",
+      "text": "destination airport SEH not found in canonical airports"
    },
    {
       "airline": "EI",
       "destination": "RNS",
-      "origin": "JAK",
-      "text": "missing reciprocal: RNS does not list JAK in destination:EI"
+      "origin": "SRN",
+      "text": "missing reciprocal: RNS does not list SRN in destination:EI"
+   },
+   {
+      "airline": "AG",
+      "destination": "JCA",
+      "origin": "YAK",
+      "text": "destination airport JCA not found in canonical airports"
+   },
+   {
+      "airline": "BY",
+      "destination": "NQH",
+      "origin": "YAK",
+      "text": "destination airport NQH not found in canonical airports"
+   },
+   {
+      "airline": "8M",
+      "destination": "PDK",
+      "origin": "BKG",
+      "text": "missing reciprocal: PDK does not list BKG in destination:8M"
+   },
+   {
+      "airline": "8M",
+      "destination": "TYS",
+      "origin": "BKG",
+      "text": "missing reciprocal: TYS does not list BKG in destination:8M"
+   },
+   {
+      "airline": "8M",
+      "destination": "SZH",
+      "origin": "BKG",
+      "text": "missing reciprocal: SZH does not list BKG in destination:8M"
+   },
+   {
+      "airline": "8M",
+      "destination": "KLS",
+      "origin": "BKG",
+      "text": "missing reciprocal: KLS does not list BKG in destination:8M"
+   },
+   {
+      "airline": "8M",
+      "destination": "TPR",
+      "origin": "BKG",
+      "text": "missing reciprocal: TPR does not list 8M routes"
+   },
+   {
+      "airline": "EI",
+      "destination": "RNS",
+      "origin": "KWD",
+      "text": "missing reciprocal: RNS does not list KWD in destination:EI"
    },
    {
       "airline": "AW",
       "destination": "NTC",
-      "origin": "JAK",
-      "text": "missing reciprocal: NTC does not list JAK in destination:AW"
+      "origin": "KWD",
+      "text": "missing reciprocal: NTC does not list KWD in destination:AW"
    },
    {
       "airline": "AW",
       "destination": "RNS",
-      "origin": "JAK",
+      "origin": "KWD",
       "text": "missing reciprocal: RNS does not list AW routes"
    },
    {
       "airline": "AW",
       "destination": "EBH",
-      "origin": "JAK",
+      "origin": "KWD",
       "text": "missing reciprocal: EBH does not list AW routes"
    },
    {
       "airline": "AW",
       "destination": "TOH",
-      "origin": "JAK",
+      "origin": "KWD",
       "text": "missing reciprocal: TOH does not list AW routes"
    },
    {
-      "airline": "KO",
-      "destination": "MIU",
-      "origin": "JAK",
-      "text": "destination airport MIU not found in canonical airports"
-   },
-   {
-      "airline": "RU",
-      "destination": "MQY",
-      "origin": "TEL",
-      "text": "destination airport MQY not found in canonical airports"
-   },
-   {
-      "airline": "RU",
-      "destination": "YDX",
-      "origin": "TEL",
-      "text": "destination airport YDX not found in canonical airports"
+      "airline": "SP",
+      "destination": "SEH",
+      "origin": "GDF",
+      "text": "destination airport SEH not found in canonical airports"
    },
    {
       "airline": "AA",
       "destination": "BRD",
-      "origin": "TEL",
+      "origin": "GDF",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "SNS",
+      "origin": "GDF",
+      "text": "destination airport SNS not found in canonical airports"
+   },
+   {
+      "airline": "IZ",
+      "destination": "AJL",
+      "origin": "TPR",
+      "text": "missing reciprocal: AJL does not list TPR in destination:IZ"
+   },
+   {
+      "airline": "M8",
+      "destination": "BKG",
+      "origin": "TPR",
+      "text": "missing reciprocal: BKG does not list M8 routes"
+   },
+   {
+      "airline": "M8",
+      "destination": "TSW",
+      "origin": "TPR",
+      "text": "missing reciprocal: TSW does not list M8 routes"
+   },
+   {
+      "airline": "M8",
+      "destination": "KTS",
+      "origin": "TPR",
+      "text": "missing reciprocal: KTS does not list M8 routes"
+   },
+   {
+      "airline": "M8",
+      "destination": "KLS",
+      "origin": "TPR",
+      "text": "missing reciprocal: KLS does not list M8 routes"
+   },
+   {
+      "airline": "M8",
+      "destination": "SNP",
+      "origin": "TPR",
+      "text": "missing reciprocal: SNP does not list M8 routes"
+   },
+   {
+      "airline": "DV",
+      "destination": "AVI",
+      "origin": "HOL",
+      "text": "destination airport AVI not found in canonical airports"
+   },
+   {
+      "airline": "DV",
+      "destination": "BON",
+      "origin": "HOL",
+      "text": "missing reciprocal: BON does not list DV routes"
+   },
+   {
+      "airline": "DV",
+      "destination": "BRY",
+      "origin": "HOL",
+      "text": "destination airport BRY not found in canonical airports"
+   },
+   {
+      "airline": "DV",
+      "destination": "END",
+      "origin": "HOL",
+      "text": "destination airport END not found in canonical airports"
+   },
+   {
+      "airline": "DV",
+      "destination": "GRV",
+      "origin": "HOL",
+      "text": "destination airport GRV not found in canonical airports"
+   },
+   {
+      "airline": "DV",
+      "destination": "RDN",
+      "origin": "HOL",
+      "text": "destination airport RDN not found in canonical airports"
+   },
+   {
+      "airline": "UE",
+      "destination": "HHM",
+      "origin": "KLS",
+      "text": "destination airport HHM not found in canonical airports"
+   },
+   {
+      "airline": "UE",
+      "destination": "MGD",
+      "origin": "KLS",
+      "text": "destination airport MGD not found in canonical airports"
+   },
+   {
+      "airline": "GO",
+      "destination": "BOH",
+      "origin": "CIO",
+      "text": "missing reciprocal: BOH does not list CIO in destination:GO"
+   },
+   {
+      "airline": "UR",
+      "destination": "MRM",
+      "origin": "LGD",
+      "text": "destination airport MRM not found in canonical airports"
+   },
+   {
+      "airline": "UR",
+      "destination": "BOG",
+      "origin": "LGD",
+      "text": "destination airport BOG not found in canonical airports"
+   },
+   {
+      "airline": "DV",
+      "destination": "AVI",
+      "origin": "VIC",
+      "text": "destination airport AVI not found in canonical airports"
+   },
+   {
+      "airline": "DV",
+      "destination": "GER",
+      "origin": "VIC",
+      "text": "missing reciprocal: GER does not list VIC in destination:DV"
+   },
+   {
+      "airline": "DV",
+      "destination": "HOL",
+      "origin": "VIC",
+      "text": "missing reciprocal: HOL does not list VIC in destination:DV"
+   },
+   {
+      "airline": "BA",
+      "destination": "AVI",
+      "origin": "VIC",
+      "text": "destination airport AVI not found in canonical airports"
+   },
+   {
+      "airline": "BA",
+      "destination": "HOL",
+      "origin": "VIC",
+      "text": "missing reciprocal: HOL does not list BA routes"
+   },
+   {
+      "airline": "NI",
+      "destination": "STM",
+      "origin": "HCB",
+      "text": "missing reciprocal: STM does not list NI routes"
+   },
+   {
+      "airline": "GA",
+      "destination": "NAX",
+      "origin": "GIL",
+      "text": "missing reciprocal: NAX does not list GA routes"
+   },
+   {
+      "airline": "AA",
+      "destination": "SNS",
+      "origin": "GIL",
+      "text": "destination airport SNS not found in canonical airports"
+   },
+   {
+      "airline": "FH",
+      "destination": "SJC",
+      "origin": "JWW",
+      "text": "destination airport SJC not found in canonical airports"
+   },
+   {
+      "airline": "LA",
+      "destination": "FVA",
+      "origin": "SMI",
+      "text": "missing reciprocal: FVA does not list SMI in destination:LA"
+   },
+   {
+      "airline": "KO",
+      "destination": "PSM",
+      "origin": "JPO",
+      "text": "missing reciprocal: PSM does not list JPO in destination:KO"
+   },
+   {
+      "airline": "SN",
+      "destination": "SAI",
+      "origin": "JPO",
+      "text": "missing reciprocal: SAI does not list JPO in destination:SN"
+   },
+   {
+      "airline": "SM",
+      "destination": "RME",
+      "origin": "LHV",
+      "text": "missing reciprocal: RME does not list LHV in destination:SM"
+   },
+   {
+      "airline": "AW",
+      "destination": "NTC",
+      "origin": "OIO",
+      "text": "missing reciprocal: NTC does not list OIO in destination:AW"
+   },
+   {
+      "airline": "AW",
+      "destination": "RNS",
+      "origin": "OIO",
+      "text": "missing reciprocal: RNS does not list AW routes"
+   },
+   {
+      "airline": "AW",
+      "destination": "EBH",
+      "origin": "OIO",
+      "text": "missing reciprocal: EBH does not list AW routes"
+   },
+   {
+      "airline": "UG",
+      "destination": "HRT",
+      "origin": "OIO",
+      "text": "missing reciprocal: HRT does not list OIO in destination:UG"
+   },
+   {
+      "airline": "IZ",
+      "destination": "TSW",
+      "origin": "OIO",
+      "text": "missing reciprocal: TSW does not list OIO in destination:IZ"
+   },
+   {
+      "airline": "IZ",
+      "destination": "KNU",
+      "origin": "OIO",
+      "text": "missing reciprocal: KNU does not list OIO in destination:IZ"
+   },
+   {
+      "airline": "IZ",
+      "destination": "ISA",
+      "origin": "OIO",
+      "text": "missing reciprocal: ISA does not list OIO in destination:IZ"
+   },
+   {
+      "airline": "UE",
+      "destination": "DAI",
+      "origin": "OIO",
+      "text": "missing reciprocal: DAI does not list OIO in destination:UE"
+   },
+   {
+      "airline": "AX",
+      "destination": "STI",
+      "origin": "LRV",
+      "text": "missing reciprocal: STI does not list AX routes"
+   },
+   {
+      "airline": "AX",
+      "destination": "STN",
+      "origin": "LRV",
+      "text": "missing reciprocal: STN does not list LRV in destination:AX"
+   },
+   {
+      "airline": "AX",
+      "destination": "MKX",
+      "origin": "LRV",
+      "text": "missing reciprocal: MKX does not list LRV in destination:AX"
+   },
+   {
+      "airline": "AX",
+      "destination": "WAH",
+      "origin": "LRV",
+      "text": "missing reciprocal: WAH does not list AX routes"
+   },
+   {
+      "airline": "AX",
+      "destination": "FSA",
+      "origin": "LRV",
+      "text": "missing reciprocal: FSA does not list AX routes"
+   },
+   {
+      "airline": "AX",
+      "destination": "LON",
+      "origin": "LRV",
+      "text": "missing reciprocal: LON does not list AX routes"
+   },
+   {
+      "airline": "AX",
+      "destination": "CCX",
+      "origin": "LRV",
+      "text": "missing reciprocal: CCX does not list AX routes"
+   },
+   {
+      "airline": "AX",
+      "destination": "MAD",
+      "origin": "LRV",
+      "text": "missing reciprocal: MAD does not list LRV in destination:AX"
+   },
+   {
+      "airline": "AX",
+      "destination": "ANA",
+      "origin": "LRV",
+      "text": "missing reciprocal: ANA does not list AX routes"
+   },
+   {
+      "airline": "AX",
+      "destination": "HMG",
+      "origin": "LRV",
+      "text": "missing reciprocal: HMG does not list AX routes"
+   },
+   {
+      "airline": "AX",
+      "destination": "SMR",
+      "origin": "LRV",
+      "text": "missing reciprocal: SMR does not list AX routes"
+   },
+   {
+      "airline": "AX",
+      "destination": "PLG",
+      "origin": "LRV",
+      "text": "missing reciprocal: PLG does not list AX routes"
+   },
+   {
+      "airline": "AX",
+      "destination": "GYX",
+      "origin": "LRV",
+      "text": "missing reciprocal: GYX does not list AX routes"
+   },
+   {
+      "airline": "AX",
+      "destination": "CHP",
+      "origin": "LRV",
+      "text": "missing reciprocal: CHP does not list AX routes"
+   },
+   {
+      "airline": "AX",
+      "destination": "COL",
+      "origin": "LRV",
+      "text": "missing reciprocal: COL does not list LRV in destination:AX"
+   },
+   {
+      "airline": "HH",
+      "destination": "EKE",
+      "origin": "KKB",
+      "text": "missing reciprocal: EKE does not list KKB in destination:HH"
+   },
+   {
+      "airline": "FH",
+      "destination": "SJC",
+      "origin": "YHX",
+      "text": "destination airport SJC not found in canonical airports"
+   },
+   {
+      "airline": "FH",
+      "destination": "SJM",
+      "origin": "YHX",
+      "text": "missing reciprocal: SJM does not list YHX in destination:FH"
+   },
+   {
+      "airline": "JA",
+      "destination": "GYX",
+      "origin": "YHX",
+      "text": "missing reciprocal: GYX does not list YHX in destination:JA"
+   },
+   {
+      "airline": "AE",
+      "destination": "STI",
+      "origin": "AAN",
+      "text": "missing reciprocal: STI does not list AAN in destination:AE"
+   },
+   {
+      "airline": "AE",
+      "destination": "MAM",
+      "origin": "AAN",
+      "text": "destination airport MAM not found in canonical airports"
+   },
+   {
+      "airline": "AW",
+      "destination": "RNS",
+      "origin": "MRY",
+      "text": "missing reciprocal: RNS does not list AW routes"
+   },
+   {
+      "airline": "NS",
+      "destination": "TRG",
+      "origin": "MRY",
+      "text": "missing reciprocal: TRG does not list MRY in destination:NS"
+   },
+   {
+      "airline": "AA",
+      "destination": "BRD",
+      "origin": "DTU",
       "text": "destination airport BRD not found in canonical airports"
    },
    {
       "airline": "AA",
       "destination": "YDX",
-      "origin": "TEL",
+      "origin": "DTU",
       "text": "destination airport YDX not found in canonical airports"
    },
    {
       "airline": "AA",
       "destination": "SNS",
-      "origin": "TEL",
+      "origin": "DTU",
       "text": "destination airport SNS not found in canonical airports"
    },
    {
-      "airline": "TR",
-      "destination": "SEH",
-      "origin": "TEL",
-      "text": "destination airport SEH not found in canonical airports"
+      "airline": "AA",
+      "destination": "GHY",
+      "origin": "DTU",
+      "text": "destination airport GHY not found in canonical airports"
+   },
+   {
+      "airline": "RU",
+      "destination": "MQY",
+      "origin": "DTU",
+      "text": "destination airport MQY not found in canonical airports"
+   },
+   {
+      "airline": "RU",
+      "destination": "YDX",
+      "origin": "DTU",
+      "text": "destination airport YDX not found in canonical airports"
    },
    {
       "airline": "SP",
       "destination": "SEH",
-      "origin": "SAV",
+      "origin": "DTU",
       "text": "destination airport SEH not found in canonical airports"
    },
    {
-      "airline": "UT",
+      "airline": "TM",
+      "destination": "BRD",
+      "origin": "IOL",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "TM",
+      "destination": "NAX",
+      "origin": "IOL",
+      "text": "missing reciprocal: NAX does not list TM routes"
+   },
+   {
+      "airline": "TM",
+      "destination": "PFS",
+      "origin": "IOL",
+      "text": "destination airport PFS not found in canonical airports"
+   },
+   {
+      "airline": "TM",
+      "destination": "VAN",
+      "origin": "IOL",
+      "text": "missing reciprocal: VAN does not list TM routes"
+   },
+   {
+      "airline": "AA",
+      "destination": "BRD",
+      "origin": "IOL",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "DV",
       "destination": "AVI",
-      "origin": "SAV",
+      "origin": "WEL",
       "text": "destination airport AVI not found in canonical airports"
    },
    {
-      "airline": "UT",
-      "destination": "HOL",
-      "origin": "SAV",
-      "text": "missing reciprocal: HOL does not list UT routes"
+      "airline": "DV",
+      "destination": "END",
+      "origin": "WEL",
+      "text": "destination airport END not found in canonical airports"
    },
    {
-      "airline": "UT",
-      "destination": "SOI",
-      "origin": "SAV",
-      "text": "missing reciprocal: SOI does not list UT routes"
+      "airline": "DV",
+      "destination": "GRV",
+      "origin": "WEL",
+      "text": "destination airport GRV not found in canonical airports"
+   },
+   {
+      "airline": "DV",
+      "destination": "RAD",
+      "origin": "WEL",
+      "text": "missing reciprocal: RAD does not list DV routes"
    },
    {
       "airline": "ML",
       "destination": "MAC",
       "origin": "SAV",
       "text": "missing reciprocal: MAC does not list SAV in destination:ML"
-   },
-   {
-      "airline": "NH",
-      "destination": "HCB",
-      "origin": "SAV",
-      "text": "missing reciprocal: HCB does not list SAV in destination:NH"
-   },
-   {
-      "airline": "AA",
-      "destination": "BRD",
-      "origin": "SAV",
-      "text": "destination airport BRD not found in canonical airports"
    },
    {
       "airline": "VN",
@@ -1710,10 +1434,370 @@
       "text": "destination airport TEO not found in canonical airports"
    },
    {
-      "airline": "AG",
-      "destination": "GYX",
-      "origin": "NKC",
-      "text": "missing reciprocal: GYX does not list NKC in destination:AG"
+      "airline": "NH",
+      "destination": "HCB",
+      "origin": "SAV",
+      "text": "missing reciprocal: HCB does not list SAV in destination:NH"
+   },
+   {
+      "airline": "UT",
+      "destination": "AVI",
+      "origin": "SAV",
+      "text": "destination airport AVI not found in canonical airports"
+   },
+   {
+      "airline": "UT",
+      "destination": "HOL",
+      "origin": "SAV",
+      "text": "missing reciprocal: HOL does not list UT routes"
+   },
+   {
+      "airline": "UT",
+      "destination": "SOI",
+      "origin": "SAV",
+      "text": "missing reciprocal: SOI does not list UT routes"
+   },
+   {
+      "airline": "AA",
+      "destination": "BRD",
+      "origin": "SAV",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "SP",
+      "destination": "SEH",
+      "origin": "SAV",
+      "text": "destination airport SEH not found in canonical airports"
+   },
+   {
+      "airline": "UE",
+      "destination": "MGD",
+      "origin": "KNU",
+      "text": "destination airport MGD not found in canonical airports"
+   },
+   {
+      "airline": "IZ",
+      "destination": "PIY",
+      "origin": "KNU",
+      "text": "destination airport PIY not found in canonical airports"
+   },
+   {
+      "airline": "IZ",
+      "destination": "KTC",
+      "origin": "KNU",
+      "text": "destination airport KTC not found in canonical airports"
+   },
+   {
+      "airline": "IZ",
+      "destination": "THP",
+      "origin": "KNU",
+      "text": "missing reciprocal: THP does not list IZ routes"
+   },
+   {
+      "airline": "IZ",
+      "destination": "KTC",
+      "origin": "KNU",
+      "text": "destination airport KTC not found in canonical airports"
+   },
+   {
+      "airline": "EI",
+      "destination": "RNS",
+      "origin": "KNU",
+      "text": "missing reciprocal: RNS does not list KNU in destination:EI"
+   },
+   {
+      "airline": "AW",
+      "destination": "RNS",
+      "origin": "KNU",
+      "text": "missing reciprocal: RNS does not list AW routes"
+   },
+   {
+      "airline": "AX",
+      "destination": "IAH",
+      "origin": "LCX",
+      "text": "missing reciprocal: IAH does not list LCX in destination:AX"
+   },
+   {
+      "airline": "SA",
+      "destination": "CBX",
+      "origin": "LCX",
+      "text": "missing reciprocal: CBX does not list SA routes"
+   },
+   {
+      "airline": "SA",
+      "destination": "MAD",
+      "origin": "LCX",
+      "text": "missing reciprocal: MAD does not list SA routes"
+   },
+   {
+      "airline": "SA",
+      "destination": "MYC",
+      "origin": "LCX",
+      "text": "missing reciprocal: MYC does not list SA routes"
+   },
+   {
+      "airline": "SA",
+      "destination": "WWK",
+      "origin": "LCX",
+      "text": "missing reciprocal: WWK does not list SA routes"
+   },
+   {
+      "airline": "AR",
+      "destination": "CLB",
+      "origin": "ART",
+      "text": "missing reciprocal: CLB does not list AR routes"
+   },
+   {
+      "airline": "AR",
+      "destination": "JDN",
+      "origin": "ART",
+      "text": "destination airport JDN not found in canonical airports"
+   },
+   {
+      "airline": "UE",
+      "destination": "KNU",
+      "origin": "DKU",
+      "text": "missing reciprocal: KNU does not list DKU in destination:UE"
+   },
+   {
+      "airline": "UE",
+      "destination": "WUF",
+      "origin": "SAG",
+      "text": "destination airport WUF not found in canonical airports"
+   },
+   {
+      "airline": "UE",
+      "destination": "MIU",
+      "origin": "SAG",
+      "text": "destination airport MIU not found in canonical airports"
+   },
+   {
+      "airline": "UE",
+      "destination": "DAI",
+      "origin": "SAG",
+      "text": "missing reciprocal: DAI does not list SAG in destination:UE"
+   },
+   {
+      "airline": "8M",
+      "destination": "PDJ",
+      "origin": "SAG",
+      "text": "destination airport PDJ not found in canonical airports"
+   },
+   {
+      "airline": "8M",
+      "destination": "ILL",
+      "origin": "SAG",
+      "text": "destination airport ILL not found in canonical airports"
+   },
+   {
+      "airline": "IZ",
+      "destination": "KKM",
+      "origin": "SAG",
+      "text": "missing reciprocal: KKM does not list IZ routes"
+   },
+   {
+      "airline": "IZ",
+      "destination": "REM",
+      "origin": "SAG",
+      "text": "missing reciprocal: REM does not list SAG in destination:IZ"
+   },
+   {
+      "airline": "IZ",
+      "destination": "MIU",
+      "origin": "SAG",
+      "text": "destination airport MIU not found in canonical airports"
+   },
+   {
+      "airline": "AW",
+      "destination": "TOH",
+      "origin": "SAG",
+      "text": "missing reciprocal: TOH does not list AW routes"
+   },
+   {
+      "airline": "AW",
+      "destination": "RNS",
+      "origin": "SAG",
+      "text": "missing reciprocal: RNS does not list AW routes"
+   },
+   {
+      "airline": "UE",
+      "destination": "WRH",
+      "origin": "NTC",
+      "text": "destination airport WRH not found in canonical airports"
+   },
+   {
+      "airline": "EI",
+      "destination": "ISA",
+      "origin": "NTC",
+      "text": "missing reciprocal: ISA does not list EI routes"
+   },
+   {
+      "airline": "EI",
+      "destination": "DMY",
+      "origin": "NTC",
+      "text": "missing reciprocal: DMY does not list EI routes"
+   },
+   {
+      "airline": "EI",
+      "destination": "MIU",
+      "origin": "NTC",
+      "text": "destination airport MIU not found in canonical airports"
+   },
+   {
+      "airline": "EI",
+      "destination": "RME",
+      "origin": "NTC",
+      "text": "missing reciprocal: RME does not list EI routes"
+   },
+   {
+      "airline": "EI",
+      "destination": "CTA",
+      "origin": "NTC",
+      "text": "destination airport CTA not found in canonical airports"
+   },
+   {
+      "airline": "EI",
+      "destination": "SEH",
+      "origin": "NTC",
+      "text": "destination airport SEH not found in canonical airports"
+   },
+   {
+      "airline": "AW",
+      "destination": "WRH",
+      "origin": "NTC",
+      "text": "destination airport WRH not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "BRD",
+      "origin": "MDH",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "SNS",
+      "origin": "MDH",
+      "text": "destination airport SNS not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "YDX",
+      "origin": "MDH",
+      "text": "destination airport YDX not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "TEO",
+      "origin": "MDH",
+      "text": "destination airport TEO not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "SEH",
+      "origin": "MDH",
+      "text": "destination airport SEH not found in canonical airports"
+   },
+   {
+      "airline": "IZ",
+      "destination": "WRN",
+      "origin": "YYM",
+      "text": "missing reciprocal: WRN does not list YYM in destination:IZ"
+   },
+   {
+      "airline": "AW",
+      "destination": "NTC",
+      "origin": "YYM",
+      "text": "missing reciprocal: NTC does not list YYM in destination:AW"
+   },
+   {
+      "airline": "AW",
+      "destination": "RNS",
+      "origin": "YYM",
+      "text": "missing reciprocal: RNS does not list AW routes"
+   },
+   {
+      "airline": "AW",
+      "destination": "EBH",
+      "origin": "YYM",
+      "text": "missing reciprocal: EBH does not list AW routes"
+   },
+   {
+      "airline": "AW",
+      "destination": "TOH",
+      "origin": "YYM",
+      "text": "missing reciprocal: TOH does not list AW routes"
+   },
+   {
+      "airline": "EI",
+      "destination": "RNS",
+      "origin": "YYM",
+      "text": "missing reciprocal: RNS does not list YYM in destination:EI"
+   },
+   {
+      "airline": "EI",
+      "destination": "EBH",
+      "origin": "YYM",
+      "text": "missing reciprocal: EBH does not list EI routes"
+   },
+   {
+      "airline": "EI",
+      "destination": "TOH",
+      "origin": "YYM",
+      "text": "missing reciprocal: TOH does not list EI routes"
+   },
+   {
+      "airline": "AA",
+      "destination": "BRD",
+      "origin": "NAX",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "SNS",
+      "origin": "NAX",
+      "text": "destination airport SNS not found in canonical airports"
+   },
+   {
+      "airline": "AN",
+      "destination": "PFS",
+      "origin": "NAX",
+      "text": "destination airport PFS not found in canonical airports"
+   },
+   {
+      "airline": "AN",
+      "destination": "GDN",
+      "origin": "NAX",
+      "text": "destination airport GDN not found in canonical airports"
+   },
+   {
+      "airline": "AN",
+      "destination": "SEH",
+      "origin": "NAX",
+      "text": "destination airport SEH not found in canonical airports"
+   },
+   {
+      "airline": "AN",
+      "destination": "MPX",
+      "origin": "NAX",
+      "text": "missing reciprocal: MPX does not list AN routes"
+   },
+   {
+      "airline": "AN",
+      "destination": "BRD",
+      "origin": "NAX",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "RA",
+      "destination": "MON",
+      "origin": "OUW",
+      "text": "missing reciprocal: MON does not list RA routes"
+   },
+   {
+      "airline": "RK",
+      "destination": "VIA",
+      "origin": "MQN",
+      "text": "missing reciprocal: VIA does not list RK routes"
    },
    {
       "airline": "EA",
@@ -1722,10 +1806,112 @@
       "text": "destination airport HRG not found in canonical airports"
    },
    {
-      "airline": "NS",
+      "airline": "AG",
+      "destination": "GYX",
+      "origin": "NKC",
+      "text": "missing reciprocal: GYX does not list NKC in destination:AG"
+   },
+   {
+      "airline": "AA",
+      "destination": "BRD",
+      "origin": "CLR",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "SNS",
+      "origin": "CLR",
+      "text": "destination airport SNS not found in canonical airports"
+   },
+   {
+      "airline": "UG",
+      "destination": "MIU",
+      "origin": "HRT",
+      "text": "destination airport MIU not found in canonical airports"
+   },
+   {
+      "airline": "UG",
+      "destination": "REM",
+      "origin": "HRT",
+      "text": "missing reciprocal: REM does not list UG routes"
+   },
+   {
+      "airline": "AW",
+      "destination": "RNS",
+      "origin": "HRT",
+      "text": "missing reciprocal: RNS does not list AW routes"
+   },
+   {
+      "airline": "EI",
+      "destination": "RNS",
+      "origin": "HRT",
+      "text": "missing reciprocal: RNS does not list HRT in destination:EI"
+   },
+   {
+      "airline": "UE",
+      "destination": "SZH",
+      "origin": "HRT",
+      "text": "missing reciprocal: SZH does not list HRT in destination:UE"
+   },
+   {
+      "airline": "FR",
+      "destination": "QBX",
+      "origin": "SWT",
+      "text": "missing reciprocal: QBX does not list SWT in destination:FR"
+   },
+   {
+      "airline": "AE",
+      "destination": "NVX",
+      "origin": "AME",
+      "text": "missing reciprocal: NVX does not list AE routes"
+   },
+   {
+      "airline": "AE",
+      "destination": "STI",
+      "origin": "AME",
+      "text": "missing reciprocal: STI does not list AME in destination:AE"
+   },
+   {
+      "airline": "AE",
+      "destination": "DKT",
+      "origin": "AME",
+      "text": "missing reciprocal: DKT does not list AE routes"
+   },
+   {
+      "airline": "AE",
+      "destination": "BRD",
+      "origin": "AME",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "AE",
+      "destination": "MAM",
+      "origin": "AME",
+      "text": "destination airport MAM not found in canonical airports"
+   },
+   {
+      "airline": "AE",
+      "destination": "PAL",
+      "origin": "AME",
+      "text": "destination airport PAL not found in canonical airports"
+   },
+   {
+      "airline": "UE",
+      "destination": "TSW",
+      "origin": "EHU",
+      "text": "missing reciprocal: TSW does not list EHU in destination:UE"
+   },
+   {
+      "airline": "UE",
       "destination": "SNP",
-      "origin": "FBG",
-      "text": "missing reciprocal: SNP does not list FBG in destination:NS"
+      "origin": "EHU",
+      "text": "missing reciprocal: SNP does not list EHU in destination:UE"
+   },
+   {
+      "airline": "UE",
+      "destination": "SZH",
+      "origin": "EHU",
+      "text": "missing reciprocal: SZH does not list EHU in destination:UE"
    },
    {
       "airline": "DV",
@@ -1764,46 +1950,166 @@
       "text": "missing reciprocal: VIC does not list GER in destination:BA"
    },
    {
-      "airline": "SP",
-      "destination": "SEH",
-      "origin": "TEM",
-      "text": "destination airport SEH not found in canonical airports"
+      "airline": "FR",
+      "destination": "TFI",
+      "origin": "JIX",
+      "text": "missing reciprocal: TFI does not list FR routes"
    },
    {
-      "airline": "AA",
-      "destination": "BRD",
-      "origin": "TEM",
-      "text": "destination airport BRD not found in canonical airports"
+      "airline": "FR",
+      "destination": "TEO",
+      "origin": "JIX",
+      "text": "destination airport TEO not found in canonical airports"
    },
    {
-      "airline": "PR",
-      "destination": "LAV",
-      "origin": "TEM",
-      "text": "destination airport LAV not found in canonical airports"
-   },
-   {
-      "airline": "SU",
-      "destination": "RAD",
-      "origin": "TEM",
-      "text": "missing reciprocal: RAD does not list TEM in destination:SU"
-   },
-   {
-      "airline": "UE",
+      "airline": "KO",
       "destination": "MIU",
-      "origin": "AJL",
+      "origin": "JAK",
       "text": "destination airport MIU not found in canonical airports"
    },
    {
-      "airline": "8M",
-      "destination": "ILL",
-      "origin": "AJL",
-      "text": "destination airport ILL not found in canonical airports"
+      "airline": "EI",
+      "destination": "RNS",
+      "origin": "JAK",
+      "text": "missing reciprocal: RNS does not list JAK in destination:EI"
+   },
+   {
+      "airline": "AW",
+      "destination": "NTC",
+      "origin": "JAK",
+      "text": "missing reciprocal: NTC does not list JAK in destination:AW"
+   },
+   {
+      "airline": "AW",
+      "destination": "RNS",
+      "origin": "JAK",
+      "text": "missing reciprocal: RNS does not list AW routes"
+   },
+   {
+      "airline": "AW",
+      "destination": "EBH",
+      "origin": "JAK",
+      "text": "missing reciprocal: EBH does not list AW routes"
+   },
+   {
+      "airline": "AW",
+      "destination": "TOH",
+      "origin": "JAK",
+      "text": "missing reciprocal: TOH does not list AW routes"
+   },
+   {
+      "airline": "UE",
+      "destination": "KNU",
+      "origin": "NTS",
+      "text": "missing reciprocal: KNU does not list NTS in destination:UE"
+   },
+   {
+      "airline": "DV",
+      "destination": "AVI",
+      "origin": "SIL",
+      "text": "destination airport AVI not found in canonical airports"
+   },
+   {
+      "airline": "DV",
+      "destination": "END",
+      "origin": "SIL",
+      "text": "destination airport END not found in canonical airports"
+   },
+   {
+      "airline": "DV",
+      "destination": "GRV",
+      "origin": "SIL",
+      "text": "destination airport GRV not found in canonical airports"
+   },
+   {
+      "airline": "DV",
+      "destination": "RDN",
+      "origin": "SIL",
+      "text": "destination airport RDN not found in canonical airports"
+   },
+   {
+      "airline": "UE",
+      "destination": "DAI",
+      "origin": "LUE",
+      "text": "missing reciprocal: DAI does not list LUE in destination:UE"
+   },
+   {
+      "airline": "LI",
+      "destination": "AOI",
+      "origin": "TRG",
+      "text": "destination airport AOI not found in canonical airports"
+   },
+   {
+      "airline": "NS",
+      "destination": "NTC",
+      "origin": "TRG",
+      "text": "missing reciprocal: NTC does not list TRG in destination:NS"
+   },
+   {
+      "airline": "FH",
+      "destination": "SJC",
+      "origin": "TCH",
+      "text": "destination airport SJC not found in canonical airports"
+   },
+   {
+      "airline": "AX",
+      "destination": "IAH",
+      "origin": "MAF",
+      "text": "missing reciprocal: IAH does not list MAF in destination:AX"
+   },
+   {
+      "airline": "HG",
+      "destination": "HDU",
+      "origin": "YWS",
+      "text": "missing reciprocal: HDU does not list HG routes"
+   },
+   {
+      "airline": "TK",
+      "destination": "WRN",
+      "origin": "YWS",
+      "text": "missing reciprocal: WRN does not list YWS in destination:TK"
+   },
+   {
+      "airline": "FH",
+      "destination": "SJC",
+      "origin": "JSS",
+      "text": "destination airport SJC not found in canonical airports"
+   },
+   {
+      "airline": "PV",
+      "destination": "MVA",
+      "origin": "OCL",
+      "text": "missing reciprocal: MVA does not list OCL in destination:PV"
+   },
+   {
+      "airline": "PV",
+      "destination": "PPT",
+      "origin": "OCL",
+      "text": "missing reciprocal: PPT does not list PV routes"
+   },
+   {
+      "airline": "PV",
+      "destination": "ACL",
+      "origin": "OCL",
+      "text": "missing reciprocal: ACL does not list OCL in destination:PV"
+   },
+   {
+      "airline": "PV",
+      "destination": "PCL",
+      "origin": "OCL",
+      "text": "missing reciprocal: PCL does not list OCL in destination:PV"
+   },
+   {
+      "airline": "FH",
+      "destination": "SJC",
+      "origin": "ZRR",
+      "text": "destination airport SJC not found in canonical airports"
    },
    {
       "airline": "8M",
-      "destination": "SNP",
-      "origin": "AJL",
-      "text": "missing reciprocal: SNP does not list AJL in destination:8M"
+      "destination": "SAG",
+      "origin": "PDK",
+      "text": "missing reciprocal: SAG does not list PDK in destination:8M"
    },
    {
       "airline": "CS",
@@ -1822,6 +2128,1038 @@
       "destination": "TAR",
       "origin": "MGC",
       "text": "missing reciprocal: TAR does not list CS routes"
+   },
+   {
+      "airline": "SP",
+      "destination": "SEH",
+      "origin": "DDA",
+      "text": "destination airport SEH not found in canonical airports"
+   },
+   {
+      "airline": "RU",
+      "destination": "MQY",
+      "origin": "DDA",
+      "text": "destination airport MQY not found in canonical airports"
+   },
+   {
+      "airline": "RU",
+      "destination": "YDX",
+      "origin": "DDA",
+      "text": "destination airport YDX not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "BRD",
+      "origin": "DDA",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "YDX",
+      "origin": "DDA",
+      "text": "destination airport YDX not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "SNS",
+      "origin": "DDA",
+      "text": "destination airport SNS not found in canonical airports"
+   },
+   {
+      "airline": "GO",
+      "destination": "GEO",
+      "origin": "QIA",
+      "text": "missing reciprocal: GEO does not list GO routes"
+   },
+   {
+      "airline": "GO",
+      "destination": "ISN",
+      "origin": "QIA",
+      "text": "missing reciprocal: ISN does not list QIA in destination:GO"
+   },
+   {
+      "airline": "GO",
+      "destination": "DDA",
+      "origin": "QIA",
+      "text": "missing reciprocal: DDA does not list GO routes"
+   },
+   {
+      "airline": "AA",
+      "destination": "BRD",
+      "origin": "IAH",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "8M",
+      "destination": "SNP",
+      "origin": "TSW",
+      "text": "missing reciprocal: SNP does not list TSW in destination:8M"
+   },
+   {
+      "airline": "8M",
+      "destination": "EUF",
+      "origin": "TSW",
+      "text": "missing reciprocal: EUF does not list TSW in destination:8M"
+   },
+   {
+      "airline": "8M",
+      "destination": "AHF",
+      "origin": "TSW",
+      "text": "missing reciprocal: AHF does not list 8M routes"
+   },
+   {
+      "airline": "8M",
+      "destination": "COA",
+      "origin": "TSW",
+      "text": "destination airport COA not found in canonical airports"
+   },
+   {
+      "airline": "8M",
+      "destination": "TPR",
+      "origin": "TSW",
+      "text": "missing reciprocal: TPR does not list 8M routes"
+   },
+   {
+      "airline": "PU",
+      "destination": "RXY",
+      "origin": "SUL",
+      "text": "missing reciprocal: RXY does not list PU routes"
+   },
+   {
+      "airline": "AW",
+      "destination": "RNS",
+      "origin": "SUL",
+      "text": "missing reciprocal: RNS does not list AW routes"
+   },
+   {
+      "airline": "AW",
+      "destination": "TOH",
+      "origin": "SUL",
+      "text": "missing reciprocal: TOH does not list AW routes"
+   },
+   {
+      "airline": "UE",
+      "destination": "RNS",
+      "origin": "SUL",
+      "text": "missing reciprocal: RNS does not list UE routes"
+   },
+   {
+      "airline": "UE",
+      "destination": "CTA",
+      "origin": "SUL",
+      "text": "destination airport CTA not found in canonical airports"
+   },
+   {
+      "airline": "UE",
+      "destination": "HHM",
+      "origin": "SUL",
+      "text": "destination airport HHM not found in canonical airports"
+   },
+   {
+      "airline": "UE",
+      "destination": "RAD",
+      "origin": "SUL",
+      "text": "missing reciprocal: RAD does not list UE routes"
+   },
+   {
+      "airline": "UE",
+      "destination": "TPH",
+      "origin": "SUL",
+      "text": "destination airport TPH not found in canonical airports"
+   },
+   {
+      "airline": "UE",
+      "destination": "AHF",
+      "origin": "SUL",
+      "text": "missing reciprocal: AHF does not list UE routes"
+   },
+   {
+      "airline": "UE",
+      "destination": "GYZ",
+      "origin": "SUL",
+      "text": "destination airport GYZ not found in canonical airports"
+   },
+   {
+      "airline": "UE",
+      "destination": "TAO",
+      "origin": "SUL",
+      "text": "destination airport TAO not found in canonical airports"
+   },
+   {
+      "airline": "UE",
+      "destination": "JPO",
+      "origin": "SUL",
+      "text": "missing reciprocal: JPO does not list UE routes"
+   },
+   {
+      "airline": "IZ",
+      "destination": "LKG",
+      "origin": "SUL",
+      "text": "missing reciprocal: LKG does not list IZ routes"
+   },
+   {
+      "airline": "IZ",
+      "destination": "WWK",
+      "origin": "SUL",
+      "text": "missing reciprocal: WWK does not list IZ routes"
+   },
+   {
+      "airline": "IZ",
+      "destination": "LAT",
+      "origin": "SUL",
+      "text": "destination airport LAT not found in canonical airports"
+   },
+   {
+      "airline": "IZ",
+      "destination": "HHM",
+      "origin": "SUL",
+      "text": "destination airport HHM not found in canonical airports"
+   },
+   {
+      "airline": "IZ",
+      "destination": "MEG",
+      "origin": "SUL",
+      "text": "missing reciprocal: MEG does not list IZ routes"
+   },
+   {
+      "airline": "IZ",
+      "destination": "CTA",
+      "origin": "SUL",
+      "text": "destination airport CTA not found in canonical airports"
+   },
+   {
+      "airline": "IZ",
+      "destination": "NMA",
+      "origin": "SUL",
+      "text": "destination airport NMA not found in canonical airports"
+   },
+   {
+      "airline": "IZ",
+      "destination": "MIU",
+      "origin": "SUL",
+      "text": "destination airport MIU not found in canonical airports"
+   },
+   {
+      "airline": "IZ",
+      "destination": "SJC",
+      "origin": "SUL",
+      "text": "destination airport SJC not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "BRD",
+      "origin": "SUL",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "SNS",
+      "origin": "SUL",
+      "text": "destination airport SNS not found in canonical airports"
+   },
+   {
+      "airline": "EI",
+      "destination": "RNS",
+      "origin": "SUL",
+      "text": "missing reciprocal: RNS does not list SUL in destination:EI"
+   },
+   {
+      "airline": "EI",
+      "destination": "EBH",
+      "origin": "SUL",
+      "text": "missing reciprocal: EBH does not list EI routes"
+   },
+   {
+      "airline": "EI",
+      "destination": "TOH",
+      "origin": "SUL",
+      "text": "missing reciprocal: TOH does not list EI routes"
+   },
+   {
+      "airline": "SP",
+      "destination": "SEH",
+      "origin": "SUL",
+      "text": "destination airport SEH not found in canonical airports"
+   },
+   {
+      "airline": "AX",
+      "destination": "IAH",
+      "origin": "MYC",
+      "text": "missing reciprocal: IAH does not list MYC in destination:AX"
+   },
+   {
+      "airline": "LI",
+      "destination": "ROL",
+      "origin": "VNA",
+      "text": "destination airport ROL not found in canonical airports"
+   },
+   {
+      "airline": "IZ",
+      "destination": "WRN",
+      "origin": "OSI",
+      "text": "missing reciprocal: WRN does not list OSI in destination:IZ"
+   },
+   {
+      "airline": "PV",
+      "destination": "BRD",
+      "origin": "OSI",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "PV",
+      "destination": "DKT",
+      "origin": "OSI",
+      "text": "missing reciprocal: DKT does not list PV routes"
+   },
+   {
+      "airline": "PV",
+      "destination": "KKB",
+      "origin": "OSI",
+      "text": "missing reciprocal: KKB does not list PV routes"
+   },
+   {
+      "airline": "PV",
+      "destination": "MEG",
+      "origin": "OSI",
+      "text": "missing reciprocal: MEG does not list PV routes"
+   },
+   {
+      "airline": "PV",
+      "destination": "PFS",
+      "origin": "OSI",
+      "text": "destination airport PFS not found in canonical airports"
+   },
+   {
+      "airline": "PV",
+      "destination": "SJC",
+      "origin": "OSI",
+      "text": "destination airport SJC not found in canonical airports"
+   },
+   {
+      "airline": "SP",
+      "destination": "SEH",
+      "origin": "DLA",
+      "text": "destination airport SEH not found in canonical airports"
+   },
+   {
+      "airline": "DA",
+      "destination": "DFD",
+      "origin": "DLA",
+      "text": "destination airport DFD not found in canonical airports"
+   },
+   {
+      "airline": "DA",
+      "destination": "DMG",
+      "origin": "DLA",
+      "text": "missing reciprocal: DMG does not list DA routes"
+   },
+   {
+      "airline": "DA",
+      "destination": "DSS",
+      "origin": "DLA",
+      "text": "missing reciprocal: DSS does not list DLA in destination:DA"
+   },
+   {
+      "airline": "DA",
+      "destination": "DSW",
+      "origin": "DLA",
+      "text": "missing reciprocal: DSW does not list DLA in destination:DA"
+   },
+   {
+      "airline": "AE",
+      "destination": "STI",
+      "origin": "ANA",
+      "text": "missing reciprocal: STI does not list ANA in destination:AE"
+   },
+   {
+      "airline": "AE",
+      "destination": "MAM",
+      "origin": "ANA",
+      "text": "destination airport MAM not found in canonical airports"
+   },
+   {
+      "airline": "AE",
+      "destination": "AAN",
+      "origin": "ANA",
+      "text": "missing reciprocal: AAN does not list ANA in destination:AE"
+   },
+   {
+      "airline": "SL",
+      "destination": "SAN",
+      "origin": "SAM",
+      "text": "destination airport SAN not found in canonical airports"
+   },
+   {
+      "airline": "UG",
+      "destination": "HRT",
+      "origin": "HRW",
+      "text": "missing reciprocal: HRT does not list HRW in destination:UG"
+   },
+   {
+      "airline": "LY",
+      "destination": "FYN",
+      "origin": "HRW",
+      "text": "missing reciprocal: FYN does not list HRW in destination:LY"
+   },
+   {
+      "airline": "LI",
+      "destination": "TRG",
+      "origin": "HRW",
+      "text": "missing reciprocal: TRG does not list HRW in destination:LI"
+   },
+   {
+      "airline": "NS",
+      "destination": "EUL",
+      "origin": "HRW",
+      "text": "destination airport EUL not found in canonical airports"
+   },
+   {
+      "airline": "NS",
+      "destination": "NTC",
+      "origin": "HRW",
+      "text": "missing reciprocal: NTC does not list HRW in destination:NS"
+   },
+   {
+      "airline": "NS",
+      "destination": "NAM",
+      "origin": "HRW",
+      "text": "missing reciprocal: NAM does not list HRW in destination:NS"
+   },
+   {
+      "airline": "CW",
+      "destination": "WRN",
+      "origin": "HRW",
+      "text": "missing reciprocal: WRN does not list CW routes"
+   },
+   {
+      "airline": "CW",
+      "destination": "SNP",
+      "origin": "HRW",
+      "text": "missing reciprocal: SNP does not list CW routes"
+   },
+   {
+      "airline": "CW",
+      "destination": "MRY",
+      "origin": "HRW",
+      "text": "missing reciprocal: MRY does not list CW routes"
+   },
+   {
+      "airline": "CW",
+      "destination": "AJL",
+      "origin": "HRW",
+      "text": "missing reciprocal: AJL does not list CW routes"
+   },
+   {
+      "airline": "CW",
+      "destination": "SAG",
+      "origin": "HRW",
+      "text": "missing reciprocal: SAG does not list CW routes"
+   },
+   {
+      "airline": "CW",
+      "destination": "DAI",
+      "origin": "HRW",
+      "text": "missing reciprocal: DAI does not list CW routes"
+   },
+   {
+      "airline": "CW",
+      "destination": "KLS",
+      "origin": "HRW",
+      "text": "missing reciprocal: KLS does not list CW routes"
+   },
+   {
+      "airline": "CW",
+      "destination": "KRA",
+      "origin": "HRW",
+      "text": "missing reciprocal: KRA does not list CW routes"
+   },
+   {
+      "airline": "CW",
+      "destination": "TRG",
+      "origin": "HRW",
+      "text": "missing reciprocal: TRG does not list CW routes"
+   },
+   {
+      "airline": "CW",
+      "destination": "FTN",
+      "origin": "HRW",
+      "text": "missing reciprocal: FTN does not list CW routes"
+   },
+   {
+      "airline": "CW",
+      "destination": "NBL",
+      "origin": "HRW",
+      "text": "missing reciprocal: NBL does not list CW routes"
+   },
+   {
+      "airline": "CW",
+      "destination": "NTC",
+      "origin": "HRW",
+      "text": "missing reciprocal: NTC does not list CW routes"
+   },
+   {
+      "airline": "CW",
+      "destination": "ULI",
+      "origin": "HRW",
+      "text": "missing reciprocal: ULI does not list CW routes"
+   },
+   {
+      "airline": "CW",
+      "destination": "SYS",
+      "origin": "HRW",
+      "text": "missing reciprocal: SYS does not list CW routes"
+   },
+   {
+      "airline": "CW",
+      "destination": "PSM",
+      "origin": "HRW",
+      "text": "missing reciprocal: PSM does not list CW routes"
+   },
+   {
+      "airline": "CW",
+      "destination": "IDG",
+      "origin": "HRW",
+      "text": "destination airport IDG not found in canonical airports"
+   },
+   {
+      "airline": "RU",
+      "destination": "MQY",
+      "origin": "LOR",
+      "text": "destination airport MQY not found in canonical airports"
+   },
+   {
+      "airline": "SP",
+      "destination": "SEH",
+      "origin": "LOR",
+      "text": "destination airport SEH not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "SNS",
+      "origin": "LOR",
+      "text": "destination airport SNS not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "BRD",
+      "origin": "EVA",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "YDX",
+      "origin": "EVA",
+      "text": "destination airport YDX not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "SNS",
+      "origin": "EVA",
+      "text": "destination airport SNS not found in canonical airports"
+   },
+   {
+      "airline": "RU",
+      "destination": "MQY",
+      "origin": "EVA",
+      "text": "destination airport MQY not found in canonical airports"
+   },
+   {
+      "airline": "RU",
+      "destination": "YDX",
+      "origin": "EVA",
+      "text": "destination airport YDX not found in canonical airports"
+   },
+   {
+      "airline": "TR",
+      "destination": "SEH",
+      "origin": "EVA",
+      "text": "destination airport SEH not found in canonical airports"
+   },
+   {
+      "airline": "PU",
+      "destination": "BRD",
+      "origin": "EVA",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "PU",
+      "destination": "EKE",
+      "origin": "EVA",
+      "text": "missing reciprocal: EKE does not list PU routes"
+   },
+   {
+      "airline": "PU",
+      "destination": "MAK",
+      "origin": "EVA",
+      "text": "missing reciprocal: MAK does not list PU routes"
+   },
+   {
+      "airline": "PU",
+      "destination": "MON",
+      "origin": "EVA",
+      "text": "missing reciprocal: MON does not list PU routes"
+   },
+   {
+      "airline": "PU",
+      "destination": "SWF",
+      "origin": "EVA",
+      "text": "destination airport SWF not found in canonical airports"
+   },
+   {
+      "airline": "AE",
+      "destination": "NVX",
+      "origin": "ASA",
+      "text": "missing reciprocal: NVX does not list AE routes"
+   },
+   {
+      "airline": "AE",
+      "destination": "BRD",
+      "origin": "ASA",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "AE",
+      "destination": "MAM",
+      "origin": "ASA",
+      "text": "destination airport MAM not found in canonical airports"
+   },
+   {
+      "airline": "AE",
+      "destination": "PAL",
+      "origin": "ASA",
+      "text": "destination airport PAL not found in canonical airports"
+   },
+   {
+      "airline": "AE",
+      "destination": "DKT",
+      "origin": "ASA",
+      "text": "missing reciprocal: DKT does not list AE routes"
+   },
+   {
+      "airline": "AE",
+      "destination": "GYD",
+      "origin": "ASA",
+      "text": "missing reciprocal: GYD does not list AE routes"
+   },
+   {
+      "airline": "AE",
+      "destination": "ABE",
+      "origin": "ASA",
+      "text": "destination airport ABE not found in canonical airports"
+   },
+   {
+      "airline": "EI",
+      "destination": "RNS",
+      "origin": "FIN",
+      "text": "missing reciprocal: RNS does not list FIN in destination:EI"
+   },
+   {
+      "airline": "KO",
+      "destination": "MIU",
+      "origin": "FIN",
+      "text": "destination airport MIU not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "BRD",
+      "origin": "FIN",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "AW",
+      "destination": "NTC",
+      "origin": "FIN",
+      "text": "missing reciprocal: NTC does not list FIN in destination:AW"
+   },
+   {
+      "airline": "AW",
+      "destination": "RNS",
+      "origin": "FIN",
+      "text": "missing reciprocal: RNS does not list AW routes"
+   },
+   {
+      "airline": "AW",
+      "destination": "EBH",
+      "origin": "FIN",
+      "text": "missing reciprocal: EBH does not list AW routes"
+   },
+   {
+      "airline": "LY",
+      "destination": "ZUR",
+      "origin": "ESD",
+      "text": "destination airport ZUR not found in canonical airports"
+   },
+   {
+      "airline": "LY",
+      "destination": "STI",
+      "origin": "ESD",
+      "text": "missing reciprocal: STI does not list LY routes"
+   },
+   {
+      "airline": "LY",
+      "destination": "MKX",
+      "origin": "ESD",
+      "text": "missing reciprocal: MKX does not list LY routes"
+   },
+   {
+      "airline": "LY",
+      "destination": "DKT",
+      "origin": "ESD",
+      "text": "missing reciprocal: DKT does not list LY routes"
+   },
+   {
+      "airline": "LY",
+      "destination": "ZBA",
+      "origin": "ESD",
+      "text": "missing reciprocal: ZBA does not list LY routes"
+   },
+   {
+      "airline": "LY",
+      "destination": "KKM",
+      "origin": "ESD",
+      "text": "missing reciprocal: KKM does not list LY routes"
+   },
+   {
+      "airline": "LY",
+      "destination": "RXY",
+      "origin": "ESD",
+      "text": "missing reciprocal: RXY does not list LY routes"
+   },
+   {
+      "airline": "LY",
+      "destination": "YHX",
+      "origin": "ESD",
+      "text": "missing reciprocal: YHX does not list LY routes"
+   },
+   {
+      "airline": "LY",
+      "destination": "NVX",
+      "origin": "ESD",
+      "text": "missing reciprocal: NVX does not list LY routes"
+   },
+   {
+      "airline": "LY",
+      "destination": "MGC",
+      "origin": "ESD",
+      "text": "missing reciprocal: MGC does not list LY routes"
+   },
+   {
+      "airline": "LY",
+      "destination": "PTD",
+      "origin": "ESD",
+      "text": "missing reciprocal: PTD does not list LY routes"
+   },
+   {
+      "airline": "LY",
+      "destination": "RAD",
+      "origin": "ESD",
+      "text": "missing reciprocal: RAD does not list LY routes"
+   },
+   {
+      "airline": "LY",
+      "destination": "DTU",
+      "origin": "ESD",
+      "text": "missing reciprocal: DTU does not list LY routes"
+   },
+   {
+      "airline": "LY",
+      "destination": "RME",
+      "origin": "ESD",
+      "text": "missing reciprocal: RME does not list LY routes"
+   },
+   {
+      "airline": "LY",
+      "destination": "TRG",
+      "origin": "ESD",
+      "text": "missing reciprocal: TRG does not list LY routes"
+   },
+   {
+      "airline": "NS",
+      "destination": "NTC",
+      "origin": "ESD",
+      "text": "missing reciprocal: NTC does not list ESD in destination:NS"
+   },
+   {
+      "airline": "SP",
+      "destination": "SEH",
+      "origin": "ESD",
+      "text": "destination airport SEH not found in canonical airports"
+   },
+   {
+      "airline": "CW",
+      "destination": "HRW",
+      "origin": "SCY",
+      "text": "missing reciprocal: HRW does not list SCY in destination:CW"
+   },
+   {
+      "airline": "CW",
+      "destination": "IDG",
+      "origin": "SCY",
+      "text": "destination airport IDG not found in canonical airports"
+   },
+   {
+      "airline": "FH",
+      "destination": "SJC",
+      "origin": "RXY",
+      "text": "destination airport SJC not found in canonical airports"
+   },
+   {
+      "airline": "RU",
+      "destination": "MQY",
+      "origin": "RRA",
+      "text": "destination airport MQY not found in canonical airports"
+   },
+   {
+      "airline": "RU",
+      "destination": "YDX",
+      "origin": "RRA",
+      "text": "destination airport YDX not found in canonical airports"
+   },
+   {
+      "airline": "RU",
+      "destination": "SNS",
+      "origin": "RRA",
+      "text": "destination airport SNS not found in canonical airports"
+   },
+   {
+      "airline": "GO",
+      "destination": "SRN",
+      "origin": "MPI",
+      "text": "missing reciprocal: SRN does not list MPI in destination:GO"
+   },
+   {
+      "airline": "AR",
+      "destination": "OUW",
+      "origin": "MON",
+      "text": "missing reciprocal: OUW does not list AR routes"
+   },
+   {
+      "airline": "AT",
+      "destination": "BRD",
+      "origin": "MON",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "AT",
+      "destination": "YDX",
+      "origin": "MON",
+      "text": "destination airport YDX not found in canonical airports"
+   },
+   {
+      "airline": "AT",
+      "destination": "CRA",
+      "origin": "MON",
+      "text": "destination airport CRA not found in canonical airports"
+   },
+   {
+      "airline": "NK",
+      "destination": "LOP",
+      "origin": "MON",
+      "text": "missing reciprocal: LOP does not list NK routes"
+   },
+   {
+      "airline": "NK",
+      "destination": "CRA",
+      "origin": "MON",
+      "text": "destination airport CRA not found in canonical airports"
+   },
+   {
+      "airline": "LT",
+      "destination": "TEO",
+      "origin": "CAR",
+      "text": "destination airport TEO not found in canonical airports"
+   },
+   {
+      "airline": "LT",
+      "destination": "STM",
+      "origin": "CAR",
+      "text": "missing reciprocal: STM does not list LT routes"
+   },
+   {
+      "airline": "SU",
+      "destination": "LIT",
+      "origin": "RAD",
+      "text": "destination airport LIT not found in canonical airports"
+   },
+   {
+      "airline": "DA",
+      "destination": "DKT",
+      "origin": "RAD",
+      "text": "missing reciprocal: DKT does not list RAD in destination:DA"
+   },
+   {
+      "airline": "NS",
+      "destination": "NTC",
+      "origin": "SAI",
+      "text": "missing reciprocal: NTC does not list SAI in destination:NS"
+   },
+   {
+      "airline": "NS",
+      "destination": "VNA",
+      "origin": "SAI",
+      "text": "missing reciprocal: VNA does not list SAI in destination:NS"
+   },
+   {
+      "airline": "LY",
+      "destination": "FYN",
+      "origin": "SAI",
+      "text": "missing reciprocal: FYN does not list SAI in destination:LY"
+   },
+   {
+      "airline": "SN",
+      "destination": "TRG",
+      "origin": "SAI",
+      "text": "missing reciprocal: TRG does not list SN routes"
+   },
+   {
+      "airline": "SN",
+      "destination": "TRG",
+      "origin": "SAI",
+      "text": "missing reciprocal: TRG does not list SN routes"
+   },
+   {
+      "airline": "SN",
+      "destination": "HRT",
+      "origin": "SAI",
+      "text": "missing reciprocal: HRT does not list SN routes"
+   },
+   {
+      "airline": "SN",
+      "destination": "MRY",
+      "origin": "SAI",
+      "text": "missing reciprocal: MRY does not list SN routes"
+   },
+   {
+      "airline": "SN",
+      "destination": "NTC",
+      "origin": "SAI",
+      "text": "missing reciprocal: NTC does not list SN routes"
+   },
+   {
+      "airline": "SN",
+      "destination": "CHP",
+      "origin": "SAI",
+      "text": "missing reciprocal: CHP does not list SN routes"
+   },
+   {
+      "airline": "AG",
+      "destination": "JCA",
+      "origin": "XLA",
+      "text": "destination airport JCA not found in canonical airports"
+   },
+   {
+      "airline": "FH",
+      "destination": "SJC",
+      "origin": "XLA",
+      "text": "destination airport SJC not found in canonical airports"
+   },
+   {
+      "airline": "FR",
+      "destination": "TFI",
+      "origin": "QBX",
+      "text": "missing reciprocal: TFI does not list FR routes"
+   },
+   {
+      "airline": "FR",
+      "destination": "PTM",
+      "origin": "QBX",
+      "text": "missing reciprocal: PTM does not list FR routes"
+   },
+   {
+      "airline": "FR",
+      "destination": "RMB",
+      "origin": "QBX",
+      "text": "missing reciprocal: RMB does not list FR routes"
+   },
+   {
+      "airline": "FR",
+      "destination": "CLB",
+      "origin": "QBX",
+      "text": "missing reciprocal: CLB does not list FR routes"
+   },
+   {
+      "airline": "FR",
+      "destination": "KBY",
+      "origin": "QBX",
+      "text": "missing reciprocal: KBY does not list FR routes"
+   },
+   {
+      "airline": "FR",
+      "destination": "MEG",
+      "origin": "QBX",
+      "text": "missing reciprocal: MEG does not list FR routes"
+   },
+   {
+      "airline": "FR",
+      "destination": "GLI",
+      "origin": "QBX",
+      "text": "destination airport GLI not found in canonical airports"
+   },
+   {
+      "airline": "FR",
+      "destination": "TEO",
+      "origin": "QBX",
+      "text": "destination airport TEO not found in canonical airports"
+   },
+   {
+      "airline": "SU",
+      "destination": "RAD",
+      "origin": "QBX",
+      "text": "missing reciprocal: RAD does not list QBX in destination:SU"
+   },
+   {
+      "airline": "SP",
+      "destination": "SEH",
+      "origin": "QBX",
+      "text": "destination airport SEH not found in canonical airports"
+   },
+   {
+      "airline": "BH",
+      "destination": "KTK",
+      "origin": "HST",
+      "text": "missing reciprocal: KTK does not list BH routes"
+   },
+   {
+      "airline": "BH",
+      "destination": "KLS",
+      "origin": "HST",
+      "text": "missing reciprocal: KLS does not list BH routes"
+   },
+   {
+      "airline": "BH",
+      "destination": "WRN",
+      "origin": "HST",
+      "text": "missing reciprocal: WRN does not list BH routes"
+   },
+   {
+      "airline": "BH",
+      "destination": "DAI",
+      "origin": "HST",
+      "text": "missing reciprocal: DAI does not list BH routes"
+   },
+   {
+      "airline": "AK",
+      "destination": "ART",
+      "origin": "MLI",
+      "text": "missing reciprocal: ART does not list AK routes"
+   },
+   {
+      "airline": "8M",
+      "destination": "SNP",
+      "origin": "KKS",
+      "text": "missing reciprocal: SNP does not list KKS in destination:8M"
+   },
+   {
+      "airline": "8M",
+      "destination": "HRT",
+      "origin": "KKS",
+      "text": "missing reciprocal: HRT does not list 8M routes"
+   },
+   {
+      "airline": "8M",
+      "destination": "KMO",
+      "origin": "KKS",
+      "text": "missing reciprocal: KMO does not list KKS in destination:8M"
    },
    {
       "airline": "AX",
@@ -1848,160 +3186,46 @@
       "text": "missing reciprocal: WAH does not list COL in destination:FS"
    },
    {
+      "airline": "UR",
+      "destination": "MRM",
+      "origin": "NDL",
+      "text": "destination airport MRM not found in canonical airports"
+   },
+   {
+      "airline": "UR",
+      "destination": "BOG",
+      "origin": "NDL",
+      "text": "destination airport BOG not found in canonical airports"
+   },
+   {
+      "airline": "UR",
+      "destination": "DOB",
+      "origin": "NDL",
+      "text": "destination airport DOB not found in canonical airports"
+   },
+   {
+      "airline": "UE",
+      "destination": "MIU",
+      "origin": "AJL",
+      "text": "destination airport MIU not found in canonical airports"
+   },
+   {
+      "airline": "8M",
+      "destination": "ILL",
+      "origin": "AJL",
+      "text": "destination airport ILL not found in canonical airports"
+   },
+   {
+      "airline": "8M",
+      "destination": "SNP",
+      "origin": "AJL",
+      "text": "missing reciprocal: SNP does not list AJL in destination:8M"
+   },
+   {
       "airline": "FH",
       "destination": "LYX",
       "origin": "SJM",
       "text": "missing reciprocal: LYX does not list FH routes"
-   },
-   {
-      "airline": "UE",
-      "destination": "TSW",
-      "origin": "EHU",
-      "text": "missing reciprocal: TSW does not list EHU in destination:UE"
-   },
-   {
-      "airline": "UE",
-      "destination": "SNP",
-      "origin": "EHU",
-      "text": "missing reciprocal: SNP does not list EHU in destination:UE"
-   },
-   {
-      "airline": "UE",
-      "destination": "SZH",
-      "origin": "EHU",
-      "text": "missing reciprocal: SZH does not list EHU in destination:UE"
-   },
-   {
-      "airline": "8M",
-      "destination": "PDK",
-      "origin": "BKG",
-      "text": "missing reciprocal: PDK does not list BKG in destination:8M"
-   },
-   {
-      "airline": "8M",
-      "destination": "TYS",
-      "origin": "BKG",
-      "text": "missing reciprocal: TYS does not list BKG in destination:8M"
-   },
-   {
-      "airline": "8M",
-      "destination": "SZH",
-      "origin": "BKG",
-      "text": "missing reciprocal: SZH does not list BKG in destination:8M"
-   },
-   {
-      "airline": "8M",
-      "destination": "KLS",
-      "origin": "BKG",
-      "text": "missing reciprocal: KLS does not list BKG in destination:8M"
-   },
-   {
-      "airline": "8M",
-      "destination": "TPR",
-      "origin": "BKG",
-      "text": "missing reciprocal: TPR does not list 8M routes"
-   },
-   {
-      "airline": "DA",
-      "destination": "DCB",
-      "origin": "DKT",
-      "text": "missing reciprocal: DCB does not list DKT in destination:DA"
-   },
-   {
-      "airline": "DA",
-      "destination": "DMS",
-      "origin": "DKT",
-      "text": "missing reciprocal: DMS does not list DA routes"
-   },
-   {
-      "airline": "DA",
-      "destination": "DSS",
-      "origin": "DKT",
-      "text": "missing reciprocal: DSS does not list DKT in destination:DA"
-   },
-   {
-      "airline": "DA",
-      "destination": "DSW",
-      "origin": "DKT",
-      "text": "missing reciprocal: DSW does not list DKT in destination:DA"
-   },
-   {
-      "airline": "DA",
-      "destination": "LKG",
-      "origin": "DKT",
-      "text": "missing reciprocal: LKG does not list DA routes"
-   },
-   {
-      "airline": "DA",
-      "destination": "STN",
-      "origin": "DKT",
-      "text": "missing reciprocal: STN does not list DA routes"
-   },
-   {
-      "airline": "DA",
-      "destination": "KBY",
-      "origin": "DKT",
-      "text": "missing reciprocal: KBY does not list DA routes"
-   },
-   {
-      "airline": "DA",
-      "destination": "SOI",
-      "origin": "DKT",
-      "text": "missing reciprocal: SOI does not list DA routes"
-   },
-   {
-      "airline": "DA",
-      "destination": "PLG",
-      "origin": "DKT",
-      "text": "missing reciprocal: PLG does not list DA routes"
-   },
-   {
-      "airline": "DA",
-      "destination": "MEG",
-      "origin": "DKT",
-      "text": "missing reciprocal: MEG does not list DA routes"
-   },
-   {
-      "airline": "DA",
-      "destination": "NAX",
-      "origin": "DKT",
-      "text": "missing reciprocal: NAX does not list DA routes"
-   },
-   {
-      "airline": "UE",
-      "destination": "KNU",
-      "origin": "NTS",
-      "text": "missing reciprocal: KNU does not list NTS in destination:UE"
-   },
-   {
-      "airline": "BH",
-      "destination": "KNU",
-      "origin": "REM",
-      "text": "missing reciprocal: KNU does not list BH routes"
-   },
-   {
-      "airline": "BH",
-      "destination": "ILL",
-      "origin": "REM",
-      "text": "destination airport ILL not found in canonical airports"
-   },
-   {
-      "airline": "BH",
-      "destination": "NAM",
-      "origin": "REM",
-      "text": "missing reciprocal: NAM does not list BH routes"
-   },
-   {
-      "airline": "BH",
-      "destination": "HRT",
-      "origin": "REM",
-      "text": "missing reciprocal: HRT does not list BH routes"
-   },
-   {
-      "airline": "BH",
-      "destination": "KTK",
-      "origin": "REM",
-      "text": "missing reciprocal: KTK does not list BH routes"
    },
    {
       "airline": "ND",
@@ -2100,292 +3324,136 @@
       "text": "destination airport BRD not found in canonical airports"
    },
    {
-      "airline": "EI",
-      "destination": "RNS",
-      "origin": "KWD",
-      "text": "missing reciprocal: RNS does not list KWD in destination:EI"
+      "airline": "LI",
+      "destination": "AOI",
+      "origin": "FTC",
+      "text": "destination airport AOI not found in canonical airports"
    },
    {
-      "airline": "AW",
-      "destination": "NTC",
-      "origin": "KWD",
-      "text": "missing reciprocal: NTC does not list KWD in destination:AW"
+      "airline": "LI",
+      "destination": "DVT",
+      "origin": "FTC",
+      "text": "destination airport DVT not found in canonical airports"
    },
    {
-      "airline": "AW",
-      "destination": "RNS",
-      "origin": "KWD",
-      "text": "missing reciprocal: RNS does not list AW routes"
+      "airline": "8M",
+      "destination": "SNP",
+      "origin": "KTS",
+      "text": "missing reciprocal: SNP does not list KTS in destination:8M"
    },
    {
-      "airline": "AW",
-      "destination": "EBH",
-      "origin": "KWD",
-      "text": "missing reciprocal: EBH does not list AW routes"
+      "airline": "8M",
+      "destination": "SAI",
+      "origin": "KTS",
+      "text": "missing reciprocal: SAI does not list 8M routes"
    },
    {
-      "airline": "AW",
-      "destination": "TOH",
-      "origin": "KWD",
-      "text": "missing reciprocal: TOH does not list AW routes"
+      "airline": "8M",
+      "destination": "RME",
+      "origin": "KTS",
+      "text": "missing reciprocal: RME does not list KTS in destination:8M"
    },
    {
-      "airline": "UE",
-      "destination": "DAI",
-      "origin": "BTC",
-      "text": "missing reciprocal: DAI does not list BTC in destination:UE"
+      "airline": "8M",
+      "destination": "ZRR",
+      "origin": "KTS",
+      "text": "missing reciprocal: ZRR does not list 8M routes"
    },
    {
-      "airline": "UE",
-      "destination": "WRN",
-      "origin": "BTC",
-      "text": "missing reciprocal: WRN does not list BTC in destination:UE"
+      "airline": "8M",
+      "destination": "XLA",
+      "origin": "KTS",
+      "text": "missing reciprocal: XLA does not list 8M routes"
    },
    {
-      "airline": "RK",
-      "destination": "VIA",
-      "origin": "MQN",
-      "text": "missing reciprocal: VIA does not list RK routes"
+      "airline": "8M",
+      "destination": "MAK",
+      "origin": "KTS",
+      "text": "missing reciprocal: MAK does not list 8M routes"
    },
    {
-      "airline": "BH",
-      "destination": "KTK",
-      "origin": "HST",
-      "text": "missing reciprocal: KTK does not list BH routes"
+      "airline": "8M",
+      "destination": "NBL",
+      "origin": "KTS",
+      "text": "missing reciprocal: NBL does not list 8M routes"
    },
    {
-      "airline": "BH",
-      "destination": "KLS",
-      "origin": "HST",
-      "text": "missing reciprocal: KLS does not list BH routes"
+      "airline": "8M",
+      "destination": "TPR",
+      "origin": "KTS",
+      "text": "missing reciprocal: TPR does not list 8M routes"
    },
    {
-      "airline": "BH",
-      "destination": "WRN",
-      "origin": "HST",
-      "text": "missing reciprocal: WRN does not list BH routes"
+      "airline": "8M",
+      "destination": "ILL",
+      "origin": "KTS",
+      "text": "destination airport ILL not found in canonical airports"
    },
    {
-      "airline": "BH",
-      "destination": "DAI",
-      "origin": "HST",
-      "text": "missing reciprocal: DAI does not list BH routes"
+      "airline": "8M",
+      "destination": "TPR",
+      "origin": "KTS",
+      "text": "missing reciprocal: TPR does not list 8M routes"
    },
    {
-      "airline": "NK",
-      "destination": "LOP",
-      "origin": "MON",
-      "text": "missing reciprocal: LOP does not list NK routes"
+      "airline": "LT",
+      "destination": "TEO",
+      "origin": "BAR",
+      "text": "destination airport TEO not found in canonical airports"
    },
    {
-      "airline": "NK",
-      "destination": "CRA",
-      "origin": "MON",
-      "text": "destination airport CRA not found in canonical airports"
-   },
-   {
-      "airline": "AT",
+      "airline": "AA",
       "destination": "BRD",
-      "origin": "MON",
+      "origin": "ULI",
       "text": "destination airport BRD not found in canonical airports"
    },
    {
-      "airline": "AT",
+      "airline": "AA",
+      "destination": "SNS",
+      "origin": "ULI",
+      "text": "destination airport SNS not found in canonical airports"
+   },
+   {
+      "airline": "TR",
+      "destination": "SEH",
+      "origin": "TEL",
+      "text": "destination airport SEH not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "BRD",
+      "origin": "TEL",
+      "text": "destination airport BRD not found in canonical airports"
+   },
+   {
+      "airline": "AA",
       "destination": "YDX",
-      "origin": "MON",
+      "origin": "TEL",
       "text": "destination airport YDX not found in canonical airports"
    },
    {
-      "airline": "AT",
-      "destination": "CRA",
-      "origin": "MON",
-      "text": "destination airport CRA not found in canonical airports"
+      "airline": "AA",
+      "destination": "SNS",
+      "origin": "TEL",
+      "text": "destination airport SNS not found in canonical airports"
    },
    {
-      "airline": "AR",
-      "destination": "OUW",
-      "origin": "MON",
-      "text": "missing reciprocal: OUW does not list AR routes"
+      "airline": "RU",
+      "destination": "MQY",
+      "origin": "TEL",
+      "text": "destination airport MQY not found in canonical airports"
    },
    {
-      "airline": "IZ",
-      "destination": "ISA",
-      "origin": "KKX",
-      "text": "missing reciprocal: ISA does not list KKX in destination:IZ"
-   },
-   {
-      "airline": "IZ",
-      "destination": "SAG",
-      "origin": "KKX",
-      "text": "missing reciprocal: SAG does not list KKX in destination:IZ"
-   },
-   {
-      "airline": "IZ",
-      "destination": "NTS",
-      "origin": "KKX",
-      "text": "missing reciprocal: NTS does not list IZ routes"
-   },
-   {
-      "airline": "UE",
-      "destination": "MRY",
-      "origin": "KKX",
-      "text": "missing reciprocal: MRY does not list KKX in destination:UE"
+      "airline": "RU",
+      "destination": "YDX",
+      "origin": "TEL",
+      "text": "destination airport YDX not found in canonical airports"
    },
    {
       "airline": "DS",
       "destination": "BLM",
       "origin": "BAK",
       "text": "destination airport BLM not found in canonical airports"
-   },
-   {
-      "airline": "AW",
-      "destination": "TOH",
-      "origin": "SAG",
-      "text": "missing reciprocal: TOH does not list AW routes"
-   },
-   {
-      "airline": "AW",
-      "destination": "RNS",
-      "origin": "SAG",
-      "text": "missing reciprocal: RNS does not list AW routes"
-   },
-   {
-      "airline": "IZ",
-      "destination": "KKM",
-      "origin": "SAG",
-      "text": "missing reciprocal: KKM does not list IZ routes"
-   },
-   {
-      "airline": "IZ",
-      "destination": "REM",
-      "origin": "SAG",
-      "text": "missing reciprocal: REM does not list SAG in destination:IZ"
-   },
-   {
-      "airline": "IZ",
-      "destination": "MIU",
-      "origin": "SAG",
-      "text": "destination airport MIU not found in canonical airports"
-   },
-   {
-      "airline": "UE",
-      "destination": "WUF",
-      "origin": "SAG",
-      "text": "destination airport WUF not found in canonical airports"
-   },
-   {
-      "airline": "UE",
-      "destination": "MIU",
-      "origin": "SAG",
-      "text": "destination airport MIU not found in canonical airports"
-   },
-   {
-      "airline": "UE",
-      "destination": "DAI",
-      "origin": "SAG",
-      "text": "missing reciprocal: DAI does not list SAG in destination:UE"
-   },
-   {
-      "airline": "8M",
-      "destination": "PDJ",
-      "origin": "SAG",
-      "text": "destination airport PDJ not found in canonical airports"
-   },
-   {
-      "airline": "8M",
-      "destination": "ILL",
-      "origin": "SAG",
-      "text": "destination airport ILL not found in canonical airports"
-   },
-   {
-      "airline": "AN",
-      "destination": "PFS",
-      "origin": "NAX",
-      "text": "destination airport PFS not found in canonical airports"
-   },
-   {
-      "airline": "AN",
-      "destination": "GDN",
-      "origin": "NAX",
-      "text": "destination airport GDN not found in canonical airports"
-   },
-   {
-      "airline": "AN",
-      "destination": "SEH",
-      "origin": "NAX",
-      "text": "destination airport SEH not found in canonical airports"
-   },
-   {
-      "airline": "AN",
-      "destination": "MPX",
-      "origin": "NAX",
-      "text": "missing reciprocal: MPX does not list AN routes"
-   },
-   {
-      "airline": "AN",
-      "destination": "BRD",
-      "origin": "NAX",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "BRD",
-      "origin": "NAX",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "SNS",
-      "origin": "NAX",
-      "text": "destination airport SNS not found in canonical airports"
-   },
-   {
-      "airline": "DV",
-      "destination": "AVI",
-      "origin": "SIL",
-      "text": "destination airport AVI not found in canonical airports"
-   },
-   {
-      "airline": "DV",
-      "destination": "END",
-      "origin": "SIL",
-      "text": "destination airport END not found in canonical airports"
-   },
-   {
-      "airline": "DV",
-      "destination": "GRV",
-      "origin": "SIL",
-      "text": "destination airport GRV not found in canonical airports"
-   },
-   {
-      "airline": "DV",
-      "destination": "RDN",
-      "origin": "SIL",
-      "text": "destination airport RDN not found in canonical airports"
-   },
-   {
-      "airline": "EQ",
-      "destination": "RBJ",
-      "origin": "MAK",
-      "text": "missing reciprocal: RBJ does not list MAK in destination:EQ"
-   },
-   {
-      "airline": "AA",
-      "destination": "BRD",
-      "origin": "GWP",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "YDX",
-      "origin": "GWP",
-      "text": "destination airport YDX not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "SNS",
-      "origin": "GWP",
-      "text": "destination airport SNS not found in canonical airports"
    },
    {
       "airline": "GO",
@@ -2454,526 +3522,214 @@
       "text": "missing reciprocal: KKB does not list GO routes"
    },
    {
-      "airline": "SP",
-      "destination": "SEH",
-      "origin": "GWP",
-      "text": "destination airport SEH not found in canonical airports"
-   },
-   {
       "airline": "DS",
       "destination": "SNM",
       "origin": "GWP",
       "text": "missing reciprocal: SNM does not list DS routes"
    },
    {
+      "airline": "SP",
+      "destination": "SEH",
+      "origin": "GWP",
+      "text": "destination airport SEH not found in canonical airports"
+   },
+   {
       "airline": "AA",
       "destination": "BRD",
-      "origin": "CLR",
+      "origin": "GWP",
       "text": "destination airport BRD not found in canonical airports"
    },
    {
       "airline": "AA",
+      "destination": "YDX",
+      "origin": "GWP",
+      "text": "destination airport YDX not found in canonical airports"
+   },
+   {
+      "airline": "AA",
       "destination": "SNS",
-      "origin": "CLR",
+      "origin": "GWP",
       "text": "destination airport SNS not found in canonical airports"
    },
    {
-      "airline": "SP",
-      "destination": "SEH",
-      "origin": "SLS",
-      "text": "destination airport SEH not found in canonical airports"
-   },
-   {
-      "airline": "NS",
-      "destination": "NTC",
-      "origin": "TRG",
-      "text": "missing reciprocal: NTC does not list TRG in destination:NS"
-   },
-   {
-      "airline": "LI",
-      "destination": "AOI",
-      "origin": "TRG",
-      "text": "destination airport AOI not found in canonical airports"
-   },
-   {
-      "airline": "LY",
-      "destination": "FYN",
-      "origin": "SAI",
-      "text": "missing reciprocal: FYN does not list SAI in destination:LY"
-   },
-   {
-      "airline": "NS",
-      "destination": "NTC",
-      "origin": "SAI",
-      "text": "missing reciprocal: NTC does not list SAI in destination:NS"
-   },
-   {
-      "airline": "NS",
-      "destination": "VNA",
-      "origin": "SAI",
-      "text": "missing reciprocal: VNA does not list SAI in destination:NS"
-   },
-   {
-      "airline": "SN",
-      "destination": "TRG",
-      "origin": "SAI",
-      "text": "missing reciprocal: TRG does not list SN routes"
-   },
-   {
-      "airline": "SN",
-      "destination": "TRG",
-      "origin": "SAI",
-      "text": "missing reciprocal: TRG does not list SN routes"
-   },
-   {
-      "airline": "SN",
-      "destination": "HRT",
-      "origin": "SAI",
-      "text": "missing reciprocal: HRT does not list SN routes"
-   },
-   {
-      "airline": "SN",
-      "destination": "MRY",
-      "origin": "SAI",
-      "text": "missing reciprocal: MRY does not list SN routes"
-   },
-   {
-      "airline": "SN",
-      "destination": "NTC",
-      "origin": "SAI",
-      "text": "missing reciprocal: NTC does not list SN routes"
-   },
-   {
-      "airline": "SN",
-      "destination": "CHP",
-      "origin": "SAI",
-      "text": "missing reciprocal: CHP does not list SN routes"
-   },
-   {
-      "airline": "UE",
-      "destination": "SNP",
-      "origin": "MYA",
-      "text": "missing reciprocal: SNP does not list MYA in destination:UE"
-   },
-   {
-      "airline": "UE",
-      "destination": "KNU",
-      "origin": "MYA",
-      "text": "missing reciprocal: KNU does not list MYA in destination:UE"
-   },
-   {
       "airline": "IZ",
-      "destination": "MRY",
-      "origin": "MYA",
-      "text": "missing reciprocal: MRY does not list MYA in destination:IZ"
-   },
-   {
-      "airline": "AX",
-      "destination": "STI",
-      "origin": "LRV",
-      "text": "missing reciprocal: STI does not list AX routes"
-   },
-   {
-      "airline": "AX",
-      "destination": "STN",
-      "origin": "LRV",
-      "text": "missing reciprocal: STN does not list LRV in destination:AX"
-   },
-   {
-      "airline": "AX",
-      "destination": "MKX",
-      "origin": "LRV",
-      "text": "missing reciprocal: MKX does not list LRV in destination:AX"
-   },
-   {
-      "airline": "AX",
-      "destination": "WAH",
-      "origin": "LRV",
-      "text": "missing reciprocal: WAH does not list AX routes"
-   },
-   {
-      "airline": "AX",
-      "destination": "FSA",
-      "origin": "LRV",
-      "text": "missing reciprocal: FSA does not list AX routes"
-   },
-   {
-      "airline": "AX",
-      "destination": "LON",
-      "origin": "LRV",
-      "text": "missing reciprocal: LON does not list AX routes"
-   },
-   {
-      "airline": "AX",
-      "destination": "CCX",
-      "origin": "LRV",
-      "text": "missing reciprocal: CCX does not list AX routes"
-   },
-   {
-      "airline": "AX",
-      "destination": "MAD",
-      "origin": "LRV",
-      "text": "missing reciprocal: MAD does not list LRV in destination:AX"
-   },
-   {
-      "airline": "AX",
-      "destination": "ANA",
-      "origin": "LRV",
-      "text": "missing reciprocal: ANA does not list AX routes"
-   },
-   {
-      "airline": "AX",
-      "destination": "HMG",
-      "origin": "LRV",
-      "text": "missing reciprocal: HMG does not list AX routes"
-   },
-   {
-      "airline": "AX",
-      "destination": "SMR",
-      "origin": "LRV",
-      "text": "missing reciprocal: SMR does not list AX routes"
-   },
-   {
-      "airline": "AX",
-      "destination": "PLG",
-      "origin": "LRV",
-      "text": "missing reciprocal: PLG does not list AX routes"
-   },
-   {
-      "airline": "AX",
-      "destination": "GYX",
-      "origin": "LRV",
-      "text": "missing reciprocal: GYX does not list AX routes"
-   },
-   {
-      "airline": "AX",
-      "destination": "CHP",
-      "origin": "LRV",
-      "text": "missing reciprocal: CHP does not list AX routes"
-   },
-   {
-      "airline": "AX",
-      "destination": "COL",
-      "origin": "LRV",
-      "text": "missing reciprocal: COL does not list LRV in destination:AX"
+      "destination": "SNR",
+      "origin": "SNP",
+      "text": "destination airport SNR not found in canonical airports"
    },
    {
       "airline": "EI",
       "destination": "RNS",
-      "origin": "KNU",
-      "text": "missing reciprocal: RNS does not list KNU in destination:EI"
+      "origin": "SNP",
+      "text": "missing reciprocal: RNS does not list SNP in destination:EI"
    },
    {
-      "airline": "IZ",
-      "destination": "PIY",
-      "origin": "KNU",
-      "text": "destination airport PIY not found in canonical airports"
+      "airline": "NS",
+      "destination": "BUR",
+      "origin": "SNP",
+      "text": "destination airport BUR not found in canonical airports"
    },
    {
-      "airline": "IZ",
-      "destination": "KTC",
-      "origin": "KNU",
-      "text": "destination airport KTC not found in canonical airports"
+      "airline": "NS",
+      "destination": "SUU",
+      "origin": "SNP",
+      "text": "destination airport SUU not found in canonical airports"
+   },
+   {
+      "airline": "NS",
+      "destination": "TGV",
+      "origin": "SNP",
+      "text": "destination airport TGV not found in canonical airports"
+   },
+   {
+      "airline": "NS",
+      "destination": "AOI",
+      "origin": "SNP",
+      "text": "destination airport AOI not found in canonical airports"
+   },
+   {
+      "airline": "NS",
+      "destination": "FGB",
+      "origin": "SNP",
+      "text": "destination airport FGB not found in canonical airports"
+   },
+   {
+      "airline": "NS",
+      "destination": "FGB",
+      "origin": "SNP",
+      "text": "destination airport FGB not found in canonical airports"
+   },
+   {
+      "airline": "AW",
+      "destination": "RNS",
+      "origin": "SNP",
+      "text": "missing reciprocal: RNS does not list AW routes"
+   },
+   {
+      "airline": "FH",
+      "destination": "YHX",
+      "origin": "SNP",
+      "text": "missing reciprocal: YHX does not list SNP in destination:FH"
+   },
+   {
+      "airline": "LI",
+      "destination": "TRG",
+      "origin": "WRN",
+      "text": "missing reciprocal: TRG does not list WRN in destination:LI"
+   },
+   {
+      "airline": "TK",
+      "destination": "HRT",
+      "origin": "WRN",
+      "text": "missing reciprocal: HRT does not list TK routes"
+   },
+   {
+      "airline": "TK",
+      "destination": "NKB",
+      "origin": "WRN",
+      "text": "destination airport NKB not found in canonical airports"
+   },
+   {
+      "airline": "TK",
+      "destination": "AKG",
+      "origin": "WRN",
+      "text": "destination airport AKG not found in canonical airports"
+   },
+   {
+      "airline": "TK",
+      "destination": "RME",
+      "origin": "WRN",
+      "text": "missing reciprocal: RME does not list TK routes"
+   },
+   {
+      "airline": "KO",
+      "destination": "KTK",
+      "origin": "WRN",
+      "text": "missing reciprocal: KTK does not list KO routes"
+   },
+   {
+      "airline": "EI",
+      "destination": "RNS",
+      "origin": "WRN",
+      "text": "missing reciprocal: RNS does not list WRN in destination:EI"
+   },
+   {
+      "airline": "EI",
+      "destination": "EBH",
+      "origin": "WRN",
+      "text": "missing reciprocal: EBH does not list EI routes"
    },
    {
       "airline": "IZ",
       "destination": "THP",
-      "origin": "KNU",
+      "origin": "WRN",
       "text": "missing reciprocal: THP does not list IZ routes"
    },
    {
       "airline": "IZ",
-      "destination": "KTC",
-      "origin": "KNU",
-      "text": "destination airport KTC not found in canonical airports"
-   },
-   {
-      "airline": "UE",
-      "destination": "MGD",
-      "origin": "KNU",
-      "text": "destination airport MGD not found in canonical airports"
-   },
-   {
-      "airline": "AW",
-      "destination": "RNS",
-      "origin": "KNU",
-      "text": "missing reciprocal: RNS does not list AW routes"
-   },
-   {
-      "airline": "LI",
-      "destination": "ROL",
-      "origin": "VNA",
-      "text": "destination airport ROL not found in canonical airports"
-   },
-   {
-      "airline": "UR",
-      "destination": "MRM",
-      "origin": "NDL",
-      "text": "destination airport MRM not found in canonical airports"
-   },
-   {
-      "airline": "UR",
-      "destination": "BOG",
-      "origin": "NDL",
-      "text": "destination airport BOG not found in canonical airports"
-   },
-   {
-      "airline": "UR",
-      "destination": "DOB",
-      "origin": "NDL",
-      "text": "destination airport DOB not found in canonical airports"
-   },
-   {
-      "airline": "LI",
-      "destination": "FTN",
-      "origin": "JHK",
-      "text": "missing reciprocal: FTN does not list JHK in destination:LI"
-   },
-   {
-      "airline": "LI",
-      "destination": "TRG",
-      "origin": "JHK",
-      "text": "missing reciprocal: TRG does not list JHK in destination:LI"
-   },
-   {
-      "airline": "CI",
-      "destination": "TEO",
-      "origin": "ASQ",
-      "text": "destination airport TEO not found in canonical airports"
-   },
-   {
-      "airline": "GA",
-      "destination": "NAX",
-      "origin": "GIL",
-      "text": "missing reciprocal: NAX does not list GA routes"
-   },
-   {
-      "airline": "AA",
-      "destination": "SNS",
-      "origin": "GIL",
-      "text": "destination airport SNS not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "BRD",
-      "origin": "ULI",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "SNS",
-      "origin": "ULI",
-      "text": "destination airport SNS not found in canonical airports"
-   },
-   {
-      "airline": "UE",
-      "destination": "WRH",
-      "origin": "PSM",
-      "text": "destination airport WRH not found in canonical airports"
-   },
-   {
-      "airline": "SP",
-      "destination": "SEH",
-      "origin": "PSM",
-      "text": "destination airport SEH not found in canonical airports"
-   },
-   {
-      "airline": "EI",
-      "destination": "RNS",
-      "origin": "PSM",
-      "text": "missing reciprocal: RNS does not list PSM in destination:EI"
-   },
-   {
-      "airline": "AA",
-      "destination": "BRD",
-      "origin": "PSM",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "SNS",
-      "origin": "PSM",
-      "text": "destination airport SNS not found in canonical airports"
-   },
-   {
-      "airline": "AW",
-      "destination": "RNS",
-      "origin": "PSM",
-      "text": "missing reciprocal: RNS does not list AW routes"
-   },
-   {
-      "airline": "AW",
-      "destination": "EBH",
-      "origin": "PSM",
-      "text": "missing reciprocal: EBH does not list AW routes"
-   },
-   {
-      "airline": "KO",
-      "destination": "SZH",
-      "origin": "PSM",
-      "text": "missing reciprocal: SZH does not list KO routes"
-   },
-   {
-      "airline": "KO",
-      "destination": "NTC",
-      "origin": "PSM",
-      "text": "missing reciprocal: NTC does not list KO routes"
-   },
-   {
-      "airline": "KO",
-      "destination": "MIU",
-      "origin": "PSM",
-      "text": "destination airport MIU not found in canonical airports"
-   },
-   {
-      "airline": "KO",
-      "destination": "CHP",
-      "origin": "PSM",
-      "text": "missing reciprocal: CHP does not list KO routes"
-   },
-   {
-      "airline": "AX",
-      "destination": "IAH",
-      "origin": "MAF",
-      "text": "missing reciprocal: IAH does not list MAF in destination:AX"
-   },
-   {
-      "airline": "CW",
-      "destination": "HRW",
-      "origin": "SCY",
-      "text": "missing reciprocal: HRW does not list SCY in destination:CW"
-   },
-   {
-      "airline": "CW",
-      "destination": "IDG",
-      "origin": "SCY",
-      "text": "destination airport IDG not found in canonical airports"
-   },
-   {
-      "airline": "UE",
-      "destination": "KNU",
-      "origin": "DKU",
-      "text": "missing reciprocal: KNU does not list DKU in destination:UE"
-   },
-   {
-      "airline": "ND",
-      "destination": "MGC",
-      "origin": "RIC",
-      "text": "missing reciprocal: MGC does not list RIC in destination:ND"
-   },
-   {
-      "airline": "ND",
-      "destination": "LOP",
-      "origin": "RIC",
-      "text": "missing reciprocal: LOP does not list ND routes"
-   },
-   {
-      "airline": "ND",
-      "destination": "CHA",
-      "origin": "RIC",
-      "text": "missing reciprocal: CHA does not list RIC in destination:ND"
-   },
-   {
-      "airline": "ND",
-      "destination": "CIR",
-      "origin": "RIC",
-      "text": "missing reciprocal: CIR does not list RIC in destination:ND"
-   },
-   {
-      "airline": "FH",
-      "destination": "SJC",
-      "origin": "JSS",
-      "text": "destination airport SJC not found in canonical airports"
-   },
-   {
-      "airline": "RA",
-      "destination": "MON",
-      "origin": "OUW",
-      "text": "missing reciprocal: MON does not list RA routes"
+      "destination": "JAK",
+      "origin": "WRN",
+      "text": "missing reciprocal: JAK does not list WRN in destination:IZ"
    },
    {
       "airline": "IZ",
-      "destination": "AJL",
-      "origin": "TPR",
-      "text": "missing reciprocal: AJL does not list TPR in destination:IZ"
+      "destination": "MIU",
+      "origin": "WRN",
+      "text": "destination airport MIU not found in canonical airports"
    },
    {
-      "airline": "M8",
-      "destination": "BKG",
-      "origin": "TPR",
-      "text": "missing reciprocal: BKG does not list M8 routes"
+      "airline": "UE",
+      "destination": "KKM",
+      "origin": "WRN",
+      "text": "missing reciprocal: KKM does not list UE routes"
    },
    {
-      "airline": "M8",
-      "destination": "TSW",
-      "origin": "TPR",
-      "text": "missing reciprocal: TSW does not list M8 routes"
+      "airline": "UE",
+      "destination": "ZBA",
+      "origin": "WRN",
+      "text": "missing reciprocal: ZBA does not list WRN in destination:UE"
    },
    {
-      "airline": "M8",
-      "destination": "KTS",
-      "origin": "TPR",
-      "text": "missing reciprocal: KTS does not list M8 routes"
+      "airline": "UE",
+      "destination": "CTA",
+      "origin": "WRN",
+      "text": "destination airport CTA not found in canonical airports"
    },
    {
-      "airline": "M8",
-      "destination": "KLS",
-      "origin": "TPR",
-      "text": "missing reciprocal: KLS does not list M8 routes"
+      "airline": "UE",
+      "destination": "MYR",
+      "origin": "BSK",
+      "text": "destination airport MYR not found in canonical airports"
    },
    {
-      "airline": "M8",
+      "airline": "UE",
       "destination": "SNP",
-      "origin": "TPR",
-      "text": "missing reciprocal: SNP does not list M8 routes"
+      "origin": "BSK",
+      "text": "missing reciprocal: SNP does not list BSK in destination:UE"
    },
    {
-      "airline": "JA",
-      "destination": "GYX",
-      "origin": "YHX",
-      "text": "missing reciprocal: GYX does not list YHX in destination:JA"
-   },
-   {
-      "airline": "FH",
-      "destination": "SJC",
-      "origin": "YHX",
-      "text": "destination airport SJC not found in canonical airports"
-   },
-   {
-      "airline": "FH",
-      "destination": "SJM",
-      "origin": "YHX",
-      "text": "missing reciprocal: SJM does not list YHX in destination:FH"
-   },
-   {
-      "airline": "PV",
+      "airline": "ND",
       "destination": "MVA",
-      "origin": "OCL",
-      "text": "missing reciprocal: MVA does not list OCL in destination:PV"
+      "origin": "CHA",
+      "text": "missing reciprocal: MVA does not list CHA in destination:ND"
    },
    {
-      "airline": "PV",
-      "destination": "PPT",
-      "origin": "OCL",
-      "text": "missing reciprocal: PPT does not list PV routes"
+      "airline": "UE",
+      "destination": "KKX",
+      "origin": "KCT",
+      "text": "missing reciprocal: KKX does not list KCT in destination:UE"
    },
    {
-      "airline": "PV",
-      "destination": "ACL",
-      "origin": "OCL",
-      "text": "missing reciprocal: ACL does not list OCL in destination:PV"
+      "airline": "IZ",
+      "destination": "KNU",
+      "origin": "KCT",
+      "text": "missing reciprocal: KNU does not list KCT in destination:IZ"
    },
    {
-      "airline": "PV",
-      "destination": "PCL",
-      "origin": "OCL",
-      "text": "missing reciprocal: PCL does not list OCL in destination:PV"
-   },
-   {
-      "airline": "8M",
-      "destination": "SAG",
-      "origin": "PDK",
-      "text": "missing reciprocal: SAG does not list PDK in destination:8M"
+      "airline": "IZ",
+      "destination": "THP",
+      "origin": "KCT",
+      "text": "missing reciprocal: THP does not list IZ routes"
    },
    {
       "airline": "NS",
@@ -2988,40 +3744,58 @@
       "text": "missing reciprocal: MRY does not list TMA in destination:NS"
    },
    {
-      "airline": "EQ",
-      "destination": "MAW",
-      "origin": "RBJ",
-      "text": "destination airport MAW not found in canonical airports"
+      "airline": "PV",
+      "destination": "PCA",
+      "origin": "LVQ",
+      "text": "missing reciprocal: PCA does not list LVQ in destination:PV"
    },
    {
-      "airline": "EQ",
-      "destination": "TSA",
-      "origin": "RBJ",
-      "text": "destination airport TSA not found in canonical airports"
+      "airline": "AT",
+      "destination": "OSI",
+      "origin": "LIR",
+      "text": "missing reciprocal: OSI does not list LIR in destination:AT"
    },
    {
-      "airline": "SN",
-      "destination": "SAI",
-      "origin": "JPO",
-      "text": "missing reciprocal: SAI does not list JPO in destination:SN"
+      "airline": "AT",
+      "destination": "NVX",
+      "origin": "LIR",
+      "text": "missing reciprocal: NVX does not list AT routes"
    },
    {
-      "airline": "KO",
-      "destination": "PSM",
-      "origin": "JPO",
-      "text": "missing reciprocal: PSM does not list JPO in destination:KO"
+      "airline": "LZ",
+      "destination": "ALU",
+      "origin": "TAR",
+      "text": "missing reciprocal: ALU does not list LZ routes"
    },
    {
-      "airline": "AE",
-      "destination": "STI",
-      "origin": "AAN",
-      "text": "missing reciprocal: STI does not list AAN in destination:AE"
+      "airline": "LZ",
+      "destination": "BTQ",
+      "origin": "TAR",
+      "text": "missing reciprocal: BTQ does not list LZ routes"
    },
    {
-      "airline": "AE",
-      "destination": "MAM",
-      "origin": "AAN",
-      "text": "destination airport MAM not found in canonical airports"
+      "airline": "IZ",
+      "destination": "MYR",
+      "origin": "DAI",
+      "text": "destination airport MYR not found in canonical airports"
+   },
+   {
+      "airline": "IZ",
+      "destination": "MIU",
+      "origin": "DAI",
+      "text": "destination airport MIU not found in canonical airports"
+   },
+   {
+      "airline": "MQ",
+      "destination": "BTC",
+      "origin": "DAI",
+      "text": "missing reciprocal: BTC does not list DAI in destination:MQ"
+   },
+   {
+      "airline": "AW",
+      "destination": "RNS",
+      "origin": "DAI",
+      "text": "missing reciprocal: RNS does not list AW routes"
    },
    {
       "airline": "AE",
@@ -3084,874 +3858,64 @@
       "text": "missing reciprocal: DSS does not list FS routes"
    },
    {
-      "airline": "KD",
-      "destination": "YAK",
-      "origin": "FCI",
-      "text": "missing reciprocal: YAK does not list FCI in destination:KD"
-   },
-   {
-      "airline": "JA",
-      "destination": "GYX",
-      "origin": "FCI",
-      "text": "missing reciprocal: GYX does not list FCI in destination:JA"
-   },
-   {
-      "airline": "BH",
-      "destination": "REM",
-      "origin": "FCI",
-      "text": "missing reciprocal: REM does not list FCI in destination:BH"
-   },
-   {
-      "airline": "BH",
-      "destination": "KTK",
-      "origin": "FCI",
-      "text": "missing reciprocal: KTK does not list BH routes"
-   },
-   {
-      "airline": "KT",
-      "destination": "JKA",
-      "origin": "FCI",
-      "text": "missing reciprocal: JKA does not list FCI in destination:KT"
-   },
-   {
-      "airline": "UG",
-      "destination": "HRT",
-      "origin": "FCI",
-      "text": "missing reciprocal: HRT does not list FCI in destination:UG"
-   },
-   {
-      "airline": "RU",
-      "destination": "MQY",
-      "origin": "RRA",
-      "text": "destination airport MQY not found in canonical airports"
-   },
-   {
-      "airline": "RU",
-      "destination": "YDX",
-      "origin": "RRA",
-      "text": "destination airport YDX not found in canonical airports"
-   },
-   {
-      "airline": "RU",
-      "destination": "SNS",
-      "origin": "RRA",
-      "text": "destination airport SNS not found in canonical airports"
-   },
-   {
-      "airline": "LZ",
-      "destination": "ALU",
-      "origin": "TAR",
-      "text": "missing reciprocal: ALU does not list LZ routes"
-   },
-   {
-      "airline": "LZ",
-      "destination": "BTQ",
-      "origin": "TAR",
-      "text": "missing reciprocal: BTQ does not list LZ routes"
-   },
-   {
-      "airline": "JA",
-      "destination": "NBO",
-      "origin": "JCR",
-      "text": "destination airport NBO not found in canonical airports"
-   },
-   {
-      "airline": "JA",
-      "destination": "SJC",
-      "origin": "JCR",
-      "text": "destination airport SJC not found in canonical airports"
-   },
-   {
-      "airline": "AG",
-      "destination": "XLA",
-      "origin": "JCR",
-      "text": "missing reciprocal: XLA does not list JCR in destination:AG"
-   },
-   {
-      "airline": "Y7",
-      "destination": "LHC",
-      "origin": "JCR",
-      "text": "destination airport LHC not found in canonical airports"
-   },
-   {
-      "airline": "UG",
-      "destination": "MIU",
-      "origin": "HRT",
-      "text": "destination airport MIU not found in canonical airports"
-   },
-   {
-      "airline": "UG",
-      "destination": "REM",
-      "origin": "HRT",
-      "text": "missing reciprocal: REM does not list UG routes"
-   },
-   {
-      "airline": "EI",
-      "destination": "RNS",
-      "origin": "HRT",
-      "text": "missing reciprocal: RNS does not list HRT in destination:EI"
+      "airline": "IZ",
+      "destination": "MRY",
+      "origin": "MYA",
+      "text": "missing reciprocal: MRY does not list MYA in destination:IZ"
    },
    {
       "airline": "UE",
-      "destination": "SZH",
-      "origin": "HRT",
-      "text": "missing reciprocal: SZH does not list HRT in destination:UE"
-   },
-   {
-      "airline": "AW",
-      "destination": "RNS",
-      "origin": "HRT",
-      "text": "missing reciprocal: RNS does not list AW routes"
-   },
-   {
-      "airline": "LT",
-      "destination": "TEO",
-      "origin": "CAR",
-      "text": "destination airport TEO not found in canonical airports"
-   },
-   {
-      "airline": "LT",
-      "destination": "STM",
-      "origin": "CAR",
-      "text": "missing reciprocal: STM does not list LT routes"
-   },
-   {
-      "airline": "AT",
-      "destination": "OSI",
-      "origin": "LIR",
-      "text": "missing reciprocal: OSI does not list LIR in destination:AT"
-   },
-   {
-      "airline": "AT",
-      "destination": "NVX",
-      "origin": "LIR",
-      "text": "missing reciprocal: NVX does not list AT routes"
-   },
-   {
-      "airline": "AA",
-      "destination": "BRD",
-      "origin": "MDH",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "SNS",
-      "origin": "MDH",
-      "text": "destination airport SNS not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "YDX",
-      "origin": "MDH",
-      "text": "destination airport YDX not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "TEO",
-      "origin": "MDH",
-      "text": "destination airport TEO not found in canonical airports"
-   },
-   {
-      "airline": "AA",
-      "destination": "SEH",
-      "origin": "MDH",
-      "text": "destination airport SEH not found in canonical airports"
-   },
-   {
-      "airline": "BA",
-      "destination": "AVI",
-      "origin": "VIC",
-      "text": "destination airport AVI not found in canonical airports"
-   },
-   {
-      "airline": "BA",
-      "destination": "HOL",
-      "origin": "VIC",
-      "text": "missing reciprocal: HOL does not list BA routes"
-   },
-   {
-      "airline": "DV",
-      "destination": "AVI",
-      "origin": "VIC",
-      "text": "destination airport AVI not found in canonical airports"
-   },
-   {
-      "airline": "DV",
-      "destination": "GER",
-      "origin": "VIC",
-      "text": "missing reciprocal: GER does not list VIC in destination:DV"
-   },
-   {
-      "airline": "DV",
-      "destination": "HOL",
-      "origin": "VIC",
-      "text": "missing reciprocal: HOL does not list VIC in destination:DV"
-   },
-   {
-      "airline": "NS",
-      "destination": "EUF",
-      "origin": "KOS",
-      "text": "missing reciprocal: EUF does not list KOS in destination:NS"
-   },
-   {
-      "airline": "LI",
-      "destination": "FTC",
-      "origin": "DVS",
-      "text": "missing reciprocal: FTC does not list DVS in destination:LI"
-   },
-   {
-      "airline": "AK",
-      "destination": "ART",
-      "origin": "MLI",
-      "text": "missing reciprocal: ART does not list AK routes"
-   },
-   {
-      "airline": "LV",
-      "destination": "DHY",
-      "origin": "FVA",
-      "text": "missing reciprocal: DHY does not list LV routes"
-   },
-   {
-      "airline": "AE",
-      "destination": "MAM",
-      "origin": "APH",
-      "text": "destination airport MAM not found in canonical airports"
-   },
-   {
-      "airline": "AE",
-      "destination": "AAN",
-      "origin": "APH",
-      "text": "missing reciprocal: AAN does not list APH in destination:AE"
-   },
-   {
-      "airline": "GO",
-      "destination": "GEO",
-      "origin": "QIA",
-      "text": "missing reciprocal: GEO does not list GO routes"
-   },
-   {
-      "airline": "GO",
-      "destination": "ISN",
-      "origin": "QIA",
-      "text": "missing reciprocal: ISN does not list QIA in destination:GO"
-   },
-   {
-      "airline": "GO",
-      "destination": "DDA",
-      "origin": "QIA",
-      "text": "missing reciprocal: DDA does not list GO routes"
-   },
-   {
-      "airline": "AW",
-      "destination": "RNS",
-      "origin": "SZH",
-      "text": "missing reciprocal: RNS does not list AW routes"
-   },
-   {
-      "airline": "DV",
-      "destination": "AVI",
-      "origin": "WEL",
-      "text": "destination airport AVI not found in canonical airports"
-   },
-   {
-      "airline": "DV",
-      "destination": "END",
-      "origin": "WEL",
-      "text": "destination airport END not found in canonical airports"
-   },
-   {
-      "airline": "DV",
-      "destination": "GRV",
-      "origin": "WEL",
-      "text": "destination airport GRV not found in canonical airports"
-   },
-   {
-      "airline": "DV",
-      "destination": "RAD",
-      "origin": "WEL",
-      "text": "missing reciprocal: RAD does not list DV routes"
-   },
-   {
-      "airline": "8M",
       "destination": "SNP",
-      "origin": "TSW",
-      "text": "missing reciprocal: SNP does not list TSW in destination:8M"
+      "origin": "MYA",
+      "text": "missing reciprocal: SNP does not list MYA in destination:UE"
    },
    {
-      "airline": "8M",
-      "destination": "EUF",
-      "origin": "TSW",
-      "text": "missing reciprocal: EUF does not list TSW in destination:8M"
-   },
-   {
-      "airline": "8M",
-      "destination": "AHF",
-      "origin": "TSW",
-      "text": "missing reciprocal: AHF does not list 8M routes"
-   },
-   {
-      "airline": "8M",
-      "destination": "COA",
-      "origin": "TSW",
-      "text": "destination airport COA not found in canonical airports"
-   },
-   {
-      "airline": "8M",
-      "destination": "TPR",
-      "origin": "TSW",
-      "text": "missing reciprocal: TPR does not list 8M routes"
-   },
-   {
-      "airline": "FH",
-      "destination": "SJC",
-      "origin": "RXY",
-      "text": "destination airport SJC not found in canonical airports"
-   },
-   {
-      "airline": "UR",
-      "destination": "MRM",
-      "origin": "LGD",
-      "text": "destination airport MRM not found in canonical airports"
-   },
-   {
-      "airline": "UR",
-      "destination": "BOG",
-      "origin": "LGD",
-      "text": "destination airport BOG not found in canonical airports"
-   },
-   {
-      "airline": "PV",
-      "destination": "PFS",
-      "origin": "ZAR",
-      "text": "destination airport PFS not found in canonical airports"
+      "airline": "UE",
+      "destination": "KNU",
+      "origin": "MYA",
+      "text": "missing reciprocal: KNU does not list MYA in destination:UE"
    },
    {
       "airline": "ND",
       "destination": "MGC",
-      "origin": "ZAR",
-      "text": "missing reciprocal: MGC does not list ZAR in destination:ND"
-   },
-   {
-      "airline": "ND",
-      "destination": "RIC",
-      "origin": "ZAR",
-      "text": "missing reciprocal: RIC does not list ZAR in destination:ND"
+      "origin": "RIC",
+      "text": "missing reciprocal: MGC does not list RIC in destination:ND"
    },
    {
       "airline": "ND",
       "destination": "LOP",
-      "origin": "ZAR",
+      "origin": "RIC",
       "text": "missing reciprocal: LOP does not list ND routes"
    },
    {
       "airline": "ND",
-      "destination": "CIR",
-      "origin": "ZAR",
-      "text": "missing reciprocal: CIR does not list ZAR in destination:ND"
-   },
-   {
-      "airline": "LY",
-      "destination": "ZUR",
-      "origin": "ESD",
-      "text": "destination airport ZUR not found in canonical airports"
-   },
-   {
-      "airline": "LY",
-      "destination": "STI",
-      "origin": "ESD",
-      "text": "missing reciprocal: STI does not list LY routes"
-   },
-   {
-      "airline": "LY",
-      "destination": "MKX",
-      "origin": "ESD",
-      "text": "missing reciprocal: MKX does not list LY routes"
-   },
-   {
-      "airline": "LY",
-      "destination": "DKT",
-      "origin": "ESD",
-      "text": "missing reciprocal: DKT does not list LY routes"
-   },
-   {
-      "airline": "LY",
-      "destination": "ZBA",
-      "origin": "ESD",
-      "text": "missing reciprocal: ZBA does not list LY routes"
-   },
-   {
-      "airline": "LY",
-      "destination": "KKM",
-      "origin": "ESD",
-      "text": "missing reciprocal: KKM does not list LY routes"
-   },
-   {
-      "airline": "LY",
-      "destination": "RXY",
-      "origin": "ESD",
-      "text": "missing reciprocal: RXY does not list LY routes"
-   },
-   {
-      "airline": "LY",
-      "destination": "YHX",
-      "origin": "ESD",
-      "text": "missing reciprocal: YHX does not list LY routes"
-   },
-   {
-      "airline": "LY",
-      "destination": "NVX",
-      "origin": "ESD",
-      "text": "missing reciprocal: NVX does not list LY routes"
-   },
-   {
-      "airline": "LY",
-      "destination": "MGC",
-      "origin": "ESD",
-      "text": "missing reciprocal: MGC does not list LY routes"
-   },
-   {
-      "airline": "LY",
-      "destination": "PTD",
-      "origin": "ESD",
-      "text": "missing reciprocal: PTD does not list LY routes"
-   },
-   {
-      "airline": "LY",
-      "destination": "RAD",
-      "origin": "ESD",
-      "text": "missing reciprocal: RAD does not list LY routes"
-   },
-   {
-      "airline": "LY",
-      "destination": "DTU",
-      "origin": "ESD",
-      "text": "missing reciprocal: DTU does not list LY routes"
-   },
-   {
-      "airline": "LY",
-      "destination": "RME",
-      "origin": "ESD",
-      "text": "missing reciprocal: RME does not list LY routes"
-   },
-   {
-      "airline": "LY",
-      "destination": "TRG",
-      "origin": "ESD",
-      "text": "missing reciprocal: TRG does not list LY routes"
-   },
-   {
-      "airline": "SP",
-      "destination": "SEH",
-      "origin": "ESD",
-      "text": "destination airport SEH not found in canonical airports"
-   },
-   {
-      "airline": "NS",
-      "destination": "NTC",
-      "origin": "ESD",
-      "text": "missing reciprocal: NTC does not list ESD in destination:NS"
+      "destination": "CHA",
+      "origin": "RIC",
+      "text": "missing reciprocal: CHA does not list RIC in destination:ND"
    },
    {
       "airline": "ND",
-      "destination": "MVA",
-      "origin": "CHA",
-      "text": "missing reciprocal: MVA does not list CHA in destination:ND"
-   },
-   {
-      "airline": "SM",
-      "destination": "RME",
-      "origin": "LHV",
-      "text": "missing reciprocal: RME does not list LHV in destination:SM"
-   },
-   {
-      "airline": "DA",
-      "destination": "DKT",
-      "origin": "RAD",
-      "text": "missing reciprocal: DKT does not list RAD in destination:DA"
-   },
-   {
-      "airline": "SU",
-      "destination": "LIT",
-      "origin": "RAD",
-      "text": "destination airport LIT not found in canonical airports"
-   },
-   {
-      "airline": "CS",
-      "destination": "MGC",
-      "origin": "OUD",
-      "text": "missing reciprocal: MGC does not list OUD in destination:CS"
-   },
-   {
-      "airline": "LT",
-      "destination": "CAR",
-      "origin": "SOI",
-      "text": "missing reciprocal: CAR does not list SOI in destination:LT"
+      "destination": "CIR",
+      "origin": "RIC",
+      "text": "missing reciprocal: CIR does not list RIC in destination:ND"
    },
    {
       "airline": "PV",
-      "destination": "PCA",
-      "origin": "LVQ",
-      "text": "missing reciprocal: PCA does not list LVQ in destination:PV"
-   },
-   {
-      "airline": "HH",
-      "destination": "EKE",
-      "origin": "KKB",
-      "text": "missing reciprocal: EKE does not list KKB in destination:HH"
-   },
-   {
-      "airline": "TM",
-      "destination": "BRD",
-      "origin": "IOL",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "TM",
-      "destination": "NAX",
-      "origin": "IOL",
-      "text": "missing reciprocal: NAX does not list TM routes"
-   },
-   {
-      "airline": "TM",
-      "destination": "PFS",
-      "origin": "IOL",
-      "text": "destination airport PFS not found in canonical airports"
-   },
-   {
-      "airline": "TM",
-      "destination": "VAN",
-      "origin": "IOL",
-      "text": "missing reciprocal: VAN does not list TM routes"
+      "destination": "OCL",
+      "origin": "RIV",
+      "text": "missing reciprocal: OCL does not list RIV in destination:PV"
    },
    {
       "airline": "AA",
       "destination": "BRD",
-      "origin": "IOL",
+      "origin": "RIV",
       "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "LI",
-      "destination": "TRG",
-      "origin": "WRN",
-      "text": "missing reciprocal: TRG does not list WRN in destination:LI"
-   },
-   {
-      "airline": "EI",
-      "destination": "RNS",
-      "origin": "WRN",
-      "text": "missing reciprocal: RNS does not list WRN in destination:EI"
-   },
-   {
-      "airline": "EI",
-      "destination": "EBH",
-      "origin": "WRN",
-      "text": "missing reciprocal: EBH does not list EI routes"
-   },
-   {
-      "airline": "UE",
-      "destination": "KKM",
-      "origin": "WRN",
-      "text": "missing reciprocal: KKM does not list UE routes"
-   },
-   {
-      "airline": "UE",
-      "destination": "ZBA",
-      "origin": "WRN",
-      "text": "missing reciprocal: ZBA does not list WRN in destination:UE"
-   },
-   {
-      "airline": "UE",
-      "destination": "CTA",
-      "origin": "WRN",
-      "text": "destination airport CTA not found in canonical airports"
-   },
-   {
-      "airline": "TK",
-      "destination": "HRT",
-      "origin": "WRN",
-      "text": "missing reciprocal: HRT does not list TK routes"
-   },
-   {
-      "airline": "TK",
-      "destination": "NKB",
-      "origin": "WRN",
-      "text": "destination airport NKB not found in canonical airports"
-   },
-   {
-      "airline": "TK",
-      "destination": "AKG",
-      "origin": "WRN",
-      "text": "destination airport AKG not found in canonical airports"
-   },
-   {
-      "airline": "TK",
-      "destination": "RME",
-      "origin": "WRN",
-      "text": "missing reciprocal: RME does not list TK routes"
-   },
-   {
-      "airline": "KO",
-      "destination": "KTK",
-      "origin": "WRN",
-      "text": "missing reciprocal: KTK does not list KO routes"
-   },
-   {
-      "airline": "IZ",
-      "destination": "THP",
-      "origin": "WRN",
-      "text": "missing reciprocal: THP does not list IZ routes"
-   },
-   {
-      "airline": "IZ",
-      "destination": "JAK",
-      "origin": "WRN",
-      "text": "missing reciprocal: JAK does not list WRN in destination:IZ"
-   },
-   {
-      "airline": "IZ",
-      "destination": "MIU",
-      "origin": "WRN",
-      "text": "destination airport MIU not found in canonical airports"
-   },
-   {
-      "airline": "PV",
-      "destination": "BRD",
-      "origin": "OSI",
-      "text": "destination airport BRD not found in canonical airports"
-   },
-   {
-      "airline": "PV",
-      "destination": "DKT",
-      "origin": "OSI",
-      "text": "missing reciprocal: DKT does not list PV routes"
-   },
-   {
-      "airline": "PV",
-      "destination": "KKB",
-      "origin": "OSI",
-      "text": "missing reciprocal: KKB does not list PV routes"
-   },
-   {
-      "airline": "PV",
-      "destination": "MEG",
-      "origin": "OSI",
-      "text": "missing reciprocal: MEG does not list PV routes"
-   },
-   {
-      "airline": "PV",
-      "destination": "PFS",
-      "origin": "OSI",
-      "text": "destination airport PFS not found in canonical airports"
-   },
-   {
-      "airline": "PV",
-      "destination": "SJC",
-      "origin": "OSI",
-      "text": "destination airport SJC not found in canonical airports"
-   },
-   {
-      "airline": "IZ",
-      "destination": "WRN",
-      "origin": "OSI",
-      "text": "missing reciprocal: WRN does not list OSI in destination:IZ"
-   },
-   {
-      "airline": "RU",
-      "destination": "MQY",
-      "origin": "LOR",
-      "text": "destination airport MQY not found in canonical airports"
    },
    {
       "airline": "AA",
       "destination": "SNS",
-      "origin": "LOR",
+      "origin": "RIV",
       "text": "destination airport SNS not found in canonical airports"
-   },
-   {
-      "airline": "SP",
-      "destination": "SEH",
-      "origin": "LOR",
-      "text": "destination airport SEH not found in canonical airports"
-   },
-   {
-      "airline": "BY",
-      "destination": "NQH",
-      "origin": "YAK",
-      "text": "destination airport NQH not found in canonical airports"
-   },
-   {
-      "airline": "AG",
-      "destination": "JCA",
-      "origin": "YAK",
-      "text": "destination airport JCA not found in canonical airports"
-   },
-   {
-      "airline": "FR",
-      "destination": "TFI",
-      "origin": "JIX",
-      "text": "missing reciprocal: TFI does not list FR routes"
-   },
-   {
-      "airline": "FR",
-      "destination": "TEO",
-      "origin": "JIX",
-      "text": "destination airport TEO not found in canonical airports"
-   },
-   {
-      "airline": "RU",
-      "destination": "MQY",
-      "origin": "DNH",
-      "text": "destination airport MQY not found in canonical airports"
-   },
-   {
-      "airline": "SP",
-      "destination": "SEH",
-      "origin": "DNH",
-      "text": "destination airport SEH not found in canonical airports"
-   },
-   {
-      "airline": "AR",
-      "destination": "CLB",
-      "origin": "ART",
-      "text": "missing reciprocal: CLB does not list AR routes"
-   },
-   {
-      "airline": "AR",
-      "destination": "JDN",
-      "origin": "ART",
-      "text": "destination airport JDN not found in canonical airports"
-   },
-   {
-      "airline": "EI",
-      "destination": "ISA",
-      "origin": "NTC",
-      "text": "missing reciprocal: ISA does not list EI routes"
-   },
-   {
-      "airline": "EI",
-      "destination": "DMY",
-      "origin": "NTC",
-      "text": "missing reciprocal: DMY does not list EI routes"
-   },
-   {
-      "airline": "EI",
-      "destination": "MIU",
-      "origin": "NTC",
-      "text": "destination airport MIU not found in canonical airports"
-   },
-   {
-      "airline": "EI",
-      "destination": "RME",
-      "origin": "NTC",
-      "text": "missing reciprocal: RME does not list EI routes"
-   },
-   {
-      "airline": "EI",
-      "destination": "CTA",
-      "origin": "NTC",
-      "text": "destination airport CTA not found in canonical airports"
-   },
-   {
-      "airline": "EI",
-      "destination": "SEH",
-      "origin": "NTC",
-      "text": "destination airport SEH not found in canonical airports"
-   },
-   {
-      "airline": "UE",
-      "destination": "WRH",
-      "origin": "NTC",
-      "text": "destination airport WRH not found in canonical airports"
-   },
-   {
-      "airline": "AW",
-      "destination": "WRH",
-      "origin": "NTC",
-      "text": "destination airport WRH not found in canonical airports"
-   },
-   {
-      "airline": "UE",
-      "destination": "DAI",
-      "origin": "LUE",
-      "text": "missing reciprocal: DAI does not list LUE in destination:UE"
-   },
-   {
-      "airline": "8M",
-      "destination": "SNP",
-      "origin": "KTS",
-      "text": "missing reciprocal: SNP does not list KTS in destination:8M"
-   },
-   {
-      "airline": "8M",
-      "destination": "SAI",
-      "origin": "KTS",
-      "text": "missing reciprocal: SAI does not list 8M routes"
-   },
-   {
-      "airline": "8M",
-      "destination": "RME",
-      "origin": "KTS",
-      "text": "missing reciprocal: RME does not list KTS in destination:8M"
-   },
-   {
-      "airline": "8M",
-      "destination": "ZRR",
-      "origin": "KTS",
-      "text": "missing reciprocal: ZRR does not list 8M routes"
-   },
-   {
-      "airline": "8M",
-      "destination": "XLA",
-      "origin": "KTS",
-      "text": "missing reciprocal: XLA does not list 8M routes"
-   },
-   {
-      "airline": "8M",
-      "destination": "MAK",
-      "origin": "KTS",
-      "text": "missing reciprocal: MAK does not list 8M routes"
-   },
-   {
-      "airline": "8M",
-      "destination": "NBL",
-      "origin": "KTS",
-      "text": "missing reciprocal: NBL does not list 8M routes"
-   },
-   {
-      "airline": "8M",
-      "destination": "TPR",
-      "origin": "KTS",
-      "text": "missing reciprocal: TPR does not list 8M routes"
-   },
-   {
-      "airline": "8M",
-      "destination": "ILL",
-      "origin": "KTS",
-      "text": "destination airport ILL not found in canonical airports"
-   },
-   {
-      "airline": "8M",
-      "destination": "TPR",
-      "origin": "KTS",
-      "text": "missing reciprocal: TPR does not list 8M routes"
-   },
-   {
-      "airline": "AG",
-      "destination": "SJC",
-      "origin": "GYX",
-      "text": "destination airport SJC not found in canonical airports"
-   },
-   {
-      "airline": "AG",
-      "destination": "FTU",
-      "origin": "GYX",
-      "text": "destination airport FTU not found in canonical airports"
-   },
-   {
-      "airline": "AG",
-      "destination": "HMF",
-      "origin": "GYX",
-      "text": "destination airport HMF not found in canonical airports"
    },
    {
       "airline": "JA",
@@ -3984,160 +3948,118 @@
       "text": "missing reciprocal: MNI does not list JA routes"
    },
    {
-      "airline": "AE",
-      "destination": "STI",
-      "origin": "ANA",
-      "text": "missing reciprocal: STI does not list ANA in destination:AE"
+      "airline": "AG",
+      "destination": "SJC",
+      "origin": "GYX",
+      "text": "destination airport SJC not found in canonical airports"
    },
    {
-      "airline": "AE",
-      "destination": "MAM",
-      "origin": "ANA",
-      "text": "destination airport MAM not found in canonical airports"
+      "airline": "AG",
+      "destination": "FTU",
+      "origin": "GYX",
+      "text": "destination airport FTU not found in canonical airports"
    },
    {
-      "airline": "AE",
-      "destination": "AAN",
-      "origin": "ANA",
-      "text": "missing reciprocal: AAN does not list ANA in destination:AE"
+      "airline": "AG",
+      "destination": "HMF",
+      "origin": "GYX",
+      "text": "destination airport HMF not found in canonical airports"
    },
    {
-      "airline": "AX",
-      "destination": "IAH",
-      "origin": "LCX",
-      "text": "missing reciprocal: IAH does not list LCX in destination:AX"
-   },
-   {
-      "airline": "SA",
-      "destination": "CBX",
-      "origin": "LCX",
-      "text": "missing reciprocal: CBX does not list SA routes"
-   },
-   {
-      "airline": "SA",
-      "destination": "MAD",
-      "origin": "LCX",
-      "text": "missing reciprocal: MAD does not list SA routes"
-   },
-   {
-      "airline": "SA",
-      "destination": "MYC",
-      "origin": "LCX",
-      "text": "missing reciprocal: MYC does not list SA routes"
-   },
-   {
-      "airline": "SA",
-      "destination": "WWK",
-      "origin": "LCX",
-      "text": "missing reciprocal: WWK does not list SA routes"
-   },
-   {
-      "airline": "AQ",
-      "destination": "JHK",
-      "origin": "LGD",
-      "text": "airline AQ not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AQ",
-      "destination": "LGD",
-      "origin": "JHK",
-      "text": "airline AQ not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "BA",
-      "destination": "VIC",
-      "origin": "SAV",
-      "text": "airline BA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "BA",
-      "destination": "SAV",
-      "origin": "VIC",
-      "text": "airline BA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "CW",
-      "destination": "HRW",
-      "origin": "SUL",
-      "text": "airline CW not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "CW",
-      "destination": "SUL",
-      "origin": "HRW",
-      "text": "airline CW not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "BH",
-      "destination": "REM",
-      "origin": "SRN",
-      "text": "airline BH not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "BH",
-      "destination": "HST",
-      "origin": "REM",
-      "text": "airline BH not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "BH",
-      "destination": "SRN",
-      "origin": "REM",
-      "text": "airline BH not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "BH",
-      "destination": "REM",
-      "origin": "HST",
-      "text": "airline BH not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "YL",
-      "destination": "MNI",
-      "origin": "SUL",
-      "text": "airline YL not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "YL",
-      "destination": "SUL",
-      "origin": "MNI",
-      "text": "airline YL not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "YL",
-      "destination": "KHA",
-      "origin": "MNI",
-      "text": "airline YL not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "YL",
-      "destination": "GWP",
-      "origin": "MNI",
-      "text": "airline YL not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "YL",
-      "destination": "WRN",
-      "origin": "MNI",
-      "text": "airline YL not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "YL",
-      "destination": "MNI",
+      "airline": "SP",
+      "destination": "SEH",
       "origin": "KHA",
-      "text": "airline YL not found in canonical territory or does not exist"
+      "text": "destination airport SEH not found in canonical airports"
    },
    {
-      "airline": "YL",
-      "destination": "MNI",
-      "origin": "WRN",
-      "text": "airline YL not found in canonical territory or does not exist"
+      "airline": "AA",
+      "destination": "BRD",
+      "origin": "KHA",
+      "text": "destination airport BRD not found in canonical airports"
    },
    {
-      "airline": "YL",
-      "destination": "MNI",
-      "origin": "GWP",
-      "text": "airline YL not found in canonical territory or does not exist"
+      "airline": "AA",
+      "destination": "SNS",
+      "origin": "KHA",
+      "text": "destination airport SNS not found in canonical airports"
+   },
+   {
+      "airline": "AA",
+      "destination": "YDX",
+      "origin": "KHA",
+      "text": "destination airport YDX not found in canonical airports"
+   },
+   {
+      "airline": "KH",
+      "destination": "HRT",
+      "origin": "KHA",
+      "text": "missing reciprocal: HRT does not list KH routes"
+   },
+   {
+      "airline": "KH",
+      "destination": "BOH",
+      "origin": "KHA",
+      "text": "missing reciprocal: BOH does not list KH routes"
+   },
+   {
+      "airline": "UG",
+      "destination": "HRT",
+      "origin": "FCI",
+      "text": "missing reciprocal: HRT does not list FCI in destination:UG"
+   },
+   {
+      "airline": "KD",
+      "destination": "YAK",
+      "origin": "FCI",
+      "text": "missing reciprocal: YAK does not list FCI in destination:KD"
+   },
+   {
+      "airline": "KT",
+      "destination": "JKA",
+      "origin": "FCI",
+      "text": "missing reciprocal: JKA does not list FCI in destination:KT"
+   },
+   {
+      "airline": "BH",
+      "destination": "REM",
+      "origin": "FCI",
+      "text": "missing reciprocal: REM does not list FCI in destination:BH"
+   },
+   {
+      "airline": "BH",
+      "destination": "KTK",
+      "origin": "FCI",
+      "text": "missing reciprocal: KTK does not list BH routes"
+   },
+   {
+      "airline": "JA",
+      "destination": "GYX",
+      "origin": "FCI",
+      "text": "missing reciprocal: GYX does not list FCI in destination:JA"
+   },
+   {
+      "airline": "EA",
+      "destination": "NKC",
+      "origin": "ULI",
+      "text": "airline EA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "EA",
+      "destination": "NKC",
+      "origin": "OSI",
+      "text": "airline EA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "EA",
+      "destination": "NKC",
+      "origin": "TRG",
+      "text": "airline EA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "EA",
+      "destination": "NKC",
+      "origin": "TEL",
+      "text": "airline EA not found in canonical territory or does not exist"
    },
    {
       "airline": "EA",
@@ -4159,32 +4081,14 @@
    },
    {
       "airline": "EA",
-      "destination": "OSI",
-      "origin": "NKC",
-      "text": "airline EA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "EA",
       "destination": "TRG",
       "origin": "NKC",
       "text": "airline EA not found in canonical territory or does not exist"
    },
    {
       "airline": "EA",
-      "destination": "NKC",
-      "origin": "OSI",
-      "text": "airline EA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "EA",
-      "destination": "NKC",
-      "origin": "TRG",
-      "text": "airline EA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "EA",
-      "destination": "NKC",
-      "origin": "ULI",
+      "destination": "OSI",
+      "origin": "NKC",
       "text": "airline EA not found in canonical territory or does not exist"
    },
    {
@@ -4194,20 +4098,14 @@
       "text": "airline EA not found in canonical territory or does not exist"
    },
    {
-      "airline": "EA",
-      "destination": "NKC",
-      "origin": "TEL",
-      "text": "airline EA not found in canonical territory or does not exist"
-   },
-   {
       "airline": "FI",
-      "destination": "WRN",
+      "destination": "SUL",
       "origin": "NBL",
       "text": "airline FI not found in canonical territory or does not exist"
    },
    {
       "airline": "FI",
-      "destination": "SUL",
+      "destination": "WRN",
       "origin": "NBL",
       "text": "airline FI not found in canonical territory or does not exist"
    },
@@ -4224,6 +4122,102 @@
       "text": "airline FI not found in canonical territory or does not exist"
    },
    {
+      "airline": "BH",
+      "destination": "REM",
+      "origin": "SRN",
+      "text": "airline BH not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "BH",
+      "destination": "REM",
+      "origin": "HST",
+      "text": "airline BH not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "BH",
+      "destination": "SRN",
+      "origin": "REM",
+      "text": "airline BH not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "BH",
+      "destination": "HST",
+      "origin": "REM",
+      "text": "airline BH not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "YL",
+      "destination": "MNI",
+      "origin": "KHA",
+      "text": "airline YL not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "YL",
+      "destination": "MNI",
+      "origin": "GWP",
+      "text": "airline YL not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "YL",
+      "destination": "MNI",
+      "origin": "SUL",
+      "text": "airline YL not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "YL",
+      "destination": "KHA",
+      "origin": "MNI",
+      "text": "airline YL not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "YL",
+      "destination": "GWP",
+      "origin": "MNI",
+      "text": "airline YL not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "YL",
+      "destination": "SUL",
+      "origin": "MNI",
+      "text": "airline YL not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "YL",
+      "destination": "WRN",
+      "origin": "MNI",
+      "text": "airline YL not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "YL",
+      "destination": "MNI",
+      "origin": "WRN",
+      "text": "airline YL not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "CW",
+      "destination": "HRW",
+      "origin": "SUL",
+      "text": "airline CW not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "CW",
+      "destination": "SUL",
+      "origin": "HRW",
+      "text": "airline CW not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "MDH",
+      "origin": "GIL",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "MDH",
+      "origin": "ART",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
       "airline": "AA",
       "destination": "MDH",
       "origin": "CLR",
@@ -4238,169 +4232,13 @@
    {
       "airline": "AA",
       "destination": "MDH",
-      "origin": "GWP",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "MDH",
-      "origin": "GDF",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "MDH",
-      "origin": "EVA",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "MDH",
-      "origin": "ART",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "MDH",
       "origin": "VIC",
       "text": "airline AA not found in canonical territory or does not exist"
    },
    {
       "airline": "AA",
-      "destination": "VIA",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "WEL",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "CAR",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "HOL",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "DHY",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "RIV",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "GIL",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "SAV",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "QBX",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "NAX",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "DTU",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "SIL",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "JIX",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "KHA",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "GER",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "ART",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "VIC",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "MAC",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "TAR",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "CLR",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "GDF",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "GWP",
-      "origin": "MDH",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "EVA",
-      "origin": "MDH",
+      "destination": "MDH",
+      "origin": "CAR",
       "text": "airline AA not found in canonical territory or does not exist"
    },
    {
@@ -4412,13 +4250,7 @@
    {
       "airline": "AA",
       "destination": "MDH",
-      "origin": "KHA",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "MDH",
-      "origin": "JIX",
+      "origin": "SIL",
       "text": "airline AA not found in canonical territory or does not exist"
    },
    {
@@ -4430,37 +4262,7 @@
    {
       "airline": "AA",
       "destination": "MDH",
-      "origin": "SIL",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "MDH",
-      "origin": "DTU",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "MDH",
-      "origin": "NAX",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "MDH",
-      "origin": "QBX",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "MDH",
-      "origin": "SAV",
-      "text": "airline AA not found in canonical territory or does not exist"
-   },
-   {
-      "airline": "AA",
-      "destination": "MDH",
-      "origin": "GIL",
+      "origin": "HOL",
       "text": "airline AA not found in canonical territory or does not exist"
    },
    {
@@ -4478,7 +4280,37 @@
    {
       "airline": "AA",
       "destination": "MDH",
+      "origin": "KHA",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "MDH",
+      "origin": "JIX",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "MDH",
+      "origin": "SAV",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "MDH",
       "origin": "VIA",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "MDH",
+      "origin": "DTU",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "MDH",
+      "origin": "NAX",
       "text": "airline AA not found in canonical territory or does not exist"
    },
    {
@@ -4490,13 +4322,187 @@
    {
       "airline": "AA",
       "destination": "MDH",
-      "origin": "HOL",
+      "origin": "GDF",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "GIL",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "TAR",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "ART",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "CLR",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "SIL",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "VIC",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "CAR",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "MAC",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "KHA",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "SAV",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "VIA",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "JIX",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "GER",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "RIV",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "DHY",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "HOL",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "WEL",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "DTU",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "NAX",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "GDF",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "GWP",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "QBX",
+      "origin": "MDH",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "EVA",
+      "origin": "MDH",
       "text": "airline AA not found in canonical territory or does not exist"
    },
    {
       "airline": "AA",
       "destination": "MDH",
-      "origin": "CAR",
+      "origin": "QBX",
       "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "MDH",
+      "origin": "GWP",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AA",
+      "destination": "MDH",
+      "origin": "EVA",
+      "text": "airline AA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "BA",
+      "destination": "SAV",
+      "origin": "VIC",
+      "text": "airline BA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "BA",
+      "destination": "VIC",
+      "origin": "SAV",
+      "text": "airline BA not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AQ",
+      "destination": "JHK",
+      "origin": "LGD",
+      "text": "airline AQ not found in canonical territory or does not exist"
+   },
+   {
+      "airline": "AQ",
+      "destination": "LGD",
+      "origin": "JHK",
+      "text": "airline AQ not found in canonical territory or does not exist"
    }
 ]

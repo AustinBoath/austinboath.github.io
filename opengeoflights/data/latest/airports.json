@@ -11175,7 +11175,7 @@
          }
       ],
       "runways:count": 1,
-      "serves": "",
+      "serves": "Manustu",
       "terminals": [
          "Ponduan 1"
       ],
@@ -11185,7 +11185,10 @@
    {
       "description": "",
       "destinations": [
-         "MNT"
+         "GWP",
+         "KHA",
+         "MNT",
+         "SUL"
       ],
       "gates:count": 0,
       "id": "way/34455289",
@@ -11220,7 +11223,7 @@
          "Pondwan 1"
       ],
       "terminals:count": 1,
-      "type": "regional"
+      "type": "international"
    },
    {
       "description": "New Solidago Airport",
@@ -14876,6 +14879,7 @@
          "GDM",
          "GWP",
          "KHA",
+         "MBB",
          "NAX"
       ],
       "gates:count": 22,
@@ -14988,6 +14992,7 @@
          "GDM",
          "GWP",
          "IOL",
+         "MBB",
          "MDH",
          "OSI",
          "SAV",
@@ -15241,9 +15246,11 @@
    {
       "description": "",
       "destinations": [
+         "DTU",
          "GWP",
          "IGO",
          "KHA",
+         "LOR",
          "SUL"
       ],
       "gates:count": 0,
@@ -15740,6 +15747,7 @@
          "RIV",
          "RME",
          "SAI",
+         "SAM",
          "SAV",
          "SLR",
          "SRN",
@@ -15889,6 +15897,7 @@
          "QBX",
          "RBJ",
          "RMB",
+         "SAM",
          "SAV",
          "SLR",
          "SRN",
@@ -20147,6 +20156,7 @@
          "RXY",
          "SAG",
          "SAI",
+         "SAM",
          "SAV",
          "SDG",
          "SJM",
