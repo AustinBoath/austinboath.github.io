@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buy flights · OpenGeoFlights</title><link rel="stylesheet" href="ops.css?v=booking28"><link rel="stylesheet" href="booking.css?v=hotels48"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="nav.css?v=3"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buy flights · OpenGeoFlights</title><link rel="stylesheet" href="ops.css?v=booking28"><link rel="stylesheet" href="booking.css?v=hotels48"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="nav.css?v=3">
+<style>
+/* map tiles tinted to match the site theme (#123840); routes, markers and popups keep their colours */
+#flightMap .leaflet-tile-pane{filter:grayscale(1) sepia(.4) hue-rotate(150deg) saturate(1.8) brightness(.95)}
+</style></head>
 <body>
 <script src="nav.js?v=3" data-version="1.0" data-clock></script>
 <main class="booking booking-layout">
