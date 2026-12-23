@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>LifeOS v0.7.0</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f7f8f3"><meta name="apple-mobile-web-app-title" content="LifeOS">
+<link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./icon.png"><link rel="icon" href="./icon.png">
+<title>LifeOS v0.8.0</title>
 <style>
 :root{--bg:#0b0d10;--p:#14181d;--p2:#1b2028;--bd:#262d38;--tx:#e8e6e1;--mu:#8a93a0;--ac:#3fa7b5;--bl:#5b8def;--gold:#d4a73a;--am:#e0983a;--rd:#d95555}
 body[data-t=light]{--bg:#f2f1ee;--p:#fff;--p2:#ecebe7;--bd:#d6d4cf;--tx:#1b1d20;--mu:#667}
@@ -72,11 +74,51 @@ body[data-t=quiet]{--bg:#f7f8f3;--tx:#18392f;--p:white;--p2:#edf3ef;--mu:#50675d
 #edit::backdrop{background:#102f2866}
 #desk button:hover,#edit button:hover{filter:brightness(.93);text-decoration:underline}
 @media(max-width:540px){#desk .columns{grid-template-columns:1fr;gap:0}#desk .top{gap:4px}#desk .top button{font-size:13px}#desk b{font-size:17px}}
+#edit select{width:100%;background:#f4f6f3;color:#18392f;font:16px system-ui;border:1px solid #a8bdb2;border-radius:10px;padding:11px}
+#edit{max-height:90dvh;overscroll-behavior:contain}
+#edit .controls{position:sticky;bottom:-22px;padding:12px 0 20px;background:white}
+#edit #preview{color:#174e42;font-weight:600;line-height:1.6}
+#desk .maplinks{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 8px 10px}
+#desk .maplinks a{display:inline-flex;align-items:center;min-height:44px;color:#225e52}
+#desk .maplinks button{font-size:14px}
+#desk time{font-weight:650;font-variant-numeric:tabular-nums}
+@media(min-width:980px){
+ #desk{max-width:1200px;display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto auto 1fr auto;column-gap:36px;padding:18px 24px}
+ #desk>.top:first-child,#desk footer{grid-column:1/-1}
+ #desk article{grid-column:1;grid-row:2/4;align-self:start;position:sticky;top:12px;padding:42px;min-height:335px}
+ #desk .addrow{margin-top:20px;grid-column:2}
+ #desk .columns{grid-column:2;grid-template-columns:1fr;gap:4px}
+ #desk footer{margin-top:28px}
+}
+@media(max-width:720px){
+ body[data-t=quiet]{height:100dvh;overflow:hidden}
+ body[data-t=quiet] #main{padding:6px 16px 0;overscroll-behavior:contain}
+ #desk{padding:0 0 calc(92px + env(safe-area-inset-bottom))}
+ #desk .top{gap:6px}
+ #desk .top button{font-size:14px;padding:4px}
+ #desk .columns{grid-template-columns:1fr;gap:2px}
+ #desk article{margin-top:10px;padding:24px 20px;border-radius:26px}
+ #desk h1{font-size:clamp(32px,9vw,46px)}
+ #desk .eyebrow{font-size:12px;letter-spacing:1px}
+ #desk .addrow{position:fixed;z-index:4;left:0;right:0;bottom:0;padding:12px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:#f7f8f3f5;backdrop-filter:blur(14px);box-shadow:0 -1px 0 #15393119;gap:10px}
+ #desk .addrow button{font-size:16px;min-height:50px;border-radius:16px}
+ #desk .addrow button:first-child{background:#174c40;color:white}
+ #desk .item{padding:15px 16px;font-size:17px}
+ #desk .item small{line-height:1.55}
+ #edit{width:100%;max-width:none;margin:auto 0 0;border-radius:26px 26px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));max-height:92dvh}
+ #edit .controls{bottom:calc(-20px - env(safe-area-inset-bottom));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+ #edit .controls button{flex:1}
+ #edit input,#edit select,#edit textarea{appearance:none;min-height:46px}
+ #edit input[type=checkbox]{appearance:auto;min-height:auto;width:20px;height:20px;vertical-align:middle}
+ #desk footer{margin-top:20px}
+}
+@media(display-mode:standalone){#desk #install{display:none}}
+@media(prefers-reduced-motion:no-preference) and (max-width:720px){#edit[open]{animation:sheetIn .2s ease-out}@keyframes sheetIn{from{transform:translateY(45px);opacity:.3}to{transform:none;opacity:1}}}
 </style></head><body>
 <div id="col"><header id="hd"></header><main id="main"></main></div><div id="m"></div><div id="toast"></div><input type="file" id="fi" accept=".xml,.json,text/xml,application/xml,application/json" style="display:none" onchange="A.imp2(this)">
 <dialog id="edit"></dialog>
 <script>
-const V='0.7.0';
+const V='0.8.0';
 let S,DB,U={v:'simple'};
 const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
 const tz=()=>(S&&S.set&&S.set.tz)||'Australia/Adelaide',dkey=(d=new Date())=>d.toLocaleDateString('en-CA',{timeZone:tz()}),hm=(d=new Date())=>d.toLocaleTimeString('en-GB',{timeZone:tz(),hour:'2-digit',minute:'2-digit'});
@@ -174,7 +216,7 @@ return `<h2>Analytics</h2><div class="bar2">${[7,14,30,90].map(n=>btn('Last '+n+
 +'<div style="height:14px"></div><div class="g3">'+card('Project leaderboard',lead.map((t,i)=>`<div class="m">${i+1}. ${esc(t.title)} · ${pp(t)}%</div>${bar(pp(t))}`).join('')||'<span class="m">No open projects.</span>')+card('Focus minutes per day',ch(st.map(x=>x.work),ks))+card('Hours clocked per day',ch(st.map(x=>x.hrs/60),ks))+card('Sessions per day',ch(st.map(x=>x.n),ks,'var(--bl)'))+card('Progress points per day',ch(st.map(x=>x.ss.reduce((a,z)=>a+Math.max(0,z.s.p1-z.s.p0),0)),ks,'var(--bl)'))+card('XP per day',ch(st.map(x=>x.xp),ks,'var(--gold)'))+card('Average hours by weekday',ch(wa,DN)+'<div class="lab">'+DN.map(x=>'<span>'+x+'</span>').join('')+'</div>')+card('Time by project',tj.map(x=>`<div class="m">${esc(x[0])} · ${fh(Math.round(x[1]))}</div>${bar(x[1]/tj[0][1]*100)}`).join('')||'<span class="m">No sessions in this period.</span>')+card('XP by life area',ax.map(x=>`<div class="m">${esc(x.a.name)} · ${x.x}</div>${bar(x.x/Math.max(1,...ax.map(y=>y.x))*100)}`).join('')||'<span class="m">No areas.</span>')+card('Habit completion',hb.map(x=>`<div class="m">${esc(x.h.title)} · ${x.p}% · streak ${x.s}</div>${bar(x.p)}`).join('')||'<span class="m">No habits.</span>')+card('Goal pace',gp2.map(x=>`<div class="m">${esc(x.g.title)} · ${Math.round(x.p*100)}% done vs ${Math.round(x.e*100)}% of time · <span class="${x.beh?'am':'gd'}">${x.beh?'behind':'on track'}</span></div>${bar(x.p*100,'background:var(--gold)')}`).join('')||'<span class="m">Goals need start and target dates.</span>')+'</div>'},
 set(){const s=S.set;return `<h2>Settings</h2>`+card('Profile & display',`<label>Name<input value="${esc(s.name)}" onchange="S.set.name=this.value;save()"></label><label>Timezone<input value="${esc(s.tz)}" onchange="A.tz(this.value)"></label><div class="acts">${btn('Time: '+(s.h12?'12h':'24h'),'S.set.h12=!S.set.h12;save();render()')}${btn('Theme: '+s.theme,"S.set.theme=S.set.theme=='dark'?'light':'dark';save();render()")}</div>`)+card('Priority weights & XP',`<div class="acts">${['imp','urg','dl','al'].map(k=>`<label>${{imp:'Importance',urg:'Urgency',dl:'Deadline',al:'Goal alignment'}[k]} %<input class="n" type="number" value="${s.w[k]}" onchange="S.set.w['${k}']=+this.value;save()"></label>`).join('')}${['task','sess','ms','goal'].map(k=>`<label>XP ${{task:'task',sess:'session',ms:'milestone',goal:'goal'}[k]}<input class="n" type="number" value="${s.xp[k]}" onchange="S.set.xp['${k}']=+this.value;save()"></label>`).join('')}</div>`)+card('Data',`<p class="m">All data is stored locally in this browser (IndexedDB). It does not sync between devices. Export a backup before replacing this file with a new version, and keep it at the same web address. If anything is missing afterwards, import the backup.</p><div class="acts">${btn('Export backup (.xml)','A.bkx()','pri')}${btn('Export JSON','A.exp()')}${btn('Import backup',"$('#fi').click()")}${btn('Erase all & start again','A.wipe()','dg')}</div>`)+card('About',`<div class="m">LifeOS v${V}. Beta: week view and offline caching are not included yet.</div>`)}});
 function hdr(){$('#hd').innerHTML=btn('‹ Dashboard','myList()')+btn('More tools','A.menu()')+btn('Focus & clock','A.go(&quot;daily&quot;)')}
-function menuHtml(){const M=[['daily','Focus & clock','Optional time tracking','◷'],['tasks','Projects',open().length+' open · ranked by completion','◔'],['habits','Habits',S.habits.length+' tracked','☑'],['goals','Goals',S.goals.filter(g=>g.status=='active').length+' active','◎'],['areas','Life areas',S.areas.length+' areas','⬡'],['cal','Calendar','Events and deadlines','▦'],['log','Hours & history','Daily, weekly and monthly hours','☰'],['ana','Analytics','KPIs and trends','▤'],['set','Settings & backup','Version '+V,'⚙']];return '<div class="ov" onclick="A.fc()"><div class="md" onclick="event.stopPropagation()"><h3>Menu</h3>'+M.map(x=>'<button class="mi" onclick="A.go(\''+x[0]+'\')"><span class="ic">'+x[3]+'</span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></button>').join('')+'<div class="acts">'+btn('Close','A.fc()')+'</div></div></div>'}
+function menuHtml(){const M=[['daily','Focus & clock','Optional time tracking','◷'],['tasks','Projects',open().length+' open · ranked by completion','◔'],['habits','Habits',S.habits.length+' tracked','☑'],['goals','Goals',S.goals.filter(g=>g.status=='active').length+' active','◎'],['areas','Life areas',S.areas.length+' areas','⬡'],['cal','Calendar','Events and deadlines','▦'],['log','Hours & history','Daily, weekly and monthly hours','☰'],['ana','Analytics','KPIs and trends','▤'],['set','Settings & backup','Version '+V,'⚙']];return '<div class="ov" onclick="A.fc()"><div class="md" onclick="event.stopPropagation()"><h3>Menu</h3><button class="mi" onclick="connectionPanel()">Google Maps · commute settings</button>'+M.map(x=>'<button class="mi" onclick="A.go(\''+x[0]+'\')"><span class="ic">'+x[3]+'</span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></button>').join('')+'<div class="acts">'+btn('Close','A.fc()')+'</div></div></div>'}
 function homeView(){const k=dkey(),d=S.days[k],on=onClock(d),s=S.cur,x=dstat(k),L=open().sort(SORTS.prog[1]),hr=+hm().slice(0,2),pr=Object.keys(S.days).filter(z=>z<k&&S.days[z].clockOut).sort().pop();let hero;
 if(d&&d.clockOut)hero=`<div class="c hero"><div class="big">Day closed</div><div class="m">Clocked out at ${fmt(hm(new Date(d.clockOut)))} · ${fh(Math.round(shiftMs(d)/6e4))} worked · ${x.n} sessions</div><pre class="rep" style="text-align:left">${esc(d.report||'')}</pre><p class="${d.backedUp?'gd':'am'}">${d.backedUp?'Backup exported ✓':'Backup not exported yet. Export one so you can restore this save point.'}</p><div class="acts" style="justify-content:center">${btn('Export backup (.xml)','A.bkx()','pri')}${btn('Export day (.ics)','A.icsDay()')}${btn('Reopen day','A.reopen()')}</div></div>`;
 else if(s){const t=tk(s.tid),sub=t.subs.filter(z=>s.subIds.includes(z.id));hero=`<div class="c hero"><div class="m">SESSION #${s.n} · ${esc(t.title)} · ${pp(t)}%</div><div class="timer xl" id="tm">${mm(sRem(s))}</div>${s.ended?`<div class="ban" style="margin-top:10px">Time's up. ${btn('How did it go?','A.resF()','pri')}${s.remMs>0?btn('Keep going','A.resume()'):''}</div>`:''}<div class="m" style="margin-top:6px">${s.obj?'Goal: '+esc(s.obj):''}${sub.length?'<br>Subtasks: '+sub.map(z=>esc(z.t)).join(' · '):''}<br>Elapsed <span id="el">${mm(sEl(s))}</span></div>${s.ended?'':`<div class="acts" style="justify-content:center;margin-top:14px">${s.running?btn('Pause','A.pause()','bigb'):btn('Resume','A.resume()','pri bigb')}${btn('+10 min','A.ext()','bigb')}${btn('Finish','A.resF()','bigb')}</div>`}</div>`}
@@ -243,6 +285,162 @@ imp2(el){const f=el.files[0];if(!f)return;const fr=new FileReader();fr.onload=()
 wipe(){if(confirm('Erase everything on this device and start again?')){S=blank();U.sw=null;U.v='simple';save();render()}},
 tz(v){try{new Date().toLocaleString('en-GB',{timeZone:v});S.set.tz=v;save();render()}catch(e){toast('Unknown timezone')}}};
 /* render + timers */
+const modes={manual:'Manual',DRIVING:'Drive',TRANSIT:'Public transport',bus:'Bus',park:'Drive → park → bus',WALKING:'Walk',BICYCLING:'Cycle'}
+const results=new Map()
+let linked=false,busy=false
+function manualJourney(e,start){
+ const target=start-(+e.early||0)*minute
+ const transfer=e.mode==='park'?target-(+e.ride||0)*minute:target
+ const parked=transfer-(e.mode==='park'?(+e.parking||0)*minute:0)
+ return {target,transfer,parked,leave:parked-(+e.travel||0)*minute}
+}
+function journey(e,start,now){
+ const base=manualJourney(e,start),r=results.get(e)
+ if(!r||r.start!==start)return base
+ if(r.data&&now<r.data.leave&&now-r.updated>15*minute)return {...base,note:'Estimate expired · manual times'}
+ return {...base,...r.data,note:r.note,updated:r.updated}
+}
+function travelFields(x,input){
+ const mins=(k,l,v)=>input(k,l,'number',x[k]??v,'required min=0 max=1440')
+ return `<label>How will you get there?<select name="mode">${Object.entries(modes).map(([v,l])=>'<option value="'+v+'" '+(v===x.mode?'selected':'')+'>'+l+'</option>').join('')}</select></label>
+ <div id="routing">${input('destination','Destination (include suburb)','text',x.destination)}
+ <div id="mixed">${input('hub','Park-and-ride address','text',x.hub)}<div class="pair">${mins('parking','Parking (min)',5)+mins('ride','Bus + walk (min)',30)}</div></div>
+ <label><input type="checkbox" name="autoRoute" ${x.autoRoute?'checked':''}> Update from my location</label>
+ <small id="routeInfo"></small></div>
+ <div class="pair">${mins('travel','Travel (min)',0)+mins('early','Arrive early (min)',0)}</div>
+ ${mins('prep','Get ready (min)',0)}
+ <p id="preview"></p>`
+}
+function travelPreview(o,f){
+ const park=o.mode==='park',manual=o.mode==='manual'
+ $('#mixed').hidden=!park;$('#routing').hidden=manual
+ f.elements.destination.required=!manual&&!!o.autoRoute
+ f.elements.hub.required=park&&!!o.autoRoute
+ f.elements.travel.parentNode.firstChild.textContent=(park?'Drive': 'Travel')+(o.autoRoute&&!manual?' fallback':'')+' (min)'
+ $('#routeInfo').textContent=linked?'Google Maps connected · manual times are the fallback.':'Manual times apply. Connect Google Maps from More for automatic updates.'
+ const j=manualJourney(o,stamp(o.date,o.start)),now=Date.now()
+ $('#preview').textContent='Manual plan · Get ready '+when(j.leave-o.prep*minute,now)+' · Leave '+when(j.leave,now)+(park?' · Park '+when(j.parked,now)+' · Transit '+when(j.transfer,now):'')+' · Arrive by '+when(j.target,now)+(o.end<o.start?' · Ends next day':'')
+}
+function connectionPanel(){
+ A.fc()
+ const d=$('#edit')
+ d.innerHTML=`<form id="linkMaps"><h2>Google Maps</h2>
+ <p>For events with automatic updates, LifeOS sends your current location and trip addresses to Google while this dashboard is visible. It checks the next trip every 10 minutes within three hours of the planned departure, until you leave.</p>
+ <p>Google may charge your billing account per request. Transit times can be scheduled estimates. Check the operator for disruptions.</p>
+ ${linked?'Connected for this page session.':`<label>Restricted browser key<input required autocomplete="off" type="password" name="key"></label>
+ <p>Enable Maps JavaScript API and Routes API. Restrict the key to those APIs and https://www.austinboath.com/* and set quotas. The key is cleared on reload and excluded from backups.</p>`}
+ <button class="primary">${linked?'Disconnect':'Connect'}</button> <button type="button" onclick="this.closest(\'dialog\').close()">Cancel</button><p id="linkError"></p></form>`
+ $('#linkMaps').onsubmit=async ev=>{
+  ev.preventDefault()
+  if(linked){location.reload();return}
+  const f=ev.target,key=f.elements.key.value.trim()
+  if(!key)return
+  f.querySelector('.primary').disabled=true
+  const script=document.createElement('script')
+  const fail=()=>{if($('#linkError'))$('#linkError').textContent='Could not connect. Check the key and restrictions, then reload.';linked=false;results.clear();render()}
+  window.gm_authFailure=fail
+  script.onerror=fail
+  script.onload=async()=>{try{await google.maps.importLibrary('routes');linked=true;d.close();render()}catch{fail()}}
+  script.src='https://maps.googleapis.com/maps/api/js?v=weekly&key='+encodeURIComponent(key)
+  f.elements.key.value='';document.head.append(script)
+ }
+ d.showModal()
+}
+function transitWindow(route,target){
+ const steps=route.legs.flatMap(l=>l.steps),first=steps.findIndex(s=>s.transitDetails)
+ if(first<0)throw Error('No transit')
+ const rides=steps.filter(s=>s.transitDetails),last=steps.lastIndexOf(rides.at(-1))
+ const walking=ss=>ss.reduce((sum,s)=>sum+(s.staticDurationMillis??NaN),0)
+ const departure=+rides[0].transitDetails.departureTime-walking(steps.slice(0,first))
+ const arrival=+rides.at(-1).transitDetails.arrivalTime+walking(steps.slice(last+1))
+ if(!(arrival<=target&&departure<arrival))throw Error('No timely service')
+ const lines=rides.map(({transitDetails:t})=>(t.transitLine?.shortName||t.transitLine?.name||'Transit')+' '+clockText(+t.departureTime)+' '+(t.departureStop?.name||'')).join(' → ')
+ const agencies=rides.flatMap(s=>s.transitDetails.transitLine?.agencies||[]).map(a=>({name:a.name,url:a.uri||a.url}))
+ return {departure:Math.floor(departure/minute)*minute,lines,agencies}
+}
+async function routeEstimate(e,start,origin,request,now){
+ const j=manualJourney(e,start),park=e.mode==='park',notes=[]
+ if(['park','TRANSIT','bus'].includes(e.mode)){
+  const res=await request({origin:park?e.hub:origin,destination:e.destination,travelMode:'TRANSIT',arrivalTime:new Date(j.target),...(e.mode==='TRANSIT'?{}:{transitPreference:{allowedTransitModes:['BUS']}}),fields:['legs','warnings']})
+  const choices=[]
+  for(const route of res.routes)try{choices.push({...transitWindow(route,j.target),warnings:route.warnings})}catch{}
+  const best=choices.sort((a,b)=>b.departure-a.departure)[0]
+  if(!best)throw Error('No service')
+  j.agencies=best.agencies
+  j.transfer=best.departure;j.parked=j.transfer-(park?+e.parking:0)*minute
+  j.leave=j.parked
+  notes.push(best.lines,...(best.warnings||[]))
+ }
+ if(park||!['TRANSIT','bus'].includes(e.mode)){
+  const drive=park||e.mode==='DRIVING'
+  const req={origin,destination:park?e.hub:e.destination,travelMode:park?'DRIVING':e.mode,fields:['durationMillis','staticDurationMillis','warnings']}
+  if(drive)Object.assign(req,{routingPreference:'TRAFFIC_AWARE',departureTime:new Date(Math.max(now+minute,j.parked-(+e.travel||0)*minute))})
+  const r=(await request(req)).routes[0],mins=Math.ceil(r.durationMillis/minute)
+  if(!Number.isFinite(mins)||mins<0)throw Error('Missing duration')
+  j.leave=j.parked-mins*minute
+  const delta=Math.round((r.durationMillis-r.staticDurationMillis)/minute)
+  notes.unshift((drive?'Traffic estimate':modes[e.mode])+' '+mins+' min'+(drive&&delta>0?' (+'+delta+' min)':''),...(r.warnings||[]))
+ }
+ j.info=notes.join(' · ')
+ return j
+}
+function pollJourney(now,agenda){
+ if(!linked||busy||document.hidden||!navigator.onLine)return
+ const trip=agenda.filter(a=>a.target>now&&S.events[a.i].autoRoute&&S.events[a.i].destination&&a.leave-now<=180*minute&&(!results.get(S.events[a.i])?.data||a.leave>now)).sort((a,b)=>a.leave-b.leave)[0]
+ if(!trip)return
+ const e=S.events[trip.i],old=results.get(e)
+ if(old&&now-old.tried<10*minute)return
+ const state={...old,start:trip.start,tried:now,note:'Checking route…'}
+ results.set(e,state);busy=true
+ const resolvePosition=()=>new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lng:p.coords.longitude}),no,{timeout:12000,maximumAge:60000}))
+ const work=async()=>{
+  const origin=await resolvePosition()
+  const {Route}=await google.maps.importLibrary('routes')
+  return routeEstimate(e,trip.start,origin,q=>Route.computeRoutes(q),Date.now())
+ }
+ let timeout
+ Promise.race([work(),new Promise((_,no)=>timeout=setTimeout(no,30000))]).then(data=>{
+  const diff=Math.round((data.leave-trip.leave)/minute)
+  state.data=data;state.updated=Date.now()
+  state.note=(data.leave<now?'Departure time has passed · check your route':diff?'Leave '+Math.abs(diff)+' min '+(diff<0?'earlier':'later'):'')
+ }).catch(err=>{state.note=(err?.code===1?'Location denied':'Route unavailable')+(state.data?' · last estimate':' · manual times')}).finally(()=>{
+  clearTimeout(timeout);busy=false;signature='';if(U.v==='simple')refreshDesk(true)
+ })
+}
+function journeyText(e,a,now){
+ const j=journey(e,a.start,now)
+ if(!e.mode||e.mode==='manual')return ''
+ let html='<br>'+esc(modes[e.mode])+(e.mode==='park'?' · Park '+when(j.parked,now)+' · Transit '+when(j.transfer,now):'')
+ if(j.info){
+  html+='<br>'+esc(j.info)+' · Google Maps '+clockText(j.updated)
+  if(now-j.updated>15*minute||!navigator.onLine)html+=' · Last checked estimate'
+ }else html+=e.autoRoute&&!linked?' · Manual · connect Maps':' · Manual'
+ if(j.note)html+='<br>'+esc(j.note)
+ return html
+}
+function directions(e,x,now){
+ if(!e.destination||e.mode==='manual'||now>=x.start)return ''
+ const j=journey(e,x.start,now)
+ function link(to,mode,label,from){
+  const q=new URLSearchParams({api:'1',destination:to,travelmode:mode})
+  if(from)q.set('origin',from)
+  return '<a rel="noreferrer" target="_blank" href="https://www.google.com/maps/dir/?'+esc(q.toString())+'">'+label+'</a>'
+ }
+ const mode={bus:'transit',TRANSIT:'transit',DRIVING:'driving',WALKING:'walking',BICYCLING:'bicycling'}[e.mode]
+ const agencies=(j.agencies||[]).map(a=>/^https?:\/\//i.test(a.url)?'<a href="'+esc(a.url)+'" target="_blank" rel="noreferrer">'+esc(a.name)+'</a>':esc(a.name))
+ return '<div class="maplinks">'+(e.mode==='park'&&e.hub?link(e.hub,'driving','Drive')+link(e.destination,'transit','Transit',e.hub):link(e.destination,mode||'driving','Directions'))+[...new Set(agencies)].join(' ')+(e.autoRoute&&!linked?'<button onclick="connectionPanel()">Connect Maps</button>':'')+'</div>'
+}
+function installHelp(){
+ const d=$('#edit')
+ d.innerHTML='<h2>LifeOS on your phone</h2><p>In Safari on iPhone, tap Share, then Add to Home Screen. Turn on Open as Web App and tap Add.</p><p>On Android, open the browser menu and choose Install app or Add to Home screen.</p><p>Data stays in this browser or installed app. Save a backup first if you have tasks here, then restore it in the app if your list is empty.</p><button onclick="this.closest(\'dialog\').close()">Got it</button>'
+ d.showModal()
+}
+if(typeof window!=='undefined'&&window.addEventListener){
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
+ window.addEventListener('online',()=>{if(U.v==='simple'&&S)render()})
+ window.addEventListener('offline',()=>{if(U.v==='simple'&&S)render()})
+}
+
 let signature='',sky='Local weather',forecastAt=0
 function myList(){U.v='simple';A.fc();render()}
 const minute=60000
@@ -268,9 +466,10 @@ function plan(now){
   if(!e.date||!e.start||!e.end)return
   const start=stamp(e.date,e.start),end=stamp(e.end<=e.start?addD(e.date,1):e.date,e.end)
   if(end<=now)return
-  const leave=start-(+e.travel||0)*minute,ready=leave-(+e.prep||0)*minute
-  agenda.push({i,start,ready,leave,end})
-  for(const [a,b,label] of [[ready,leave,'Get ready for '],[leave,start,'Travel to '],[start,end,'']]){
+  const j=journey(e,start,now),{target,parked,transfer,leave}=j,ready=leave-(+e.prep||0)*minute
+  agenda.push({i,start,ready,leave,end,target,parked,transfer})
+  const segments=e.mode==='park'?[[leave,parked,'Drive to park and ride for '],[parked,transfer,'Park and transfer for '],[transfer,target,'Take transit to ']]:[[leave,target,'Travel to ']]
+  for(const [a,b,label] of [[ready,leave,'Get ready for '],...segments,[target,start,'Arrival buffer for '],[start,end,'']]){
    if(b>a&&b>now)phases.push({a,b,i,title:label+e.title})
   }
  })
@@ -337,16 +536,17 @@ function dashboard(now,p){
  (started?(S.cur?action('Session controls','A.go(&quot;daily&quot;)','primary'):action('Stop timer','stopBlock()')):action('Start '+duration+' min','begin('+task.i+')','primary'))+action('Done','finishItem('+task.i+')')+action('Edit','entry(false,'+task.i+')') :''}
  </div>
  ${next?`<div class="next">Next · ${when(next.a,now)} &nbsp; ${esc(next.title)}</div>`:''}
+ ${current&&current.a<agenda.find(x=>x.i===current.i).start?'<p>'+esc(S.events[current.i].destination||'')+'</p>':''}
  </article>
  <div class="top addrow">${action('+ Task','entry(false)')+action('+ Event','entry(true)')}</div>
  <div class="columns">
  ${list('Schedule',agenda.map(x=>{
  const e=S.events[x.i]
- return action(esc(e.title)+'<small>'+when(x.start,now)+' – '+clockText(x.end)+(x.ready<x.leave?'<br>Get ready '+when(x.ready,now):'')+(x.leave<x.start?' · Leave '+when(x.leave,now):'')+'</small>','entry(true,'+x.i+')','item')
+ return action(esc(e.title)+'<small>'+when(x.start,now)+' – '+clockText(x.end)+(x.ready<x.leave?'<br>Get ready '+when(x.ready,now):'')+(x.leave<x.target?' · Leave '+when(x.leave,now):'')+(x.target<x.start?' · Arrive by '+when(x.target,now):'')+journeyText(e,x,now)+'</small>','entry(true,'+x.i+')','item')+directions(e,x,now)
  }))}
  ${list('To do',others.map(({t,i})=>action(esc(t.title)+'<small>'+(t.later?'Later · ':'')+(t.due?'Due '+esc(t.due)+' · ':'')+(t.est||25)+' min</small>','entry(false,'+i+')','item')))}
  </div>
- <footer>${DB?'Saved in this browser only':'Storage unavailable · Export before closing'} · <a href="https://open-meteo.com/" style="color:inherit">Open-Meteo</a> · ${action('Backup & settings','A.go(&quot;set&quot;)')}</footer></div>`
+ <footer><button id="install" onclick="installHelp()">Add to Home Screen</button> <span id="network">${navigator.onLine===false?'Offline · updates paused':''}</span><br>${DB?'Saved in this browser only':'Storage unavailable · Export before closing'} · <a href="https://open-meteo.com/" style="color:inherit">Open-Meteo</a> · ${action('Backup & settings','A.go(&quot;set&quot;)')}</footer></div>`
 }
 function timing(now,p){
  if(p.task&&!p.started)return Number.isFinite(p.until)?remaining(p.until-now)+' available before '+clockText(p.until):'No fixed time coming up'
@@ -362,13 +562,14 @@ function refreshDesk(force=false){
   if(S.focus&&(now>=S.focus.end||cached.current)){delete S.focus;save()}
   else if(S.focus&&cached.next&&S.focus.end>cached.next.a){S.focus.end=cached.next.a;save()}
   checked=Math.min((Math.floor(now/minute)+1)*minute,cached.until||Infinity,cached.next?.a??Infinity)
-  const key=JSON.stringify([cached.current,cached.task?.i,cached.started,cached.next,cached.conflict,dkey(),cached.task&&!cached.started?Math.min(cached.task.t.est||25,Math.ceil((cached.until-now)/minute)):0])
+  const key=JSON.stringify([cached.agenda.map(a=>a.leave),cached.current,cached.task?.i,cached.started,cached.next,cached.conflict,dkey(),cached.task&&!cached.started?Math.min(cached.task.t.est||25,Math.ceil((cached.until-now)/minute)):0])
   if(force||signature!==key){
    signature=key;$('#main').innerHTML=dashboard(now,cached)
   }
  }
  $('#now').textContent=clockText(now);$('#timing').textContent=timing(now,cached)
  if(S.set.localWeather&&now>forecastAt)forecast()
+ pollJourney(now,cached.agenda)
 }
 function stepDone(i,j){S.tasks[i].subs[j].done=true;save();render()}
 function entry(eventMode,i,dayKey){
@@ -378,7 +579,7 @@ function entry(eventMode,i,dayKey){
  ${input('title',eventMode?'What’s happening?':'What needs doing?','text',x.title,'required autofocus')}
  ${eventMode?input('date','Date','date',x.date||dayKey||dkey(),'required')+
  '<div class="pair">'+input('start','Starts','time',x.start||'18:00','required')+input('end','Ends','time',x.end||'22:00','required')+'</div>'+
- '<div class="pair">'+input('prep','Get ready (min)','number',x.prep??0,'min=0 max=1440 required')+input('travel','Travel (min)','number',x.travel??0,'min=0 max=1440 required')+'</div><p id="preview"></p>':
+ travelFields(x,input):
  input('est','Time needed (min)','number',x.est||25,'min=1 max=1440 required')+
  '<label>Steps (optional, one per line)<textarea name="steps">'+esc((x.subs||[]).map(s=>s.t).join('\n'))+'</textarea></label><label><input type="checkbox" name="later" '+(x.later?'checked':'')+'> Save for later</label>'}
  <div class="controls"><button class="primary">Save</button><button type="button" onclick="this.closest(\'dialog\').close()">Cancel</button>${i==null?'':'<button id="remove" type="button">Delete</button>'}</div></form>`
@@ -387,8 +588,8 @@ function entry(eventMode,i,dayKey){
   f.oninput=()=>{
    const o=values()
    if(!o.date||!o.start||!o.end)return
-   const leave=stamp(o.date,o.start)-o.travel*minute
-   $('#preview').textContent='Get ready '+when(leave-o.prep*minute,Date.now())+' · Leave '+when(leave,Date.now())+(o.end<o.start?' · Ends next day':'')
+   travelPreview(o,f)
+
   };f.oninput()
  }
  if(i!=null)$('#remove').onclick=()=>{
@@ -400,7 +601,10 @@ function entry(eventMode,i,dayKey){
   const o=values(),title=o.title.trim()
   if(!title)return f.elements.title.focus()
   if(eventMode&&o.start===o.end)return alert('Choose a different end time.')
-  if(eventMode)Object.assign(x,{id:x.id||uid(),desc:x.desc||'',...o,title,prep:+o.prep,travel:+o.travel})
+  if(eventMode){
+   results.delete(x)
+   Object.assign(x,{id:x.id||uid(),desc:x.desc||'',...o,title,prep:+o.prep,travel:+o.travel,early:+o.early,autoRoute:o.mode!=='manual'&&!!o.autoRoute,destination:o.destination.trim(),hub:o.hub.trim()})
+  }
   else{
    if(i==null)Object.assign(x,{id:uid(),area:S.areas[0]?.id||'',goal:'',status:'open',mode:'manual',prog:0,sess:[],imp:3,urg:3,target:0,words:0,due:'',notes:'',desc:''})
    const subs=o.steps.split('\n').map(s=>s.trim()).filter(Boolean).map(t=>x.subs?.find(s=>s.t===t)||{id:uid(),t,done:false})
