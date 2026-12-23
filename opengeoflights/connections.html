@@ -8,12 +8,11 @@
 
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="ops.css?v=atc17">
+<link rel="stylesheet" href="nav.css?v=3">
 
 <style>
-body{margin:0;font:14px system-ui,sans-serif}
-header{display:flex;align-items:center;gap:16px;padding:8px 14px;background:#123840;color:#fff}
-header a{color:#cfe6ee;text-decoration:none;margin-right:12px}
-#wrap{display:flex;height:calc(100vh - 44px)}
+body{margin:0;font:14px system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+#wrap{display:flex;flex:1 1 auto;min-height:0}
 #panel{width:var(--panel-w,340px);flex-shrink:0;overflow-y:auto;padding:12px;border-right:1px solid #ddd;background:#fafafa}
 #map{flex:1}
 .circle-dot{border-radius:50%}
@@ -46,8 +45,6 @@ input#q{flex:1;min-width:0;padding:6px;box-sizing:border-box}
 #results .res .alliance-mini{height:18px;max-width:40px;object-fit:contain;flex:0 0 auto}
 @media (max-width:720px){
   body{display:flex;flex-direction:column;height:100vh;height:100dvh}
-  header{flex-wrap:wrap;gap:4px 12px;padding:6px 10px}
-  header a{margin-right:0}
   #wrap{flex:1;min-height:0;height:auto;flex-direction:column}
   #panel{width:auto;flex:0 0 auto;max-height:42vh;max-height:42dvh;border-right:0;border-bottom:1px solid #ddd;padding:8px 10px}
   #panel.collapsed #info{display:none}
@@ -69,12 +66,7 @@ input#q{flex:1;min-width:0;padding:6px;box-sizing:border-box}
 
 <body>
 
-<header>
-<a class="brand" href="./">✈ OpenGeoFlights</a>
-<strong>Route connections</strong>
-<a href="./">Live viewer</a>
-<a href="editor.html">Airline studio</a>
-</header>
+<script src="nav.js?v=3"></script>
 
 <div id="wrap">
 
@@ -108,6 +100,7 @@ input#q{flex:1;min-width:0;padding:6px;box-sizing:border-box}
 <script src="geo.js"></script>
 <script src="flags.js?v=2"></script>
 <script src="alliances.js"></script>
+<script src="footer.js?v=2" data-compact></script>
   
 <script>
 (function(){
