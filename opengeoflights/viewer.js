@@ -187,50 +187,82 @@ function updateDetail(now){
  get('liveMetrics').innerHTML=metrics([['Ground speed',Math.round(s.speed)+' km/h'],['Altitude',Math.round(s.alt).toLocaleString()+' m / '+Math.round(s.alt/.3048).toLocaleString()+' ft'],['Heading',Math.round(s.heading)%360+'°'],['Travelled',Math.round(s.d).toLocaleString()+' km'],['Remaining',Math.round(r.distance-s.d).toLocaleString()+' km'],['Elapsed',duration(Math.min(f.s.seconds,Math.max(0,(now-f.start)/1000)))],['Time to arrival',duration(Math.max(0,(arrival(f)-now)/1000))]]);
  if(get('follow').checked&&!map.getBounds().pad(-.2).contains(anchorPoint(s.p)))map.panTo(anchorPoint(s.p));
 }
+
+// ---- Aircraft markers --------------------------------------------------------
+// Performance notes:
+//  * A marker lives in the DOM only while it is selected, or on screen and moving
+//    (any aircraft, parked ones included, once zoomed in to PARKED_ZOOM).
+//  * Off-screen and parked aircraft are refreshed in slices (about every 3 s), not all at once.
+//  * New flights get their first expensive computation spread over frames (6 ms budget).
+const PARKED_ZOOM=8;
+let marksList=[],marksDirty=false;
+const rebuildMarks=()=>{marksList=[...marks.values()];marksDirty=false;};
 function syncMarkers(now){
- const wanted=new Set();
+ const wanted=new Set();let changed=false;
  const candidates=[...collect(now-DAY,now+15*60000).filter(f=>now<visibleUntil(f)&&f.start<=now+15*60000),...trainingFlights(now)];
  const parked=new Set(candidates.filter(f=>now>=arrival(f)&&rotationFor(f)).map(f=>aircraftKey(f.s)+'|'+f.s.ends[1]));
  for(const f of candidates){
   if(f.start>now&&parked.has(aircraftKey(f.s)+'|'+f.s.ends[0]))continue;
   wanted.add(f.id);if(marks.has(f.id))continue;
-  const marker=L.marker(anchorPoint(airports[f.s.ends[0]].p),{title:f.s.ident,icon:L.divIcon({className:f.s.type==='c172'?'plane light-plane':'plane',html:f.s.type==='c172'?'<span><i></i></span>':'<span>✈</span>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map);
-  marker.bindTooltip(E(f.s.ident));marker.on('click',()=>selectFlight(f));marks.set(f.id,{f,marker});
+  const marker=L.marker(anchorPoint(airports[f.s.ends[0]].p),{icon:L.divIcon({className:f.s.type==='c172'?'plane light-plane':'plane',html:f.s.type==='c172'?'<span><i></i></span>':'<span>✈</span>',iconSize:[28,28],iconAnchor:[14,14]})});
+  marker.bindTooltip(E(f.s.ident));marker.on('click',()=>selectFlight(f));
+  marks.set(f.id,{f,marker,shown:false});changed=true;
  }
- for(const [id,m] of marks)if(!wanted.has(id)){m.marker.remove();marks.delete(id);}
+ for(const [id,m] of marks)if(!wanted.has(id)){m.marker.remove();marks.delete(id);changed=true;}
+ if(changed)rebuildMarks();
 }
-let previous=0,slow=0;
+function updateMark(m,now,view,zoom){
+ const {f,marker}=m,isSel=f.id===selected?.id;
+ if(now-(m.untilAt||0)>1000){m.until=visibleUntil(f);m.untilAt=now;}
+ if(now>=m.until){marker.remove();marks.delete(f.id);marksDirty=true;return;}
+ const state=fullState(f,now),p=anchorPoint(state.p),moving=state.speed>.01;
+ m.p=p;m.idle=!moving;
+ const show=isSel||(view.contains(p)&&(moving||zoom>=PARKED_ZOOM));
+ if(!show){if(m.shown){marker.remove();m.shown=false;}return;}
+ if(!m.shown){marker.addTo(map);m.shown=true;m.px=null;}
+ const h=state.heading,px=map.project(p);
+ // Skip the DOM write when the plane has not visibly moved.
+ if(m.px&&m.sel===isSel&&m.moving===moving&&Math.abs(px.x-m.px.x)<.4&&Math.abs(px.y-m.px.y)<.4&&Math.abs(h-m.h)<2)return;
+ m.px=px;m.h=h;m.moving=moving;m.sel=isSel;
+ marker.setLatLng(p);
+ const icon=marker.getElement();
+ if(!icon)return;
+ icon.classList.toggle('idle',!moving);icon.classList.toggle('selected',isSel);
+ icon.firstChild.style.transform='translate('+(px.x-Math.round(px.x))+'px,'+(px.y-Math.round(px.y))+'px) rotate('+(h-90)+'deg)';
+}
+let previous=0,cursor=0;
 function animate(t){
+ const t0=performance.now(),now=Date.now(),zoom=map.getZoom(),view=map.getBounds().pad(.3);
  // Update rate depends on zoom: planes barely move on screen when zoomed out.
- const zoom=map.getZoom(),gap=zoom<5?1000:zoom<7?400:zoom<9?150:40;
+ const gap=zoom<5?1000:zoom<7?400:zoom<9?150:40;
+ for(const m of marksList){
+  if(m.p!==undefined)continue;
+  if(performance.now()-t0>6)break;
+  updateMark(m,now,view,zoom);
+ }
  if(t-previous>=gap){
   previous=t;
-  const now=Date.now(),full=t-slow>=1000,view=map.getBounds().pad(.3);
-  if(full)slow=t;
-  for(const [id,m] of marks){
-   const {f,marker}=m,isSel=id===selected?.id;
-   if(full||m.until===undefined)m.until=visibleUntil(f);
-   if(now>=m.until){marker.remove();marks.delete(id);continue;}
-   // Parked and off-screen planes are refreshed only once per second.
-   if(!full&&!isSel&&m.sel===isSel&&(m.idle||(m.p&&!view.contains(m.p))))continue;
-   const state=fullState(f,now),p=anchorPoint(state.p),h=state.heading,moving=state.speed>.01,px=map.project(p);
-   m.p=p;m.idle=!moving;
-   // Skip the DOM write when the plane has not visibly moved.
-   if(m.px&&m.sel===isSel&&m.moving===moving&&Math.abs(px.x-m.px.x)<.4&&Math.abs(px.y-m.px.y)<.4&&Math.abs(h-m.h)<2)continue;
-   m.px=px;m.h=h;m.moving=moving;m.sel=isSel;
-   marker.setLatLng(p);
-   const icon=marker.getElement();
-   if(!icon)continue;
-   icon.classList.toggle('idle',!moving);icon.classList.toggle('selected',isSel);
-   icon.firstChild.style.transform='translate('+(px.x-Math.round(px.x))+'px,'+(px.y-Math.round(px.y))+'px) rotate('+(h-90)+'deg)';
+  const hidden=[];
+  for(const m of marksList){
+   if(m.p===undefined)continue;
+   if(m.f.id===selected?.id||(view.contains(m.p)&&(!m.idle||zoom>=PARKED_ZOOM)))updateMark(m,now,view,zoom);
+   else hidden.push(m);
   }
+  const n=Math.min(hidden.length,Math.ceil(hidden.length*gap/3000));
+  for(let k=0;k<n;k++)updateMark(hidden[(cursor+k)%hidden.length],now,view,zoom);
+  cursor+=n;
+  if(marksDirty)rebuildMarks();
  }
  requestAnimationFrame(animate);
 }
+map.on('moveend zoomend',()=>{previous=0;});
+
+// ---- Lists and board ---------------------------------------------------------
 function attach(container,rows){
  container.querySelectorAll('button[data-row]').forEach(btn=>btn.onclick=()=>selectFlight(rows[+btn.dataset.row]));
 }
 let limit=45;
+const searchText=f=>f.s._q||(f.s._q=[f.s.ident,f.s.carrier,f.s.tail,...f.s.ends.map(airportName)].join(' ').toLowerCase());
 function refreshLists(){
  const now=Date.now();if(mode==='detail')return;
  if(mode==='board'){
@@ -246,12 +278,13 @@ function refreshLists(){
   attach(get('boardRows'),rows);return;
  }
  const term=get('filter').value.trim().toLowerCase();
- const rows=[...collect(now-600000,term?now+DAY:now),...trainingFlights(now)].filter(f=>(term?f.start<=now+DAY:f.start<=now&&now<arrival(f))&&[f.s.ident,f.s.carrier,f.s.tail,...f.s.ends.map(airportName)].join(' ').toLowerCase().includes(term)).sort((a,b)=>Math.abs(a.start-now)-Math.abs(b.start-now));
+ const rows=[...collect(now-600000,term?now+DAY:now),...trainingFlights(now)].filter(f=>(term?f.start<=now+DAY:f.start<=now&&now<arrival(f))&&searchText(f).includes(term)).sort((a,b)=>Math.abs(a.start-now)-Math.abs(b.start-now));
  get('count').textContent=rows.length+(term?' matching flights':' flights in progress');
  const shown=rows.slice(0,limit);get('flightList').innerHTML=shown.map((f,i)=>'<button class="tile" data-row="'+i+'"><strong>'+E(f.s.ident)+'</strong>'+(f.s.training?(f.s.night?'Night IFR training':'Circuit training'):E(f.s.carrier))+'<small>'+E(f.s.ends.map(i=>codeAt(i)||airports[i].n).join(' → '))+' · '+status(f,now)+'</small></button>').join('')+(rows.length>limit?'<button id="more">Show more flights</button>':'');
  attach(get('flightList'),shown);if(get('more'))get('more').onclick=()=>{limit+=50;refreshLists();};
 }
-get('filter').oninput=()=>{limit=45;refreshLists();};get('trafficTab').onclick=get('back').onclick=()=>setMode('traffic');get('boardTab').onclick=()=>setMode('board');
+let typing;
+get('filter').oninput=()=>{limit=45;clearTimeout(typing);typing=setTimeout(refreshLists,200);};get('trafficTab').onclick=get('back').onclick=()=>setMode('traffic');get('boardTab').onclick=()=>setMode('board');
 for(const [id,value] of [['deps','departure'],['arrs','arrival']])get(id).onclick=()=>{boardType=value;refreshLists();};
 const airportChoices=new Map(airports.map((a,i)=>[airportName(i),i]));for(const label of airportChoices.keys())get('apList').append(new Option(label));
 get('boardAirport').value=airportName(boardId);get('boardAirport').onfocus=e=>e.target.select();
