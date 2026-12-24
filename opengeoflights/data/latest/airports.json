@@ -10534,6 +10534,44 @@
    {
       "description": "",
       "destinations": {},
+      "gates:count": 69,
+      "id": "way/22071839",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "Cordinia",
+      "is_in:country:wiki": "Cordinia",
+      "lat": -19.184031,
+      "lon": 128.298387,
+      "name": "Aeropuerto Internacional de Salerna",
+      "ogf:id": "AR018",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "SLN",
+      "runway": "9L/27R, 9R/27L",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "9L/27R",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "9R/27L",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "",
+      "terminals": [
+         "Executive Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": {},
       "gates:count": 4,
       "id": "way/12782277",
       "is_in:continent": "North Archanta",
@@ -10600,6 +10638,39 @@
          "Concourse B"
       ],
       "terminals:count": 8,
+      "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "way/16502119",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "Cordinia",
+      "is_in:country:wiki": "Cordinia",
+      "lat": -18.9849573,
+      "lon": 130.4610905,
+      "name": "Altura Executive Airport",
+      "ogf:id": "AR018",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "ATU",
+      "runway": "8/26 (1830m)",
+      "runways": [
+         {
+            "length": "1830",
+            "runway:ref": "8/26",
+            "surface": "paved",
+            "width": "40"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "",
+      "terminals": [
+         "Commercial Terminal",
+         "Executive Terminal"
+      ],
+      "terminals:count": 2,
       "type": "regional"
    },
    {
@@ -14082,6 +14153,69 @@
    },
    {
       "description": "",
+      "destinations": {
+         "AN": [
+            "NAX"
+         ]
+      },
+      "gates:count": 187,
+      "id": "way/600660",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Republic of Alora",
+      "is_in:country:wiki": "alora",
+      "lat": 24.3744517,
+      "lon": 82.1967086,
+      "name": "Mopaso City International Skyport",
+      "ogf:id": "UL05c",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "MPS",
+      "runway": "8R/26L, 12/30, 2/20, 8L/26R",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "8R/26L",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "12/30",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "2/20",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "8L/26R",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 4,
+      "serves": "",
+      "terminals": [
+         "Concourse G - Gold",
+         "Terminal 2",
+         "Concourse G - Silver",
+         "Concourse D - Orange",
+         "Concourse D - Red",
+         "Multimodal Center",
+         "Concourse A - Green",
+         "Concourse B - Blue",
+         "Concourse E - Gold",
+         "Concourse C - Purple"
+      ],
+      "terminals:count": 10,
+      "type": "regional"
+   },
+   {
+      "description": "",
       "destinations": [
          "EVA",
          "FVA",
@@ -17049,6 +17183,43 @@
       "serves": "Fortuna",
       "terminals": [
          "Terminal"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {
+         "LY": [
+            "TRG",
+            "FTN"
+         ]
+      },
+      "gates:count": 0,
+      "id": "way/673891",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "Ispelia",
+      "is_in:country:wiki": "Ispelia",
+      "lat": 47.9301344,
+      "lon": 113.0098139,
+      "name": "Aeroporto Internazionale di Ravigà",
+      "ogf:id": "UL21d",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "RVA",
+      "runway": "9/27",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "9/27",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Ravigà",
+      "terminals": [
+         "Ravigà aeroporto - Ravigat Aer"
       ],
       "terminals:count": 1,
       "type": "international"
