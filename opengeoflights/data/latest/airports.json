@@ -2796,38 +2796,6 @@
    },
    {
       "description": "",
-      "destinations": {},
-      "gates:count": 0,
-      "id": "way/25145414",
-      "is_in:continent": "Tarephia",
-      "is_in:country": "Costa Azul",
-      "is_in:country:wiki": "Costa Azul",
-      "lat": 1.135649,
-      "lon": -4.8569991,
-      "name": "Aeropuerto Internacional Juan Manuel Artavia Araya",
-      "ogf:id": "TA230",
-      "ogf:logo": "",
-      "ogf:permission": "yes",
-      "ref": "NRA",
-      "runway": "8/26 (3600m)",
-      "runways": [
-         {
-            "length": "3600",
-            "runway:ref": "8/26",
-            "surface": "concrete",
-            "width": 45
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Gran Ñarúa",
-      "terminals": [
-         "Terminal Pasajeros"
-      ],
-      "terminals:count": 1,
-      "type": "international"
-   },
-   {
-      "description": "",
       "destinations": [
          "ART",
          "ASQ",
