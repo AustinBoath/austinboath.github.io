@@ -1902,6 +1902,7 @@
    {
       "description": "",
       "destinations": [
+         "ABE",
          "ART",
          "ASA",
          "DIA",
@@ -2518,6 +2519,7 @@
       "description": "",
       "destinations": [
          "ABX",
+         "ALU",
          "ART",
          "ASQ",
          "BBY",
@@ -3690,7 +3692,8 @@
          "KHA",
          "MQN",
          "QBX",
-         "VIA"
+         "VIA",
+         "WHN"
       ],
       "gates:count": 0,
       "id": "way/25070930",
@@ -6694,6 +6697,7 @@
          "GDF",
          "GDM",
          "GIL",
+         "LOP",
          "LRC",
          "LVP",
          "LVQ",
@@ -6750,7 +6754,9 @@
    {
       "description": "",
       "destinations": [
+         "CHA",
          "CPN",
+         "GDM",
          "KOR",
          "LRC",
          "MON",
@@ -7300,6 +7306,7 @@
          "KHA",
          "KOR",
          "LGD",
+         "LIR",
          "LOP",
          "LVP",
          "LVQ",
@@ -7316,6 +7323,7 @@
          "PCL",
          "PRI",
          "PSM",
+         "PTD",
          "QBX",
          "RAD",
          "RIC",
@@ -8564,6 +8572,47 @@
    {
       "description": "",
       "destinations": [
+         "ASA",
+         "STI"
+      ],
+      "gates:count": 14,
+      "id": "relation/174726",
+      "is_in:continent": "South Archanta",
+      "is_in:country": "Ardence",
+      "is_in:country:wiki": "Ardencia",
+      "lat": -48.5266367,
+      "lon": 140.135227,
+      "name": "Aéroport International de Belmont-Triaquie",
+      "ogf:id": "AR045",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "ABE",
+      "runway": "11/30, 18/34",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "11/30",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "18/34",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Belmont",
+      "terminals": [
+         "Aérogare principale"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
          "ANA",
          "APH",
          "ASA",
@@ -8616,6 +8665,7 @@
       "description": "",
       "destinations": [
          "AAN",
+         "ABE",
          "AME",
          "ANA",
          "APH",
@@ -12283,6 +12333,7 @@
          "GWP",
          "IOL",
          "MGC",
+         "MVA",
          "NAX",
          "OSI",
          "PBM",
@@ -12425,6 +12476,7 @@
          "MGC",
          "MVZ",
          "NAX",
+         "OSI",
          "RIC",
          "TEM",
          "ULI"
@@ -12471,6 +12523,7 @@
          "CIR",
          "EVA",
          "GDM",
+         "LOP",
          "LRC",
          "LVP",
          "MGC",
@@ -16037,10 +16090,13 @@
       "description": "",
       "destinations": [
          "CPN",
+         "GDM",
          "LVP",
          "OSI",
          "PBM",
-         "TEM"
+         "RIC",
+         "TEM",
+         "ZAR"
       ],
       "gates:count": 0,
       "id": "relation/606011",
@@ -16367,6 +16423,7 @@
          "CPN",
          "KOO",
          "KOR",
+         "OSI",
          "OUD",
          "TEM"
       ],
@@ -16577,11 +16634,13 @@
          "KOR",
          "LCX",
          "LGD",
+         "LOP",
          "LOR",
          "LRC",
          "LVP",
          "MGC",
          "MON",
+         "MVA",
          "NAX",
          "NKC",
          "NTC",
@@ -17718,6 +17777,7 @@
          "KWD",
          "MNL",
          "PSM",
+         "TPR",
          "TSW",
          "WOM"
       ],
@@ -18226,6 +18286,7 @@
    {
       "description": "",
       "destinations": [
+         "DAI",
          "REM",
          "WRN"
       ],
@@ -18896,6 +18957,7 @@
          "REM",
          "SZH",
          "THP",
+         "TPR",
          "TSW",
          "TYS",
          "YAK"
@@ -18936,6 +18998,7 @@
          "EUF",
          "HDU",
          "HRT",
+         "HST",
          "KNU",
          "MDG",
          "MRY",
@@ -19585,9 +19648,12 @@
    {
       "description": "",
       "destinations": [
+         "BKG",
          "KNU",
+         "KTS",
          "NTC",
          "SUL",
+         "TSW",
          "WRN"
       ],
       "gates:count": 0,
@@ -19636,6 +19702,7 @@
          "GWP",
          "HDU",
          "HRT",
+         "HRW",
          "IKK",
          "JKA",
          "KCT",
@@ -19644,6 +19711,7 @@
          "NTC",
          "PSM",
          "SAG",
+         "SAI",
          "SNP",
          "SRN",
          "SUL",
@@ -19964,6 +20032,7 @@
          "SZH",
          "TEL",
          "THP",
+         "TPR",
          "TYS"
       ],
       "gates:count": 37,
@@ -20360,6 +20429,7 @@
          "GWP",
          "KNU",
          "KRA",
+         "MRY",
          "NAM",
          "PSM",
          "RME",
@@ -21823,6 +21893,7 @@
       "destinations": [
          "ESD",
          "GWP",
+         "MRY",
          "RME",
          "SNP",
          "SRN",
