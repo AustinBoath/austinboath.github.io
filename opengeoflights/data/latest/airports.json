@@ -10654,7 +10654,7 @@
       "is_in:country:wiki": "Cordinia",
       "lat": -18.9849573,
       "lon": 130.4610905,
-      "name": "Altura Executive Airport",
+      "name": "Cordinia International Airport",
       "ogf:id": "AR018",
       "ogf:logo": "",
       "ogf:permission": "ask",
@@ -10669,7 +10669,7 @@
          }
       ],
       "runways:count": 1,
-      "serves": "",
+      "serves": "Altura",
       "terminals": [
          "Commercial Terminal",
          "Executive Terminal"
