@@ -10,7 +10,6 @@ const flagFiles={
   alora:'Alora.svg',
   alormen:'Alormen.jpg',
   ambrosia:'Ambrosia.jpg',
-  angerscheföderation:'Angeria.png',
   anrovia:'Anrovia.png',
   antharia:'Antharia.png',
   apawiland:'Apawiland.png',
@@ -21,10 +20,9 @@ const flagFiles={
   artenia:'Artenia.png',
   askanti:'Askanti.png',
   astrantia:'Astrantia.png',
-  astria:'Astria.png',
   ateria:'Ateria.png',
-  atresia:'Atreisia.png',
-  costaazul:'AzureCoast.png',
+  atreisia:'Atreisia.png',
+  azurecoast:'AzureCoast.png',
   banuvia:'Banuvia.png',
   barzona:'Barzona.png',
   beldrio:'Beldrio.png',
@@ -40,7 +38,7 @@ const flagFiles={
   clamash:'Clamash.png',
   corsadies:'Corsadies.png',
   cosperica:'Cosperica.png',
-  demirhanempire:'Demirhan Empire.png',
+  demirhanempire:'DemirhanEmpire.png',
   deodeca:'Deodeca.svg',
   desplaines:'DesPlaines.png',
   dihalox:'Dihalox.png',
@@ -49,7 +47,7 @@ const flagFiles={
   eelanti:'Eelanti.png',
   eshein:'Eshein.png',
   fayaan:'Fayaan.jpg',
-  federalstates:'Federal States.svg',
+  federalstates:'FederalStates.svg',
   filoislands:'FiloIslands.png',
   freedemia:'Freedemia.png',
   furgenia:'Furgenia.png',
@@ -68,12 +66,10 @@ const flagFiles={
   inxigne:'Inxigne.png',
   iroquesia:'Iroquesia.png',
   iscu:'Iscu.png',
-  ispelia:'Ispelia.png',
   iviron:'Iviron.png',
   izaland:'Izaland.png',
   joriskjo:'Joriskjo.svg',
   kaarti:'Kaarti.png',
-  kadah:'Kadah.png',
   kalisanjo:'Kalisanjo.png',
   kalkara:'Kalkara.png',
   kalm:'Kalm.svg',
@@ -133,7 +129,7 @@ const flagFiles={
   paroy:'Paroy.png',
   passamaqueets:'Passamaqueets.png',
   passitania:'Passitania.png',
-  百州:'Peichew.png',
+  peichew:'Peichew.png',
   penquisset:'Penquisset.jpg',
   peralia:'Peralia.png',
   piscipula:'Piscipula.png',
@@ -151,7 +147,7 @@ const flagFiles={
   saiol:'Saiol.svg',
   sanainrepublic:'SanainRepublic.png',
   sangriaislands:'SangriaIslands.png',
-  ostland:'Sapvuodma.png',
+  sapvuodma:'Sapvuodma.png',
   semanya:'Semanya.png',
   sierra:'Sierra.png',
   silland:'Silland.png',
@@ -176,9 +172,8 @@ const flagFiles={
   torola:'Torola.png',
   ugawa:'Ugawa.png',
   urksivo:'Urksivo.png',
-  liberievalonnaise:'ValonianLiberia.png',
+  valonianliberia:'ValonianLiberia.png',
   valony:'Valony.png',
-  vartasimalia:'Vartasimalia.png',
   velticia:'Velticia.PNG',
   venary:'Venary.png',
   vodeo:'Vodeo.png',
@@ -192,17 +187,14 @@ const flagFiles={
   wyster:'Wyster.png',
   yosen:'Yosen.png',
   zakahigan:'Zakahigan.png',
-  zalivnia:'Zalivnia.png',
-  벽진:'pyeokchin.png'
+  zalivnia:'Zalivnia.png'
 };
-for(const k of Object.keys(flagFiles)){const n=k.toLowerCase().replace(/[^a-z0-9]/g,'');if(n!==k){flagFiles[n]=flagFiles[k];delete flagFiles[k];}}
 const flagKeys=Object.keys(flagFiles).sort((a,b)=>b.length-a.length);
 const flagCache=new Map();
 const flagNorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
-// Uses only the last part after the final comma ("Tempache, Federal States" -> "Federal States").
+// Exact match first, then a country name that starts with a known flag name (e.g. "Izaland (mainland)").
 function flagFor(country){
-  const parts=String(country||'').split(',');
-  const n=flagNorm(parts[parts.length-1]);
+  const n=flagNorm(country);
   if(!n)return '';
   if(flagCache.has(n))return flagCache.get(n);
   let file=flagFiles[n]||'';
@@ -255,3 +247,24 @@ function withLogo(el,s){el.prepend(logoNode(s));return el;}
   document.head.appendChild(st);
 })();
 
+// Alliance labels: soft coloured pill around the alliance name.
+const allianceColors={
+  worldstar:{bg:'#e7ddf6',fg:'#4b3a6e',bd:'#cdbbe8'},
+  onestar:{bg:'#e0f0d2',fg:'#3e5c20',bd:'#c3dfa9'},
+  geolliance:{bg:'#d9eaf8',fg:'#1f4c70',bd:'#b5d3ee'},
+  fourcorners:{bg:'#f7dede',fg:'#7b3434',bd:'#ebbcbc'}
+};
+function allianceTag(name){
+  const label=String(name||'');
+  const esc=label.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  const n=label.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const k=Object.keys(allianceColors).find(k=>n.startsWith(k));
+  if(!k)return esc;
+  const c=allianceColors[k];
+  return '<span class="alliance-tag" style="background:'+c.bg+';color:'+c.fg+';border:1px solid '+c.bd+'">'+esc+'</span>';
+}
+(function(){
+  const st=document.createElement('style');
+  st.textContent='.alliance-tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.92em;font-weight:600;white-space:nowrap;line-height:1.5}';
+  document.head.appendChild(st);
+})();
