@@ -102,7 +102,7 @@ Stats.register({
         <td class="rank">${n+1}</td>
         <td class="ap"><div class="ap-box"><span class="cat" style="background:${esc(al.color||'#555')}"></span>${logo(al)}<b>${esc(al.code)}</b>${esc(al.name)}</div></td>
         <td>${ctx.flag(al.country)}${esc(ctx.lastPart(al.country))}</td>
-        <td>${esc(r.allianceName)||'<span class="muted">—</span>'}</td>
+        <td>${r.allianceName?allianceTag(r.allianceName):'<span class="muted">—</span>'}</td>
         <td class="num bar-cell"><span class="bar" style="width:${Math.round(r.routes/max*110)}px;background:${esc(al.color||'#2980b9')}"></span>${r.routes}</td>
         <td class="num">${r.airports}</td>
         <td class="num">${r.countries}</td>
