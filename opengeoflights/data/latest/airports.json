@@ -2085,6 +2085,7 @@
          "MKX",
          "MYC",
          "PLG",
+         "RCV",
          "STN",
          "SUL",
          "WHN",
@@ -8679,6 +8680,7 @@
          "MAX",
          "RAJ",
          "RBJ",
+         "RCV",
          "STI",
          "SUL"
       ],
@@ -11043,7 +11045,10 @@
    },
    {
       "description": "Randalia's main Airport",
-      "destinations": {},
+      "destinations": [
+         "ASA",
+         "BNA"
+      ],
       "gates:count": 31,
       "id": "way/30191268",
       "is_in:continent": "South Archanta",
