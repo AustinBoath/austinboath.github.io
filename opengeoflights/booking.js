@@ -418,7 +418,7 @@ function ticketCard(ticket,bookable,badges=[]){
   const details=document.createElement('details'),summary=element('summary','','result-row');
   const operator=element('span','','result-operator');
   const alliance=allianceBadges(legs);
-  operator.append(element('strong',first.s.carrier),element('small',legs.map(f=>f.s.ident).join(' · ')+(legs.some(f=>isLowCost(f.s))?' · Low-cost':'')),...(alliance?[alliance]:[]),badgeRow(badges));
+  operator.append(withLogo(element('strong',first.s.carrier),first.s),element('small',legs.map(f=>f.s.ident).join(' · ')+(legs.some(f=>isLowCost(f.s))?' · Low-cost':'')),...(alliance?[alliance]:[]),badgeRow(badges));
   const time=element('span','','result-time');
   const depart=airportTime(a,first.start),land=airportTime(b,arrive(last));
   const dayOffset=Math.floor(land/DAY)-Math.floor(depart/DAY);
@@ -435,7 +435,7 @@ function ticketCard(ticket,bookable,badges=[]){
   const [from,to]=f.s.ends;
   if(i){    const c=connectionInfo(legs[i-1],f);    body.append(element('p','Layover in '+airportName(from)+' · '+duration((f.start-arrive(legs[i-1]))/1000)+(c.short?' · ⚠ Short connection':''),'ticket-layover'+(c.short?' short':'')));    if(c.short)body.append(element('p','Only '+c.gap+' min to change planes at a '+c.size+' airport ('+c.routes+' routes); at least '+c.need+' min recommended.','ticket-note'));   }
   const leg=element('div','','ticket-leg');
-  leg.append(element('strong',f.s.ident+' · '+f.s.carrier+(f.s.operatedBy?' · Operated by '+f.s.operatedBy:'')+' · Flight time '+duration(f.s.seconds)),
+  leg.append(withLogo(element('strong',f.s.ident+' · '+f.s.carrier+(f.s.operatedBy?' · Operated by '+f.s.operatedBy:'')+' · Flight time '+duration(f.s.seconds)),f.s),
     element('p',airportName(from)+' · '+localTime(from,f.start)),
     element('p',airportName(to)+' · '+localTime(to,arrive(f))));
   if(ticket.classes?.[i])leg.append(element('p','Fare class '+ticket.classes[i]+' · '+(ticket.cabin==='business'?'Business':'Economy')+(ticket.left?.[i]&&ticket.left[i]<=5?' · '+ticket.left[i]+' seat'+(ticket.left[i]===1?'':'s')+' left at this fare':''),'ticket-note'));
