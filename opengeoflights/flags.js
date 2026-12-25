@@ -225,3 +225,33 @@ function flagHtml(country,cls='flag-img'){
   const t=String(country).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
   return '<img class="'+cls+'" src="'+flagBase+file+'" alt="" title="'+t+'" loading="lazy" onerror="this.remove()">';
 }
+
+// Airline logos: data/images/airlines/XX.png (XX = two-letter airline code, taken from s.code or the start of s.ident).
+const logoBase='data/images/airlines/';
+function airlineCodeOf(s){
+  if(!s||s.training)return '';
+  const m=String(s.code||s.ident||'').toUpperCase().match(/^[A-Z0-9]{2}/);
+  return m?m[0]:'';
+}
+function logoHtml(s,cls='airline-logo'){
+  const c=airlineCodeOf(s);
+  if(!c)return '';
+  const t=String(s.carrier||c).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  return '<img class="'+cls+'" src="'+logoBase+c+'.png" alt="" title="'+t+'" loading="lazy" onerror="this.remove()">';
+}
+function logoNode(s,cls='airline-logo'){
+  const c=airlineCodeOf(s);
+  if(!c)return document.createTextNode('');
+  const img=document.createElement('img');
+  img.className=cls;img.alt='';img.title=String(s.carrier||c);img.loading='lazy';
+  img.src=logoBase+c+'.png';
+  img.onerror=()=>img.remove();
+  return img;
+}
+function withLogo(el,s){el.prepend(logoNode(s));return el;}
+(function(){
+  const st=document.createElement('style');
+  st.textContent='.airline-logo{height:18px!important;width:auto!important;max-height:18px!important;max-width:40px!important;margin-right:6px;vertical-align:-4px;object-fit:contain;border-radius:2px}';
+  document.head.appendChild(st);
+})();
+
