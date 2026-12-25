@@ -250,7 +250,7 @@ function withLogo(el,s){el.prepend(logoNode(s));return el;}
 // Alliance labels: soft coloured pill around the alliance name.
 const allianceColors={
   worldstar:{bg:'#e7ddf6',fg:'#4b3a6e',bd:'#cdbbe8'},
-  onestar:{bg:'#e0f0d2',fg:'#3e5c20',bd:'#c3dfa9'},
+  onesky:{bg:'#e0f0d2',fg:'#3e5c20',bd:'#c3dfa9'},
   geolliance:{bg:'#d9eaf8',fg:'#1f4c70',bd:'#b5d3ee'},
   fourcorners:{bg:'#f7dede',fg:'#7b3434',bd:'#ebbcbc'}
 };
