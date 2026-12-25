@@ -11327,6 +11327,7 @@
    {
       "description": "New Solidago Airport",
       "destinations": [
+         "GWP",
          "JKA",
          "RBJ",
          "SUL"
@@ -11366,6 +11367,54 @@
       ],
       "terminals:count": 2,
       "type": "global"
+   },
+   {
+      "description": "",
+      "destinations": {
+         "GO": [
+            "GWP"
+         ]
+      },
+      "gates:count": 0,
+      "id": "relation/384786",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "ᜎᜓᜆᜅ᜔ Lutang",
+      "is_in:country:wiki": "Lutang",
+      "lat": -1.1029492,
+      "lon": 125.5027871,
+      "name": "Bandila International Airport",
+      "ogf:id": "AR004",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "BDL",
+      "runway": "10L/28R, 10R/28L, 14/32",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "10L/28R",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "10R/28L",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "14/32",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 3,
+      "serves": "",
+      "terminals": [
+         "Terminal A"
+      ],
+      "terminals:count": 1,
+      "type": "international"
    },
    {
       "description": "",
@@ -14365,8 +14414,10 @@
       "destinations": [
          "CHA",
          "CRP",
+         "DDA",
          "EVA",
          "GDM",
+         "GWP",
          "IOL",
          "LVP",
          "MGC",
@@ -15225,6 +15276,7 @@
       "description": "Main international airport of the country",
       "destinations": [
          "ASQ",
+         "CIR",
          "GDM",
          "GWP",
          "KHA",
@@ -15857,6 +15909,7 @@
          "BNA",
          "BOH",
          "CHA",
+         "CIR",
          "CLR",
          "CRP",
          "DDA",
@@ -15915,11 +15968,13 @@
          "QBX",
          "QIA",
          "RAJ",
+         "REM",
          "RIV",
          "RME",
          "SAI",
          "SAM",
          "SAV",
+         "SDG",
          "SLR",
          "SRN",
          "SUL",
@@ -15927,6 +15982,7 @@
          "TEL",
          "TEM",
          "TKO",
+         "TRG",
          "TSW",
          "TYN",
          "ULI",
@@ -17274,6 +17330,7 @@
          "EUF",
          "FTC",
          "FTN",
+         "GWP",
          "MRY",
          "NAX",
          "NKC",
@@ -18534,6 +18591,7 @@
       "destinations": [
          "EUF",
          "FTN",
+         "GWP",
          "HST",
          "KTS",
          "NBL",
@@ -20829,7 +20887,8 @@
          "KHA",
          "MRY",
          "QZA",
-         "SUL"
+         "SUL",
+         "SYS"
       ],
       "gates:count": 56,
       "id": "way/22783457",
@@ -21147,6 +21206,7 @@
       "description": "",
       "destinations": [
          "GYX",
+         "HDU",
          "HRT",
          "KLS",
          "SUL",
@@ -22303,8 +22363,8 @@
       "is_in:continent": "East Uletha",
       "is_in:country": "Kaarti",
       "is_in:country:wiki": "Kaarti",
-      "lat": 56.5221734,
-      "lon": 140.7172766,
+      "lat": 56.5221976,
+      "lon": 140.7172297,
       "name": "Wilppu I Súren lentoasema",
       "ogf:id": "UL23a",
       "ogf:logo": "",
