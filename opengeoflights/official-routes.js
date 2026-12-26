@@ -24,6 +24,23 @@ function fixStaleAirports(){
   }
  }
 }
+// Flight numbers: majors use 3 digits (international/long-haul 100-398, domestic 400-898,
+// overflow 900-998 then 1000-1998); low cost use 1000-5998 then 6000-9998.
+// Outbound (hub to destination) is even, the return flight is +1.
+const lowCostCarriers=new Set([]); // add carrier codes here, e.g. ['XX','YY']
+const countryAt=i=>(airportPlaces[i]?.[1]||airports[i].city||'').split(',').pop().trim();
+function pickFlightNumber(code,a,b,routeKey,used,distance){
+ const lcc=lowCostCarriers.has(code),intl=countryAt(a)!==countryAt(b);
+ const ranges=lcc?[[1000,5998],[6000,9998]]:(intl||distance>4500)?[[100,398],[900,998],[1000,1998]]:[[400,898],[900,998],[1000,1998]];
+ for(const [lo,hi] of ranges){
+  const slots=Math.floor((hi-lo)/2)+1,start=hash(routeKey)%slots;
+  for(let k=0;k<slots;k++){
+   const n=lo+((start+k)%slots)*2;
+   if(!used.has(n)&&!used.has(n+1))return n;
+  }
+ }
+ return -1;
+}
 function mergeOfficialRoutes(rows){
  fixStaleAirports();
  const byCode=new Map(),carriersByCode=new Map(defaultCarriers.map(c=>[c.code,c]));
@@ -68,10 +85,9 @@ function mergeOfficialRoutes(rows){
   const has=(from,to)=>carrier.services.some(s=>s.ends[0]===from&&s.ends[1]===to);
   if(has(a,b)&&has(b,a))continue;
   const routeKey=code+':'+[ac,bc].sort().join(':'),used=new Set(carrier.services.map(s=>s.number));
-  let number=8000+hash(routeKey)%1998;
-  for(let attempt=0;attempt<1998&&(used.has(number)||used.has(number+1));attempt++)number=number===9997?8000:number+1;
-  if(used.has(number)||used.has(number+1))continue;
   const distance=km(airports[a].p,airports[b].p),type=distance>4500?'a359':distance<320?'atr':'a320';
+  const number=pickFlightNumber(code,a,b,routeKey,used,distance);
+  if(number<0)continue;
   const minute=420+hash('depart:'+routeKey)%930,departure=Math.floor(minute/60)*100+minute%60;
   for(const service of hubServices(code,a,[b,number,type,[departure]],distance>4500?120:60)){
    const [from,to]=service.ends;
