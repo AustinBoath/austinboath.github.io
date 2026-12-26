@@ -2800,6 +2800,7 @@
    {
       "description": "",
       "destinations": [
+         "ALU",
          "ART",
          "ASQ",
          "BAR",
@@ -3693,11 +3694,12 @@
          "KHA",
          "MQN",
          "QBX",
+         "TAR",
          "VIA",
          "WHN"
       ],
       "gates:count": 0,
-      "id": "way/25070930",
+      "id": "relation/608392",
       "is_in:continent": "Antarephia",
       "is_in:country": "Leresso",
       "is_in:country:wiki": "Leresso",
@@ -3730,12 +3732,12 @@
          }
       ],
       "runways:count": 3,
-      "serves": "",
+      "serves": "Aludres",
       "terminals": [
          "T1"
       ],
       "terminals:count": 1,
-      "type": "regional"
+      "type": "international"
    },
    {
       "description": "",
@@ -3773,7 +3775,7 @@
          }
       ],
       "runways:count": 2,
-      "serves": "",
+      "serves": "Maqanta",
       "terminals": [
          "ᠲᡝᠷᠮᠢᠨᠠᠯ"
       ],
@@ -17473,6 +17475,7 @@
          "GWP",
          "JAK",
          "KCT",
+         "KKS",
          "KMO",
          "KNU",
          "KWD",
@@ -17539,6 +17542,7 @@
       "description": "",
       "destinations": [
          "HRT",
+         "KKS",
          "NTC",
          "SAG",
          "SRN",
@@ -17586,6 +17590,7 @@
       "destinations": [
          "GWP",
          "KCT",
+         "MRY",
          "SUL",
          "WRN"
       ],
@@ -17926,10 +17931,12 @@
          "GDM",
          "GWP",
          "HRT",
+         "HRW",
          "IAU",
          "IOL",
          "ISA",
          "JAK",
+         "JPO",
          "KCT",
          "KLS",
          "KNU",
@@ -18761,6 +18768,7 @@
       "description": "",
       "destinations": [
          "KTS",
+         "PSM",
          "TSW",
          "WRN"
       ],
@@ -18892,6 +18900,8 @@
    {
       "description": "Mainly low cost",
       "destinations": [
+         "HRT",
+         "KMO",
          "SRN",
          "SZH",
          "TSW"
@@ -18928,6 +18938,7 @@
    {
       "description": "",
       "destinations": [
+         "DAI",
          "LUE",
          "NTC",
          "SRN",
@@ -18965,6 +18976,7 @@
    {
       "description": "",
       "destinations": [
+         "DAI",
          "MDG",
          "NTS"
       ],
@@ -19037,6 +19049,7 @@
       "description": "Domestic airport serving Luminoe Island",
       "destinations": [
          "AJL",
+         "DAI",
          "KNU",
          "OIO",
          "SAG",
@@ -19231,16 +19244,21 @@
    {
       "description": "",
       "destinations": [
+         "BTC",
          "EUF",
          "HDU",
          "HRT",
+         "HRW",
          "HST",
          "KNU",
+         "LUE",
          "MDG",
          "MRY",
          "NTC",
+         "OIO",
          "PSM",
          "RLS",
+         "SAG",
          "SNP",
          "SRN",
          "SUL",
@@ -19697,6 +19715,7 @@
       "description": "",
       "destinations": [
          "KNU",
+         "MRY",
          "SNP",
          "WRN"
       ],
@@ -19942,8 +19961,10 @@
          "IKK",
          "JKA",
          "KCT",
+         "KKX",
          "KLS",
          "KNU",
+         "MYA",
          "NTC",
          "PSM",
          "SAG",
@@ -20136,6 +20157,7 @@
       "description": "",
       "destinations": [
          "AJL",
+         "DAI",
          "EUF",
          "FIN",
          "FTN",
@@ -22129,9 +22151,11 @@
    {
       "description": "",
       "destinations": [
+         "DAI",
          "ESD",
          "GWP",
          "MRY",
+         "PSM",
          "RME",
          "SNP",
          "SRN",
