@@ -12,7 +12,7 @@ function compactOfficialRoutes(rows){
 }
 // The bundled timetable was generated while a code pointed at the wrong airport:
 // services still using the wrong airport's index are moved to the right one (by code).
-const staleAirportMoves=[['ATU','ASA']]; // [wrong code, right code]
+const staleAirportMoves=[['ATU','ASA'],['MCB','MDG']]; // [wrong code, right code]
 function fixStaleAirports(){
  const find=code=>airports.findIndex((_,i)=>codeAt(i).toUpperCase()===code);
  for(const [wrong,right] of staleAirportMoves){
