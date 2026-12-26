@@ -10,7 +10,20 @@ function compactOfficialRoutes(rows){
   row.dest_code,row.dest_lat,row.dest_lon,row.origin_name,row.origin_city,row.dest_name,row.dest_city
  ]);
 }
+// The bundled timetable was generated while a code pointed at the wrong airport: move its services by airport name.
+const staleAirportMoves=[[/Altura Executive/i,/Saint-Armand/i]]; // [wrong airport, right airport]
+function fixStaleAirports(){
+ for(const [wrong,right] of staleAirportMoves){
+  const from=airports.findIndex(a=>wrong.test(a.n)),to=airports.findIndex(a=>right.test(a.n));
+  if(from<0||to<0||from===to)continue;
+  for(const c of defaultCarriers){
+   if(Array.isArray(c.hubs))c.hubs=c.hubs.map(i=>i===from?to:i);
+   for(const s of c.services)if(s.ends.includes(from))s.ends=s.ends.map(i=>i===from?to:i);
+  }
+ }
+}
 function mergeOfficialRoutes(rows){
+  fixStaleAirports();
  const byCode=new Map(),carriersByCode=new Map(defaultCarriers.map(c=>[c.code,c]));
  airports.forEach((_,i)=>{
   const code=codeAt(i).toUpperCase();
