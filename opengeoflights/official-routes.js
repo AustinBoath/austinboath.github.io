@@ -10,11 +10,13 @@ function compactOfficialRoutes(rows){
   row.dest_code,row.dest_lat,row.dest_lon,row.origin_name,row.origin_city,row.dest_name,row.dest_city
  ]);
 }
-// The bundled timetable was generated while a code pointed at the wrong airport: move its services by airport name.
-const staleAirportMoves=[[/Altura Executive/i,/Saint-Armand/i]]; // [wrong airport, right airport]
+// The bundled timetable was generated while a code pointed at the wrong airport:
+// services still using the wrong airport's index are moved to the right one (by code).
+const staleAirportMoves=[['ATU','ASA']]; // [wrong code, right code]
 function fixStaleAirports(){
+ const find=code=>airports.findIndex((_,i)=>codeAt(i).toUpperCase()===code);
  for(const [wrong,right] of staleAirportMoves){
-  const from=airports.findIndex(a=>wrong.test(a.n)),to=airports.findIndex(a=>right.test(a.n));
+  const from=find(wrong),to=find(right);
   if(from<0||to<0||from===to)continue;
   for(const c of defaultCarriers){
    if(Array.isArray(c.hubs))c.hubs=c.hubs.map(i=>i===from?to:i);
@@ -23,7 +25,7 @@ function fixStaleAirports(){
  }
 }
 function mergeOfficialRoutes(rows){
-  fixStaleAirports();
+ fixStaleAirports();
  const byCode=new Map(),carriersByCode=new Map(defaultCarriers.map(c=>[c.code,c]));
  airports.forEach((_,i)=>{
   const code=codeAt(i).toUpperCase();
