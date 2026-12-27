@@ -736,6 +736,38 @@
       "type": "regional"
    },
    {
+      "description": "Small regional airport with only a select few connections to larger hubs in the West/Lakes Region(s)",
+      "destinations": {},
+      "gates:count": 6,
+      "id": "way/46231144",
+      "is_in:continent": "South Archanta",
+      "is_in:country": "Federal States of Archanta",
+      "is_in:country:wiki": "Federal States",
+      "lat": -35.9675539,
+      "lon": 142.8348058,
+      "name": "Hessonite County Regional Airport",
+      "ogf:id": "AR120",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "HPS",
+      "runway": "05/23 (2590m)",
+      "runways": [
+         {
+            "length": "2590",
+            "runway:ref": "05/23",
+            "surface": "asphalt",
+            "width": "30"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Las Animas, Riopoderos",
+      "terminals": [
+         "Hessonite County Regional Airp"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
       "description": "Main airport serving the western half of Riopoderos",
       "destinations": [
          "LCX"
@@ -11699,6 +11731,46 @@
       ],
       "terminals:count": 3,
       "type": "regional"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "relation/608423",
+      "is_in:continent": "South Archanta",
+      "is_in:country": "Tierra Nueva",
+      "is_in:country:wiki": "Tierra Nueva",
+      "lat": -23.1108262,
+      "lon": 165.9514323,
+      "name": "Icaro-Sisto International Airport",
+      "ogf:id": "AR070",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "ICS",
+      "runway": "05R/23L (3570m), 02R/20L (3570m)",
+      "runways": [
+         {
+            "length": "3570",
+            "runway:ref": "05R/23L",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "3570",
+            "runway:ref": "02R/20L",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Icaro Metropolitan Area",
+      "terminals": [
+         "T1",
+         "T2",
+         "T3"
+      ],
+      "terminals:count": 3,
+      "type": "international"
    },
    {
       "description": "",
