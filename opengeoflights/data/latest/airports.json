@@ -2118,6 +2118,7 @@
          "MYC",
          "PLG",
          "RCV",
+         "SMT",
          "STN",
          "SUL",
          "WHN",
@@ -8190,6 +8191,7 @@
          "QBX",
          "RMB",
          "SAV",
+         "SMT",
          "SUL",
          "WRN"
       ],
@@ -8354,6 +8356,7 @@
          "MAK",
          "MAX",
          "RBJ",
+         "SMT",
          "SUL"
       ],
       "gates:count": 14,
@@ -10561,6 +10564,9 @@
    {
       "description": "",
       "destinations": [
+         "BNA",
+         "DKT",
+         "DSS",
          "GYX",
          "RBJ"
       ],
