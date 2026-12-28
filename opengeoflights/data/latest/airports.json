@@ -5265,6 +5265,7 @@
          "QBX",
          "QTL",
          "ROK",
+         "SAV",
          "STI",
          "SUL",
          "TAR",
@@ -5817,6 +5818,7 @@
    {
       "description": "Primary international gateway to Vodeo and international transfer hub.",
       "destinations": [
+         "ART",
          "BAK",
          "BAR",
          "BON",
