@@ -18506,7 +18506,7 @@
          "ULI",
          "WRN"
       ],
-      "gates:count": 0,
+      "gates:count": 1,
       "id": "relation/501316",
       "is_in:continent": "East Uletha",
       "is_in:country": "Semanya",
