@@ -17254,6 +17254,46 @@
       "type": "international"
    },
    {
+      "description": "Gateway to Berenia",
+      "destinations": {},
+      "gates:count": 38,
+      "id": "relation/611854",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Berénia / Berensko",
+      "is_in:country:wiki": "Berénia / Berensko",
+      "lat": 53.2140136,
+      "lon": 93.2495891,
+      "name": "Pranzhava International Airport",
+      "ogf:id": "UL15j",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "PRV",
+      "runway": "02L/20R, 02R/20L",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "02L/20R",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "02R/20L",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Berenia",
+      "terminals": [
+         "Terminal C",
+         "Terminal B",
+         "Terminal A"
+      ],
+      "terminals:count": 3,
+      "type": "international"
+   },
+   {
       "description": "",
       "destinations": [
          "COS",
