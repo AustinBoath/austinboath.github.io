@@ -13094,10 +13094,11 @@
       "runways:count": 3,
       "serves": "Ekerdam",
       "terminals": [
+         "Vertrekhal 3",
          "Vertrekhal 2",
-         "Hoofdterminal"
+         "Vertrekhal 1"
       ],
-      "terminals:count": 2,
+      "terminals:count": 3,
       "type": "international"
    },
    {
