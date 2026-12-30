@@ -2880,7 +2880,7 @@
          }
       ],
       "runways:count": 2,
-      "serves": "Gran Tarjón",
+      "serves": "Tarjón",
       "terminals": [
          "T1",
          "T2",
@@ -2892,11 +2892,17 @@
    },
    {
       "description": "",
-      "destinations": {
-         "TF": [
-            "DAL"
-         ]
-      },
+      "destinations": [
+         "ASQ",
+         "BAR",
+         "CAR",
+         "HCB",
+         "HOL",
+         "JLW",
+         "OMJ",
+         "QBX",
+         "SAV"
+      ],
       "gates:count": 0,
       "id": "relation/608431",
       "is_in:continent": "Tarephia",
@@ -2919,7 +2925,7 @@
          }
       ],
       "runways:count": 1,
-      "serves": "Gran Ñarúa",
+      "serves": "Ñarúa",
       "terminals": [
          "Terminal"
       ],
@@ -4276,6 +4282,7 @@
          "MIM",
          "MON",
          "MQN",
+         "NRU",
          "NVX",
          "OMJ",
          "OSI",
@@ -4683,6 +4690,7 @@
          "MDR",
          "MGC",
          "NAR",
+         "NRU",
          "NVX",
          "OSI",
          "QBX",
@@ -4767,6 +4775,7 @@
          "MAT",
          "MDR",
          "NAR",
+         "NRU",
          "QBX",
          "SAV",
          "SVG",
@@ -5062,6 +5071,7 @@
          "MAT",
          "MER",
          "MIM",
+         "NRU",
          "OUD",
          "QBX",
          "TAR"
@@ -5360,6 +5370,7 @@
          "JIX",
          "KHA",
          "NAX",
+         "NRU",
          "OUD",
          "QBX",
          "SLS",
@@ -5509,6 +5520,7 @@
          "BTQ",
          "GRD",
          "JLW",
+         "NRU",
          "OUD",
          "QBX",
          "TAR"
@@ -5623,6 +5635,7 @@
       "description": "",
       "destinations": [
          "JTW",
+         "NRU",
          "OMJ",
          "ONX",
          "SAV",
@@ -5842,6 +5855,7 @@
          "MGC",
          "MON",
          "NAX",
+         "NRU",
          "OSI",
          "OUD",
          "PSM",
@@ -5942,6 +5956,7 @@
          "JIX",
          "KHA",
          "MDH",
+         "NRU",
          "OUD",
          "QBX",
          "SAV",
