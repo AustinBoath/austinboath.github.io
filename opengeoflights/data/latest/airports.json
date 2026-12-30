@@ -2892,7 +2892,11 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": {
+         "TF": [
+            "DAL"
+         ]
+      },
       "gates:count": 0,
       "id": "relation/608431",
       "is_in:continent": "Tarephia",
@@ -18506,7 +18510,7 @@
          "ULI",
          "WRN"
       ],
-      "gates:count": 1,
+      "gates:count": 14,
       "id": "relation/501316",
       "is_in:continent": "East Uletha",
       "is_in:country": "Semanya",
