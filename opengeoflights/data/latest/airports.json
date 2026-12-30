@@ -13171,6 +13171,74 @@
       "type": "global"
    },
    {
+      "description": "serves Hertogenbad and the mountains; tourist destination",
+      "destinations": [
+         "OUD"
+      ],
+      "gates:count": 0,
+      "id": "way/46296237",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Atresia",
+      "is_in:country:wiki": "Atresia",
+      "lat": 56.998248,
+      "lon": 52.3602462,
+      "name": "Lomersee Airport",
+      "ogf:id": "UL11h",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "ALO",
+      "runway": "05/23 (3286m)",
+      "runways": [
+         {
+            "length": "3286",
+            "runway:ref": "05/23",
+            "surface": "concrete",
+            "width": "50"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "",
+      "terminals": [
+         "International"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "serves east Atresia",
+      "destinations": [
+         "OUD"
+      ],
+      "gates:count": 0,
+      "id": "way/46287354",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Atresia",
+      "is_in:country:wiki": "Atresia",
+      "lat": 57.4693452,
+      "lon": 54.3590191,
+      "name": "Mesensteen Airport",
+      "ogf:id": "UL11h",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "MST",
+      "runway": "12/30 (3000m)",
+      "runways": [
+         {
+            "length": "3000",
+            "runway:ref": "12/30",
+            "surface": "asphalt",
+            "width": "48"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "",
+      "terminals": [
+         "International"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
       "description": "Koom is a major tourist destination",
       "destinations": [
          "BAA",
@@ -13251,6 +13319,7 @@
       "description": "Main airport of Atresia",
       "destinations": [
          "ACF",
+         "ALO",
          "ANL",
          "ASQ",
          "CLR",
@@ -13274,6 +13343,7 @@
          "LRC",
          "LVP",
          "MON",
+         "MST",
          "MVA",
          "MVZ",
          "OMJ",
