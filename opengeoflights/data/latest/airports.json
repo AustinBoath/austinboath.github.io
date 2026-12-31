@@ -1160,6 +1160,7 @@
          "DPC",
          "GWP",
          "IAH",
+         "ICS",
          "LCX",
          "MAF",
          "MAX",
@@ -1599,6 +1600,7 @@
          "DIA",
          "DKT",
          "DPC",
+         "ICS",
          "LCX",
          "LRV",
          "MAX"
@@ -2842,6 +2844,7 @@
          "CLR",
          "GIL",
          "HCB",
+         "JIX",
          "JLW",
          "MDH",
          "MGC",
@@ -2898,6 +2901,7 @@
          "CAR",
          "HCB",
          "HOL",
+         "JIX",
          "JLW",
          "OMJ",
          "QBX",
@@ -4141,10 +4145,12 @@
          "KHA",
          "MDH",
          "MQN",
+         "NRU",
          "OSI",
          "QBX",
          "SAV",
          "SOI",
+         "TAR",
          "VFN"
       ],
       "gates:count": 81,
@@ -4289,9 +4295,11 @@
          "OUD",
          "QTL",
          "RAD",
+         "RMB",
          "SAV",
          "SOI",
          "SUL",
+         "SWT",
          "TAR",
          "VFN",
          "VIA",
@@ -4395,6 +4403,7 @@
          "ART",
          "DLC",
          "FJR",
+         "GRD",
          "HCB",
          "MAT",
          "VFN"
@@ -5160,6 +5169,7 @@
          "CAR",
          "GWP",
          "HCB",
+         "JHA",
          "JIX",
          "MER",
          "MIM",
@@ -7480,7 +7490,8 @@
    {
       "description": "",
       "destinations": [
-         "GWP"
+         "GWP",
+         "QBX"
       ],
       "gates:count": 3,
       "id": "way/33481969",
@@ -8767,6 +8778,7 @@
          "EKX",
          "GWP",
          "GYX",
+         "ICS",
          "LCX",
          "LRV",
          "MAX",
@@ -9009,6 +9021,7 @@
       "destinations": [
          "DKT",
          "KHA",
+         "QBX",
          "RBJ"
       ],
       "gates:count": 70,
@@ -9242,6 +9255,7 @@
          "GGG",
          "GWP",
          "HDU",
+         "ICS",
          "JCR",
          "JKA",
          "JWW",
@@ -10505,6 +10519,7 @@
          "ASA",
          "GWP",
          "RBJ",
+         "SAM",
          "SUL",
          "WRN"
       ],
@@ -11142,7 +11157,8 @@
       "description": "Randalia's main Airport",
       "destinations": [
          "ASA",
-         "BNA"
+         "BNA",
+         "ICS"
       ],
       "gates:count": 31,
       "id": "way/30191268",
@@ -11380,6 +11396,8 @@
          "GWP",
          "KHA",
          "MNT",
+         "RAJ",
+         "RBJ",
          "SUL"
       ],
       "gates:count": 0,
@@ -11526,6 +11544,7 @@
          "PLG",
          "RAJ",
          "RMB",
+         "SAM",
          "SDG",
          "SLR",
          "SLS",
@@ -11793,27 +11812,13 @@
    },
    {
       "description": "",
-      "destinations": {
-         "AE": [
-            "ASA"
-         ],
-         "AG": [
-            "GYX"
-         ],
-         "AX": [
-            "BNA",
-            "LRV"
-         ],
-         "EQ": [
-            "RBJ"
-         ],
-         "FS": [
-            "MAF"
-         ],
-         "RD": [
-            "RCV"
-         ]
-      },
+      "destinations": [
+         "ASA",
+         "GYX",
+         "LRV",
+         "MAF",
+         "RCV"
+      ],
       "gates:count": 0,
       "id": "relation/608423",
       "is_in:continent": "South Archanta",
