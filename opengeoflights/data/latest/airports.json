@@ -11793,7 +11793,27 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": {
+         "AE": [
+            "ASA"
+         ],
+         "AG": [
+            "GYX"
+         ],
+         "AX": [
+            "BNA",
+            "LRV"
+         ],
+         "EQ": [
+            "RBJ"
+         ],
+         "FS": [
+            "MAF"
+         ],
+         "RD": [
+            "RCV"
+         ]
+      },
       "gates:count": 0,
       "id": "relation/608423",
       "is_in:continent": "South Archanta",
