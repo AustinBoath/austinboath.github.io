@@ -2,7 +2,7 @@
 // Airline code of a flight: s.code when present, otherwise the 2-character prefix of the flight number.
 const flightCode=s=>s.code||String(s.ident||'').match(/^([A-Z0-9]{2})\d+$/)?.[1]||'';
 // Low-cost carriers: lower base fares and steeper dynamic pricing. Later: paid baggage and other extras.
-const lowCostCodes=new Set(['AF','SC','ND','PU','DS','8M','9M','VO','NS']);
+const lowCostCodes=new Set(['2A','SC','ND','PU','DS','8M','9M','VO','NS']);
 const isLowCost=s=>lowCostCodes.has(s.operatorCode||flightCode(s));
 const hybridCodes=new Set(['NS']);   // low-cost with softer pricing
 const hybridBase=.85;                // 0.72 for pure low-cost carriers
