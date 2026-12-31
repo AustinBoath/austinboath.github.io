@@ -15677,8 +15677,10 @@
          "GWP",
          "IGO",
          "KHA",
+         "KTS",
          "LOR",
-         "SUL"
+         "SUL",
+         "TSW"
       ],
       "gates:count": 0,
       "id": "way/46173113",
@@ -17299,6 +17301,7 @@
    {
       "description": "",
       "destinations": [
+         "DOM",
          "GDM",
          "GWP",
          "OSI",
@@ -17378,6 +17381,48 @@
          "Terminal C",
          "Terminal B",
          "Terminal A"
+      ],
+      "terminals:count": 3,
+      "type": "international"
+   },
+   {
+      "description": "National international airport serving Domje and Beldonia",
+      "destinations": [
+         "NKC"
+      ],
+      "gates:count": 27,
+      "id": "way/46260316",
+      "is_in:continent": "West Uletha",
+      "is_in:country": "Republika Beldonija",
+      "is_in:country:wiki": "Republika Beldonija",
+      "lat": 56.2330776,
+      "lon": 89.0123487,
+      "name": "Domje Airport",
+      "ogf:id": "UL15e",
+      "ogf:logo": "",
+      "ogf:permission": "yes",
+      "ref": "DOM",
+      "runway": "03L/21R (3500m), 03R/21L",
+      "runways": [
+         {
+            "length": "3500",
+            "runway:ref": "03L/21R",
+            "surface": "asphalt",
+            "width": "45"
+         },
+         {
+            "length": "",
+            "runway:ref": "03R/21L",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Domje",
+      "terminals": [
+         "Terimal A",
+         "Terimal B",
+         "Domje Airport"
       ],
       "terminals:count": 3,
       "type": "international"
@@ -19444,6 +19489,7 @@
          "KHA",
          "KNU",
          "KWD",
+         "MBB",
          "PDK",
          "PSM",
          "RDA",
@@ -20521,6 +20567,7 @@
          "KOS",
          "KTS",
          "KWD",
+         "MBB",
          "NAM",
          "PDK",
          "PSM",
@@ -20544,7 +20591,7 @@
       "is_in:country:wiki": "Izaland",
       "lat": 35.9775136,
       "lon": 128.6422197,
-      "name": "Tswankanamiami International Airport",
+      "name": "Tswankanami International Airport",
       "ogf:id": "UL31e",
       "ogf:logo": "SUL Airports logo.svg",
       "ogf:permission": "yes",
@@ -21160,7 +21207,7 @@
       "id": "way/22783457",
       "is_in:continent": "North Archanta",
       "is_in:country": "百州",
-      "is_in:country:wiki": "百州",
+      "is_in:country:wiki": "Peichew",
       "lat": 21.9586618,
       "lon": 150.2243887,
       "name": "雄京东越国际机场 Hiông Gian Dang Wêk Kok Zì Gi Dîen",
@@ -21201,7 +21248,7 @@
       "id": "way/22785677",
       "is_in:continent": "North Archanta",
       "is_in:country": "百州",
-      "is_in:country:wiki": "百州",
+      "is_in:country:wiki": "Peichew",
       "lat": 22.2732234,
       "lon": 150.0979852,
       "name": "北端机场 Bag Dueng Gi Dîen",
@@ -21238,7 +21285,7 @@
       "id": "way/23173179",
       "is_in:continent": "North Archanta",
       "is_in:country": "百州",
-      "is_in:country:wiki": "百州",
+      "is_in:country:wiki": "Peichew",
       "lat": 22.5027821,
       "lon": 152.1929293,
       "name": "琼珠琼澳国际机场 Hêng Du Hêng Àu Gok Zì Gi Ddîo",
@@ -21262,6 +21309,45 @@
       ],
       "terminals:count": 1,
       "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": {},
+      "gates:count": 0,
+      "id": "relation/612181",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "百州",
+      "is_in:country:wiki": "Peichew",
+      "lat": 21.1531769,
+      "lon": 151.1832957,
+      "name": "Hian Ma Sung International Airport",
+      "ogf:id": "AR909",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "HMS",
+      "runway": "16R/34L, 16L/34R",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "16R/34L",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "16L/34R",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "",
+      "terminals": [
+         "一号客运大楼 Lat hôu Hàak wân Dâai l",
+         "二号客运大楼 Jî hôu Hàak wân Dâai lā"
+      ],
+      "terminals:count": 2,
+      "type": "regional"
    },
    {
       "description": "",
