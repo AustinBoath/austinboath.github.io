@@ -17452,7 +17452,8 @@
    {
       "description": "National international airport serving Domje and Beldonia",
       "destinations": [
-         "NKC"
+         "NKC",
+         "RME"
       ],
       "gates:count": 27,
       "id": "way/46260316",
@@ -17821,6 +17822,7 @@
          "ESD",
          "EUF",
          "EVA",
+         "FCI",
          "FIN",
          "FTN",
          "GWP",
@@ -17835,6 +17837,7 @@
          "NTC",
          "PSM",
          "QBX",
+         "REM",
          "RLS",
          "RME",
          "SAG",
@@ -17895,6 +17898,7 @@
       "destinations": [
          "HRT",
          "KKS",
+         "NGI",
          "NTC",
          "SAG",
          "SRN",
@@ -17933,6 +17937,46 @@
       "serves": "Kammuroshi Island, Ugawa",
       "terminals": [
          "第1旅客ターミナル"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "KMO"
+      ],
+      "gates:count": 0,
+      "id": "relation/612530",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "鵜河国",
+      "is_in:country:wiki": "Ugawa",
+      "lat": 28.990303,
+      "lon": 120.8662324,
+      "name": "Nagaiso Airport",
+      "ogf:id": "UL30b",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "NGI",
+      "runway": "11L/29R, 11R/29L",
+      "runways": [
+         {
+            "length": "",
+            "runway:ref": "11L/29R",
+            "surface": "concrete",
+            "width": 45
+         },
+         {
+            "length": "",
+            "runway:ref": "11R/29L",
+            "surface": "concrete",
+            "width": 45
+         }
+      ],
+      "runways:count": 2,
+      "serves": "Nagaiso",
+      "terminals": [
+         "長磯空港第1ターミナルビル"
       ],
       "terminals:count": 1,
       "type": "international"
@@ -18682,6 +18726,7 @@
    {
       "description": "",
       "destinations": [
+         "DOM",
          "ESD",
          "EUF",
          "EVA",
@@ -18691,6 +18736,7 @@
          "HRW",
          "IAU",
          "KOS",
+         "KTS",
          "LVP",
          "NAX",
          "NTC",
@@ -18953,6 +18999,7 @@
          "EUF",
          "FTN",
          "GWP",
+         "HRT",
          "HST",
          "KTS",
          "NBL",
@@ -19560,6 +19607,7 @@
          "PSM",
          "RDA",
          "REM",
+         "RME",
          "SZH",
          "THP",
          "TPR",
@@ -20842,6 +20890,7 @@
          "TPR",
          "TRG",
          "WAH",
+         "WAI",
          "WRN",
          "WZM",
          "XLA",
@@ -20928,6 +20977,7 @@
          "KNU",
          "KOS",
          "KRA",
+         "KUO",
          "MRY",
          "NAM",
          "NBL",
@@ -20950,6 +21000,7 @@
          "TSW",
          "TYS",
          "VNA",
+         "WAI",
          "WRN",
          "XLA",
          "YAK",
@@ -21921,6 +21972,7 @@
          "GWP",
          "HDU",
          "HMS",
+         "HRT",
          "JKA",
          "LCX",
          "OUD",
@@ -22793,7 +22845,10 @@
    {
       "description": "",
       "destinations": [
-         "KUO"
+         "KUO",
+         "SNP",
+         "SUL",
+         "YAK"
       ],
       "gates:count": 15,
       "id": "way/46060177",
@@ -22828,6 +22883,7 @@
    {
       "description": "",
       "destinations": [
+         "SNP",
          "WAI"
       ],
       "gates:count": 0,
@@ -22928,6 +22984,7 @@
          "SAI",
          "SNP",
          "SUL",
+         "WAI",
          "XLA"
       ],
       "gates:count": 5,
