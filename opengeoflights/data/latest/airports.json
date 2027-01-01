@@ -2851,6 +2851,7 @@
          "OMJ",
          "OSI",
          "OUD",
+         "PTD",
          "QBX",
          "SAV",
          "VIA"
@@ -6742,6 +6743,7 @@
          "MDH",
          "MGC",
          "MON",
+         "NAX",
          "OCL",
          "OSI",
          "PCL",
@@ -6818,6 +6820,7 @@
          "PBS",
          "PCL",
          "PRI",
+         "RIC",
          "RIV",
          "TEM",
          "TRG",
@@ -6916,6 +6919,7 @@
          "NAX",
          "OCL",
          "OSI",
+         "PCA",
          "PCL",
          "TEM",
          "ZAR",
@@ -6954,6 +6958,7 @@
       "description": "",
       "destinations": [
          "OSI",
+         "PCA",
          "TEM",
          "ZAR"
       ],
@@ -6984,11 +6989,14 @@
          "Terminale Unificato"
       ],
       "terminals:count": 1,
-      "type": "global"
+      "type": "regional"
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "KKB",
+         "PCA"
+      ],
       "gates:count": 14,
       "id": "way/26695451",
       "is_in:continent": "West Uletha",
@@ -7036,6 +7044,7 @@
          "NVG",
          "PBS",
          "PCA",
+         "PCL",
          "TEM",
          "ZAR"
       ],
@@ -7178,6 +7187,9 @@
    {
       "description": "",
       "destinations": [
+         "COS",
+         "CVE",
+         "LVQ",
          "NAX",
          "OCL",
          "OSI",
@@ -8226,6 +8238,7 @@
          "LRV",
          "MAF",
          "MAX",
+         "NAX",
          "OSI",
          "QBX",
          "RMB",
@@ -12774,6 +12787,7 @@
          "NAX",
          "OSI",
          "RIC",
+         "TAR",
          "TEM",
          "ULI"
       ],
@@ -12819,6 +12833,7 @@
          "CIR",
          "EVA",
          "GDM",
+         "KKB",
          "LOP",
          "LRC",
          "LVP",
@@ -12831,6 +12846,7 @@
          "PTD",
          "RIV",
          "TEM",
+         "ZAR",
          "ZSP"
       ],
       "gates:count": 0,
@@ -13054,12 +13070,14 @@
    {
       "description": "",
       "destinations": [
+         "CVE",
          "KOO",
          "LVP",
          "MVZ",
          "NAX",
          "OUD",
          "OUW",
+         "RIC",
          "SNB",
          "SPD",
          "ZSP"
@@ -13448,6 +13466,7 @@
          "ACF",
          "KKB",
          "KOO",
+         "MON",
          "SNB"
       ],
       "gates:count": 0,
@@ -14808,10 +14827,12 @@
          "CRP",
          "DDA",
          "DDT",
+         "DKT",
          "DNH",
          "EVA",
          "FTN",
          "GDM",
+         "GIL",
          "GWP",
          "HAR",
          "IOL",
@@ -16473,6 +16494,7 @@
          "GIL",
          "GWP",
          "NAX",
+         "OCL",
          "OSI",
          "OUD",
          "ZAR",
@@ -16950,6 +16972,7 @@
          "OCL",
          "OSI",
          "OUD",
+         "OUW",
          "QBX",
          "RIV",
          "SAV",
