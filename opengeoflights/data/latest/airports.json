@@ -2111,6 +2111,7 @@
          "GYX",
          "HDU",
          "IAH",
+         "ICS",
          "LCX",
          "LRV",
          "MAD",
@@ -5088,6 +5089,7 @@
          "NRU",
          "OUD",
          "QBX",
+         "SAV",
          "TAR"
       ],
       "gates:count": 74,
@@ -5286,6 +5288,7 @@
          "MAT",
          "MDH",
          "MER",
+         "MLI",
          "NAX",
          "NTC",
          "NVX",
@@ -5864,6 +5867,7 @@
          "DTU",
          "GER",
          "GWP",
+         "HCB",
          "HOL",
          "IOL",
          "JIX",
@@ -11838,6 +11842,7 @@
       "description": "",
       "destinations": [
          "ASA",
+         "BNA",
          "GYX",
          "LRV",
          "MAF",
@@ -17837,6 +17842,7 @@
          "SRN",
          "SUL",
          "SYS",
+         "TSW",
          "WRN",
          "YWS",
          "YYM"
@@ -18502,6 +18508,7 @@
    {
       "description": "",
       "destinations": [
+         "ART",
          "NAX",
          "SUL"
       ],
@@ -20618,6 +20625,7 @@
          "FYN",
          "GWP",
          "HIA",
+         "HRT",
          "IAU",
          "JPO",
          "KHA",
@@ -22784,7 +22792,9 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "KUO"
+      ],
       "gates:count": 15,
       "id": "way/46060177",
       "is_in:continent": "East Uletha",
@@ -22813,6 +22823,40 @@
          "T1"
       ],
       "terminals:count": 2,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "WAI"
+      ],
+      "gates:count": 0,
+      "id": "way/46309575",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "Kaarti",
+      "is_in:country:wiki": "Kaarti",
+      "lat": 58.6744433,
+      "lon": 138.4747375,
+      "name": "Kuohi airport",
+      "ogf:id": "UL23a",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "KUO",
+      "runway": "11/29 (2900m)",
+      "runways": [
+         {
+            "length": "2900",
+            "runway:ref": "11/29",
+            "surface": "asphalt",
+            "width": "60"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Kuohi, NW Kaarti",
+      "terminals": [
+         "A"
+      ],
+      "terminals:count": 1,
       "type": "international"
    },
    {
