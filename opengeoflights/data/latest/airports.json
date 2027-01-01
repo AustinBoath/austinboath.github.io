@@ -9117,7 +9117,8 @@
    {
       "description": "",
       "destinations": [
-         "RBJ"
+         "RBJ",
+         "SAM"
       ],
       "gates:count": 0,
       "id": "way/29480149",
@@ -11401,11 +11402,14 @@
    {
       "description": "",
       "destinations": [
+         "BDL",
          "GWP",
          "KHA",
+         "KUP",
          "MNT",
          "RAJ",
          "RBJ",
+         "SDG",
          "SUL"
       ],
       "gates:count": 0,
@@ -11449,6 +11453,7 @@
          "GWP",
          "JKA",
          "RBJ",
+         "SAM",
          "SUL"
       ],
       "gates:count": 67,
@@ -11489,11 +11494,9 @@
    },
    {
       "description": "",
-      "destinations": {
-         "GO": [
-            "GWP"
-         ]
-      },
+      "destinations": [
+         "SAM"
+      ],
       "gates:count": 0,
       "id": "relation/384786",
       "is_in:continent": "North Archanta",
@@ -21229,12 +21232,11 @@
          "DAI",
          "FCI",
          "GYX",
+         "HDA",
          "JKA",
          "KHA",
          "MRY",
-         "QZA",
-         "SUL",
-         "SYS"
+         "SUL"
       ],
       "gates:count": 56,
       "id": "way/22783457",
@@ -21243,7 +21245,7 @@
       "is_in:country:wiki": "Peichew",
       "lat": 21.9586618,
       "lon": 150.2243887,
-      "name": "雄京东越国际机场 Hiông Gian Dang Wêk Kok Zì Gi Dîen",
+      "name": "Hionggian Dang Wek International Airport",
       "ogf:id": "AR909",
       "ogf:logo": "",
       "ogf:permission": "ask",
@@ -21276,7 +21278,10 @@
    },
    {
       "description": "Secondary Airport in Hionggian",
-      "destinations": {},
+      "destinations": [
+         "HDA",
+         "HMS"
+      ],
       "gates:count": 20,
       "id": "way/22785677",
       "is_in:continent": "North Archanta",
@@ -21284,7 +21289,7 @@
       "is_in:country:wiki": "Peichew",
       "lat": 22.2732234,
       "lon": 150.0979852,
-      "name": "北端机场 Bag Dueng Gi Dîen",
+      "name": "Hionggian Bak Dueng Airport",
       "ogf:id": "AR909",
       "ogf:logo": "",
       "ogf:permission": "ask",
@@ -21312,7 +21317,9 @@
    {
       "description": "Gateway to Hengdu",
       "destinations": [
-         "HDU"
+         "HBD",
+         "HDU",
+         "HMS"
       ],
       "gates:count": 28,
       "id": "way/23173179",
@@ -21325,7 +21332,7 @@
       "ogf:id": "AR909",
       "ogf:logo": "",
       "ogf:permission": "ask",
-      "ref": "QZA",
+      "ref": "HDA",
       "runway": "05/23 (3220m)",
       "runways": [
          {
@@ -21345,7 +21352,12 @@
    },
    {
       "description": "",
-      "destinations": {},
+      "destinations": [
+         "FCI",
+         "HBD",
+         "HDA",
+         "WZM"
+      ],
       "gates:count": 0,
       "id": "relation/612181",
       "is_in:continent": "North Archanta",
@@ -21472,6 +21484,7 @@
       "destinations": [
          "ARC",
          "DKT",
+         "FCI",
          "GUM",
          "GWP",
          "GYX",
@@ -21484,6 +21497,7 @@
          "SDG",
          "SNP",
          "SUL",
+         "SYS",
          "WRN",
          "YKO"
       ],
@@ -21591,8 +21605,8 @@
       "description": "",
       "destinations": [
          "GYX",
-         "HDU",
          "HRT",
+         "JKA",
          "KLS",
          "SUL",
          "WRN"
@@ -21875,6 +21889,8 @@
          "BNA",
          "GWP",
          "HDU",
+         "HMS",
+         "JKA",
          "LCX",
          "OUD",
          "PSM",
@@ -22027,6 +22043,7 @@
    {
       "description": "major transfer airport",
       "destinations": [
+         "HMS",
          "SUL"
       ],
       "gates:count": 0,
