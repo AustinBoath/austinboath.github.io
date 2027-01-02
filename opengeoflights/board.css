@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body{margin:0;font:14px system-ui,sans-serif;background:#f4f6f7;color:#1c2a30}
+#boardApp{max-width:1400px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:0 0 4px}
+.muted{color:#667;font-size:12px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:#fff;border:1px solid #dde3e6;border-radius:8px;padding:10px 12px;margin:12px 0}
+.filters label{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:600;color:#556;text-transform:uppercase;letter-spacing:.03em}
+.filters select,.filters input{font:14px system-ui,sans-serif;padding:6px 8px;border:1px solid #c7d0d4;border-radius:5px;background:#fff;min-width:160px;text-transform:none;letter-spacing:0;font-weight:400;color:#1c2a30}
+.filters button{padding:7px 12px;border:1px solid #c7d0d4;border-radius:5px;background:#f4f6f7;cursor:pointer;font:14px system-ui,sans-serif}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.card{background:#fff;border:1px solid #dde3e6;border-radius:8px;padding:10px 12px}
+.card .k{font-size:11px;font-weight:600;color:#667;text-transform:uppercase}
+.card .v{font-size:22px;font-weight:700}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid #dde3e6;border-radius:8px}
+table.tt{border-collapse:collapse;width:100%;min-width:820px}
+table.tt th,table.tt td{padding:7px 10px;border-bottom:1px solid #eef1f2;text-align:left;white-space:nowrap;vertical-align:top}
+table.tt th{font-size:12px;color:#556;background:#fafbfb;position:sticky;top:0}
+table.tt td small{display:block;color:#889;font-size:11px}
+table.tt td.num{text-align:right}
+table.tt tbody tr:hover{background:#f0f6f8}
+.days{display:inline-flex;gap:2px}
+.days i{font-style:normal;width:16px;height:16px;line-height:16px;text-align:center;border-radius:3px;background:#e6ecee;color:#99a;font-size:10px}
+.days i.on{background:#123840;color:#fff}
+.empty{padding:24px;text-align:center;color:#667}
+@media (max-width:720px){
+  .table-wrap{overflow-x:visible;background:none;border:0}
+  table.tt,table.tt tbody{display:block;min-width:0}
+  table.tt thead{display:none}
+  table.tt tbody tr{display:flex;flex-wrap:wrap;gap:4px 12px;background:#fff;border:1px solid #dde3e6;border-radius:8px;padding:8px 10px;margin-bottom:8px}
+  table.tt td{display:block;padding:0;border:0}
+}
