@@ -8237,6 +8237,7 @@
          "GDM",
          "GWP",
          "GYX",
+         "HMS",
          "JKA",
          "LCX",
          "LRV",
@@ -9476,6 +9477,9 @@
       "description": "",
       "destinations": [
          "GYX",
+         "HDU",
+         "HMS",
+         "JKA",
          "KKM",
          "RXY",
          "SNP",
@@ -9972,6 +9976,8 @@
       "destinations": [
          "GYD",
          "GYX",
+         "HMS",
+         "JKA",
          "SNP",
          "SUL",
          "WRN",
@@ -10052,7 +10058,10 @@
       "description": "",
       "destinations": [
          "GYX",
+         "HDU",
+         "HMS",
          "JCR",
+         "JKA",
          "SUL"
       ],
       "gates:count": 0,
@@ -10302,6 +10311,9 @@
       "description": "",
       "destinations": [
          "GYX",
+         "HDU",
+         "HMS",
+         "JKA",
          "SJM",
          "SUL"
       ],
@@ -11468,6 +11480,7 @@
       "description": "New Solidago Airport",
       "destinations": [
          "GWP",
+         "HDU",
          "JKA",
          "RBJ",
          "SAM",
@@ -12031,6 +12044,9 @@
       "description": "",
       "destinations": [
          "CRQ",
+         "HBD",
+         "HDA",
+         "HMS",
          "JKA",
          "MAF",
          "SCA",
@@ -17774,6 +17790,7 @@
       "description": "",
       "destinations": [
          "GWP",
+         "HDU",
          "HRT",
          "KMO",
          "SUL"
@@ -21308,6 +21325,43 @@
       "type": "global"
    },
    {
+      "description": "International hub for Kinglavia",
+      "destinations": [
+         "HBD",
+         "HDA",
+         "HMS",
+         "JKA"
+      ],
+      "gates:count": 0,
+      "id": "way/40886393",
+      "is_in:continent": "North Archanta",
+      "is_in:country": "百州",
+      "is_in:country:wiki": "Peichew",
+      "lat": 19.1673532,
+      "lon": 149.2085204,
+      "name": "Prince Jin Gan Lok Airport",
+      "ogf:id": "AR909",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "JGK",
+      "runway": "08/28 (2390m)",
+      "runways": [
+         {
+            "length": "2390",
+            "runway:ref": "08/28",
+            "surface": "asphalt",
+            "width": "30"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Hieh Liang and Kinglavia",
+      "terminals": [
+         "航站楼 Hâng Zăm Lâo"
+      ],
+      "terminals:count": 1,
+      "type": "regional"
+   },
+   {
       "description": "Hionggian Global Gateway",
       "destinations": [
          "BNA",
@@ -21315,10 +21369,16 @@
          "FCI",
          "GYX",
          "HDA",
+         "HMS",
          "JKA",
          "KHA",
+         "KKM",
          "MRY",
-         "SUL"
+         "SDG",
+         "SJM",
+         "SUL",
+         "YWS",
+         "ZBA"
       ],
       "gates:count": 56,
       "id": "way/22783457",
@@ -21361,8 +21421,10 @@
    {
       "description": "Secondary Airport in Hionggian",
       "destinations": [
+         "ARC",
          "HDA",
-         "HMS"
+         "HMS",
+         "JGK"
       ],
       "gates:count": 20,
       "id": "way/22785677",
@@ -21399,9 +21461,11 @@
    {
       "description": "Gateway to Hengdu",
       "destinations": [
+         "ARC",
          "HBD",
          "HDU",
-         "HMS"
+         "HMS",
+         "JGK"
       ],
       "gates:count": 28,
       "id": "way/23173179",
@@ -21410,7 +21474,7 @@
       "is_in:country:wiki": "Peichew",
       "lat": 22.5027821,
       "lon": 152.1929293,
-      "name": "琼珠琼澳国际机场 Hêng Du Hêng Àu Gok Zì Gi Ddîo",
+      "name": "Hengdu Heng'ao International Airport",
       "ogf:id": "AR909",
       "ogf:logo": "",
       "ogf:permission": "ask",
@@ -21425,7 +21489,7 @@
          }
       ],
       "runways:count": 1,
-      "serves": "Heng'ao Island",
+      "serves": "Hengdu",
       "terminals": [
          "第一航站楼"
       ],
@@ -21435,10 +21499,19 @@
    {
       "description": "",
       "destinations": [
+         "ARC",
+         "DKT",
          "FCI",
          "HBD",
          "HDA",
-         "WZM"
+         "HDU",
+         "JGK",
+         "JKA",
+         "KKM",
+         "SJM",
+         "WZM",
+         "XLA",
+         "ZBA"
       ],
       "gates:count": 0,
       "id": "relation/612181",
@@ -21468,7 +21541,7 @@
          }
       ],
       "runways:count": 2,
-      "serves": "",
+      "serves": "Port Dunghoi",
       "terminals": [
          "一号客运大楼 Lat hôu Hàak wân Dâai l",
          "二号客运大楼 Jî hôu Hàak wân Dâai lā"
@@ -21571,17 +21644,23 @@
          "GWP",
          "GYX",
          "HDU",
+         "HMS",
+         "JGK",
          "KHA",
+         "KKM",
          "MRY",
          "RAD",
          "RBJ",
          "RXY",
          "SDG",
+         "SJM",
          "SNP",
          "SUL",
          "SYS",
          "WRN",
-         "YKO"
+         "XLA",
+         "YKO",
+         "ZBA"
       ],
       "gates:count": 50,
       "id": "relation/476705",
