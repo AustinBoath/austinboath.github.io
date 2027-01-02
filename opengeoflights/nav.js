@@ -32,7 +32,8 @@ const MENU=[
     {label:'Stats',file:'stats.html',icon:'chart',desc:'Rankings and numbers'}]},
   {label:'Travel',icon:'ticket',items:[
     {label:'Booking',file:'booking.html',icon:'ticket',desc:'Search and book itineraries'},
-    {label:'Flight planner',file:'planner.html',icon:'route',desc:'Single-flight planner'}]},
+    {label:'Flight planner',file:'planner.html',icon:'route',desc:'Single-flight planner'},
+    {label:'Timetable',file:'board.html',icon:'chart',desc:'Weekly schedules and frequencies'}]},
   {label:'Tools',icon:'wrench',items:[
     {label:'Airline studio',file:'editor.html',icon:'pencil',desc:'Create and edit airlines'},
     {label:'Distance tool',file:'measure.html',icon:'ruler',desc:'Great-circle distance A to B'},
