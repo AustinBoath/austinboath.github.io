@@ -44,7 +44,7 @@
  }
  const airportsServed=servedAirports();
 
- let mode='airport',airportId=airportsServed[0],airlineCode=defaultCarriers[0]?.code,direction='both',source='all',currentRows=[];
+ let mode='airport',airportId=airportsServed[0],airlineCode='',direction='both',source='all',currentRows=[];
  const byCode=new Map();
  for(const i of airportsServed){
   const key=codeOf(i).toUpperCase();
@@ -60,9 +60,9 @@
  const datalist=get('apList');
  for(const i of airportsServed.slice().sort((a,b)=>airports[a].n.localeCompare(airports[b].n)))datalist.append(new Option(codeOf(i)+' · '+airports[i].n,airports[i].n));
  const airlineSelect=get('airline');
+ airlineSelect.append(new Option('All airlines',''));
  for(const c of defaultCarriers.slice().sort((a,b)=>a.name.localeCompare(b.name)))airlineSelect.append(new Option(c.code+' · '+c.name,c.code));
  get('airport').value=airports[airportId].n;
- airlineSelect.value=airlineCode;
 
  function resolveAirport(value){
   const text=value.trim(),up=text.toUpperCase();
@@ -78,6 +78,7 @@
    if(directionIndex<0)continue;
    if(direction==='departure'&&directionIndex!==0)continue;
    if(direction==='arrival'&&directionIndex!==1)continue;
+   if(airlineCode&&e.c.code!==airlineCode)continue;
    if(source==='feed'&&!s.officialRoute)continue;
    if(source==='bundled'&&s.officialRoute)continue;
    const other=s.ends[1-directionIndex],departure=directionIndex===0?s.ends[0]:s.ends[1],arrival=directionIndex===0?s.ends[1]:s.ends[0];
@@ -88,15 +89,16 @@
   return out.sort((a,b)=>a.depTime-b.depTime||a.ident.localeCompare(b.ident));
  }
  function rowsForAirline(){
-  return entries.filter(e=>e.c.code===airlineCode).filter(e=>source==='all'||(source==='feed'?e.s.officialRoute:!e.s.officialRoute))
+  return entries
+   .filter(e=>!airlineCode||e.c.code===airlineCode)
+   .filter(e=>source==='all'||(source==='feed'?e.s.officialRoute:!e.s.officialRoute))
    .map(e=>({...e,kind:'',departure:e.s.ends[0],arrival:e.s.ends[1],depTime:localMinutes(e.s,e.s.ends[0]),arrTime:0}))
-   .sort((a,b)=>a.s.number-b.s.number);
+   .sort((a,b)=>a.c.code.localeCompare(b.c.code)||a.s.number-b.s.number);
  }
  function chips(s){
   const days=daySet(s);
   return '<span class="days">'+WEEKDAYS.map((d,i)=>'<i class="'+(days.has(i)?'on':'')+(i>=5?' we':'')+'" title="'+d+'">'+d[0]+'</i>').join('')+'</span>';
  }
-
  function logoCell(r){
   const logo=typeof logoHtml==='function'?'<span class="al-logo">'+logoHtml(r.s)+'</span>':'';
   return '<td>'+logo+E(r.c.code)+' · '+E(r.c.name)+'</td>';
@@ -131,9 +133,9 @@
   get('cards').innerHTML=[['Services',rows.length],['Destinations',destinations],['Airlines',carriers],['Flights per week',weekly]].map(([k,v])=>'<div class="card"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>').join('');
   get('summary').textContent=mode==='airport'
    ?airports[airportId].n+' · '+codeOf(airportId)+' · times local, departures sorted by clock'
-   :defaultCarriers.find(c=>c.code===airlineCode)?.name+' · '+rows.length+' services by flight number';
+   :(airlineCode?(defaultCarriers.find(c=>c.code===airlineCode)?.name||airlineCode):'All airlines')+' · '+rows.length+' services';
   get('airportLabel').hidden=mode!=='airport';
-  get('airlineLabel').hidden=mode!=='airline';
+  get('airlineLabel').hidden=false;
  }
  get('mode').onchange=e=>{mode=e.target.value;render();};
  get('airport').onchange=e=>{const i=resolveAirport(e.target.value);if(i>=0){airportId=i;e.target.value=airports[i].n;render();}};
