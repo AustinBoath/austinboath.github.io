@@ -37,7 +37,6 @@
   const m=Math.round((seconds||0)/60);
   return Math.floor(m/60)+'h '+pad(m%60)+'m';
  }
- function airlineName(c){return c.name;}
  function servedAirports(){
   const set=new Set();
   for(const {s} of entries)for(const i of s.ends)set.add(i);
@@ -95,8 +94,14 @@
  }
  function chips(s){
   const days=daySet(s);
-  return '<span class="days">'+WEEKDAYS.map((d,i)=>'<i class="'+(days.has(i)?'on':'')+'" title="'+d+'">'+(d[0])+'</i>').join('')+'</span>';
+  return '<span class="days">'+WEEKDAYS.map((d,i)=>'<i class="'+(days.has(i)?'on':'')+(i>=5?' we':'')+'" title="'+d+'">'+d[0]+'</i>').join('')+'</span>';
  }
+
+ function logoCell(r){
+  const logo=typeof logoHtml==='function'?'<span class="al-logo">'+logoHtml(r.s)+'</span>':'';
+  return '<td>'+logo+E(r.c.code)+' · '+E(r.c.name)+'</td>';
+ }
+
  function render(){
   const rows=mode==='airport'?rowsForAirport():rowsForAirline();
   currentRows=rows;
@@ -108,9 +113,9 @@
    const arr=mode==='airport'?localHM(r.s.first+r.s.seconds*1000,r.arrival):'';
    const cells=[
     '<td><b>'+E(r.ident)+'</b></td>',
-    '<td>'+E(r.c.code)+' · '+E(r.c.name)+'</td>',
+    logoCell(r),
     '<td class="num">'+localHM(r.s.first||0,r.departure)+'<small>'+r.kind+'</small></td>',
-    '<td><b>'+E(codeOf(r.other))+'</b> '+E(airports[r.other].n)+'<small>'+E(place)+'</small></td>',
+    '<td class="wrap"><b>'+E(codeOf(r.other))+'</b> '+E(airports[r.other].n)+'<small>'+E(place)+'</small></td>',
     '<td class="num">'+(arr?arr+'<small>'+codeOf(r.arrival)+'</small>':'—')+'</td>',
     '<td>'+chips(r.s)+'</td>',
     '<td class="num">'+durationText(r.s.seconds)+'</td>',
@@ -136,7 +141,6 @@
  get('direction').onchange=e=>{direction=e.target.value;render();};
  get('source').onchange=e=>{source=e.target.value;render();};
  function csv(){
-  const rows=mode==='airport'?currentRows:[];
   const lines=[['flight','airline','from','to','departure_local','arrival_local','days','duration_min','aircraft','source']];
   for(const r of currentRows){
    const from=codeOf(r.s.ends[0]),to=codeOf(r.s.ends[1]);
