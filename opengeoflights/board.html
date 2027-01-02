@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenGeoFlights · Timetable</title>
+<link rel="stylesheet" href="board.css?v=1">
+<link rel="stylesheet" href="nav.css?v=3">
+</head>
+<body>
+<script src="nav.js?v=3"></script>
+<main id="boardApp">
+  <h1>Timetable</h1>
+  <p class="muted">Weekly scheduled times, frequencies and flight numbers. Times are local to each airport.</p>
+
+  <section class="filters">
+    <label>View
+      <select id="mode">
+        <option value="airport">Airport board</option>
+        <option value="airline">Airline index</option>
+      </select>
+    </label>
+    <label id="airportLabel">Airport
+      <input id="airport" list="apList" placeholder="Code or name">
+      <datalist id="apList"></datalist>
+    </label>
+    <label id="airlineLabel" hidden>Airline
+      <select id="airline"></select>
+    </label>
+    <label>Direction
+      <select id="direction">
+        <option value="both">Departures and arrivals</option>
+        <option value="departure">Departures only</option>
+        <option value="arrival">Arrivals only</option>
+      </select>
+    </label>
+    <label>Source
+      <select id="source">
+        <option value="all">All</option>
+        <option value="feed">Feed only</option>
+        <option value="bundled">Bundled only</option>
+      </select>
+    </label>
+    <button id="csv">Download CSV</button>
+  </section>
+
+  <section class="cards" id="cards"></section>
+  <p class="muted" id="summary"></p>
+  <div class="table-wrap"><div id="rows"><p class="empty">Loading timetable…</p></div></div>
+</main>
+
+<script src="geo.js"></script>
+<script src="airports.js?v=202701021219"></script>
+<script src="airport-codes.js"></script>
+<script src="aviation-index.js?v=202701021219"></script>
+<script src="airport-offsets.js"></script>
+<script src="airport-time.js"></script>
+<script src="board.js?v=1"></script>
+<script src="footer.js?v=2" data-compact></script>
+</body>
+</html>
