@@ -49,7 +49,11 @@ footer{border-top:1px solid #000;font-size:.85rem}
   figure{min-height:0;aspect-ratio:5/4}
   .intro{padding-right:0}
 }
-  </style>
+  header.bar{flex-wrap:wrap}
+details{margin-top:1rem}
+summary{cursor:pointer;font-weight:700;padding:.75rem 0;border-top:1px solid}
+details .list{margin:0}
+</style>
 </head>
 <body>
   <header class="bar wrap">
@@ -57,6 +61,7 @@ footer{border-top:1px solid #000;font-size:.85rem}
     <nav aria-label="Main navigation">
       <a href="#projects">Projects</a>
       <a href="#blog">Blog</a>
+      <a href="https://www.youtube.com/@Austin_Boath">YouTube ↗</a>
     </nav>
   </header>
   <main>
@@ -76,7 +81,7 @@ footer{border-top:1px solid #000;font-size:.85rem}
     </section>
     <div class="wrap sections">
       <section id="projects" aria-labelledby="project-title">
-        <h2 id="project-title">Selected projects</h2>
+        <h2 id="project-title">Featured projects</h2>
         <p class="note">Why so many projects? I like to work. I like to do. I like to just take action first and ask questions second.</p>
         <ul class="list">
           <li class="featured">
@@ -88,27 +93,32 @@ footer{border-top:1px solid #000;font-size:.85rem}
               <a href="https://github.com/AustinBoath/OpenStreetMap-Realms">GitHub repo ↗</a>
             </div>
           </li>
-          <li>
-            <h3><a href="./ogf-town-auditor/">OGF Town Auditor →</a></h3>
-            <p>Audit an OpenGeofiction town, review gaps in local services and keep track of businesses you plan to map.</p>
-          </li>
-          <li>
-            <h3><a href="./opengeoflights/">OpenGeoFlights →</a></h3>
-            <p>Schedule flights between OpenGeofiction airports and follow your aircraft in real time. Your flight schedule is saved in this browser.</p>
-          </li>
-          <li>
-            <h3><a href="./travel-creator/">Travel Creator Pack →</a></h3>
-            <p>I made this to create animated flight maps, road-trip visuals and location graphics for my own videos. I thought other creators might find it useful too, so I put it up here.</p>
-          </li>
-          <li>
-            <h3><a href="./heightgenerator.html">Height Generator →</a></h3>
-            <p>Procedurally generates random heightmaps and exports them as <code>.hgt</code> files.</p>
-          </li>
-          <li>
-            <h3><a href="https://www.youtube.com/@Austin_Boath">YouTube ↗</a></h3>
-            <p>Videos about cities, roads and the places I travel to.</p>
+          <li class="featured">
+            <p class="place">For video creators</p>
+            <h3>Travel Creator Pack</h3>
+            <p>I built these tools for my own travel videos. Use them to animate flight paths, trace road trips and make location graphics for yours.</p>
+            <div class="actions">
+              <a href="./travel-creator/">Open Travel Creator Pack →</a>
+            </div>
           </li>
         </ul>
+        <details>
+          <summary>More projects</summary>
+          <ul class="list">
+            <li>
+              <h3><a href="./ogf-town-auditor/">OGF Town Auditor →</a></h3>
+              <p>Audit an OpenGeofiction town, review gaps in local services and keep track of businesses you plan to map.</p>
+            </li>
+            <li>
+              <h3><a href="./opengeoflights/">OpenGeoFlights →</a></h3>
+              <p>Schedule flights between OpenGeofiction airports and follow your aircraft in real time. Your flight schedule is saved in this browser.</p>
+            </li>
+            <li>
+              <h3><a href="./heightgenerator.html">Height Generator →</a></h3>
+              <p>Procedurally generates random heightmaps and exports them as <code>.hgt</code> files.</p>
+            </li>
+          </ul>
+        </details>
       </section>
       <section id="blog" aria-labelledby="blog-title">
         <h2 id="blog-title">Blog</h2>
