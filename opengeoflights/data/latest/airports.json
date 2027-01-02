@@ -18633,7 +18633,9 @@
          "PSM",
          "RME",
          "SNP",
-         "TSW"
+         "TRB",
+         "TSW",
+         "WRE"
       ],
       "gates:count": 4,
       "id": "way/24184449",
@@ -18747,6 +18749,7 @@
          "ESD",
          "EUF",
          "EVA",
+         "FBG",
          "FTN",
          "GWP",
          "HRT",
@@ -18755,6 +18758,7 @@
          "KOS",
          "KTS",
          "LVP",
+         "MUC",
          "NAX",
          "NTC",
          "PSM",
@@ -18764,9 +18768,11 @@
          "SUL",
          "SZH",
          "TEL",
+         "TRB",
          "TRG",
          "TSW",
          "ULI",
+         "WRE",
          "WRN"
       ],
       "gates:count": 14,
@@ -18813,7 +18819,89 @@
    {
       "description": "",
       "destinations": [
-         "FBG"
+         "KOS",
+         "RME"
+      ],
+      "gates:count": 0,
+      "id": "way/46315379",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "Remsfalen",
+      "is_in:country:wiki": "Remsfalen",
+      "lat": 43.1187014,
+      "lon": 120.7578266,
+      "name": "Weere Airport",
+      "ogf:id": "UL28b",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "WRE",
+      "runway": "04/22 (2400m)",
+      "runways": [
+         {
+            "length": "2400",
+            "runway:ref": "04/22",
+            "surface": "asphalt",
+            "width": "45"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Weere",
+      "terminals": [
+         "Terminal 1"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "RME"
+      ],
+      "gates:count": 0,
+      "id": "way/46315378",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "Remsfalen",
+      "is_in:country:wiki": "Remsfalen",
+      "lat": 40.9244384,
+      "lon": 122.3430233,
+      "name": "Münchenau Airport",
+      "ogf:id": "UL28b",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "MUC",
+      "runway": "09L/27R (2600m), 18/36 (1600m), 09R/27L (1900m)",
+      "runways": [
+         {
+            "length": "2600",
+            "runway:ref": "09L/27R",
+            "surface": "asphalt",
+            "width": "45"
+         },
+         {
+            "length": "1600",
+            "runway:ref": "18/36",
+            "surface": "asphalt",
+            "width": "45"
+         },
+         {
+            "length": "1900",
+            "runway:ref": "09R/27L",
+            "surface": "asphalt",
+            "width": "45"
+         }
+      ],
+      "runways:count": 3,
+      "serves": "Münchenau",
+      "terminals": [
+         "Terminal 1"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "KOS",
+         "RME"
       ],
       "gates:count": 0,
       "id": "way/46314297",
@@ -18848,8 +18936,8 @@
       "description": "",
       "destinations": [
          "ESD",
-         "SUL",
-         "TRB"
+         "RME",
+         "SUL"
       ],
       "gates:count": 0,
       "id": "way/40665352",
