@@ -109,15 +109,18 @@
   currentRows=rows;
   const heads=mode==='airport'
    ?['Flight','Airline','Local','To / from','Arrives','Days','Duration','Aircraft','Source']
-   :['Flight','To / from','Local','Days','Duration','Aircraft','Source'];
+   :['Flight','Route','Local','Days','Duration','Aircraft','Source'];
   const body=rows.map((r,index)=>{
    const place=airportPlaces[r.other]?.[1]||airports[r.other].city||'';
    const arr=mode==='airport'?localHM(r.s.first+r.s.seconds*1000,r.arrival):'';
+   const routeCell=mode==='airline'
+    ?'<td class="wrap"><b>'+E(codeOf(r.s.ends[0]))+'</b> '+E(airports[r.s.ends[0]].n)+'<br>→ <b>'+E(codeOf(r.s.ends[1]))+'</b> '+E(airports[r.s.ends[1]].n)+'</td>'
+    :'<td class="wrap"><b>'+E(codeOf(r.other))+'</b> '+E(airports[r.other].n)+'<small>'+E(place)+'</small></td>';
    const cells=[
     '<td><b>'+E(r.ident)+'</b></td>',
     logoCell(r),
     '<td class="num">'+localHM(r.s.first||0,r.departure)+'<small>'+r.kind+'</small></td>',
-    '<td class="wrap"><b>'+E(codeOf(r.other))+'</b> '+E(airports[r.other].n)+'<small>'+E(place)+'</small></td>',
+    routeCell,
     '<td class="num">'+(arr?arr+'<small>'+codeOf(r.arrival)+'</small>':'—')+'</td>',
     '<td>'+chips(r.s)+'</td>',
     '<td class="num">'+durationText(r.s.seconds)+'</td>',
