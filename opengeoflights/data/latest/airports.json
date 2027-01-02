@@ -19016,6 +19016,7 @@
          "EUF",
          "FTN",
          "GWP",
+         "HDU",
          "HRT",
          "HST",
          "KTS",
@@ -19889,6 +19890,7 @@
          "AJL",
          "APX",
          "EUF",
+         "HDU",
          "ISA",
          "KNU",
          "MDG",
@@ -20754,6 +20756,7 @@
          "APX",
          "DAI",
          "EUF",
+         "HDU",
          "HRT",
          "IKK",
          "KCT",
@@ -20984,6 +20987,7 @@
          "FDA",
          "FTN",
          "FYN",
+         "HDU",
          "HRT",
          "HRW",
          "IAU",
@@ -21373,9 +21377,13 @@
          "JKA",
          "KHA",
          "KKM",
+         "KLS",
+         "KNU",
          "MRY",
+         "REM",
          "SDG",
          "SJM",
+         "SNP",
          "SUL",
          "YWS",
          "ZBA"
@@ -22924,44 +22932,6 @@
    {
       "description": "",
       "destinations": [
-         "KUO",
-         "SNP",
-         "SUL",
-         "YAK"
-      ],
-      "gates:count": 15,
-      "id": "way/46060177",
-      "is_in:continent": "East Uletha",
-      "is_in:country": "Kaarti",
-      "is_in:country:wiki": "Kaarti",
-      "lat": 56.5221976,
-      "lon": 140.7170979,
-      "name": "Wilppu I Súren lentoasema",
-      "ogf:id": "UL23a",
-      "ogf:logo": "",
-      "ogf:permission": "ask",
-      "ref": "WAI",
-      "runway": "14/32 (3000m)",
-      "runways": [
-         {
-            "length": "3000",
-            "runway:ref": "14/32",
-            "surface": "asphalt",
-            "width": "60"
-         }
-      ],
-      "runways:count": 1,
-      "serves": "Greater Wa̤ino̤la̤",
-      "terminals": [
-         "T2",
-         "T1"
-      ],
-      "terminals:count": 2,
-      "type": "international"
-   },
-   {
-      "description": "",
-      "destinations": [
          "SNP",
          "WAI"
       ],
@@ -22992,6 +22962,44 @@
          "A"
       ],
       "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
+         "KUO",
+         "SNP",
+         "SUL",
+         "YAK"
+      ],
+      "gates:count": 15,
+      "id": "relation/612560",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "Kaarti",
+      "is_in:country:wiki": "Kaarti",
+      "lat": 56.5221976,
+      "lon": 140.7170979,
+      "name": "Philip I the Great Airport",
+      "ogf:id": "UL23a",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "WAI",
+      "runway": "14/32 (3000m)",
+      "runways": [
+         {
+            "length": "3000",
+            "runway:ref": "14/32",
+            "surface": "asphalt",
+            "width": "60"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Greater Wa̤ino̤la̤",
+      "terminals": [
+         "T2",
+         "T1"
+      ],
+      "terminals:count": 2,
       "type": "international"
    },
    {
