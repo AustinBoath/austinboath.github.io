@@ -18813,8 +18813,43 @@
    {
       "description": "",
       "destinations": [
+         "FBG"
+      ],
+      "gates:count": 0,
+      "id": "way/46314297",
+      "is_in:continent": "East Uletha",
+      "is_in:country": "Remsfalen",
+      "is_in:country:wiki": "Remsfalen",
+      "lat": 41.5578003,
+      "lon": 121.6187743,
+      "name": "Triebes Airport",
+      "ogf:id": "UL28b",
+      "ogf:logo": "",
+      "ogf:permission": "ask",
+      "ref": "TRB",
+      "runway": "08/26 (3800m)",
+      "runways": [
+         {
+            "length": "3800",
+            "runway:ref": "08/26",
+            "surface": "asphalt",
+            "width": "50"
+         }
+      ],
+      "runways:count": 1,
+      "serves": "Triebes",
+      "terminals": [
+         "Terminal 1"
+      ],
+      "terminals:count": 1,
+      "type": "international"
+   },
+   {
+      "description": "",
+      "destinations": [
          "ESD",
-         "SUL"
+         "SUL",
+         "TRB"
       ],
       "gates:count": 0,
       "id": "way/40665352",
